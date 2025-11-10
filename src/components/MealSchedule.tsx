@@ -23,22 +23,53 @@ const MealSchedule = () => {
   const fetchMeals = async () => {
     try {
       const today = new Date();
-      const startOfWeek = new Date(today);
-      startOfWeek.setDate(today.getDate() - today.getDay() + 1); // Monday
+      const weekNumber = getWeekNumber(today);
+      const year = today.getFullYear();
       
-      const endOfWeek = new Date(startOfWeek);
-      endOfWeek.setDate(startOfWeek.getDate() + 4); // Friday
-
-      const { data, error } = await supabase
-        .from("meals")
-        .select("*")
-        .gte("date", startOfWeek.toISOString().split("T")[0])
-        .lte("date", endOfWeek.toISOString().split("T")[0])
-        .order("date", { ascending: true });
-
-      if (error) throw error;
-
-      setMeals(data || []);
+      // Fetch from matiskolan.se
+      const response = await fetch(
+        `https://www.matiskolan.se/Meny/nackagymnasium?VeckaNr=${weekNumber}&IsoYear=${year}`,
+        { mode: 'cors' }
+      );
+      
+      const html = await response.text();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      
+      // Parse meals from the page
+      const parsedMeals: Meal[] = [];
+      const days = ['Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag'];
+      
+      days.forEach((day) => {
+        const dayHeader = Array.from(doc.querySelectorAll('h3')).find(
+          h => h.textContent?.includes(day)
+        );
+        
+        if (dayHeader) {
+          const dateMatch = dayHeader.textContent?.match(/\d{4}-\d{2}-\d{2}/);
+          if (dateMatch) {
+            const date = dateMatch[0];
+            const ul = dayHeader.nextElementSibling;
+            
+            if (ul?.tagName === 'UL') {
+              const items = Array.from(ul.querySelectorAll('li')).map(
+                li => li.textContent?.trim() || ''
+              );
+              
+              const meal_name = items.join(' / ');
+              
+              parsedMeals.push({
+                id: date,
+                date,
+                meal_name,
+                description: null
+              });
+            }
+          }
+        }
+      });
+      
+      setMeals(parsedMeals);
     } catch (error) {
       console.error("Error fetching meals:", error);
       toast({
@@ -49,6 +80,14 @@ const MealSchedule = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const getWeekNumber = (date: Date): number => {
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    return Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
   };
 
   const isToday = (dateString: string) => {
