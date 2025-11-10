@@ -26,50 +26,13 @@ const MealSchedule = () => {
       const weekNumber = getWeekNumber(today);
       const year = today.getFullYear();
       
-      // Fetch from matiskolan.se
-      const response = await fetch(
-        `https://www.matiskolan.se/Meny/nackagymnasium?VeckaNr=${weekNumber}&IsoYear=${year}`,
-        { mode: 'cors' }
+      const { data, error } = await supabase.functions.invoke(
+        `fetch-meals?week=${weekNumber}&year=${year}`
       );
-      
-      const html = await response.text();
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html, 'text/html');
-      
-      // Parse meals from the page
-      const parsedMeals: Meal[] = [];
-      const days = ['Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag'];
-      
-      days.forEach((day) => {
-        const dayHeader = Array.from(doc.querySelectorAll('h3')).find(
-          h => h.textContent?.includes(day)
-        );
-        
-        if (dayHeader) {
-          const dateMatch = dayHeader.textContent?.match(/\d{4}-\d{2}-\d{2}/);
-          if (dateMatch) {
-            const date = dateMatch[0];
-            const ul = dayHeader.nextElementSibling;
-            
-            if (ul?.tagName === 'UL') {
-              const items = Array.from(ul.querySelectorAll('li')).map(
-                li => li.textContent?.trim() || ''
-              );
-              
-              const meal_name = items.join(' / ');
-              
-              parsedMeals.push({
-                id: date,
-                date,
-                meal_name,
-                description: null
-              });
-            }
-          }
-        }
-      });
-      
-      setMeals(parsedMeals);
+
+      if (error) throw error;
+
+      setMeals(data.meals || []);
     } catch (error) {
       console.error("Error fetching meals:", error);
       toast({
