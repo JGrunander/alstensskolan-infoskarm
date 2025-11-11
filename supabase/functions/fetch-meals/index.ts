@@ -23,33 +23,37 @@ serve(async (req) => {
     }
 
     const response = await fetch(
-      `https://www.matiskolan.se/Meny/nackagymnasium?VeckaNr=${weekNumber}&IsoYear=${year}`
+      `https://skolmaten.se/api/4/menu/eiraskolan?year=${year}&week=${weekNumber}`,
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          'Referer': 'https://skolmaten.se/'
+        }
+      }
     );
 
-    const html = await response.text();
+    const data = await response.json();
     
-    // Parse HTML to extract meals
+    // Parse meals from skolmaten.se API response
     const meals: Array<{ id: string; date: string; meal_name: string; description: string | null }> = [];
     
-    // Match all day sections with dates and meal items
-    const dayRegex = /###\s*(Måndag|Tisdag|Onsdag|Torsdag|Fredag)\s*(\d{4}-\d{2}-\d{2})/g;
-    const matches = [...html.matchAll(dayRegex)];
-    
-    for (const match of matches) {
-      const date = match[2];
-      const dayIndex = html.indexOf(match[0]);
-      const nextDayIndex = html.indexOf('###', dayIndex + 1);
-      const section = html.substring(dayIndex, nextDayIndex > 0 ? nextDayIndex : html.length);
+    if (data.weeks && data.weeks.length > 0) {
+      const week = data.weeks[0];
       
-      // Extract meal items (lines starting with -)
-      const mealItems = [...section.matchAll(/^-\s*(.+)$/gm)].map(m => m[1].trim());
-      
-      if (mealItems.length > 0) {
-        meals.push({
-          id: date,
-          date,
-          meal_name: mealItems.join(' / '),
-          description: null
+      if (week.days) {
+        week.days.forEach((day: any) => {
+          if (day.items && day.items.length > 0) {
+            const mealNames = day.items.map((item: any) => item.value).filter(Boolean);
+            
+            if (mealNames.length > 0) {
+              meals.push({
+                id: day.date,
+                date: day.date,
+                meal_name: mealNames.join(' / '),
+                description: null
+              });
+            }
+          }
         });
       }
     }
