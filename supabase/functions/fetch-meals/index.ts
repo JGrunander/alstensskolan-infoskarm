@@ -22,18 +22,53 @@ serve(async (req) => {
       );
     }
 
-    const response = await fetch(
+    // Try different possible API endpoints for eiraskolan
+    const possibleUrls = [
       `https://skolmaten.se/api/4/menu/eiraskolan?year=${year}&week=${weekNumber}`,
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          'Referer': 'https://skolmaten.se/'
+      `https://skolmaten.se/api/4/school/eiraskolan/menu?year=${year}&week=${weekNumber}`,
+      `https://skolmaten.se/eiraskolan/api/menu?year=${year}&week=${weekNumber}`
+    ];
+    
+    let data = null;
+    let lastError = null;
+    
+    for (const url of possibleUrls) {
+      try {
+        console.log('Trying URL:', url);
+        const response = await fetch(url, {
+          headers: {
+            'Content-Type': 'application/json',
+            'Referer': 'https://skolmaten.se/'
+          }
+        });
+        
+        const responseData = await response.json();
+        console.log('Response from', url, ':', JSON.stringify(responseData, null, 2));
+        
+        if (!responseData.errors) {
+          data = responseData;
+          break;
         }
+        lastError = responseData;
+      } catch (error) {
+        console.log('Error with URL', url, ':', error);
+        lastError = error;
       }
-    );
-
-    const data = await response.json();
-    console.log('Skolmaten API response:', JSON.stringify(data, null, 2));
+    }
+    
+    if (!data) {
+      console.error('All URLs failed. Last error:', lastError);
+      return new Response(
+        JSON.stringify({ 
+          error: 'Could not fetch menu from skolmaten.se',
+          details: lastError,
+          meals: []
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+    
+    console.log('Final data:', JSON.stringify(data, null, 2));
     
     // Parse meals from skolmaten.se API response
     const meals: Array<{ id: string; date: string; meal_name: string; description: string | null }> = [];
