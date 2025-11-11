@@ -33,12 +33,14 @@ serve(async (req) => {
     );
 
     const data = await response.json();
+    console.log('Skolmaten API response:', JSON.stringify(data, null, 2));
     
     // Parse meals from skolmaten.se API response
     const meals: Array<{ id: string; date: string; meal_name: string; description: string | null }> = [];
     
     if (data.weeks && data.weeks.length > 0) {
       const week = data.weeks[0];
+      console.log('Week data:', JSON.stringify(week, null, 2));
       
       if (week.days) {
         week.days.forEach((day: any) => {
@@ -57,6 +59,8 @@ serve(async (req) => {
         });
       }
     }
+    
+    console.log('Parsed meals:', JSON.stringify(meals, null, 2));
 
     return new Response(
       JSON.stringify({ meals }),

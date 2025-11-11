@@ -1,1 +1,4 @@
 project_id = "gdxhvgjnraznbzondamm"
+
+[functions.fetch-meals]
+verify_jwt = false
