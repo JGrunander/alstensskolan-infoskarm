@@ -15,7 +15,7 @@ const Index = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-5xl font-bold text-foreground mb-2">Välkommen till Skolan</h1>
+            <h1 className="text-5xl font-bold text-foreground mb-2">Välkommen till Ålstensskolan</h1>
             <p className="text-xl text-muted-foreground">Din skolinformation på ett ställe</p>
           </div>
           <Button
