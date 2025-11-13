@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 
 const Nameday = () => {
   const [nameday, setNameday] = useState<string>("Laddar...");
+  const [specialDay, setSpecialDay] = useState<string>("");
   const { toast } = useToast();
 
   useEffect(() => {
@@ -23,9 +24,22 @@ const Nameday = () => {
         
         const data = await response.json();
         
-        if (data.dagar && data.dagar.length > 0 && data.dagar[0].namnsdag) {
-          const names = data.dagar[0].namnsdag.join(", ");
-          setNameday(names);
+        if (data.dagar && data.dagar.length > 0) {
+          const dayData = data.dagar[0];
+          
+          if (dayData.namnsdag) {
+            const names = dayData.namnsdag.join(", ");
+            setNameday(names);
+          } else {
+            setNameday("Ingen namnsdag idag");
+          }
+          
+          // Set special day/flag day if exists
+          if (dayData.flaggdag) {
+            setSpecialDay(dayData.flaggdag);
+          } else {
+            setSpecialDay("");
+          }
         } else {
           setNameday("Ingen namnsdag idag");
         }
@@ -47,11 +61,17 @@ const Nameday = () => {
     <Card className="p-6 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
       <div className="flex items-center gap-3">
         <Heart className="w-8 h-8 text-accent" />
-        <div>
+        <div className="flex-1">
           <p className="text-sm text-muted-foreground font-medium">Namnsdag</p>
           <p className="text-xl font-bold text-foreground">
             {nameday}
           </p>
+          {specialDay && (
+            <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1">
+              <span className="inline-block w-1 h-1 bg-accent rounded-full"></span>
+              {specialDay}
+            </p>
+          )}
         </div>
       </div>
     </Card>
