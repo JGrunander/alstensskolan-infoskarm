@@ -76,7 +76,7 @@ const Nameday = () => {
             {nameday}
           </p>
           {specialDay && (
-            <p className="text-sm font-medium text-accent mt-2 italic">
+            <p className="text-sm font-bold text-white mt-2 italic">
               ✨ {specialDay}
             </p>
           )}
