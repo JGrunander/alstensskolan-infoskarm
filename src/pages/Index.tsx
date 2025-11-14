@@ -17,7 +17,7 @@ const Index = () => {
             className="w-full h-64 md:h-96 object-cover"
           />
           <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
               Välkommen till Ålstensskolan
             </h1>
           </div>
