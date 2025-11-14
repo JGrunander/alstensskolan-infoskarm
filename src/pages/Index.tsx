@@ -18,16 +18,21 @@ const Index = () => {
             alt="Ålstensskolan - skolbyggnad med klocka" 
             className="w-full h-64 md:h-96 object-cover"
           />
-          <img 
-            src={overlayImage} 
-            alt="Ålstensskolan vy" 
-            className="absolute top-4 right-4 w-48 md:w-64 h-auto rounded-lg shadow-xl border-4 border-white"
-          />
-          <img 
-            src={schoolMap} 
-            alt="Karta över Ålstensskolan" 
-            className="absolute top-4 right-4 md:top-48 w-48 md:w-64 h-auto rounded-lg shadow-xl border-4 border-white mt-56 md:mt-6"
-          />
+          
+          {/* Overlay images on the right */}
+          <div className="absolute top-4 right-4 flex flex-col gap-4 w-32 md:w-48">
+            <img 
+              src={overlayImage} 
+              alt="Ålstensskolan vy" 
+              className="w-full h-auto rounded-lg shadow-xl border-2 border-white"
+            />
+            <img 
+              src={schoolMap} 
+              alt="Karta över Ålstensskolan" 
+              className="w-full h-auto rounded-lg shadow-xl border-2 border-white"
+            />
+          </div>
+          
           <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black/60 to-transparent">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
               Välkommen till Ålstensskolan
