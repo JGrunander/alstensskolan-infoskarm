@@ -3,6 +3,7 @@ import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import MealSchedule from "@/components/MealSchedule";
 import schoolImage from "@/assets/alstens-school-new.png";
+import overlayImage from "@/assets/overlay-image.jpg";
 
 const Index = () => {
 
@@ -15,6 +16,11 @@ const Index = () => {
             src={schoolImage} 
             alt="Ålstensskolan - skolbyggnad med klocka" 
             className="w-full h-64 md:h-96 object-cover"
+          />
+          <img 
+            src={overlayImage} 
+            alt="Skolinformation" 
+            className="absolute top-4 right-4 w-48 md:w-64 h-auto rounded-lg shadow-xl border-4 border-white"
           />
           <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
