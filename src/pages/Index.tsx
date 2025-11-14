@@ -22,7 +22,7 @@ const Index = () => {
           <img 
             src={schoolMap} 
             alt="Karta över Ålstensskolan" 
-            className="absolute top-1/2 right-4 -translate-y-1/2 w-1/3 h-auto rounded-lg shadow-xl border-2 border-white"
+            className="absolute top-1/2 right-4 -translate-y-1/2 w-1/3 h-auto rounded-lg shadow-2xl opacity-95"
           />
           
           <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black/60 to-transparent">
