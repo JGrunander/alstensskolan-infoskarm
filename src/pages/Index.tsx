@@ -27,9 +27,6 @@ const Index = () => {
                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg">
                   Välkommen till Ålstensskolan
                 </h1>
-                <p className="text-lg md:text-xl text-white/90 drop-shadow">
-                  Din skolinformation på ett ställe
-                </p>
               </div>
               <Button
                 variant="outline"
