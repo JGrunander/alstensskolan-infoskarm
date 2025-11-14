@@ -11,15 +11,6 @@ const Nameday = () => {
   useEffect(() => {
     const fetchNameday = async () => {
       try {
-        // DEMO MODE: Show example with special day
-        const demoMode = true;
-        
-        if (demoMode) {
-          setNameday("Gustav Adolf, Ronja");
-          setSpecialDay("FN-dagen - De Förenade Nationernas dag");
-          return;
-        }
-        
         const today = new Date();
         const month = today.getMonth() + 1;
         const day = today.getDate();
