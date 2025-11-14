@@ -2,7 +2,7 @@ import Clock from "@/components/Clock";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import MealSchedule from "@/components/MealSchedule";
-import schoolImage from "@/assets/alstens-school.png";
+import schoolImage from "@/assets/alstens-school-new.png";
 
 const Index = () => {
 
