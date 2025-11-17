@@ -1,13 +1,13 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const CLIENT_TOKEN = 'web-eaa12e50-c84c-4b4a-9cfe-4e3fcbcd9165';
-const EIRASKOLAN_UUID = '97db49f5-69c8-4424-94e6-2aed784c42e2';
+const CLIENT_TOKEN = "web-eaa12e50-c84c-4b4a-9cfe-4e3fcbcd9165";
+const EIRASKOLAN_UUID = "eiraskolan";
 
 interface MealAttribute {
   id: string;
@@ -45,49 +45,44 @@ interface ApiResponse {
 }
 
 serve(async (req) => {
-  if (req.method === 'OPTIONS') {
+  if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
     const url = new URL(req.url);
-    const week = url.searchParams.get('week');
-    const year = url.searchParams.get('year');
+    const week = url.searchParams.get("week");
+    const year = url.searchParams.get("year");
 
     if (!week || !year) {
-      return new Response(
-        JSON.stringify({ error: 'Week and year parameters are required' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      return new Response(JSON.stringify({ error: "Week and year parameters are required" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     console.log(`Fetching meals for week ${week}, year ${year}`);
 
-    const supabaseUrl = Deno.env.get('SUPABASE_URL');
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
     if (!supabaseUrl || !supabaseServiceKey) {
-      throw new Error('Missing Supabase credentials');
+      throw new Error("Missing Supabase credentials");
     }
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Fetch from API with client-token
     const apiUrl = `https://skolmaten.se/api/4/menu/${EIRASKOLAN_UUID}?year=${year}&week=${week}`;
-    console.log('Fetching from API:', apiUrl);
-    
+    console.log("Fetching from API:", apiUrl);
+
     const apiResponse = await fetch(apiUrl, {
-      headers: { 
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Referer': 'https://skolmaten.se/',
-        'User-Agent': 'Mozilla/5.0'
-      }
+      headers: { "client-token": CLIENT_TOKEN },
     });
 
     if (apiResponse.status === 401 || apiResponse.status === 403) {
-      console.error('Token expired! Update CLIENT_TOKEN');
-      throw new Error('Authentication failed - token may be expired');
+      console.error("Token expired! Update CLIENT_TOKEN");
+      throw new Error("Authentication failed - token may be expired");
     }
 
     if (!apiResponse.ok) {
@@ -95,39 +90,39 @@ serve(async (req) => {
     }
 
     const apiData: ApiResponse = await apiResponse.json();
-    console.log('API response received:', JSON.stringify(apiData, null, 2));
-    
+    console.log("API response received:", JSON.stringify(apiData, null, 2));
+
     const meals = parseApiData(apiData);
     console.log(`Successfully parsed ${meals.length} meals from API`);
 
     if (meals.length > 0) {
       await storeMeals(supabase, meals);
-      console.log('Meals stored successfully');
+      console.log("Meals stored successfully");
     }
 
     return new Response(
-      JSON.stringify({ 
-        success: true, 
+      JSON.stringify({
+        success: true,
         meals,
-        message: `Fetched ${meals.length} meals from API`
+        message: `Fetched ${meals.length} meals from API`,
       }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (error) {
-    console.error('Error in fetch-meals function:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    return new Response(
-      JSON.stringify({ error: errorMessage }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    console.error("Error in fetch-meals function:", error);
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    return new Response(JSON.stringify({ error: errorMessage }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });
 
 function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: string; description: string | null }> {
   const meals: Array<{ date: string; meal_name: string; description: string | null }> = [];
-  
+
   if (!apiData.WeekState || !apiData.WeekState.Days) {
-    console.log('No WeekState or Days found in API response');
+    console.log("No WeekState or Days found in API response");
     return meals;
   }
 
@@ -137,65 +132,57 @@ function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: st
     }
 
     // Extract date (YYYY-MM-DD format)
-    const date = day.date.split('T')[0];
+    const date = day.date.split("T")[0];
 
     // Combine all meal names for the day
-    const mealNames = day.Meals
-      .sort((a, b) => a.order - b.order)
-      .map(meal => meal.name)
-      .filter(name => name && name.trim())
-      .join(', ');
+    const mealNames = day.Meals.sort((a, b) => a.order - b.order)
+      .map((meal) => meal.name)
+      .filter((name) => name && name.trim())
+      .join(", ");
 
     // Create description from meal attributes
-    const allAttributes = day.Meals
-      .flatMap(meal => meal.MealAttributes || [])
-      .map(attr => attr.sv)
+    const allAttributes = day.Meals.flatMap((meal) => meal.MealAttributes || [])
+      .map((attr) => attr.sv)
       .filter((value, index, self) => self.indexOf(value) === index) // Remove duplicates
-      .join(', ');
+      .join(", ");
 
     if (mealNames) {
       meals.push({
         date,
         meal_name: mealNames,
-        description: allAttributes || null
+        description: allAttributes || null,
       });
     }
   }
-  
-  console.log('Parsed meals:', JSON.stringify(meals, null, 2));
+
+  console.log("Parsed meals:", JSON.stringify(meals, null, 2));
   return meals;
 }
 
 async function storeMeals(
   supabase: any,
-  meals: Array<{ date: string; meal_name: string; description: string | null }>
+  meals: Array<{ date: string; meal_name: string; description: string | null }>,
 ) {
   if (meals.length === 0) {
-    console.log('No meals to store');
+    console.log("No meals to store");
     return;
   }
 
-  const dates = meals.map(m => m.date);
-  const minDate = dates.reduce((a, b) => a < b ? a : b);
-  const maxDate = dates.reduce((a, b) => a > b ? a : b);
+  const dates = meals.map((m) => m.date);
+  const minDate = dates.reduce((a, b) => (a < b ? a : b));
+  const maxDate = dates.reduce((a, b) => (a > b ? a : b));
 
-  const { error: deleteError } = await supabase
-    .from('meals')
-    .delete()
-    .gte('date', minDate)
-    .lte('date', maxDate);
+  const { error: deleteError } = await supabase.from("meals").delete().gte("date", minDate).lte("date", maxDate);
 
   if (deleteError) {
-    console.error('Error deleting old meals:', deleteError);
+    console.error("Error deleting old meals:", deleteError);
     throw deleteError;
   }
 
-  const { error: insertError } = await supabase
-    .from('meals')
-    .insert(meals);
+  const { error: insertError } = await supabase.from("meals").insert(meals);
 
   if (insertError) {
-    console.error('Error inserting meals:', insertError);
+    console.error("Error inserting meals:", insertError);
     throw insertError;
   }
 
