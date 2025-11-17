@@ -1,10 +1,13 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { DOMParser } from "https://deno.land/x/deno_dom@v0.1.38/deno-dom-wasm.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
+
+const SCHOOL_SLUG = 'alstens-skolan';
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -23,124 +26,73 @@ serve(async (req) => {
 
     console.log(`Fetching meals for week ${weekNumber}, year ${year}`);
 
-    // Try to fetch meals from Skolmaten.se API
-    // First, we need to search for the school to get its UUID
-    const searchResponse = await fetch('https://skolmaten.se/api/4/search', {
-      method: 'POST',
+    // Try to fetch meals using RSS feed first (more reliable)
+    const rssUrl = `https://skolmaten.se/${SCHOOL_SLUG}/rss/weeks/`;
+    console.log('Trying RSS feed:', rssUrl);
+
+    const rssResponse = await fetch(rssUrl, {
       headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-      body: JSON.stringify({
-        filter: 'Ålstens',
-        limit: 10
-      })
+        'User-Agent': 'Mozilla/5.0',
+      }
     });
 
-    if (!searchResponse.ok) {
-      console.error('Search failed:', await searchResponse.text());
-      throw new Error('Failed to search for school');
-    }
+    if (!rssResponse.ok) {
+      console.log('RSS feed failed, trying API v4');
+      
+      // Fallback to API v4
+      const apiUrl = `https://skolmaten.se/api/4/menu/${SCHOOL_SLUG}?year=${year}&week=${weekNumber}`;
+      console.log('Trying API:', apiUrl);
+      
+      const apiResponse = await fetch(apiUrl, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Referer': 'https://skolmaten.se/',
+        }
+      });
 
-    const searchData = await searchResponse.json();
-    console.log('Search results:', JSON.stringify(searchData, null, 2));
+      if (!apiResponse.ok) {
+        throw new Error(`API failed with status ${apiResponse.status}`);
+      }
 
-    // Find Ålstensskolan in the results
-    const school = searchData.results?.find((s: any) => 
-      s.name?.toLowerCase().includes('ålstens') || 
-      s.name?.toLowerCase().includes('alstens')
-    );
+      const apiData = await apiResponse.json();
+      console.log('API response:', JSON.stringify(apiData, null, 2));
 
-    if (!school || !school.id) {
-      console.error('School not found in search results');
+      if (apiData.errors) {
+        throw new Error(`API errors: ${JSON.stringify(apiData.errors)}`);
+      }
+
+      // Parse meals from API
+      const meals = parseApiData(apiData);
+      await storeMeals(supabase, meals);
+
       return new Response(
         JSON.stringify({ 
-          error: 'Ålstensskolan not found',
-          meals: []
+          success: true,
+          meals,
+          source: 'api',
+          message: `Fetched and stored ${meals.length} meals from API`
         }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    console.log('Found school:', school.name, 'with ID:', school.id);
-
-    // Fetch menu using the school's UUID
-    const menuUrl = `https://skolmaten.se/api/4/menu/${school.id}?year=${year}&week=${weekNumber}`;
-    console.log('Fetching menu from:', menuUrl);
-
-    const menuResponse = await fetch(menuUrl, {
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      }
-    });
-
-    if (!menuResponse.ok) {
-      console.error('Menu fetch failed:', await menuResponse.text());
-      throw new Error('Failed to fetch menu');
-    }
-
-    const menuData = await menuResponse.json();
-    console.log('Menu data:', JSON.stringify(menuData, null, 2));
-
-    // Parse meals from the API response
-    const meals: Array<{ date: string; meal_name: string; description: string | null }> = [];
+    // Parse RSS feed
+    const rssText = await rssResponse.text();
+    console.log('RSS feed received, parsing...');
     
-    if (menuData.weeks && menuData.weeks.length > 0) {
-      const week = menuData.weeks[0];
-      
-      if (week.days) {
-        week.days.forEach((day: any) => {
-          if (day.items && day.items.length > 0) {
-            const mealNames = day.items
-              .map((item: any) => item.value)
-              .filter(Boolean);
-            
-            if (mealNames.length > 0) {
-              meals.push({
-                date: day.date,
-                meal_name: mealNames.join(' / '),
-                description: null
-              });
-            }
-          }
-        });
-      }
-    }
-
+    const meals = parseRssFeed(rssText);
     console.log('Parsed meals:', JSON.stringify(meals, null, 2));
 
-    // Store meals in database
-    if (meals.length > 0) {
-      // Delete old meals for this week
-      const { error: deleteError } = await supabase
-        .from('meals')
-        .delete()
-        .gte('date', meals[0].date)
-        .lte('date', meals[meals.length - 1].date);
-
-      if (deleteError) {
-        console.error('Error deleting old meals:', deleteError);
-      }
-
-      // Insert new meals
-      const { error: insertError } = await supabase
-        .from('meals')
-        .insert(meals);
-
-      if (insertError) {
-        console.error('Error inserting meals:', insertError);
-        throw insertError;
-      }
-
-      console.log(`Successfully stored ${meals.length} meals in database`);
-    }
+    await storeMeals(supabase, meals);
 
     return new Response(
       JSON.stringify({ 
         success: true,
         meals,
-        message: `Fetched and stored ${meals.length} meals`
+        source: 'rss',
+        message: `Fetched and stored ${meals.length} meals from RSS feed`
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
@@ -156,6 +108,101 @@ serve(async (req) => {
     );
   }
 });
+
+function parseRssFeed(rssText: string): Array<{ date: string; meal_name: string; description: string | null }> {
+  const meals: Array<{ date: string; meal_name: string; description: string | null }> = [];
+  
+  try {
+    const doc = new DOMParser().parseFromString(rssText, 'text/xml');
+    if (!doc) {
+      throw new Error('Failed to parse RSS XML');
+    }
+
+    const items = doc.querySelectorAll('item');
+    console.log(`Found ${items.length} RSS items`);
+
+    items.forEach((item) => {
+      const itemElement = item as Element;
+      const title = itemElement.querySelector('title')?.textContent || '';
+      const description = itemElement.querySelector('description')?.textContent || '';
+      
+      // Extract date from title (e.g., "Måndag 2025-11-17")
+      const dateMatch = title.match(/(\d{4}-\d{2}-\d{2})/);
+      if (dateMatch) {
+        meals.push({
+          date: dateMatch[1],
+          meal_name: description.trim(),
+          description: null
+        });
+      }
+    });
+  } catch (error) {
+    console.error('Error parsing RSS feed:', error);
+  }
+
+  return meals;
+}
+
+function parseApiData(apiData: any): Array<{ date: string; meal_name: string; description: string | null }> {
+  const meals: Array<{ date: string; meal_name: string; description: string | null }> = [];
+  
+  if (apiData.weeks && apiData.weeks.length > 0) {
+    const week = apiData.weeks[0];
+    
+    if (week.days) {
+      week.days.forEach((day: any) => {
+        if (day.items && day.items.length > 0) {
+          const mealNames = day.items
+            .map((item: any) => item.value)
+            .filter(Boolean);
+          
+          if (mealNames.length > 0) {
+            meals.push({
+              date: day.date,
+              meal_name: mealNames.join(' / '),
+              description: null
+            });
+          }
+        }
+      });
+    }
+  }
+
+  return meals;
+}
+
+async function storeMeals(
+  supabase: any,
+  meals: Array<{ date: string; meal_name: string; description: string | null }>
+): Promise<void> {
+  if (meals.length === 0) {
+    console.log('No meals to store');
+    return;
+  }
+
+  // Delete old meals for this week
+  const { error: deleteError } = await supabase
+    .from('meals')
+    .delete()
+    .gte('date', meals[0].date)
+    .lte('date', meals[meals.length - 1].date);
+
+  if (deleteError) {
+    console.error('Error deleting old meals:', deleteError);
+  }
+
+  // Insert new meals
+  const { error: insertError } = await supabase
+    .from('meals')
+    .insert(meals);
+
+  if (insertError) {
+    console.error('Error inserting meals:', insertError);
+    throw insertError;
+  }
+
+  console.log(`Successfully stored ${meals.length} meals in database`);
+}
 
 // Helper function to get ISO week number
 function getWeekNumber(date: Date): number {
