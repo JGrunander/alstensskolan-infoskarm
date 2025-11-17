@@ -7,7 +7,7 @@ const corsHeaders = {
 };
 
 const CLIENT_TOKEN = "web-eaa12e50-c84c-4b4a-9cfe-4e3fcbcd9165";
-const EIRASKOLAN_UUID = "eiraskolan";
+const EIRASKOLAN_UUID = "97db49f5-69c8-4424-94e6-2aed784c42e2";
 
 interface MealAttribute {
   id: string;
