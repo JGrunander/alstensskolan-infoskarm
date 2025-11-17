@@ -1,6 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { DOMParser } from "https://deno.land/x/deno_dom@v0.1.38/deno-dom-wasm.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -113,29 +112,35 @@ function parseRssFeed(rssText: string): Array<{ date: string; meal_name: string;
   const meals: Array<{ date: string; meal_name: string; description: string | null }> = [];
   
   try {
-    const doc = new DOMParser().parseFromString(rssText, 'text/xml');
-    if (!doc) {
-      throw new Error('Failed to parse RSS XML');
-    }
-
-    const items = doc.querySelectorAll('item');
-    console.log(`Found ${items.length} RSS items`);
-
-    items.forEach((item) => {
-      const itemElement = item as Element;
-      const title = itemElement.querySelector('title')?.textContent || '';
-      const description = itemElement.querySelector('description')?.textContent || '';
+    // Use regex to parse RSS items instead of XML parser
+    const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+    const titleRegex = /<title><!\[CDATA\[(.*?)\]\]><\/title>/;
+    const descriptionRegex = /<description><!\[CDATA\[(.*?)\]\]><\/description>/;
+    
+    let itemMatch;
+    while ((itemMatch = itemRegex.exec(rssText)) !== null) {
+      const itemContent = itemMatch[1];
       
-      // Extract date from title (e.g., "Måndag 2025-11-17")
-      const dateMatch = title.match(/(\d{4}-\d{2}-\d{2})/);
-      if (dateMatch) {
-        meals.push({
-          date: dateMatch[1],
-          meal_name: description.trim(),
-          description: null
-        });
+      const titleMatch = titleRegex.exec(itemContent);
+      const descMatch = descriptionRegex.exec(itemContent);
+      
+      if (titleMatch && descMatch) {
+        const title = titleMatch[1];
+        const description = descMatch[1];
+        
+        // Extract date from title (e.g., "Måndag 2025-11-17")
+        const dateMatch = title.match(/(\d{4}-\d{2}-\d{2})/);
+        if (dateMatch && description.trim()) {
+          meals.push({
+            date: dateMatch[1],
+            meal_name: description.trim(),
+            description: null
+          });
+        }
       }
-    });
+    }
+    
+    console.log(`Parsed ${meals.length} meals from RSS feed`);
   } catch (error) {
     console.error('Error parsing RSS feed:', error);
   }
