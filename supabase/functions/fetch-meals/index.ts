@@ -6,7 +6,43 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const SCHOOL_SLUG = 'alstens-skolan';
+const CLIENT_TOKEN = 'web-eaa12e50-c84c-4b4a-9cfe-4e3fcbcd9165';
+const EIRASKOLAN_UUID = '97db49f5-69c8-4424-94e6-2aed784c42e2';
+
+interface MealAttribute {
+  id: string;
+  name: string;
+  sv: string;
+  imageUrl?: string;
+}
+
+interface Meal {
+  id: string;
+  name: string;
+  order: number;
+  MealAttributes: MealAttribute[];
+}
+
+interface Day {
+  id: string;
+  date: string;
+  cancelled: string | null;
+  Meals: Meal[];
+}
+
+interface WeekState {
+  id: string;
+  week: number;
+  year: number;
+  Days: Day[];
+}
+
+interface ApiResponse {
+  id: string;
+  name: string;
+  numberOfItems: number;
+  WeekState: WeekState;
+}
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -14,150 +50,146 @@ serve(async (req) => {
   }
 
   try {
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const url = new URL(req.url);
+    const week = url.searchParams.get('week');
+    const year = url.searchParams.get('year');
 
-    // Get current week and year
-    const now = new Date();
-    const weekNumber = getWeekNumber(now);
-    const year = now.getFullYear();
-
-    console.log(`Fetching meals for week ${weekNumber}, year ${year}`);
-
-    // Try to fetch meals using RSS feed first (more reliable)
-    const rssUrl = `https://skolmaten.se/${SCHOOL_SLUG}/rss/weeks/`;
-    console.log('Trying RSS feed:', rssUrl);
-
-    const rssResponse = await fetch(rssUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0',
-      }
-    });
-
-    if (!rssResponse.ok) {
-      console.log('RSS feed failed, trying API v4');
-      
-      // Fallback to API v4
-      const apiUrl = `https://skolmaten.se/api/4/menu/${SCHOOL_SLUG}?year=${year}&week=${weekNumber}`;
-      console.log('Trying API:', apiUrl);
-      
-      const apiResponse = await fetch(apiUrl, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Referer': 'https://skolmaten.se/',
-        }
-      });
-
-      if (!apiResponse.ok) {
-        throw new Error(`API failed with status ${apiResponse.status}`);
-      }
-
-      const apiData = await apiResponse.json();
-      console.log('API response:', JSON.stringify(apiData, null, 2));
-
-      if (apiData.errors) {
-        throw new Error(`API errors: ${JSON.stringify(apiData.errors)}`);
-      }
-
-      // Parse meals from API
-      const meals = parseApiData(apiData);
-      await storeMeals(supabase, meals);
-
+    if (!week || !year) {
       return new Response(
-        JSON.stringify({ 
-          success: true,
-          meals,
-          source: 'api',
-          message: `Fetched and stored ${meals.length} meals from API`
-        }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Week and year parameters are required' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    // Parse RSS feed
-    const rssText = await rssResponse.text();
-    console.log('RSS feed received, parsing...');
-    
-    const meals = parseRssFeed(rssText);
-    console.log('Parsed meals:', JSON.stringify(meals, null, 2));
+    console.log(`Fetching meals for week ${week}, year ${year}`);
 
-    await storeMeals(supabase, meals);
+    const supabaseUrl = Deno.env.get('SUPABASE_URL');
+    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+
+    if (!supabaseUrl || !supabaseServiceKey) {
+      throw new Error('Missing Supabase credentials');
+    }
+
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+    // Fetch from API with client-token
+    const apiUrl = `https://skolmaten.se/api/4/menu/${EIRASKOLAN_UUID}?year=${year}&week=${week}`;
+    console.log('Fetching from API:', apiUrl);
+    
+    const apiResponse = await fetch(apiUrl, {
+      headers: { 
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Referer': 'https://skolmaten.se/',
+        'User-Agent': 'Mozilla/5.0'
+      }
+    });
+
+    if (apiResponse.status === 401 || apiResponse.status === 403) {
+      console.error('Token expired! Update CLIENT_TOKEN');
+      throw new Error('Authentication failed - token may be expired');
+    }
+
+    if (!apiResponse.ok) {
+      throw new Error(`API request failed with status: ${apiResponse.status}`);
+    }
+
+    const apiData: ApiResponse = await apiResponse.json();
+    console.log('API response received:', JSON.stringify(apiData, null, 2));
+    
+    const meals = parseApiData(apiData);
+    console.log(`Successfully parsed ${meals.length} meals from API`);
+
+    if (meals.length > 0) {
+      await storeMeals(supabase, meals);
+      console.log('Meals stored successfully');
+    }
 
     return new Response(
       JSON.stringify({ 
-        success: true,
+        success: true, 
         meals,
-        source: 'rss',
-        message: `Fetched and stored ${meals.length} meals from RSS feed`
+        message: `Fetched ${meals.length} meals from API`
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   } catch (error) {
-    console.error('Error fetching meals:', error);
+    console.error('Error in fetch-meals function:', error);
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return new Response(
-      JSON.stringify({ 
-        success: false,
-        error: errorMessage 
-      }),
+      JSON.stringify({ error: errorMessage }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
 });
 
-
-function parseApiData(apiData: any): Array<{ date: string; meal_name: string; description: string | null }> {
+function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: string; description: string | null }> {
   const meals: Array<{ date: string; meal_name: string; description: string | null }> = [];
   
-  if (apiData.weeks && apiData.weeks.length > 0) {
-    const week = apiData.weeks[0];
-    
-    if (week.days) {
-      week.days.forEach((day: any) => {
-        if (day.items && day.items.length > 0) {
-          const mealNames = day.items
-            .map((item: any) => item.value)
-            .filter(Boolean);
-          
-          if (mealNames.length > 0) {
-            meals.push({
-              date: day.date,
-              meal_name: mealNames.join(' / '),
-              description: null
-            });
-          }
-        }
+  if (!apiData.WeekState || !apiData.WeekState.Days) {
+    console.log('No WeekState or Days found in API response');
+    return meals;
+  }
+
+  for (const day of apiData.WeekState.Days) {
+    if (!day.Meals || day.Meals.length === 0) {
+      continue;
+    }
+
+    // Extract date (YYYY-MM-DD format)
+    const date = day.date.split('T')[0];
+
+    // Combine all meal names for the day
+    const mealNames = day.Meals
+      .sort((a, b) => a.order - b.order)
+      .map(meal => meal.name)
+      .filter(name => name && name.trim())
+      .join(', ');
+
+    // Create description from meal attributes
+    const allAttributes = day.Meals
+      .flatMap(meal => meal.MealAttributes || [])
+      .map(attr => attr.sv)
+      .filter((value, index, self) => self.indexOf(value) === index) // Remove duplicates
+      .join(', ');
+
+    if (mealNames) {
+      meals.push({
+        date,
+        meal_name: mealNames,
+        description: allAttributes || null
       });
     }
   }
-
+  
+  console.log('Parsed meals:', JSON.stringify(meals, null, 2));
   return meals;
 }
 
 async function storeMeals(
   supabase: any,
   meals: Array<{ date: string; meal_name: string; description: string | null }>
-): Promise<void> {
+) {
   if (meals.length === 0) {
     console.log('No meals to store');
     return;
   }
 
-  // Delete old meals for this week
+  const dates = meals.map(m => m.date);
+  const minDate = dates.reduce((a, b) => a < b ? a : b);
+  const maxDate = dates.reduce((a, b) => a > b ? a : b);
+
   const { error: deleteError } = await supabase
     .from('meals')
     .delete()
-    .gte('date', meals[0].date)
-    .lte('date', meals[meals.length - 1].date);
+    .gte('date', minDate)
+    .lte('date', maxDate);
 
   if (deleteError) {
     console.error('Error deleting old meals:', deleteError);
+    throw deleteError;
   }
 
-  // Insert new meals
   const { error: insertError } = await supabase
     .from('meals')
     .insert(meals);
@@ -167,14 +199,5 @@ async function storeMeals(
     throw insertError;
   }
 
-  console.log(`Successfully stored ${meals.length} meals in database`);
-}
-
-// Helper function to get ISO week number
-function getWeekNumber(date: Date): number {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-  const dayNum = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+  console.log(`Successfully stored ${meals.length} meals`);
 }
