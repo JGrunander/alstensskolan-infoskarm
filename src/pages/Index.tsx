@@ -2,8 +2,7 @@ import Clock from "@/components/Clock";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import MealSchedule from "@/components/MealSchedule";
-import schoolImage from "@/assets/alstens-school-new.png";
-import schoolMap from "@/assets/school-map-new.png";
+import headerImage from "@/assets/alstens-header-combined.png";
 
 const Index = () => {
 
@@ -13,16 +12,9 @@ const Index = () => {
         {/* School Header Image */}
         <div className="relative mb-8 rounded-xl overflow-hidden shadow-lg">
           <img 
-            src={schoolImage} 
-            alt="Ålstensskolan - skolbyggnad med klocka" 
+            src={headerImage} 
+            alt="Välkommen till Ålstensskolan - skolbyggnad och karta" 
             className="w-full h-64 md:h-96 object-cover"
-          />
-          
-          {/* Map overlay - centered vertically on the right */}
-          <img 
-            src={schoolMap} 
-            alt="Karta över Ålstensskolan" 
-            className="absolute top-1/2 right-4 -translate-y-1/2 w-1/3 h-auto rounded-xl shadow-2xl opacity-75 blur-[0.4px]"
           />
         </div>
 
