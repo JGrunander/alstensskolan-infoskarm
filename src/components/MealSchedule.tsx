@@ -26,13 +26,52 @@ const MealSchedule = () => {
       const weekNumber = getWeekNumber(today);
       const year = today.getFullYear();
       
-      const { data, error } = await supabase.functions.invoke(
-        `fetch-meals?week=${weekNumber}&year=${year}`
-      );
+      // Calculate start and end of current week
+      const startOfWeek = new Date(today);
+      const dayOfWeek = startOfWeek.getDay();
+      const diff = dayOfWeek === 0 ? -6 : 1 - dayOfWeek; // Monday as first day
+      startOfWeek.setDate(startOfWeek.getDate() + diff);
+      startOfWeek.setHours(0, 0, 0, 0);
+      
+      const endOfWeek = new Date(startOfWeek);
+      endOfWeek.setDate(endOfWeek.getDate() + 4); // Friday
+      endOfWeek.setHours(23, 59, 59, 999);
+      
+      // Fetch meals from database for current week
+      const { data: mealsData, error: mealsError } = await supabase
+        .from("meals")
+        .select("*")
+        .gte("date", startOfWeek.toISOString().split("T")[0])
+        .lte("date", endOfWeek.toISOString().split("T")[0])
+        .order("date", { ascending: true });
 
-      if (error) throw error;
+      if (mealsError) throw mealsError;
 
-      setMeals(data.meals || []);
+      // If no meals found in database, fetch from API
+      if (!mealsData || mealsData.length === 0) {
+        console.log("No meals in database, fetching from API...");
+        const { data: apiData, error: apiError } = await supabase.functions.invoke(
+          "fetch-meals",
+          {
+            body: { week: weekNumber, year }
+          }
+        );
+
+        if (apiError) throw apiError;
+        
+        // Fetch again from database after API call
+        const { data: newMealsData, error: newMealsError } = await supabase
+          .from("meals")
+          .select("*")
+          .gte("date", startOfWeek.toISOString().split("T")[0])
+          .lte("date", endOfWeek.toISOString().split("T")[0])
+          .order("date", { ascending: true });
+          
+        if (newMealsError) throw newMealsError;
+        setMeals(newMealsData || []);
+      } else {
+        setMeals(mealsData);
+      }
     } catch (error) {
       console.error("Error fetching meals:", error);
       toast({
