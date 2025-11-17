@@ -7,7 +7,7 @@ const corsHeaders = {
 };
 
 const CLIENT_TOKEN = "web-eaa12e50-c84c-4b4a-9cfe-4e3fcbcd9165";
-const EIRASKOLAN_UUID = "97db49f5-69c8-4424-94e6-2aed784c42e2";
+const EIRASKOLAN_UUID = "eiraskolan";
 
 interface MealAttribute {
   id: string;
@@ -73,7 +73,7 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Fetch from API with client-token
-    const apiUrl = `https://skolmaten.se/api/4/menu/${EIRASKOLAN_UUID}?year=${year}&week=${week}`;
+    const apiUrl = `https://skolmaten.se/api/4/menu/school/${EIRASKOLAN_UUID}?year=${year}&week=${week}`;
     console.log("Fetching from API:", apiUrl);
 
     const apiResponse = await fetch(apiUrl, {
