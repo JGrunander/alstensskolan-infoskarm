@@ -26,10 +26,7 @@ const Clock = () => {
       <div className="flex items-center gap-3">
         <ClockIcon className="w-8 h-8 text-primary" />
         <div>
-          <p className="text-sm text-muted-foreground font-medium">Klockan är</p>
-          <p className="text-3xl font-bold text-foreground tabular-nums">
-            {formatTime(time)}
-          </p>
+          <p className="text-3xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
         </div>
       </div>
     </Card>
