@@ -3,7 +3,7 @@ import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import MealSchedule from "@/components/MealSchedule";
 import schoolImage from "@/assets/alstens-school.png";
-import schoolMap from "@/assets/school-map-new.png";
+import schoolMap from "@/assets/school-map-updated.png";
 
 const Index = () => {
   return (
