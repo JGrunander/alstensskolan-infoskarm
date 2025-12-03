@@ -50,9 +50,20 @@ serve(async (req) => {
   }
 
   try {
+    let week: string | null = null;
+    let year: string | null = null;
+
+    // Support both query params (GET) and body (POST)
     const url = new URL(req.url);
-    const week = url.searchParams.get("week");
-    const year = url.searchParams.get("year");
+    week = url.searchParams.get("week");
+    year = url.searchParams.get("year");
+
+    // If not in query params, try to read from body
+    if ((!week || !year) && req.method === "POST") {
+      const body = await req.json();
+      week = body.week?.toString() || null;
+      year = body.year?.toString() || null;
+    }
 
     if (!week || !year) {
       return new Response(JSON.stringify({ error: "Week and year parameters are required" }), {
