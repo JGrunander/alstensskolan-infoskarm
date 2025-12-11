@@ -112,6 +112,11 @@ const MealSchedule = () => {
     });
   };
 
+  // Check if today is Monday (show full week view)
+  const isMonday = () => {
+    return new Date().getDay() === 1;
+  };
+
   // Organize meals: today, tomorrow, others
   const getOrganizedMeals = () => {
     const todayMeal = meals.find(meal => isToday(meal.date));
@@ -144,7 +149,43 @@ const MealSchedule = () => {
         <p className="text-center text-muted-foreground py-6">
           Ingen matsedel tillgänglig för denna vecka
         </p>
+      ) : isMonday() ? (
+        /* Monday: Show full week's menu */
+        <div className="space-y-3">
+          {meals.map((meal) => (
+            <div
+              key={meal.id}
+              className={`p-3 2xl:p-4 rounded-lg border ${
+                isToday(meal.date)
+                  ? "bg-primary/10 border-primary shadow-md"
+                  : "bg-muted/30 border-border"
+              }`}
+            >
+              <div className="flex items-center gap-2 mb-1">
+                <span className={`text-sm font-semibold uppercase ${
+                  isToday(meal.date) ? "text-primary" : "text-muted-foreground"
+                }`}>
+                  {formatDate(meal.date)}
+                </span>
+                {isToday(meal.date) && (
+                  <span className="px-3 py-1 text-xs font-bold bg-primary text-primary-foreground rounded-full">
+                    IDAG
+                  </span>
+                )}
+              </div>
+              <h3 className={`font-bold text-foreground ${
+                isToday(meal.date) ? "text-xl 2xl:text-2xl" : "text-lg"
+              }`}>
+                {meal.meal_name}
+              </h3>
+              {meal.description && (
+                <p className="text-sm text-muted-foreground mt-1">{meal.description}</p>
+              )}
+            </div>
+          ))}
+        </div>
       ) : (
+        /* Other days: Show today first, tomorrow, then others */
         <div className="space-y-3">
           {/* Today's meal - prominent */}
           {todayMeal && (
