@@ -97,6 +97,12 @@ const MealSchedule = () => {
     return dateString === today;
   };
 
+  const isTomorrow = (dateString: string) => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return dateString === tomorrow.toISOString().split("T")[0];
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("sv-SE", {
@@ -106,74 +112,95 @@ const MealSchedule = () => {
     });
   };
 
+  // Organize meals: today, tomorrow, others
+  const getOrganizedMeals = () => {
+    const todayMeal = meals.find(meal => isToday(meal.date));
+    const tomorrowMeal = meals.find(meal => isTomorrow(meal.date));
+    const otherMeals = meals.filter(meal => !isToday(meal.date) && !isTomorrow(meal.date));
+    return { todayMeal, tomorrowMeal, otherMeals };
+  };
+
   if (loading) {
     return (
-      <Card className="p-8">
+      <Card className="p-6">
         <p className="text-center text-muted-foreground">Laddar matsedel...</p>
       </Card>
     );
   }
 
+  const { todayMeal, tomorrowMeal, otherMeals } = getOrganizedMeals();
+
   return (
-    <Card className="p-8 2xl:p-12 bg-card">
-      <div className="flex items-center gap-3 2xl:gap-5 mb-6 2xl:mb-10">
-        <UtensilsCrossed className="w-10 h-10 2xl:w-16 2xl:h-16 text-primary" />
+    <Card className="p-6 2xl:p-8 bg-card">
+      <div className="flex items-center gap-3 mb-4">
+        <UtensilsCrossed className="w-8 h-8 2xl:w-10 2xl:h-10 text-primary" />
         <div>
-          <h2 className="text-3xl 2xl:text-5xl font-bold text-foreground">Veckans Matsedel</h2>
-          <p className="text-muted-foreground 2xl:text-xl">Måndagar till Fredagar</p>
+          <h2 className="text-2xl 2xl:text-3xl font-bold text-foreground">Veckans Matsedel</h2>
+          <p className="text-muted-foreground text-sm">Måndagar till Fredagar</p>
         </div>
       </div>
 
       {meals.length === 0 ? (
-        <p className="text-center text-muted-foreground 2xl:text-2xl py-8 2xl:py-12">
+        <p className="text-center text-muted-foreground py-6">
           Ingen matsedel tillgänglig för denna vecka
         </p>
       ) : (
-        <div className="space-y-4 2xl:space-y-6">
-          {/* Reorder meals to show today first */}
-          {(() => {
-            const todayIndex = meals.findIndex(meal => isToday(meal.date));
-            if (todayIndex === -1) return meals;
-            
-            // Put today first, then remaining days in order
-            const today = meals[todayIndex];
-            const otherDays = [...meals.slice(0, todayIndex), ...meals.slice(todayIndex + 1)];
-            return [today, ...otherDays];
-          })().map((meal) => (
-            <div
-              key={meal.id}
-              className={`p-4 2xl:p-6 rounded-lg 2xl:rounded-xl border transition-all ${
-                isToday(meal.date)
-                  ? "bg-primary/10 border-primary shadow-md scale-[1.02]"
-                  : "bg-muted/30 border-border hover:border-primary/50"
-              }`}
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 2xl:gap-4 mb-1 2xl:mb-2">
-                    <span
-                      className={`text-sm 2xl:text-lg font-semibold uppercase ${
-                        isToday(meal.date) ? "text-primary" : "text-muted-foreground"
-                      }`}
-                    >
-                      {formatDate(meal.date)}
-                    </span>
-                    {isToday(meal.date) && (
-                      <span className="px-2 2xl:px-4 py-1 2xl:py-2 text-xs 2xl:text-base font-bold bg-primary text-primary-foreground rounded-full">
-                        IDAG
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-xl 2xl:text-3xl font-bold text-foreground mb-1 2xl:mb-2">
-                    {meal.meal_name}
-                  </h3>
-                  {meal.description && (
-                    <p className="text-sm 2xl:text-xl text-muted-foreground">{meal.description}</p>
-                  )}
-                </div>
+        <div className="space-y-3">
+          {/* Today's meal - prominent */}
+          {todayMeal && (
+            <div className="p-4 2xl:p-5 rounded-xl border-2 bg-primary/10 border-primary shadow-md">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-sm font-semibold uppercase text-primary">
+                  {formatDate(todayMeal.date)}
+                </span>
+                <span className="px-3 py-1 text-xs font-bold bg-primary text-primary-foreground rounded-full">
+                  IDAG
+                </span>
               </div>
+              <h3 className="text-xl 2xl:text-2xl font-bold text-foreground">
+                {todayMeal.meal_name}
+              </h3>
+              {todayMeal.description && (
+                <p className="text-sm text-muted-foreground mt-1">{todayMeal.description}</p>
+              )}
             </div>
-          ))}
+          )}
+
+          {/* Tomorrow's meal */}
+          {tomorrowMeal && (
+            <div className="p-3 2xl:p-4 rounded-lg border bg-muted/30 border-border">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-xs font-semibold uppercase text-muted-foreground">
+                  {formatDate(tomorrowMeal.date)}
+                </span>
+                <span className="px-2 py-0.5 text-xs font-medium bg-muted text-muted-foreground rounded-full">
+                  IMORGON
+                </span>
+              </div>
+              <h3 className="text-lg font-semibold text-foreground">
+                {tomorrowMeal.meal_name}
+              </h3>
+            </div>
+          )}
+
+          {/* Other days - compact grid */}
+          {otherMeals.length > 0 && (
+            <div className="grid grid-cols-3 gap-2">
+              {otherMeals.map((meal) => (
+                <div
+                  key={meal.id}
+                  className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
+                >
+                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
+                    {formatDate(meal.date).split(' ')[0]}
+                  </span>
+                  <p className="text-sm font-medium text-foreground line-clamp-2">
+                    {meal.meal_name}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </Card>
