@@ -58,17 +58,17 @@ const Nameday = () => {
   }, [toast]);
 
   return (
-    <Card className="p-6 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
-      <div className="flex items-center gap-3">
-        <Heart className="w-8 h-8 text-accent" />
+    <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
+      <div className="flex items-center gap-3 2xl:gap-5">
+        <Heart className="w-8 h-8 2xl:w-14 2xl:h-14 text-accent" />
         <div className="flex-1">
-          <p className="text-sm text-muted-foreground font-medium">Namnsdag</p>
-          <p className="text-xl font-bold text-foreground">
+          <p className="text-sm 2xl:text-lg text-muted-foreground font-medium">Namnsdag</p>
+          <p className="text-xl 2xl:text-3xl font-bold text-foreground">
             {nameday}
           </p>
           {specialDay && (
-            <div className="mt-2 p-2 bg-primary rounded">
-              <p className="text-sm font-bold text-white italic">
+            <div className="mt-2 2xl:mt-4 p-2 2xl:p-3 bg-primary rounded">
+              <p className="text-sm 2xl:text-lg font-bold text-white italic">
                 ✨ {specialDay}
               </p>
             </div>

@@ -22,11 +22,11 @@ const Clock = () => {
   };
 
   return (
-    <Card className="p-6 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
-      <div className="flex items-center gap-3">
-        <ClockIcon className="w-8 h-8 text-primary" />
+    <Card className="p-6 2xl:p-10 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+      <div className="flex items-center gap-3 2xl:gap-5">
+        <ClockIcon className="w-8 h-8 2xl:w-14 2xl:h-14 text-primary" />
         <div>
-          <p className="text-3xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
+          <p className="text-3xl 2xl:text-5xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
         </div>
       </div>
     </Card>

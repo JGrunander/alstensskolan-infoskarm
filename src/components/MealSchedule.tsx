@@ -115,51 +115,51 @@ const MealSchedule = () => {
   }
 
   return (
-    <Card className="p-8 bg-card">
-      <div className="flex items-center gap-3 mb-6">
-        <UtensilsCrossed className="w-10 h-10 text-primary" />
+    <Card className="p-8 2xl:p-12 bg-card">
+      <div className="flex items-center gap-3 2xl:gap-5 mb-6 2xl:mb-10">
+        <UtensilsCrossed className="w-10 h-10 2xl:w-16 2xl:h-16 text-primary" />
         <div>
-          <h2 className="text-3xl font-bold text-foreground">Veckans Matsedel</h2>
-          <p className="text-muted-foreground">Måndagar till Fredagar</p>
+          <h2 className="text-3xl 2xl:text-5xl font-bold text-foreground">Veckans Matsedel</h2>
+          <p className="text-muted-foreground 2xl:text-xl">Måndagar till Fredagar</p>
         </div>
       </div>
 
       {meals.length === 0 ? (
-        <p className="text-center text-muted-foreground py-8">
+        <p className="text-center text-muted-foreground 2xl:text-2xl py-8 2xl:py-12">
           Ingen matsedel tillgänglig för denna vecka
         </p>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-4 2xl:space-y-6">
           {meals.map((meal) => (
             <div
               key={meal.id}
-              className={`p-4 rounded-lg border transition-all ${
+              className={`p-4 2xl:p-6 rounded-lg 2xl:rounded-xl border transition-all ${
                 isToday(meal.date)
-                  ? "bg-primary/10 border-primary shadow-md scale-105"
+                  ? "bg-primary/10 border-primary shadow-md scale-[1.02]"
                   : "bg-muted/30 border-border hover:border-primary/50"
               }`}
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-2 2xl:gap-4 mb-1 2xl:mb-2">
                     <span
-                      className={`text-sm font-semibold uppercase ${
+                      className={`text-sm 2xl:text-lg font-semibold uppercase ${
                         isToday(meal.date) ? "text-primary" : "text-muted-foreground"
                       }`}
                     >
                       {formatDate(meal.date)}
                     </span>
                     {isToday(meal.date) && (
-                      <span className="px-2 py-1 text-xs font-bold bg-primary text-primary-foreground rounded-full">
+                      <span className="px-2 2xl:px-4 py-1 2xl:py-2 text-xs 2xl:text-base font-bold bg-primary text-primary-foreground rounded-full">
                         IDAG
                       </span>
                     )}
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-1">
+                  <h3 className="text-xl 2xl:text-3xl font-bold text-foreground mb-1 2xl:mb-2">
                     {meal.meal_name}
                   </h3>
                   {meal.description && (
-                    <p className="text-sm text-muted-foreground">{meal.description}</p>
+                    <p className="text-sm 2xl:text-xl text-muted-foreground">{meal.description}</p>
                   )}
                 </div>
               </div>
