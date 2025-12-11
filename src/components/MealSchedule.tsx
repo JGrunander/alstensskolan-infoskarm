@@ -130,7 +130,16 @@ const MealSchedule = () => {
         </p>
       ) : (
         <div className="space-y-4 2xl:space-y-6">
-          {meals.map((meal) => (
+          {/* Reorder meals to show today first */}
+          {(() => {
+            const todayIndex = meals.findIndex(meal => isToday(meal.date));
+            if (todayIndex === -1) return meals;
+            
+            // Put today first, then remaining days in order
+            const today = meals[todayIndex];
+            const otherDays = [...meals.slice(0, todayIndex), ...meals.slice(todayIndex + 1)];
+            return [today, ...otherDays];
+          })().map((meal) => (
             <div
               key={meal.id}
               className={`p-4 2xl:p-6 rounded-lg 2xl:rounded-xl border transition-all ${
