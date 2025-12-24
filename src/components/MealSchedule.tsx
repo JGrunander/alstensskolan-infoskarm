@@ -146,9 +146,10 @@ const MealSchedule = () => {
       </div>
 
       {meals.length === 0 ? (
-        <p className="text-center text-muted-foreground py-6">
-          Ingen matsedel tillgänglig för denna vecka
-        </p>
+        <div className="text-center py-6">
+          <p className="text-lg font-semibold text-foreground mb-1">🎄 Skolan är stängd</p>
+          <p className="text-muted-foreground text-sm">Ingen matsedel denna vecka</p>
+        </div>
       ) : isMonday() ? (
         /* Monday: Show full week's menu */
         <div className="space-y-3">
