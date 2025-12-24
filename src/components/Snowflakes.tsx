@@ -12,7 +12,14 @@ interface Snowflake {
 const Snowflakes = () => {
   const [snowflakes, setSnowflakes] = useState<Snowflake[]>([]);
 
+  // Hide snowflakes after January 6th
+  const now = new Date();
+  const cutoffDate = new Date(now.getFullYear(), 0, 7); // January 7th
+  const isChristmasSeason = now < cutoffDate || now.getMonth() >= 11; // Before Jan 7 or December
+
   useEffect(() => {
+    if (!isChristmasSeason) return;
+    
     const flakes: Snowflake[] = Array.from({ length: 50 }, (_, i) => ({
       id: i,
       left: Math.random() * 100,
@@ -22,7 +29,9 @@ const Snowflakes = () => {
       delay: Math.random() * 5,
     }));
     setSnowflakes(flakes);
-  }, []);
+  }, [isChristmasSeason]);
+
+  if (!isChristmasSeason) return null;
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-50">
