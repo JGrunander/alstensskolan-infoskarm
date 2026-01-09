@@ -103,6 +103,12 @@ const MealSchedule = () => {
     return dateString === tomorrow.toISOString().split("T")[0];
   };
 
+  const isYesterday = (dateString: string) => {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    return dateString === yesterday.toISOString().split("T")[0];
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("sv-SE", {
@@ -117,12 +123,13 @@ const MealSchedule = () => {
     return new Date().getDay() === 1;
   };
 
-  // Organize meals: today, tomorrow, others
+  // Organize meals: today, tomorrow, yesterday, others
   const getOrganizedMeals = () => {
     const todayMeal = meals.find(meal => isToday(meal.date));
     const tomorrowMeal = meals.find(meal => isTomorrow(meal.date));
-    const otherMeals = meals.filter(meal => !isToday(meal.date) && !isTomorrow(meal.date));
-    return { todayMeal, tomorrowMeal, otherMeals };
+    const yesterdayMeal = meals.find(meal => isYesterday(meal.date));
+    const otherMeals = meals.filter(meal => !isToday(meal.date) && !isTomorrow(meal.date) && !isYesterday(meal.date));
+    return { todayMeal, tomorrowMeal, yesterdayMeal, otherMeals };
   };
 
   if (loading) {
@@ -133,7 +140,7 @@ const MealSchedule = () => {
     );
   }
 
-  const { todayMeal, tomorrowMeal, otherMeals } = getOrganizedMeals();
+  const { todayMeal, tomorrowMeal, yesterdayMeal, otherMeals } = getOrganizedMeals();
 
   return (
     <Card className="p-6 2xl:p-8 bg-card">
@@ -225,9 +232,19 @@ const MealSchedule = () => {
             </div>
           )}
 
-          {/* Other days - compact grid */}
-          {otherMeals.length > 0 && (
+          {/* Yesterday and other days - compact grid */}
+          {(yesterdayMeal || otherMeals.length > 0) && (
             <div className="grid grid-cols-3 gap-2">
+              {yesterdayMeal && (
+                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50">
+                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
+                    IGÅR
+                  </span>
+                  <p className="text-sm font-medium text-foreground line-clamp-2">
+                    {yesterdayMeal.meal_name}
+                  </p>
+                </div>
+              )}
               {otherMeals.map((meal) => (
                 <div
                   key={meal.id}
