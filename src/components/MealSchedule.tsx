@@ -123,12 +123,14 @@ const MealSchedule = () => {
     return new Date().getDay() === 1;
   };
 
-  // Organize meals: today, tomorrow, yesterday, others
+  // Organize meals: today, tomorrow, yesterday, others (sorted newest to oldest so oldest ends up at bottom-left)
   const getOrganizedMeals = () => {
     const todayMeal = meals.find(meal => isToday(meal.date));
     const tomorrowMeal = meals.find(meal => isTomorrow(meal.date));
     const yesterdayMeal = meals.find(meal => isYesterday(meal.date));
-    const otherMeals = meals.filter(meal => !isToday(meal.date) && !isTomorrow(meal.date) && !isYesterday(meal.date));
+    const otherMeals = meals
+      .filter(meal => !isToday(meal.date) && !isTomorrow(meal.date) && !isYesterday(meal.date))
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()); // newest first
     return { todayMeal, tomorrowMeal, yesterdayMeal, otherMeals };
   };
 
