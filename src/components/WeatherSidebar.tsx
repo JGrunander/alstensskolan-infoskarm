@@ -136,10 +136,7 @@ const WeatherSidebar = () => {
         <span className="text-lg 2xl:text-xl font-bold text-foreground/90 drop-shadow-sm">
           {weather.temperature}°
         </span>
-        <span 
-          className="text-[10px] 2xl:text-xs text-foreground/70 font-medium px-1 leading-tight"
-          style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
-        >
+        <span className="text-[9px] 2xl:text-[10px] text-foreground/70 font-medium px-1 leading-tight text-center">
           {weather.description}
         </span>
       </div>
