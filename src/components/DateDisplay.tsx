@@ -1,8 +1,44 @@
+import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
-import { Calendar } from "lucide-react";
+import { Calendar, Flag } from "lucide-react";
+
+interface CalendarData {
+  flaggdag?: string;
+  helgdag?: string;
+  klpidag?: string;
+}
 
 const DateDisplay = () => {
+  const [specialDay, setSpecialDay] = useState<string | null>(null);
   const today = new Date();
+
+  useEffect(() => {
+    const fetchSpecialDay = async () => {
+      try {
+        const year = today.getFullYear();
+        const month = today.getMonth() + 1;
+        const day = today.getDate();
+        
+        const response = await fetch(
+          `https://sholiday.faboul.se/dagar/v2.1/${year}/${month}/${day}`
+        );
+        const data = await response.json();
+        
+        if (data.dagar && data.dagar[0]) {
+          const dayData: CalendarData = data.dagar[0];
+          // Prioritize: helgdag (holiday) > flaggdag (flag day) > klpidag (special day)
+          const special = dayData.helgdag || dayData.flaggdag || dayData.klpidag;
+          if (special && special.trim() !== "") {
+            setSpecialDay(special);
+          }
+        }
+      } catch (error) {
+        console.error("Failed to fetch special day:", error);
+      }
+    };
+
+    fetchSpecialDay();
+  }, []);
 
   const formatDate = (date: Date) => {
     return date.toLocaleDateString("sv-SE", {
@@ -19,6 +55,12 @@ const DateDisplay = () => {
         <Calendar className="w-8 h-8 2xl:w-14 2xl:h-14 text-secondary" />
         <div>
           <p className="text-xl 2xl:text-3xl font-bold text-foreground capitalize">{formatDate(today)}</p>
+          {specialDay && (
+            <div className="flex items-center gap-1.5 mt-1">
+              <Flag className="w-3 h-3 2xl:w-4 2xl:h-4 text-accent" />
+              <p className="text-sm 2xl:text-lg text-muted-foreground font-medium">{specialDay}</p>
+            </div>
+          )}
         </div>
       </div>
     </Card>
