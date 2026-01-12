@@ -12,33 +12,31 @@ interface Snowflake {
 const Snowflakes = () => {
   const [snowflakes, setSnowflakes] = useState<Snowflake[]>([]);
 
-  // Hide snowflakes after January 6th
-  const now = new Date();
-  const cutoffDate = new Date(now.getFullYear(), 0, 7); // January 7th
-  const isChristmasSeason = now < cutoffDate || now.getMonth() >= 11; // Before Jan 7 or December
+  // Snow theme is always active (manually controlled)
+  const isSnowThemeActive = true;
 
   useEffect(() => {
-    if (!isChristmasSeason) return;
+    if (!isSnowThemeActive) return;
     
-    const flakes: Snowflake[] = Array.from({ length: 50 }, (_, i) => ({
+    const flakes: Snowflake[] = Array.from({ length: 60 }, (_, i) => ({
       id: i,
       left: Math.random() * 100,
       animationDuration: 5 + Math.random() * 10,
-      opacity: 0.4 + Math.random() * 0.6,
-      size: 8 + Math.random() * 16,
+      opacity: 0.5 + Math.random() * 0.5,
+      size: 10 + Math.random() * 18,
       delay: Math.random() * 5,
     }));
     setSnowflakes(flakes);
-  }, [isChristmasSeason]);
+  }, [isSnowThemeActive]);
 
-  if (!isChristmasSeason) return null;
+  if (!isSnowThemeActive) return null;
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-50">
       {snowflakes.map((flake) => (
         <div
           key={flake.id}
-          className="absolute text-white animate-fall"
+          className="absolute text-white animate-fall drop-shadow-sm"
           style={{
             left: `${flake.left}%`,
             animationDuration: `${flake.animationDuration}s`,

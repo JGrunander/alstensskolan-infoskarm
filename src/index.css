@@ -8,48 +8,53 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    /* Snow theme - cool winter blues */
+    --background: 210 50% 96%;
+    --foreground: 210 40% 15%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 200 40% 99%;
+    --card-foreground: 210 40% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 200 40% 99%;
+    --popover-foreground: 210 40% 15%;
 
-    --primary: 217 91% 60%;
+    --primary: 200 85% 55%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 142 76% 36%;
+    --secondary: 195 70% 45%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 210 25% 45%;
 
-    --accent: 43 96% 56%;
-    --accent-foreground: 222 47% 11%;
+    --accent: 200 60% 70%;
+    --accent-foreground: 210 40% 15%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 217 91% 60%;
+    --border: 200 30% 88%;
+    --input: 200 30% 88%;
+    --ring: 200 85% 55%;
 
     --radius: 1rem;
 
-    /* Custom school colors */
-    --school-primary: 217 91% 60%;
-    --school-secondary: 142 76% 36%;
-    --school-accent: 43 96% 56%;
+    /* Snow theme colors */
+    --school-primary: 200 85% 55%;
+    --school-secondary: 195 70% 45%;
+    --school-accent: 200 60% 70%;
+    --snow-frost: 200 100% 97%;
+    --snow-ice: 195 80% 85%;
     
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 70%));
-    --gradient-secondary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 46%));
+    /* Gradients - winter feel */
+    --gradient-primary: linear-gradient(135deg, hsl(200 85% 55%), hsl(200 85% 70%));
+    --gradient-secondary: linear-gradient(135deg, hsl(195 70% 45%), hsl(195 70% 60%));
+    --gradient-frost: linear-gradient(180deg, hsl(200 100% 97%), hsl(210 50% 96%));
     
-    /* Shadows */
-    --shadow-soft: 0 4px 6px -1px hsl(217 91% 60% / 0.1), 0 2px 4px -1px hsl(217 91% 60% / 0.06);
-    --shadow-medium: 0 10px 15px -3px hsl(217 91% 60% / 0.1), 0 4px 6px -2px hsl(217 91% 60% / 0.05);
+    /* Shadows - frosty glow */
+    --shadow-soft: 0 4px 6px -1px hsl(200 85% 55% / 0.15), 0 2px 4px -1px hsl(200 85% 55% / 0.1);
+    --shadow-medium: 0 10px 15px -3px hsl(200 85% 55% / 0.15), 0 4px 6px -2px hsl(200 85% 55% / 0.1);
+    --shadow-frost: 0 0 20px hsl(200 100% 90% / 0.5);
     
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
