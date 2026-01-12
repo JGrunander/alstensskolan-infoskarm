@@ -32,7 +32,7 @@ const Snowflakes = () => {
   if (!isSnowThemeActive) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-50">
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-10">
       {snowflakes.map((flake) => (
         <div
           key={flake.id}
@@ -41,10 +41,10 @@ const Snowflakes = () => {
             left: `${flake.left}%`,
             animationDuration: `${flake.animationDuration}s`,
             animationDelay: `${flake.delay}s`,
-            opacity: flake.opacity,
+            opacity: flake.opacity * 0.5,
             fontSize: `${flake.size}px`,
             color: '#ffffff',
-            textShadow: '0 0 8px rgba(255,255,255,0.9), 0 0 15px rgba(255,255,255,0.6)',
+            textShadow: '0 0 5px rgba(255,255,255,0.4)',
           }}
         >
           ❄
