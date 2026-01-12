@@ -3,6 +3,7 @@ import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
+import WeatherSidebar from "@/components/WeatherSidebar";
 import schoolImage from "@/assets/alstens-school.png";
 import schoolMap from "@/assets/school-map-new.png";
 
@@ -10,7 +11,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
       <Snowflakes />
-      <div className="container mx-auto px-4 py-4 2xl:px-8 2xl:py-6">
+      <WeatherSidebar />
+      <div className="container mx-auto px-4 py-4 2xl:px-8 2xl:py-6 ml-16 mr-16 2xl:ml-20 2xl:mr-20" style={{ maxWidth: 'calc(100% - 8rem)' }}>
         {/* School Image Header */}
         <div className="relative mb-4 2xl:mb-6 rounded-2xl overflow-hidden shadow-lg">
           <img
