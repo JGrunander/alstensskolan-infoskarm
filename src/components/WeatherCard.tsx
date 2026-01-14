@@ -86,7 +86,7 @@ const WeatherCard = () => {
           className="w-8 h-8 2xl:w-10 2xl:h-10 text-primary" 
         />
         <div className="text-center">
-          <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Väder</p>
+          <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Ålsten, Bromma</p>
           <p className="text-2xl 2xl:text-3xl font-bold text-foreground">
             {weather.temperature}°C
           </p>
