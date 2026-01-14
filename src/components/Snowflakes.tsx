@@ -12,8 +12,9 @@ interface Snowflake {
 const Snowflakes = () => {
   const [snowflakes, setSnowflakes] = useState<Snowflake[]>([]);
 
-  // Snow theme is always active (manually controlled)
-  const isSnowThemeActive = true;
+  // Snow theme active only on January 14, 2026
+  const today = new Date();
+  const isSnowThemeActive = today.getFullYear() === 2026 && today.getMonth() === 0 && today.getDate() === 14;
 
   useEffect(() => {
     if (!isSnowThemeActive) return;
