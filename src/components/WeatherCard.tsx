@@ -43,11 +43,11 @@ const WeatherCard = () => {
   useEffect(() => {
     const fetchWeather = async () => {
       try {
-        // Ålsten, Bromma, Stockholm - more precise coordinates
-        const lat = 59.336;
-        const lon = 17.944;
+        // Ålsten, Stockholm coordinates
+        const lat = 59.34;
+        const lon = 17.95;
         const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,snowfall&timezone=Europe/Stockholm`
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=Europe/Stockholm`
         );
         const data = await response.json();
         
@@ -86,7 +86,7 @@ const WeatherCard = () => {
           className="w-8 h-8 2xl:w-10 2xl:h-10 text-primary" 
         />
         <div className="text-center">
-          <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Ålsten, Bromma</p>
+          <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Väder</p>
           <p className="text-2xl 2xl:text-3xl font-bold text-foreground">
             {weather.temperature}°C
           </p>
