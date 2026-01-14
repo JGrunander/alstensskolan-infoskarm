@@ -234,19 +234,9 @@ const MealSchedule = () => {
             </div>
           )}
 
-          {/* Yesterday and other days - compact grid */}
+          {/* Other days and yesterday - compact grid */}
           {(yesterdayMeal || otherMeals.length > 0) && (
             <div className="grid grid-cols-3 gap-2">
-              {yesterdayMeal && (
-                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50">
-                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
-                    IGÅR
-                  </span>
-                  <p className="text-sm font-medium text-foreground line-clamp-2">
-                    {yesterdayMeal.meal_name}
-                  </p>
-                </div>
-              )}
               {otherMeals.map((meal) => (
                 <div
                   key={meal.id}
@@ -260,6 +250,16 @@ const MealSchedule = () => {
                   </p>
                 </div>
               ))}
+              {yesterdayMeal && (
+                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50">
+                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
+                    {formatDate(yesterdayMeal.date).split(' ')[0].toUpperCase()}
+                  </span>
+                  <p className="text-sm font-medium text-foreground line-clamp-2">
+                    {yesterdayMeal.meal_name}
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
