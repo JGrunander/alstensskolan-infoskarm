@@ -22,7 +22,6 @@ export type Database = {
           id: string
           meal_name: string
           updated_at: string
-          vegetarian_name: string | null
         }
         Insert: {
           created_at?: string
@@ -31,7 +30,6 @@ export type Database = {
           id?: string
           meal_name: string
           updated_at?: string
-          vegetarian_name?: string | null
         }
         Update: {
           created_at?: string
@@ -40,7 +38,6 @@ export type Database = {
           id?: string
           meal_name?: string
           updated_at?: string
-          vegetarian_name?: string | null
         }
         Relationships: []
       }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
-import { UtensilsCrossed, Leaf } from "lucide-react";
+import { UtensilsCrossed } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
@@ -8,7 +8,6 @@ interface Meal {
   id: string;
   date: string;
   meal_name: string;
-  vegetarian_name: string | null;
   description: string | null;
 }
 
@@ -119,11 +118,6 @@ const MealSchedule = () => {
     });
   };
 
-  // Check if meal is vegetarian (no separate vegetarian option means main dish is veggie)
-  const isVegetarianMeal = (meal: Meal) => {
-    return !meal.vegetarian_name && meal.description?.toLowerCase().includes('vegetariskt');
-  };
-
   // Check if today is Monday (show full week view)
   const isMonday = () => {
     return new Date().getDay() === 1;
@@ -202,20 +196,11 @@ const MealSchedule = () => {
                   </span>
                 )}
               </div>
-              <h3 className={`font-bold text-foreground flex items-center gap-2 ${
+              <h3 className={`font-bold text-foreground ${
                 isToday(meal.date) ? "text-xl 2xl:text-2xl" : "text-lg"
               }`}>
                 {meal.meal_name}
-                {isVegetarianMeal(meal) && (
-                  <Leaf className="w-5 h-5 text-green-500" />
-                )}
               </h3>
-              {meal.vegetarian_name && (
-                <p className="text-base text-foreground/80 mt-1 flex items-center gap-1.5">
-                  <Leaf className="w-4 h-4 text-green-500" />
-                  {meal.vegetarian_name}
-                </p>
-              )}
               {meal.description && (
                 <p className="text-sm text-muted-foreground mt-1">{meal.description}</p>
               )}
@@ -236,17 +221,11 @@ const MealSchedule = () => {
                   IDAG
                 </span>
               </div>
-              <h3 className="text-xl 2xl:text-2xl font-bold text-foreground flex items-center gap-2">
+              <h3 className="text-xl 2xl:text-2xl font-bold text-foreground">
                 {todayMeal.meal_name}
-                {isVegetarianMeal(todayMeal) && (
-                  <Leaf className="w-6 h-6 text-green-500" />
-                )}
               </h3>
-              {todayMeal.vegetarian_name && (
-                <p className="text-lg text-foreground/80 mt-1 flex items-center gap-1.5">
-                  <Leaf className="w-5 h-5 text-green-500" />
-                  {todayMeal.vegetarian_name}
-                </p>
+              {todayMeal.description && (
+                <p className="text-sm text-muted-foreground mt-1">{todayMeal.description}</p>
               )}
             </div>
           )}
@@ -264,18 +243,9 @@ const MealSchedule = () => {
                   </span>
                 )}
               </div>
-              <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-foreground">
                 {meal.meal_name}
-                {isVegetarianMeal(meal) && (
-                  <Leaf className="w-4 h-4 text-green-500" />
-                )}
               </h3>
-              {meal.vegetarian_name && (
-                <p className="text-base text-foreground/80 mt-0.5 flex items-center gap-1.5">
-                  <Leaf className="w-4 h-4 text-green-500" />
-                  {meal.vegetarian_name}
-                </p>
-              )}
             </div>
           ))}
 
