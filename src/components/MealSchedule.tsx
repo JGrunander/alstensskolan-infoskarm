@@ -240,7 +240,7 @@ const MealSchedule = () => {
               {otherMeals.map((meal) => (
                 <div
                   key={meal.id}
-                  className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
+                  className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50 min-h-[70px] 2xl:min-h-[80px]"
                 >
                   <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
                     {formatDate(meal.date).split(' ')[0]}
@@ -251,7 +251,7 @@ const MealSchedule = () => {
                 </div>
               ))}
               {yesterdayMeal && (
-                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50">
+                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50 min-h-[70px] 2xl:min-h-[80px]">
                   <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
                     {formatDate(yesterdayMeal.date).split(' ')[0].toUpperCase()}
                   </span>
