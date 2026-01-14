@@ -123,15 +123,34 @@ const MealSchedule = () => {
     return new Date().getDay() === 1;
   };
 
-  // Organize meals: today, tomorrow, yesterday, others (sorted newest to oldest so oldest ends up at bottom-left)
+  // Organize meals: today, tomorrow, future days, past days
   const getOrganizedMeals = () => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
     const todayMeal = meals.find(meal => isToday(meal.date));
     const tomorrowMeal = meals.find(meal => isTomorrow(meal.date));
     const yesterdayMeal = meals.find(meal => isYesterday(meal.date));
-    const otherMeals = meals
-      .filter(meal => !isToday(meal.date) && !isTomorrow(meal.date) && !isYesterday(meal.date))
+    
+    // Future meals (after tomorrow)
+    const futureMeals = meals
+      .filter(meal => {
+        const mealDate = new Date(meal.date);
+        mealDate.setHours(0, 0, 0, 0);
+        return mealDate > today && !isTomorrow(meal.date) && !isToday(meal.date);
+      })
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()); // earliest first
+    
+    // Past meals (before today, excluding yesterday which is handled separately)
+    const pastMeals = meals
+      .filter(meal => {
+        const mealDate = new Date(meal.date);
+        mealDate.setHours(0, 0, 0, 0);
+        return mealDate < today && !isYesterday(meal.date);
+      })
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()); // newest first
-    return { todayMeal, tomorrowMeal, yesterdayMeal, otherMeals };
+    
+    return { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals };
   };
 
   if (loading) {
@@ -142,7 +161,7 @@ const MealSchedule = () => {
     );
   }
 
-  const { todayMeal, tomorrowMeal, yesterdayMeal, otherMeals } = getOrganizedMeals();
+  const { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals } = getOrganizedMeals();
 
   return (
     <Card className="p-6 2xl:p-8 bg-card">
@@ -234,13 +253,25 @@ const MealSchedule = () => {
             </div>
           )}
 
-          {/* Other days and yesterday - compact grid */}
-          {(yesterdayMeal || otherMeals.length > 0) && (
+          {/* Future meals - same style as tomorrow */}
+          {futureMeals.map((meal) => (
+            <div key={meal.id} className="p-3 2xl:p-4 rounded-lg border bg-muted/30 border-border">
+              <span className="text-xs font-semibold uppercase text-muted-foreground block mb-1">
+                {formatDate(meal.date)}
+              </span>
+              <h3 className="text-lg font-semibold text-foreground">
+                {meal.meal_name}
+              </h3>
+            </div>
+          ))}
+
+          {/* Past days - compact grid */}
+          {(yesterdayMeal || pastMeals.length > 0) && (
             <div className="grid grid-cols-3 gap-2">
-              {otherMeals.map((meal) => (
+              {pastMeals.map((meal) => (
                 <div
                   key={meal.id}
-                  className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50 min-h-[90px] 2xl:min-h-[100px]"
+                  className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
                 >
                   <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
                     {formatDate(meal.date).split(' ')[0]}
@@ -251,7 +282,7 @@ const MealSchedule = () => {
                 </div>
               ))}
               {yesterdayMeal && (
-                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50 min-h-[90px] 2xl:min-h-[100px]">
+                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50">
                   <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
                     {formatDate(yesterdayMeal.date).split(' ')[0].toUpperCase()}
                   </span>
