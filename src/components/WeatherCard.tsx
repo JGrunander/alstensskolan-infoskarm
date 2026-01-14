@@ -57,10 +57,8 @@ const WeatherCard = () => {
         
         setWeather({
           temperature: useOverride ? -1 : Math.round(data.current.temperature_2m),
-          weatherCode: data.current.weather_code,
-          description: useOverride && data.current.weather_code >= 51 && data.current.weather_code <= 55 
-            ? "Snöar" 
-            : getWeatherDescription(data.current.weather_code),
+          weatherCode: useOverride ? 71 : data.current.weather_code, // 71 = snow code for icon
+          description: useOverride ? "Snöar" : getWeatherDescription(data.current.weather_code),
         });
       } catch (error) {
         console.error("Failed to fetch weather:", error);
