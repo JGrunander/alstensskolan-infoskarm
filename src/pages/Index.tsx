@@ -19,7 +19,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
       <Snowflakes />
-      <div className="container max-w-[98%] 2xl:max-w-[96%] mx-auto px-4 py-4 2xl:px-8 2xl:py-6">
+      <div className="w-full px-4 py-4 2xl:px-6 2xl:py-6">
         {/* School Image Header */}
         <div className="relative mb-4 2xl:mb-6 rounded-2xl overflow-hidden shadow-lg">
           <img
