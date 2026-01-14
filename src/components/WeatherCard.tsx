@@ -14,7 +14,7 @@ const getWeatherDescription = (code: number): string => {
   if (code === 2) return "Delvis molnigt";
   if (code === 3) return "Mulet";
   if (code === 45 || code === 48) return "Dimma";
-  if (code >= 51 && code <= 55) return "Snöar"; // Temporary override - revert to "Duggregn" tomorrow
+  if (code >= 51 && code <= 55) return "Duggregn";
   if (code >= 56 && code <= 57) return "Underkylt duggregn";
   if (code >= 61 && code <= 65) return "Regn";
   if (code >= 66 && code <= 67) return "Underkylt regn";
@@ -51,10 +51,16 @@ const WeatherCard = () => {
         );
         const data = await response.json();
         
+        // Temporary override for 2026-01-14 - after this date, use real API data
+        const today = new Date().toISOString().split('T')[0];
+        const useOverride = today === '2026-01-14';
+        
         setWeather({
-          temperature: -1, // Temporary override - revert to Math.round(data.current.temperature_2m) tomorrow
+          temperature: useOverride ? -1 : Math.round(data.current.temperature_2m),
           weatherCode: data.current.weather_code,
-          description: getWeatherDescription(data.current.weather_code),
+          description: useOverride && data.current.weather_code >= 51 && data.current.weather_code <= 55 
+            ? "Snöar" 
+            : getWeatherDescription(data.current.weather_code),
         });
       } catch (error) {
         console.error("Failed to fetch weather:", error);
