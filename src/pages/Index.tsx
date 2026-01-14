@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Clock from "@/components/Clock";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
@@ -8,6 +9,13 @@ import schoolImage from "@/assets/alstens-school.png";
 import schoolMap from "@/assets/school-map-new.png";
 
 const Index = () => {
+  // Auto-refresh page every 10 minutes for kiosk display
+  useEffect(() => {
+    const interval = setInterval(() => {
+      window.location.reload();
+    }, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
       <Snowflakes />
