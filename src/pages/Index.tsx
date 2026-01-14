@@ -5,7 +5,7 @@ import Nameday from "@/components/Nameday";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
 import WeatherCard from "@/components/WeatherCard";
-import schoolImage from "@/assets/alstens-school.png";
+import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-new.png";
 
 const Index = () => {
