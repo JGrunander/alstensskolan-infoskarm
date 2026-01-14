@@ -123,28 +123,15 @@ const MealSchedule = () => {
     return new Date().getDay() === 1;
   };
 
-  // Check if a date is in the past
-  const isPast = (dateString: string) => {
-    const today = new Date().toISOString().split("T")[0];
-    return dateString < today;
-  };
-
-  // Organize meals: today and future days prominently, past days compact
+  // Organize meals: today, tomorrow, yesterday, others (sorted newest to oldest so oldest ends up at bottom-left)
   const getOrganizedMeals = () => {
-    const todayStr = new Date().toISOString().split("T")[0];
     const todayMeal = meals.find(meal => isToday(meal.date));
-    
-    // Future meals (after today), sorted by date ascending
-    const futureMeals = meals
-      .filter(meal => meal.date > todayStr)
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-    
-    // Past meals (before today), sorted by date descending (most recent first)
-    const pastMeals = meals
-      .filter(meal => meal.date < todayStr)
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-    
-    return { todayMeal, futureMeals, pastMeals };
+    const tomorrowMeal = meals.find(meal => isTomorrow(meal.date));
+    const yesterdayMeal = meals.find(meal => isYesterday(meal.date));
+    const otherMeals = meals
+      .filter(meal => !isToday(meal.date) && !isTomorrow(meal.date) && !isYesterday(meal.date))
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()); // newest first
+    return { todayMeal, tomorrowMeal, yesterdayMeal, otherMeals };
   };
 
   if (loading) {
@@ -155,7 +142,7 @@ const MealSchedule = () => {
     );
   }
 
-  const { todayMeal, futureMeals, pastMeals } = getOrganizedMeals();
+  const { todayMeal, tomorrowMeal, yesterdayMeal, otherMeals } = getOrganizedMeals();
 
   return (
     <Card className="p-6 2xl:p-8 bg-card">
@@ -230,29 +217,27 @@ const MealSchedule = () => {
             </div>
           )}
 
-          {/* Future meals - prominent */}
-          {futureMeals.map((meal) => (
-            <div key={meal.id} className="p-3 2xl:p-4 rounded-lg border bg-muted/30 border-border">
+          {/* Tomorrow's meal */}
+          {tomorrowMeal && (
+            <div className="p-3 2xl:p-4 rounded-lg border bg-muted/30 border-border">
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-xs font-semibold uppercase text-muted-foreground">
-                  {formatDate(meal.date)}
+                  {formatDate(tomorrowMeal.date)}
                 </span>
-                {isTomorrow(meal.date) && (
-                  <span className="px-2 py-0.5 text-xs font-medium bg-muted text-muted-foreground rounded-full">
-                    IMORGON
-                  </span>
-                )}
+                <span className="px-2 py-0.5 text-xs font-medium bg-muted text-muted-foreground rounded-full">
+                  IMORGON
+                </span>
               </div>
               <h3 className="text-lg font-semibold text-foreground">
-                {meal.meal_name}
+                {tomorrowMeal.meal_name}
               </h3>
             </div>
-          ))}
+          )}
 
-          {/* Past days - compact grid */}
-          {pastMeals.length > 0 && (
+          {/* Other days and yesterday - compact grid */}
+          {(yesterdayMeal || otherMeals.length > 0) && (
             <div className="grid grid-cols-3 gap-2">
-              {pastMeals.map((meal) => (
+              {otherMeals.map((meal) => (
                 <div
                   key={meal.id}
                   className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
@@ -265,6 +250,16 @@ const MealSchedule = () => {
                   </p>
                 </div>
               ))}
+              {yesterdayMeal && (
+                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50">
+                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
+                    {formatDate(yesterdayMeal.date).split(' ')[0].toUpperCase()}
+                  </span>
+                  <p className="text-sm font-medium text-foreground line-clamp-2">
+                    {yesterdayMeal.meal_name}
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
