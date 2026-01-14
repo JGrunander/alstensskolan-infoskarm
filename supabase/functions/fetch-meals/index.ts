@@ -129,8 +129,8 @@ serve(async (req) => {
   }
 });
 
-function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: string; description: string | null }> {
-  const meals: Array<{ date: string; meal_name: string; description: string | null }> = [];
+function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: string; vegetarian_name: string | null; description: string | null }> {
+  const meals: Array<{ date: string; meal_name: string; vegetarian_name: string | null; description: string | null }> = [];
 
   if (!apiData.WeekState || !apiData.WeekState.Days) {
     console.log("No WeekState or Days found in API response");
@@ -145,11 +145,12 @@ function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: st
     // Extract date (YYYY-MM-DD format)
     const date = day.date.split("T")[0];
 
-    // Combine all meal names for the day
-    const mealNames = day.Meals.sort((a, b) => a.order - b.order)
-      .map((meal) => meal.name)
-      .filter((name) => name && name.trim())
-      .join(", ");
+    // Sort meals by order
+    const sortedMeals = day.Meals.sort((a, b) => a.order - b.order);
+    
+    // First meal is typically the regular meal, second is vegetarian
+    const regularMeal = sortedMeals[0]?.name?.trim() || null;
+    const vegetarianMeal = sortedMeals[1]?.name?.trim() || null;
 
     // Create description from meal attributes
     const allAttributes = day.Meals.flatMap((meal) => meal.MealAttributes || [])
@@ -157,10 +158,11 @@ function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: st
       .filter((value, index, self) => self.indexOf(value) === index) // Remove duplicates
       .join(", ");
 
-    if (mealNames) {
+    if (regularMeal) {
       meals.push({
         date,
-        meal_name: mealNames,
+        meal_name: regularMeal,
+        vegetarian_name: vegetarianMeal,
         description: allAttributes || null,
       });
     }
@@ -172,7 +174,7 @@ function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: st
 
 async function storeMeals(
   supabase: any,
-  meals: Array<{ date: string; meal_name: string; description: string | null }>,
+  meals: Array<{ date: string; meal_name: string; vegetarian_name: string | null; description: string | null }>,
 ) {
   if (meals.length === 0) {
     console.log("No meals to store");
