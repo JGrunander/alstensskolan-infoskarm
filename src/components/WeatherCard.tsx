@@ -52,7 +52,7 @@ const WeatherCard = () => {
         const data = await response.json();
         
         setWeather({
-          temperature: Math.round(data.current.temperature_2m),
+          temperature: -1, // Temporary override - revert to Math.round(data.current.temperature_2m) tomorrow
           weatherCode: data.current.weather_code,
           description: getWeatherDescription(data.current.weather_code),
         });
