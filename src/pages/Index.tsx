@@ -6,7 +6,7 @@ import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
 import WeatherCard from "@/components/WeatherCard";
 import schoolImage from "@/assets/alstens-school-entrance.png";
-import schoolMap from "@/assets/school-map-new.png";
+import schoolMap from "@/assets/school-map-expedition.png";
 
 const Index = () => {
   // Auto-refresh page every 10 minutes for kiosk display
