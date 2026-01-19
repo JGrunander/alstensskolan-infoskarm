@@ -2,10 +2,15 @@ import { useEffect, useState } from "react";
 import { Cloud, CloudRain, CloudSnow, Sun, CloudSun } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
-interface WeatherData {
+interface DayWeather {
   temperature: number;
   weatherCode: number;
   description: string;
+}
+
+interface WeatherData {
+  today: DayWeather;
+  tomorrow: DayWeather;
 }
 
 const getWeatherDescription = (code: number): string => {
@@ -47,18 +52,29 @@ const WeatherCard = () => {
         const lat = 59.34;
         const lon = 17.95;
         const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=Europe/Stockholm`
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,weather_code&timezone=Europe/Stockholm&forecast_days=2`
         );
         const data = await response.json();
         
-        // Temporary override for 2026-01-14 - after this date, use real API data
-        const today = new Date().toISOString().split('T')[0];
-        const useOverride = today === '2026-01-14';
+        // Today's weather from current data
+        const todayTemp = Math.round(data.current.temperature_2m);
+        const todayCode = data.current.weather_code;
+        
+        // Tomorrow's weather from daily forecast (index 1)
+        const tomorrowTemp = Math.round(data.daily.temperature_2m_max[1]);
+        const tomorrowCode = data.daily.weather_code[1];
         
         setWeather({
-          temperature: useOverride ? -1 : Math.round(data.current.temperature_2m),
-          weatherCode: useOverride ? 71 : data.current.weather_code, // 71 = snow code for icon
-          description: useOverride ? "Snöar" : getWeatherDescription(data.current.weather_code),
+          today: {
+            temperature: todayTemp,
+            weatherCode: todayCode,
+            description: getWeatherDescription(todayCode),
+          },
+          tomorrow: {
+            temperature: tomorrowTemp,
+            weatherCode: tomorrowCode,
+            description: getWeatherDescription(tomorrowCode),
+          },
         });
       } catch (error) {
         console.error("Failed to fetch weather:", error);
@@ -84,19 +100,42 @@ const WeatherCard = () => {
 
   return (
     <Card className="p-4 2xl:p-6 bg-card/80 backdrop-blur-sm border-border/50 shadow-lg">
-      <div className="flex items-center justify-center gap-3">
-        <WeatherIcon 
-          code={weather.weatherCode} 
-          className="w-8 h-8 2xl:w-10 2xl:h-10 text-primary" 
-        />
-        <div className="text-center">
-          <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Väder</p>
-          <p className="text-2xl 2xl:text-3xl font-bold text-foreground">
-            {weather.temperature}°C
-          </p>
-          <p className="text-xs 2xl:text-sm text-muted-foreground">
-            {weather.description}
-          </p>
+      <div className="flex items-center justify-center gap-6 2xl:gap-8">
+        {/* Today's weather */}
+        <div className="flex items-center gap-2">
+          <WeatherIcon 
+            code={weather.today.weatherCode} 
+            className="w-7 h-7 2xl:w-9 2xl:h-9 text-primary" 
+          />
+          <div className="text-center">
+            <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Idag</p>
+            <p className="text-xl 2xl:text-2xl font-bold text-foreground">
+              {weather.today.temperature}°C
+            </p>
+            <p className="text-xs 2xl:text-sm text-muted-foreground">
+              {weather.today.description}
+            </p>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="h-12 2xl:h-16 w-px bg-border/50" />
+
+        {/* Tomorrow's weather */}
+        <div className="flex items-center gap-2">
+          <WeatherIcon 
+            code={weather.tomorrow.weatherCode} 
+            className="w-7 h-7 2xl:w-9 2xl:h-9 text-muted-foreground" 
+          />
+          <div className="text-center">
+            <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Imorgon</p>
+            <p className="text-xl 2xl:text-2xl font-bold text-foreground">
+              {weather.tomorrow.temperature}°C
+            </p>
+            <p className="text-xs 2xl:text-sm text-muted-foreground">
+              {weather.tomorrow.description}
+            </p>
+          </div>
         </div>
       </div>
     </Card>
