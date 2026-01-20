@@ -63,7 +63,7 @@ const DateDisplay = () => {
         <Calendar className="w-8 h-8 2xl:w-14 2xl:h-14 text-secondary" />
         <div>
           <p className="text-xl 2xl:text-3xl font-bold text-foreground capitalize">
-            {formatDate(today)} <span className="ml-2 px-2.5 py-0.5 2xl:px-3 2xl:py-1 bg-secondary/20 text-secondary rounded-full text-lg 2xl:text-2xl font-semibold">v.{getWeekNumber(today)}</span>
+            {formatDate(today)} <span className="text-secondary">• Vecka {getWeekNumber(today)}</span>
           </p>
           {specialDay && (
             <div className="flex items-center gap-1.5 mt-1">
