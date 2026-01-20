@@ -19,7 +19,7 @@ interface UpcomingDay {
 const UpcomingSpecialDays = () => {
   const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([
     // TEMPORARY EXAMPLE - Remove after testing
-    { name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "28/1" }
+    { name: "Kung Carl XVI Gustaf", weekday: "Onsdag", date: "28/1" }
   ]);
   const today = new Date();
 
