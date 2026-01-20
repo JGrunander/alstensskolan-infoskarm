@@ -30,13 +30,18 @@ const weekdayMap: Record<string, string> = {
 
 const InfoCardsGrid = () => {
   // TEMPORARY TEST DATA - Remove after 5 minutes preview
-  const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([
-    { name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "28/1" }
-  ]);
-  const [isLoading, setIsLoading] = useState(true);
+  const DEMO_MODE = true;
+  
+  const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>(
+    DEMO_MODE ? [{ name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "28/1" }] : []
+  );
+  const [isLoading, setIsLoading] = useState(!DEMO_MODE);
   const today = new Date();
 
   useEffect(() => {
+    // Skip API fetch in demo mode
+    if (DEMO_MODE) return;
+    
     const fetchWeekSpecialDays = async () => {
       try {
         const currentDayOfWeek = today.getDay();
