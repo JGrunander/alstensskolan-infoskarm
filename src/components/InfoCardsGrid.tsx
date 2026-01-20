@@ -1,4 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, ReactNode } from "react";
+import Clock from "@/components/Clock";
+import DateDisplay from "@/components/DateDisplay";
+import Nameday from "@/components/Nameday";
+import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
 import { Sparkles } from "lucide-react";
 
@@ -24,8 +28,9 @@ const weekdayMap: Record<string, string> = {
   "Fredag": "PÅ FREDAG"
 };
 
-const UpcomingSpecialDays = () => {
+const InfoCardsGrid = () => {
   const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const today = new Date();
 
   useEffect(() => {
@@ -73,32 +78,40 @@ const UpcomingSpecialDays = () => {
         }
       } catch (error) {
         console.error("Failed to fetch upcoming special days:", error);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchWeekSpecialDays();
   }, []);
 
-  // Don't render anything if there are no upcoming special days
-  if (upcomingDays.length === 0) {
-    return null;
-  }
+  const hasSpecialDays = upcomingDays.length > 0;
+  const gridCols = hasSpecialDays ? "md:grid-cols-5" : "md:grid-cols-4";
 
   return (
-    <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
-      <div className="flex items-start gap-3 2xl:gap-5">
-        <Sparkles className="w-8 h-8 2xl:w-14 2xl:h-14 text-accent flex-shrink-0" />
-        <div className="flex flex-col gap-1">
-          <p className="text-lg 2xl:text-2xl font-bold text-foreground">Visste du?</p>
-          {upcomingDays.map((upcoming, index) => (
-            <p key={index} className="text-base 2xl:text-xl text-muted-foreground font-medium italic">
-              {weekdayMap[upcoming.weekday] || upcoming.weekday} - {upcoming.name}
-            </p>
-          ))}
-        </div>
-      </div>
-    </Card>
+    <div className={`grid grid-cols-1 ${gridCols} gap-3 2xl:gap-5 mb-4 2xl:mb-6`}>
+      <Clock />
+      <WeatherCard />
+      <DateDisplay />
+      {hasSpecialDays && (
+        <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
+          <div className="flex items-start gap-3 2xl:gap-5">
+            <Sparkles className="w-8 h-8 2xl:w-14 2xl:h-14 text-accent flex-shrink-0" />
+            <div className="flex flex-col gap-1">
+              <p className="text-lg 2xl:text-2xl font-bold text-foreground">Visste du?</p>
+              {upcomingDays.map((upcoming, index) => (
+                <p key={index} className="text-base 2xl:text-xl text-muted-foreground font-medium italic">
+                  {weekdayMap[upcoming.weekday] || upcoming.weekday} - {upcoming.name}
+                </p>
+              ))}
+            </div>
+          </div>
+        </Card>
+      )}
+      <Nameday />
+    </div>
   );
 };
 
-export default UpcomingSpecialDays;
+export default InfoCardsGrid;

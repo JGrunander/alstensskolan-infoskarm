@@ -1,11 +1,7 @@
 import { useEffect } from "react";
-import Clock from "@/components/Clock";
-import DateDisplay from "@/components/DateDisplay";
-import UpcomingSpecialDays from "@/components/UpcomingSpecialDays";
-import Nameday from "@/components/Nameday";
+import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
-import WeatherCard from "@/components/WeatherCard";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 
@@ -42,13 +38,7 @@ const Index = () => {
         </div>
 
         {/* Info Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-3 2xl:gap-5 mb-4 2xl:mb-6">
-          <Clock />
-          <WeatherCard />
-          <DateDisplay />
-          <UpcomingSpecialDays />
-          <Nameday />
-        </div>
+        <InfoCardsGrid />
 
         {/* Meal Schedule */}
         <MealSchedule />
