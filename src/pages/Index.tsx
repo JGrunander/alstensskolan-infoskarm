@@ -42,15 +42,13 @@ const Index = () => {
         </div>
 
         {/* Info Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 2xl:gap-5 mb-4 2xl:mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-3 2xl:gap-5 mb-4 2xl:mb-6">
           <Clock />
           <WeatherCard />
           <DateDisplay />
+          <UpcomingSpecialDays />
           <Nameday />
         </div>
-
-        {/* Upcoming Special Days - Only shows when there are upcoming events */}
-        <UpcomingSpecialDays />
 
         {/* Meal Schedule */}
         <MealSchedule />
