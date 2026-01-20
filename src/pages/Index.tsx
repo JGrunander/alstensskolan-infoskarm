@@ -22,7 +22,7 @@ const Index = () => {
           <img
             src={schoolImage}
             alt="Ålstensskolan - skolbyggnad med klocka"
-            className="w-full h-56 md:h-72 2xl:h-80 object-cover object-[center_40%]"
+            className="w-full h-56 md:h-72 2xl:h-80 object-cover object-[center_60%]"
           />
 
           {/* Map overlay on the right */}
