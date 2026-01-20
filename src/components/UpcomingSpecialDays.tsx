@@ -88,7 +88,7 @@ const UpcomingSpecialDays = () => {
           <p className="text-lg 2xl:text-2xl font-bold text-foreground">Visste du?</p>
           {upcomingDays.map((upcoming, index) => (
             <p key={index} className="text-base 2xl:text-xl text-muted-foreground font-medium italic">
-              {upcoming.name} - {upcoming.weekday}
+              {upcoming.weekday} - {upcoming.name}
             </p>
           ))}
         </div>
