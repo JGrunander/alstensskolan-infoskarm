@@ -19,7 +19,6 @@ interface UpcomingDay {
 const UpcomingSpecialDays = () => {
   const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([
     // TEMPORARY EXAMPLE - Remove after testing
-    { name: "FN-dagen", weekday: "Lördag", date: "24/10" },
     { name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "28/1" }
   ]);
   const today = new Date();
@@ -37,6 +36,12 @@ const UpcomingSpecialDays = () => {
   //         for (let i = 1; i <= daysUntilSunday; i++) {
   //           const futureDate = new Date(today);
   //           futureDate.setDate(today.getDate() + i);
+  //           
+  //           // Skip weekends (Saturday = 6, Sunday = 0)
+  //           const dayOfWeek = futureDate.getDay();
+  //           if (dayOfWeek === 0 || dayOfWeek === 6) {
+  //             continue;
+  //           }
   //           
   //           const fYear = futureDate.getFullYear();
   //           const fMonth = futureDate.getMonth() + 1;
