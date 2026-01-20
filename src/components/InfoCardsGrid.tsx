@@ -29,8 +29,8 @@ const weekdayMap: Record<string, string> = {
 };
 
 const InfoCardsGrid = () => {
-  // TEMPORARY TEST DATA - Remove after 5 minutes preview
-  const DEMO_MODE = true;
+  // Set to false for normal operation, true for demo with special days
+  const DEMO_MODE = false;
   
   const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>(
     DEMO_MODE ? [{ name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "28/1" }] : []
