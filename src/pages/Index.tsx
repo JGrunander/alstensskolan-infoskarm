@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Clock from "@/components/Clock";
 import DateDisplay from "@/components/DateDisplay";
+import UpcomingSpecialDays from "@/components/UpcomingSpecialDays";
 import Nameday from "@/components/Nameday";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
@@ -47,6 +48,9 @@ const Index = () => {
           <DateDisplay />
           <Nameday />
         </div>
+
+        {/* Upcoming Special Days - Only shows when there are upcoming events */}
+        <UpcomingSpecialDays />
 
         {/* Meal Schedule */}
         <MealSchedule />
