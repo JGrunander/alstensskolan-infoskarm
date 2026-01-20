@@ -18,7 +18,11 @@ interface UpcomingDay {
 
 const DateDisplay = () => {
   const [specialDay, setSpecialDay] = useState<string | null>(null);
-  const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([]);
+  const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([
+    // TEMPORARY EXAMPLE - Remove after testing
+    { name: "FN-dagen", weekday: "Lördag", date: "24/10" },
+    { name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "28/1" }
+  ]);
   const today = new Date();
 
   useEffect(() => {
