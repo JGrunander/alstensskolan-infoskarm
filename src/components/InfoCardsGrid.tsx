@@ -29,7 +29,10 @@ const weekdayMap: Record<string, string> = {
 };
 
 const InfoCardsGrid = () => {
-  const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([]);
+  // TEMPORARY TEST DATA - Remove after 5 minutes preview
+  const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([
+    { name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "28/1" }
+  ]);
   const [isLoading, setIsLoading] = useState(true);
   const today = new Date();
 
