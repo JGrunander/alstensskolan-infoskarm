@@ -141,16 +141,16 @@ const MealSchedule = () => {
       })
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()); // earliest first
     
-    // Past meals (before today, excluding yesterday which is handled separately)
-    const pastMeals = meals
+    // All past meals (before today, including yesterday) - sorted by date descending (newest first)
+    const allPastMeals = meals
       .filter(meal => {
         const mealDate = new Date(meal.date);
         mealDate.setHours(0, 0, 0, 0);
-        return mealDate < today && !isYesterday(meal.date);
+        return mealDate < today;
       })
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()); // newest first
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()); // newest first (Friday, Thursday, etc.)
     
-    return { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals };
+    return { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals: allPastMeals };
   };
 
   if (loading) {
@@ -265,8 +265,8 @@ const MealSchedule = () => {
             </div>
           ))}
 
-          {/* Past days - compact grid */}
-          {(yesterdayMeal || pastMeals.length > 0) && (
+          {/* Past days - compact grid, sorted newest first (Friday, Thursday, etc.) */}
+          {pastMeals.length > 0 && (
             <div className="grid grid-cols-3 gap-2">
               {pastMeals.map((meal) => (
                 <div
@@ -281,16 +281,6 @@ const MealSchedule = () => {
                   </p>
                 </div>
               ))}
-              {yesterdayMeal && (
-                <div className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50">
-                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
-                    {formatDate(yesterdayMeal.date).split(' ')[0].toUpperCase()}
-                  </span>
-                  <p className="text-sm font-medium text-foreground line-clamp-2">
-                    {yesterdayMeal.meal_name}
-                  </p>
-                </div>
-              )}
             </div>
           )}
         </div>
