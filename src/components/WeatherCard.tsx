@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 
 interface DayWeather {
   temperature: number;
+  feelsLike: number;
   weatherCode: number;
   description: string;
 }
@@ -52,26 +53,30 @@ const WeatherCard = () => {
         const lat = 59.34;
         const lon = 17.95;
         const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,weather_code&timezone=Europe/Stockholm&forecast_days=2`
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,apparent_temperature_max,weather_code&timezone=Europe/Stockholm&forecast_days=2`
         );
         const data = await response.json();
         
         // Today's weather from current data
         const todayTemp = Math.round(data.current.temperature_2m);
+        const todayFeelsLike = Math.round(data.current.apparent_temperature);
         const todayCode = data.current.weather_code;
         
         // Tomorrow's weather from daily forecast (index 1)
         const tomorrowTemp = Math.round(data.daily.temperature_2m_max[1]);
+        const tomorrowFeelsLike = Math.round(data.daily.apparent_temperature_max[1]);
         const tomorrowCode = data.daily.weather_code[1];
         
         setWeather({
           today: {
             temperature: todayTemp,
+            feelsLike: todayFeelsLike,
             weatherCode: todayCode,
             description: getWeatherDescription(todayCode),
           },
           tomorrow: {
             temperature: tomorrowTemp,
+            feelsLike: tomorrowFeelsLike,
             weatherCode: tomorrowCode,
             description: getWeatherDescription(tomorrowCode),
           },
@@ -113,6 +118,9 @@ const WeatherCard = () => {
               {weather.today.temperature}°C
             </p>
             <p className="text-xs 2xl:text-sm text-muted-foreground">
+              Känns som {weather.today.feelsLike}°C
+            </p>
+            <p className="text-xs 2xl:text-sm text-muted-foreground">
               {weather.today.description}
             </p>
           </div>
@@ -131,6 +139,9 @@ const WeatherCard = () => {
             <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Imorgon</p>
             <p className="text-xl 2xl:text-2xl font-bold text-foreground">
               {weather.tomorrow.temperature}°C
+            </p>
+            <p className="text-xs 2xl:text-sm text-muted-foreground">
+              Känns som {weather.tomorrow.feelsLike}°C
             </p>
             <p className="text-xs 2xl:text-sm text-muted-foreground">
               {weather.tomorrow.description}
