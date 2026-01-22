@@ -118,10 +118,10 @@ const WeatherCard = () => {
               {weather.today.temperature}°C
             </p>
             <p className="text-xs 2xl:text-sm text-muted-foreground">
-              (Känns som {weather.today.feelsLike}°C)
+              {weather.today.description}
             </p>
             <p className="text-xs 2xl:text-sm text-muted-foreground">
-              {weather.today.description}
+              (Känns som {weather.today.feelsLike}°C)
             </p>
           </div>
         </div>
@@ -141,10 +141,10 @@ const WeatherCard = () => {
               {weather.tomorrow.temperature}°C
             </p>
             <p className="text-xs 2xl:text-sm text-muted-foreground">
-              (Känns som {weather.tomorrow.feelsLike}°C)
+              {weather.tomorrow.description}
             </p>
             <p className="text-xs 2xl:text-sm text-muted-foreground">
-              {weather.tomorrow.description}
+              (Känns som {weather.tomorrow.feelsLike}°C)
             </p>
           </div>
         </div>
