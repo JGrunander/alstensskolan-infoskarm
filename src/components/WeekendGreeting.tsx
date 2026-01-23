@@ -117,9 +117,9 @@ const WeekendGreeting = () => {
           ${theme.textShadow}
         `}
       >
-        <span className="inline-block animate-bounce-slow">{theme.emoji}</span>
+        <span className="inline-block animate-bounce-slow text-transparent bg-clip-text bg-none" style={{ WebkitTextFillColor: 'initial' }}>{theme.emoji}</span>
         {" "}Trevlig helg!{" "}
-        <span className="inline-block animate-bounce-slow" style={{ animationDelay: "0.2s" }}>{theme.emoji}</span>
+        <span className="inline-block animate-bounce-slow text-transparent bg-clip-text bg-none" style={{ animationDelay: "0.2s", WebkitTextFillColor: 'initial' }}>{theme.emoji}</span>
       </p>
     </div>
   );
