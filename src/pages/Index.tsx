@@ -84,7 +84,7 @@ const Index = () => {
                 {weekendVariants[variant].emoji} Trevlig helg! {weekendVariants[variant].emoji}
               </p>
             )}
-            <h1 className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-white">Välkommen till Ålstensskolan</h1>
+            <h1 className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-white mt-2 md:mt-3">Välkommen till Ålstensskolan</h1>
           </div>
         </div>
 
