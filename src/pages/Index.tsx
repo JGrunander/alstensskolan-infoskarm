@@ -5,18 +5,44 @@ import Snowflakes from "@/components/Snowflakes";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 
+const weekendVariants = [
+  { gradient: "from-yellow-300 via-orange-300 to-pink-300", emoji: "✨" },
+  { gradient: "from-emerald-300 via-teal-300 to-cyan-300", emoji: "🌟" },
+  { gradient: "from-pink-300 via-purple-300 to-indigo-300", emoji: "🎉" },
+  { gradient: "from-amber-300 via-yellow-300 to-lime-300", emoji: "☀️" },
+  { gradient: "from-rose-300 via-pink-300 to-fuchsia-300", emoji: "💫" },
+];
+
 const Index = () => {
   const [showWeekendMessage, setShowWeekendMessage] = useState(false);
+  const [variant, setVariant] = useState(0);
 
-  // Check if it's Friday after 14:00
+  // Check if it's Friday after 14:00 until Sunday 23:00
   useEffect(() => {
     const checkWeekendTime = () => {
       const now = new Date();
-      const dayOfWeek = now.getDay(); // 0 = Sunday, 5 = Friday
+      const dayOfWeek = now.getDay(); // 0 = Sunday, 5 = Friday, 6 = Saturday
       const hour = now.getHours();
       
-      // Show message on Friday after 14:00
-      setShowWeekendMessage(dayOfWeek === 5 && hour >= 14);
+      let showMessage = false;
+      
+      if (dayOfWeek === 5 && hour >= 14) {
+        // Friday after 14:00
+        showMessage = true;
+      } else if (dayOfWeek === 6) {
+        // Saturday all day
+        showMessage = true;
+      } else if (dayOfWeek === 0 && hour < 23) {
+        // Sunday until 23:00
+        showMessage = true;
+      }
+      
+      setShowWeekendMessage(showMessage);
+      
+      // Change variant randomly when message should show
+      if (showMessage) {
+        setVariant(Math.floor(Math.random() * weekendVariants.length));
+      }
     };
 
     checkWeekendTime();
@@ -54,8 +80,8 @@ const Index = () => {
 
           <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 2xl:p-8 bg-gradient-to-t from-black/60 to-transparent">
             {showWeekendMessage && (
-              <p className="text-4xl md:text-5xl 2xl:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-300 to-pink-300 mb-2 md:mb-3 animate-pulse drop-shadow-lg">
-                ✨ Trevlig helg! ✨
+              <p className={`text-4xl md:text-5xl 2xl:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r ${weekendVariants[variant].gradient} mb-0 animate-pulse drop-shadow-lg`}>
+                {weekendVariants[variant].emoji} Trevlig helg! {weekendVariants[variant].emoji}
               </p>
             )}
             <h1 className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-white">Välkommen till Ålstensskolan</h1>
