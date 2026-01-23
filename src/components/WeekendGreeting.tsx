@@ -104,40 +104,37 @@ const WeekendGreeting = () => {
 
   return (
     <div className="relative mb-1 text-left -ml-2">
-      <p
-        className={`
-          text-4xl md:text-5xl 2xl:text-6xl 
-          font-extrabold 
-          uppercase
-          tracking-wide
-          leading-[1.15]
-          py-1
-          text-transparent 
-          bg-clip-text 
-          bg-gradient-to-r 
-          ${theme.gradient}
-          ${theme.animation}
-          ${theme.textShadow}
-          flex items-center gap-2
-        `}
-      >
+      <div className="flex items-center gap-3 text-4xl md:text-5xl 2xl:text-6xl">
         {/* Left side decorations */}
         <span className="flex items-center gap-1">
           {theme.decorations.slice(0, 2).map((emoji, i) => (
             <span 
               key={`left-${i}`}
               className="inline-block animate-bounce-slow"
-              style={{ 
-                animationDelay: `${i * 0.2}s`,
-                WebkitTextFillColor: 'initial' 
-              }}
+              style={{ animationDelay: `${i * 0.2}s` }}
             >
               {emoji}
             </span>
           ))}
         </span>
 
-        <span>Trevlig helg!</span>
+        {/* Main text with gradient */}
+        <span
+          className={`
+            font-extrabold 
+            uppercase
+            tracking-wide
+            leading-[1.15]
+            text-transparent 
+            bg-clip-text 
+            bg-gradient-to-r 
+            ${theme.gradient}
+            ${theme.animation}
+            ${theme.textShadow}
+          `}
+        >
+          Trevlig helg!
+        </span>
 
         {/* Right side decorations */}
         <span className="flex items-center gap-1">
@@ -145,16 +142,13 @@ const WeekendGreeting = () => {
             <span 
               key={`right-${i}`}
               className="inline-block animate-bounce-slow"
-              style={{ 
-                animationDelay: `${(i + 2) * 0.2}s`,
-                WebkitTextFillColor: 'initial' 
-              }}
+              style={{ animationDelay: `${(i + 2) * 0.2}s` }}
             >
               {emoji}
             </span>
           ))}
         </span>
-      </p>
+      </div>
     </div>
   );
 };
