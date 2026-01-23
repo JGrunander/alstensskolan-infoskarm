@@ -78,7 +78,7 @@ const Index = () => {
             className="absolute top-2 right-2 md:top-3 md:right-3 2xl:top-4 2xl:right-4 w-auto max-w-[24%] max-h-[calc(100%-1rem)] md:max-h-[calc(100%-1.5rem)] 2xl:max-h-[calc(100%-2rem)] object-contain rounded-lg shadow-xl"
           />
 
-          <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 2xl:p-8 bg-gradient-to-t from-black/60 to-transparent">
+          <div className="absolute bottom-0 left-0 right-0 pt-16 md:pt-20 p-4 md:p-6 2xl:p-8 bg-gradient-to-t from-black/60 to-transparent">
             {showWeekendMessage && (
               <p className={`text-4xl md:text-5xl 2xl:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r ${weekendVariants[variant].gradient} mb-1 animate-pulse drop-shadow-lg`}>
                 {weekendVariants[variant].emoji} Trevlig helg! {weekendVariants[variant].emoji}
