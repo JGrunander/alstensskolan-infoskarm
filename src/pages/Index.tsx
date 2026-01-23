@@ -54,7 +54,7 @@ const Index = () => {
 
           <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 2xl:p-8 bg-gradient-to-t from-black/60 to-transparent">
             {showWeekendMessage && (
-              <p className="text-xl md:text-2xl 2xl:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-300 to-pink-300 mb-1 md:mb-2 animate-pulse drop-shadow-lg">
+              <p className="text-4xl md:text-5xl 2xl:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-300 to-pink-300 mb-2 md:mb-3 animate-pulse drop-shadow-lg">
                 ✨ Trevlig helg! ✨
               </p>
             )}
