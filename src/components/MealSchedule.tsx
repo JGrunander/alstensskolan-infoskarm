@@ -265,18 +265,18 @@ const MealSchedule = () => {
             </div>
           ))}
 
-          {/* Past days - compact grid, sorted newest first (Friday, Thursday, etc.) */}
+          {/* Past days - single row, sorted newest first (Friday, Thursday, etc.) */}
           {pastMeals.length > 0 && (
-            <div className="grid grid-cols-3 gap-2">
+            <div className="flex gap-2">
               {pastMeals.map((meal) => (
                 <div
                   key={meal.id}
-                  className="p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
+                  className="flex-1 p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
                 >
                   <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <p className="text-sm font-medium text-foreground line-clamp-2">
+                  <p className="text-sm font-medium text-foreground line-clamp-1">
                     {meal.meal_name}
                   </p>
                 </div>
