@@ -276,7 +276,7 @@ const MealSchedule = () => {
                   <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <p className="text-sm font-medium text-foreground line-clamp-1">
+                  <p className="text-xs font-medium text-foreground line-clamp-1">
                     {meal.meal_name}
                   </p>
                 </div>
