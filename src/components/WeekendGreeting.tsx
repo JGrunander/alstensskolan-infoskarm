@@ -67,34 +67,6 @@ const weekendThemes: WeekendTheme[] = [
   },
 ];
 
-const FloatingDecoration = ({ 
-  emoji, 
-  index, 
-  side 
-}: { 
-  emoji: string; 
-  index: number; 
-  side: "left" | "right";
-}) => {
-  const baseDelay = index * 0.3;
-  const topPosition = 10 + (index * 25) % 80;
-  const horizontalOffset = side === "left" ? -60 - (index * 15) : 60 + (index * 15);
-  
-  return (
-    <span
-      className="absolute text-2xl md:text-3xl 2xl:text-4xl animate-bounce-slow"
-      style={{
-        top: `${topPosition}%`,
-        [side]: `${Math.abs(horizontalOffset)}px`,
-        animationDelay: `${baseDelay}s`,
-        animationDuration: `${2 + (index * 0.5)}s`,
-      }}
-    >
-      {emoji}
-    </span>
-  );
-};
-
 const WeekendGreeting = () => {
   const [showMessage, setShowMessage] = useState(false);
   const [theme, setTheme] = useState<WeekendTheme>(weekendThemes[0]);
@@ -132,16 +104,6 @@ const WeekendGreeting = () => {
 
   return (
     <div className="relative mb-1 text-left -ml-2">
-      {/* Floating decorations on the left */}
-      {theme.decorations.slice(0, 3).map((emoji, index) => (
-        <FloatingDecoration key={`left-${index}`} emoji={emoji} index={index} side="left" />
-      ))}
-      
-      {/* Floating decorations on the right */}
-      {theme.decorations.slice(2, 5).map((emoji, index) => (
-        <FloatingDecoration key={`right-${index}`} emoji={emoji} index={index} side="right" />
-      ))}
-
       <p
         className={`
           text-4xl md:text-5xl 2xl:text-6xl 
@@ -156,20 +118,41 @@ const WeekendGreeting = () => {
           ${theme.gradient}
           ${theme.animation}
           ${theme.textShadow}
+          flex items-center gap-2
         `}
       >
-        <span 
-          className="inline-block animate-bounce-slow" 
-          style={{ WebkitTextFillColor: 'initial' }}
-        >
-          {theme.emoji}
+        {/* Left side decorations */}
+        <span className="flex items-center gap-1">
+          {theme.decorations.slice(0, 2).map((emoji, i) => (
+            <span 
+              key={`left-${i}`}
+              className="inline-block animate-bounce-slow"
+              style={{ 
+                animationDelay: `${i * 0.2}s`,
+                WebkitTextFillColor: 'initial' 
+              }}
+            >
+              {emoji}
+            </span>
+          ))}
         </span>
-        {" "}Trevlig helg!{" "}
-        <span 
-          className="inline-block animate-bounce-slow" 
-          style={{ animationDelay: "0.2s", WebkitTextFillColor: 'initial' }}
-        >
-          {theme.emoji}
+
+        <span>Trevlig helg!</span>
+
+        {/* Right side decorations */}
+        <span className="flex items-center gap-1">
+          {theme.decorations.slice(2, 4).map((emoji, i) => (
+            <span 
+              key={`right-${i}`}
+              className="inline-block animate-bounce-slow"
+              style={{ 
+                animationDelay: `${(i + 2) * 0.2}s`,
+                WebkitTextFillColor: 'initial' 
+              }}
+            >
+              {emoji}
+            </span>
+          ))}
         </span>
       </p>
     </div>
