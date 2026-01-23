@@ -100,7 +100,7 @@ const WeekendGreeting = () => {
   if (!showMessage) return null;
 
   return (
-    <div className="relative mb-1 text-left -ml-1">
+    <div className="relative mb-1 text-left -ml-2">
       <p
         className={`
           text-4xl md:text-5xl 2xl:text-6xl 
