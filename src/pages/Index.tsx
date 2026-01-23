@@ -80,7 +80,7 @@ const Index = () => {
 
           <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 2xl:p-8 bg-gradient-to-t from-black/60 to-transparent">
             {showWeekendMessage && (
-              <p className={`text-4xl md:text-5xl 2xl:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r ${weekendVariants[variant].gradient} mb-0 animate-pulse drop-shadow-lg`}>
+              <p className={`text-4xl md:text-5xl 2xl:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r ${weekendVariants[variant].gradient} -mt-2 md:-mt-4 mb-1 animate-pulse drop-shadow-lg`}>
                 {weekendVariants[variant].emoji} Trevlig helg! {weekendVariants[variant].emoji}
               </p>
             )}
