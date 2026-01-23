@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
@@ -6,6 +6,25 @@ import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 
 const Index = () => {
+  const [showWeekendMessage, setShowWeekendMessage] = useState(false);
+
+  // Check if it's Friday after 14:00
+  useEffect(() => {
+    const checkWeekendTime = () => {
+      const now = new Date();
+      const dayOfWeek = now.getDay(); // 0 = Sunday, 5 = Friday
+      const hour = now.getHours();
+      
+      // Show message on Friday after 14:00
+      setShowWeekendMessage(dayOfWeek === 5 && hour >= 14);
+    };
+
+    checkWeekendTime();
+    // Check every minute
+    const interval = setInterval(checkWeekendTime, 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   // Auto-refresh page every 10 minutes for kiosk display
   useEffect(() => {
     const interval = setInterval(() => {
@@ -13,6 +32,7 @@ const Index = () => {
     }, 10 * 60 * 1000);
     return () => clearInterval(interval);
   }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
       <Snowflakes />
@@ -33,6 +53,11 @@ const Index = () => {
           />
 
           <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 2xl:p-8 bg-gradient-to-t from-black/60 to-transparent">
+            {showWeekendMessage && (
+              <p className="text-xl md:text-2xl 2xl:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-300 to-pink-300 mb-1 md:mb-2 animate-pulse drop-shadow-lg">
+                ✨ Trevlig helg! ✨
+              </p>
+            )}
             <h1 className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-white">Välkommen till Ålstensskolan</h1>
           </div>
         </div>
