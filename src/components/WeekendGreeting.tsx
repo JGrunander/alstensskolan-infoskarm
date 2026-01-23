@@ -105,6 +105,8 @@ const WeekendGreeting = () => {
         className={`
           text-4xl md:text-5xl 2xl:text-6xl 
           font-extrabold 
+          uppercase
+          tracking-wide
           leading-[1.15]
           py-1
           text-transparent 
