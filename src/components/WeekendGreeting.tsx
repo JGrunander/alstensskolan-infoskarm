@@ -10,13 +10,13 @@ interface WeekendTheme {
 const weekendThemes: WeekendTheme[] = [
   {
     gradient: "from-yellow-300 via-amber-400 to-orange-500",
-    emoji: "✨",
+    emoji: "🎈",
     animation: "animate-pulse",
     textShadow: "drop-shadow-[0_2px_10px_rgba(251,191,36,0.5)]",
   },
   {
     gradient: "from-emerald-300 via-teal-400 to-cyan-500",
-    emoji: "🌴",
+    emoji: "🦋",
     animation: "animate-bounce-slow",
     textShadow: "drop-shadow-[0_2px_10px_rgba(20,184,166,0.5)]",
   },
@@ -28,31 +28,31 @@ const weekendThemes: WeekendTheme[] = [
   },
   {
     gradient: "from-rose-400 via-pink-500 to-fuchsia-600",
-    emoji: "💖",
+    emoji: "🌈",
     animation: "animate-pulse",
     textShadow: "drop-shadow-[0_2px_10px_rgba(236,72,153,0.5)]",
   },
   {
     gradient: "from-sky-400 via-blue-500 to-indigo-600",
-    emoji: "🌟",
+    emoji: "🎮",
     animation: "animate-shimmer",
     textShadow: "drop-shadow-[0_2px_10px_rgba(59,130,246,0.5)]",
   },
   {
     gradient: "from-lime-400 via-green-500 to-emerald-600",
-    emoji: "🌿",
+    emoji: "🍦",
     animation: "animate-bounce-slow",
     textShadow: "drop-shadow-[0_2px_10px_rgba(34,197,94,0.5)]",
   },
   {
     gradient: "from-orange-400 via-red-500 to-pink-600",
-    emoji: "🔥",
+    emoji: "🎪",
     animation: "animate-wiggle",
     textShadow: "drop-shadow-[0_2px_10px_rgba(239,68,68,0.5)]",
   },
   {
     gradient: "from-violet-400 via-purple-500 to-fuchsia-600",
-    emoji: "💫",
+    emoji: "🦄",
     animation: "animate-shimmer",
     textShadow: "drop-shadow-[0_2px_10px_rgba(139,92,246,0.5)]",
   },
