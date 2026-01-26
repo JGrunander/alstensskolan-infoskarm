@@ -23,8 +23,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           r="44"
           fill="none"
           stroke="currentColor"
-          strokeWidth="6"
-          className="text-yellow-400"
+          strokeWidth="7"
+          className="text-foreground"
         />
         
         {/* Hour markers */}
@@ -42,8 +42,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               x2={x2}
               y2={y2}
               stroke="currentColor"
-              strokeWidth={i % 3 === 0 ? "4" : "3"}
-              className="text-yellow-400"
+              strokeWidth={i % 3 === 0 ? "5" : "4"}
+              className="text-foreground"
             />
           );
         })}
@@ -55,9 +55,9 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           x2="50"
           y2="28"
           stroke="currentColor"
-          strokeWidth="5"
+          strokeWidth="6"
           strokeLinecap="round"
-          className="text-yellow-400"
+          className="text-foreground"
           style={{
             transformOrigin: "50px 50px",
             transform: `rotate(${hourAngle}deg)`,
@@ -71,9 +71,9 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           x2="50"
           y2="18"
           stroke="currentColor"
-          strokeWidth="4"
+          strokeWidth="5"
           strokeLinecap="round"
-          className="text-yellow-300"
+          className="text-foreground"
           style={{
             transformOrigin: "50px 50px",
             transform: `rotate(${minuteAngle}deg)`,
@@ -87,9 +87,9 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           x2="50"
           y2="15"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="2.5"
           strokeLinecap="round"
-          className="text-yellow-200"
+          className="text-foreground"
           style={{
             transformOrigin: "50px 50px",
             transform: `rotate(${secondAngle}deg)`,
@@ -100,13 +100,13 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
         <circle
           cx="50"
           cy="50"
-          r="5"
-          className="fill-yellow-400"
+          r="6"
+          className="fill-foreground"
         />
       </svg>
       
       {/* Glow effect */}
-      <div className="absolute inset-0 rounded-full bg-yellow-400/20 blur-md -z-10" />
+      <div className="absolute inset-0 rounded-full bg-foreground/10 blur-md -z-10" />
     </div>
   );
 };
