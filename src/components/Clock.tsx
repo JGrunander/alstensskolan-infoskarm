@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import AnalogClock from "@/components/AnalogClock";
-import { Sunset } from "lucide-react";
 
 const Clock = () => {
   const [time, setTime] = useState(new Date());
@@ -59,7 +58,7 @@ const Clock = () => {
           <p className="text-3xl 2xl:text-5xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
           {sunsetTime && (
             <div className="flex items-center gap-1.5 mt-1">
-              <Sunset className="w-4 h-4 2xl:w-5 2xl:h-5 text-orange-400" />
+              <span className="text-base 2xl:text-lg">🌅</span>
               <span className="text-sm 2xl:text-base text-muted-foreground">
                 Solen går ner <span className="font-semibold text-orange-400">{sunsetTime}</span>
               </span>
