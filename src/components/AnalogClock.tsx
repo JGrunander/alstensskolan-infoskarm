@@ -20,10 +20,10 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
         <circle
           cx="50"
           cy="50"
-          r="42"
+          r="44"
           fill="none"
           stroke="currentColor"
-          strokeWidth="10"
+          strokeWidth="4"
           className="text-yellow-400"
         />
         
@@ -32,8 +32,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           const angle = (i * 30 - 90) * (Math.PI / 180);
           const x1 = 50 + 38 * Math.cos(angle);
           const y1 = 50 + 38 * Math.sin(angle);
-          const x2 = 50 + 42 * Math.cos(angle);
-          const y2 = 50 + 42 * Math.sin(angle);
+          const x2 = 50 + 44 * Math.cos(angle);
+          const y2 = 50 + 44 * Math.sin(angle);
           return (
             <line
               key={i}
@@ -42,7 +42,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               x2={x2}
               y2={y2}
               stroke="currentColor"
-              strokeWidth={i % 3 === 0 ? "8" : "4"}
+              strokeWidth={i % 3 === 0 ? "3" : "2"}
               className="text-yellow-400"
             />
           );
@@ -53,9 +53,9 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           x1="50"
           y1="50"
           x2="50"
-          y2="25"
+          y2="28"
           stroke="currentColor"
-          strokeWidth="10"
+          strokeWidth="4"
           strokeLinecap="round"
           className="text-yellow-400"
           style={{
@@ -69,9 +69,9 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           x1="50"
           y1="50"
           x2="50"
-          y2="15"
+          y2="18"
           stroke="currentColor"
-          strokeWidth="8"
+          strokeWidth="3"
           strokeLinecap="round"
           className="text-yellow-300"
           style={{
@@ -85,9 +85,9 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           x1="50"
           y1="50"
           x2="50"
-          y2="12"
+          y2="15"
           stroke="currentColor"
-          strokeWidth="4"
+          strokeWidth="1.5"
           strokeLinecap="round"
           className="text-yellow-200"
           style={{
@@ -100,7 +100,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
         <circle
           cx="50"
           cy="50"
-          r="8"
+          r="4"
           className="fill-yellow-400"
         />
       </svg>
