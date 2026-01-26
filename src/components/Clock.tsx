@@ -57,7 +57,7 @@ const Clock = () => {
         <div className="flex flex-col">
           <p className="text-3xl 2xl:text-5xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
           {sunsetTime && (
-            <div className="flex items-center gap-1.5 mt-3">
+            <div className="flex items-center gap-1.5 mt-5">
               <span className="text-base 2xl:text-lg">🌅</span>
               <span className="text-sm 2xl:text-base text-muted-foreground">
                 Solen går ner <span className="font-semibold text-orange-400">{sunsetTime}</span>
