@@ -33,7 +33,7 @@ const DateDisplay = () => {
               style={{ 
                 textDecoration: "underline", 
                 textDecorationStyle: "wavy",
-                textDecorationColor: "white",
+                textDecorationColor: "#facc15",
                 textUnderlineOffset: "4px"
               }}
             >
