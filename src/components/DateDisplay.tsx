@@ -28,7 +28,7 @@ const DateDisplay = () => {
         <div>
           <p className="text-xl 2xl:text-3xl font-bold text-foreground capitalize">
             {formatDate(today)}{" "}
-            <span className="text-yellow-400 font-bold">
+            <span className="italic font-bold">
               Vecka {getWeekNumber(today)}
             </span>
           </p>
