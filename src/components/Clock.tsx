@@ -83,14 +83,14 @@ const Clock = () => {
           <div className="flex items-center gap-1.5">
             <img src={sunsetIcon} alt="Soluppgång" className="w-6 h-6 2xl:w-7 2xl:h-7" />
             <span className="text-sm 2xl:text-base text-muted-foreground font-semibold flex items-center gap-1">
-              Solen går <ArrowUp className="w-4 h-4 2xl:w-5 2xl:h-5 text-yellow-400" strokeWidth={3} /> <span className="font-bold text-yellow-400">{sunriseTime}</span>
+              Solen går <ArrowUp className="w-4 h-4 2xl:w-5 2xl:h-5 text-yellow-400" strokeWidth={4} /> <span className="font-black text-yellow-400">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
           <div className="flex items-center gap-1.5">
             <img src={sunsetIcon} alt="Solnedgång" className="w-6 h-6 2xl:w-7 2xl:h-7" />
             <span className="text-sm 2xl:text-base text-muted-foreground font-semibold flex items-center gap-1">
-              Solen går <ArrowDown className="w-4 h-4 2xl:w-5 2xl:h-5 text-orange-400" strokeWidth={3} /> <span className="font-bold text-orange-400">{sunsetTime}</span>
+              Solen går <ArrowDown className="w-4 h-4 2xl:w-5 2xl:h-5 text-orange-400" strokeWidth={4} /> <span className="font-black text-orange-400">{sunsetTime}</span>
             </span>
           </div>
         ) : null}
