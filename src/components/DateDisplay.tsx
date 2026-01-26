@@ -27,7 +27,17 @@ const DateDisplay = () => {
         <Calendar className="w-8 h-8 2xl:w-14 2xl:h-14 text-secondary" />
         <div>
           <p className="text-xl 2xl:text-3xl font-bold text-foreground capitalize">
-            {formatDate(today)} [Vecka {getWeekNumber(today)}]
+            {formatDate(today)}{" "}
+            <span 
+              className="inline-block" 
+              style={{ 
+                textDecoration: "underline", 
+                textDecorationStyle: "wavy",
+                textUnderlineOffset: "4px"
+              }}
+            >
+              Vecka {getWeekNumber(today)}
+            </span>
           </p>
         </div>
       </div>
