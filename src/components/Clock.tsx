@@ -82,15 +82,15 @@ const Clock = () => {
         {showSunrise && sunriseTime ? (
           <div className="flex items-center gap-1.5">
             <img src={sunsetIcon} alt="Soluppgång" className="w-6 h-6 2xl:w-7 2xl:h-7" />
-            <span className="text-sm 2xl:text-base text-muted-foreground font-medium flex items-center gap-1">
-              Solen går <ArrowUp className="w-4 h-4 2xl:w-5 2xl:h-5 text-yellow-400" /> <span className="font-bold text-yellow-400">{sunriseTime}</span>
+            <span className="text-sm 2xl:text-base text-muted-foreground font-semibold flex items-center gap-1">
+              Solen går <ArrowUp className="w-4 h-4 2xl:w-5 2xl:h-5 text-yellow-400" strokeWidth={3} /> <span className="font-bold text-yellow-400">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
           <div className="flex items-center gap-1.5">
             <img src={sunsetIcon} alt="Solnedgång" className="w-6 h-6 2xl:w-7 2xl:h-7" />
-            <span className="text-sm 2xl:text-base text-muted-foreground font-medium flex items-center gap-1">
-              Solen går <ArrowDown className="w-4 h-4 2xl:w-5 2xl:h-5 text-orange-400" /> <span className="font-bold text-orange-400">{sunsetTime}</span>
+            <span className="text-sm 2xl:text-base text-muted-foreground font-semibold flex items-center gap-1">
+              Solen går <ArrowDown className="w-4 h-4 2xl:w-5 2xl:h-5 text-orange-400" strokeWidth={3} /> <span className="font-bold text-orange-400">{sunsetTime}</span>
             </span>
           </div>
         ) : null}
