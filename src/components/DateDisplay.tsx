@@ -28,15 +28,7 @@ const DateDisplay = () => {
         <div>
           <p className="text-xl 2xl:text-3xl font-bold text-foreground capitalize">
             {formatDate(today)}{" "}
-            <span 
-              className="inline-block" 
-              style={{ 
-                textDecoration: "underline", 
-                textDecorationStyle: "wavy",
-                textDecorationColor: "#facc15",
-                textUnderlineOffset: "4px"
-              }}
-            >
+            <span className="text-yellow-400 font-bold">
               Vecka {getWeekNumber(today)}
             </span>
           </p>
