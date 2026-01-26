@@ -52,19 +52,19 @@ const Clock = () => {
 
   return (
     <Card className="p-6 2xl:p-10 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
-      <div className="flex items-center gap-3 2xl:gap-5">
-        <AnalogClock time={time} className="w-10 h-10 2xl:w-16 2xl:h-16" />
-        <div className="flex flex-col">
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center gap-3 2xl:gap-5">
+          <AnalogClock time={time} className="w-10 h-10 2xl:w-16 2xl:h-16" />
           <p className="text-3xl 2xl:text-5xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
-          {sunsetTime && (
-            <div className="flex items-center gap-1.5 mt-5">
-              <span className="text-base 2xl:text-lg">🌅</span>
-              <span className="text-sm 2xl:text-base text-muted-foreground">
-                Solen går ner <span className="font-semibold text-orange-400">{sunsetTime}</span>
-              </span>
-            </div>
-          )}
         </div>
+        {sunsetTime && (
+          <div className="flex items-center gap-1.5">
+            <span className="text-base 2xl:text-lg">🌅</span>
+            <span className="text-sm 2xl:text-base text-muted-foreground">
+              Solen går ner <span className="font-semibold text-orange-400">{sunsetTime}</span>
+            </span>
+          </div>
+        )}
       </div>
     </Card>
   );
