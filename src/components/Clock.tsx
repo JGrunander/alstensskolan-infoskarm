@@ -59,7 +59,15 @@ const Clock = () => {
         </div>
         {sunsetTime && (
           <div className="flex items-center gap-1.5">
-            <span className="text-base 2xl:text-lg">🌅</span>
+            <svg 
+              className="w-5 h-5 2xl:w-6 2xl:h-6 text-orange-400" 
+              viewBox="0 0 24 24" 
+              fill="currentColor"
+            >
+              <path d="M12 7a5 5 0 0 0-5 5h2a3 3 0 0 1 6 0h2a5 5 0 0 0-5-5z"/>
+              <path d="M12 4V2M4.93 10.93l1.41 1.41M2 18h2M4.93 21.07l1.41-1.41M12 22v-2M18.66 19.66l1.41 1.41M20 18h2M19.07 12.34l1.41-1.41"/>
+              <path d="M2 18h20" strokeWidth="2" stroke="currentColor" fill="none"/>
+            </svg>
             <span className="text-sm 2xl:text-base text-muted-foreground font-medium">
               Solen går ner <span className="font-bold text-orange-400">{sunsetTime}</span>
             </span>
