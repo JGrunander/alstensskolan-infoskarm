@@ -108,10 +108,6 @@ const WeatherCard = () => {
       <div className="flex items-center justify-center gap-6 2xl:gap-8">
         {/* Today's weather */}
         <div className="flex items-center gap-2">
-          <WeatherIcon 
-            code={weather.today.weatherCode} 
-            className="w-7 h-7 2xl:w-9 2xl:h-9 text-primary" 
-          />
           <div className="text-center">
             <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Idag</p>
             <p className="text-xl 2xl:text-2xl font-bold text-foreground">
@@ -131,10 +127,6 @@ const WeatherCard = () => {
 
         {/* Tomorrow's weather */}
         <div className="flex items-center gap-2">
-          <WeatherIcon 
-            code={weather.tomorrow.weatherCode} 
-            className="w-7 h-7 2xl:w-9 2xl:h-9 text-muted-foreground" 
-          />
           <div className="text-center">
             <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Imorgon</p>
             <p className="text-xl 2xl:text-2xl font-bold text-foreground">
