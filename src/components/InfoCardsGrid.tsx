@@ -4,7 +4,7 @@ import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
-import { Sparkles } from "lucide-react";
+import { Star } from "lucide-react";
 
 interface CalendarData {
   datum: string;
@@ -105,7 +105,7 @@ const InfoCardsGrid = () => {
       {hasSpecialDays && (
         <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
           <div className="flex items-start gap-3 2xl:gap-5">
-            <Sparkles className="w-8 h-8 2xl:w-14 2xl:h-14 text-accent flex-shrink-0" />
+            <Star className="w-8 h-8 2xl:w-14 2xl:h-14 text-yellow-400 fill-yellow-400 flex-shrink-0" />
             <div className="flex flex-col gap-1.5" style={{ fontFamily: "'Caveat', cursive" }}>
               <p className="text-2xl 2xl:text-3xl font-semibold text-foreground">Visste du?</p>
               {upcomingDays.map((upcoming, index) => (
