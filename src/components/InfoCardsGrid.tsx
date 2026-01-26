@@ -106,11 +106,11 @@ const InfoCardsGrid = () => {
         <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
           <div className="flex items-start gap-3 2xl:gap-5">
             <Sparkles className="w-8 h-8 2xl:w-14 2xl:h-14 text-accent flex-shrink-0" />
-            <div className="flex flex-col gap-1">
-              <p className="text-lg 2xl:text-2xl font-bold text-foreground">Visste du?</p>
+            <div className="flex flex-col gap-1.5">
+              <p className="text-lg 2xl:text-2xl font-semibold text-foreground tracking-wide">Visste du?</p>
               {upcomingDays.map((upcoming, index) => (
-                <p key={index} className="text-base 2xl:text-xl text-muted-foreground font-medium italic">
-                  {weekdayMap[upcoming.weekday] || upcoming.weekday} - {upcoming.name}
+                <p key={index} className="text-base 2xl:text-xl text-foreground/80 font-normal leading-relaxed">
+                  {weekdayMap[upcoming.weekday] || upcoming.weekday} – {upcoming.name}
                 </p>
               ))}
             </div>
