@@ -83,7 +83,7 @@ const DateDisplay = () => {
   return (
     <Card className="p-6 2xl:p-10 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20">
       <div className="flex flex-col gap-2">
-        <p className="text-2xl 2xl:text-4xl font-bold text-foreground capitalize">
+        <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize">
           {formatDate(today)}{" "}
           <span className="italic font-bold">
             Vecka {getWeekNumber(today)}
@@ -91,16 +91,16 @@ const DateDisplay = () => {
         </p>
         {showSunrise && sunriseTime ? (
           <div className="flex items-center gap-1.5">
-            <img src={sunsetIcon} alt="Soluppgång" className="w-7 h-7 2xl:w-8 2xl:h-8" />
-            <span className="text-base 2xl:text-lg text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-5 h-5 2xl:w-6 2xl:h-6 text-yellow-500" strokeWidth={4} /> <span className="font-semibold">{sunriseTime}</span>
+            <img src={sunsetIcon} alt="Soluppgång" className="w-8 h-8 2xl:w-10 2xl:h-10" />
+            <span className="text-lg 2xl:text-xl text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-5 h-5 2xl:w-7 2xl:h-7 text-yellow-500" strokeWidth={4} /> <span className="font-semibold">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
           <div className="flex items-center gap-1.5">
-            <img src={sunsetIcon} alt="Solnedgång" className="w-7 h-7 2xl:w-8 2xl:h-8" />
-            <span className="text-base 2xl:text-lg text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-5 h-5 2xl:w-6 2xl:h-6 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
+            <img src={sunsetIcon} alt="Solnedgång" className="w-8 h-8 2xl:w-10 2xl:h-10" />
+            <span className="text-lg 2xl:text-xl text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-5 h-5 2xl:w-7 2xl:h-7 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
         ) : null}
