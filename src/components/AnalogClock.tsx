@@ -64,11 +64,12 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               y={y}
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-foreground"
+              className="fill-white"
               style={{
-                fontSize: "10px",
-                fontWeight: "bold",
-                fontFamily: "system-ui, sans-serif",
+                fontSize: "11px",
+                fontWeight: "600",
+                fontFamily: "'Georgia', 'Times New Roman', serif",
+                letterSpacing: "0.5px",
               }}
             >
               {num}
