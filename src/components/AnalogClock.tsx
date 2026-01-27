@@ -27,9 +27,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           cy="50"
           r="47"
           fill="none"
-          stroke="currentColor"
+          stroke="black"
           strokeWidth="1.5"
-          className="text-white"
         />
         
         {/* Hour tick marks */}
@@ -46,9 +45,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               y1={y1}
               x2={x2}
               y2={y2}
-              stroke="currentColor"
+              stroke="black"
               strokeWidth="1.5"
-              className="text-white"
             />
           );
         })}
@@ -108,12 +106,12 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           {/* Main body */}
           <polygon
             points="50,25 47,45 50,48 53,45"
-            className="fill-white"
+            fill="black"
           />
           {/* Arrow head */}
           <polygon
             points="50,22 46,30 50,28 54,30"
-            className="fill-white"
+            fill="black"
           />
           {/* Tail */}
           <line
@@ -121,9 +119,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
             y1="48"
             x2="50"
             y2="58"
-            stroke="currentColor"
+            stroke="black"
             strokeWidth="2"
-            className="text-white"
           />
         </g>
         
@@ -132,12 +129,12 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           {/* Main body */}
           <polygon
             points="50,12 48,42 50,46 52,42"
-            className="fill-white"
+            fill="black"
           />
           {/* Arrow head */}
           <polygon
             points="50,8 46,18 50,15 54,18"
-            className="fill-white"
+            fill="black"
           />
           {/* Decorative circle near tip */}
           <circle
@@ -145,9 +142,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
             cy="20"
             r="2"
             fill="none"
-            stroke="currentColor"
+            stroke="black"
             strokeWidth="1"
-            className="text-white"
           />
           {/* Tail */}
           <line
@@ -155,9 +151,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
             y1="46"
             x2="50"
             y2="60"
-            stroke="currentColor"
+            stroke="black"
             strokeWidth="1.5"
-            className="text-white"
           />
         </g>
         
@@ -167,10 +162,10 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           y1="58"
           x2="50"
           y2="15"
-          stroke="currentColor"
+          stroke="black"
           strokeWidth="1"
           strokeLinecap="round"
-          className="text-white/80"
+          opacity="0.8"
           style={{
             transformOrigin: "50px 50px",
             transform: `rotate(${secondAngle}deg)`,
@@ -182,7 +177,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           cx="50"
           cy="50"
           r="4"
-          className="fill-white"
+          fill="black"
         />
         {/* Sun rays */}
         {[...Array(8)].map((_, i) => {
@@ -198,16 +193,12 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               y1={y1}
               x2={x2}
               y2={y2}
-              stroke="currentColor"
+              stroke="black"
               strokeWidth="1"
-              className="text-white"
             />
           );
         })}
       </svg>
-      
-      {/* Glow effect */}
-      <div className="absolute inset-0 rounded-full bg-white/5 blur-md -z-10" />
     </div>
   );
 };
