@@ -3,6 +3,7 @@ import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
 import WeekendGreeting from "@/components/WeekendGreeting";
+import Clock from "@/components/Clock";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 
@@ -26,6 +27,11 @@ const Index = () => {
             alt="Ålstensskolan - skolbyggnad med klocka"
             className="w-full h-56 md:h-72 2xl:h-80 object-cover object-[center_60%]"
           />
+
+          {/* Digital clock overlay - positioned over the building clock */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%]">
+            <Clock />
+          </div>
 
           {/* Map overlay on the right */}
           <img

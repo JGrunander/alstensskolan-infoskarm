@@ -1,5 +1,4 @@
 import { useState, useEffect, ReactNode } from "react";
-import Clock from "@/components/Clock";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import WeatherCard from "@/components/WeatherCard";
@@ -95,11 +94,10 @@ const InfoCardsGrid = () => {
   }, []);
 
   const hasSpecialDays = upcomingDays.length > 0;
-  const gridCols = hasSpecialDays ? "md:grid-cols-5" : "md:grid-cols-4";
+  const gridCols = hasSpecialDays ? "md:grid-cols-4" : "md:grid-cols-3";
 
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-3 2xl:gap-5 mb-4 2xl:mb-6`}>
-      <Clock />
       <WeatherCard />
       <DateDisplay />
       {hasSpecialDays && (
