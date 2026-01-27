@@ -22,7 +22,7 @@ const DateDisplay = () => {
 
   return (
     <Card className="p-6 2xl:p-10 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20">
-      <p className="text-xl 2xl:text-3xl font-bold text-foreground capitalize">
+      <p className="text-2xl 2xl:text-4xl font-bold text-foreground capitalize whitespace-nowrap">
         {formatDate(today)}{" "}
         <span className="italic font-bold">
           Vecka {getWeekNumber(today)}

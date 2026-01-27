@@ -109,33 +109,33 @@ const WeatherCard = () => {
         {/* Today's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Idag</p>
-            <p className="text-xl 2xl:text-2xl font-bold text-foreground">
+            <p className="text-sm 2xl:text-base text-muted-foreground font-medium whitespace-nowrap">Idag</p>
+            <p className="text-2xl 2xl:text-3xl font-bold text-foreground whitespace-nowrap">
               {weather.today.temperature}°C
             </p>
-            <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">
+            <p className="text-sm 2xl:text-base text-muted-foreground font-medium whitespace-nowrap">
               {weather.today.description}
             </p>
-            <p className="text-xs 2xl:text-sm text-foreground/80 italic font-medium">
+            <p className="text-sm 2xl:text-base text-foreground/80 italic font-medium whitespace-nowrap">
               (Känns som {weather.today.feelsLike}°C)
             </p>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="h-12 2xl:h-16 w-px bg-border/50" />
+        <div className="h-14 2xl:h-20 w-px bg-border/50" />
 
         {/* Tomorrow's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">Imorgon</p>
-            <p className="text-xl 2xl:text-2xl font-bold text-foreground">
+            <p className="text-sm 2xl:text-base text-muted-foreground font-medium whitespace-nowrap">Imorgon</p>
+            <p className="text-2xl 2xl:text-3xl font-bold text-foreground whitespace-nowrap">
               {weather.tomorrow.temperature}°C
             </p>
-            <p className="text-xs 2xl:text-sm text-muted-foreground font-medium">
+            <p className="text-sm 2xl:text-base text-muted-foreground font-medium whitespace-nowrap">
               {weather.tomorrow.description}
             </p>
-            <p className="text-xs 2xl:text-sm text-foreground/80 italic font-medium">
+            <p className="text-sm 2xl:text-base text-foreground/80 italic font-medium whitespace-nowrap">
               (Känns som {weather.tomorrow.feelsLike}°C)
             </p>
           </div>
