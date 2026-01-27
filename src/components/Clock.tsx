@@ -28,7 +28,7 @@ const Clock = ({ overlay = false }: ClockProps) => {
     return (
       <div className="flex items-center gap-4">
         <AnalogClock time={time} className="w-20 h-20 md:w-28 md:h-28 2xl:w-36 2xl:h-36" />
-        <p className="text-4xl md:text-5xl 2xl:text-6xl font-bold text-foreground tabular-nums">
+        <p className="text-5xl md:text-6xl 2xl:text-7xl font-bold text-white tabular-nums drop-shadow-lg">
           {formatTime(time)}
         </p>
       </div>
