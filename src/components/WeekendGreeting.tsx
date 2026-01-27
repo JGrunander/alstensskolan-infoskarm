@@ -67,11 +67,27 @@ const weekendThemes: WeekendTheme[] = [
   },
 ];
 
+// TEST MODE: Set to true to force display for 5 minutes (for testing positioning)
+const TEST_MODE = true;
+const TEST_DURATION_MS = 5 * 60 * 1000; // 5 minutes
+
 const WeekendGreeting = () => {
-  const [showMessage, setShowMessage] = useState(false);
+  const [showMessage, setShowMessage] = useState(TEST_MODE);
   const [theme, setTheme] = useState<WeekendTheme>(weekendThemes[0]);
 
   useEffect(() => {
+    // If in test mode, hide after TEST_DURATION_MS
+    if (TEST_MODE) {
+      const randomIndex = Math.floor(Math.random() * weekendThemes.length);
+      setTheme(weekendThemes[randomIndex]);
+      
+      const timeout = setTimeout(() => {
+        setShowMessage(false);
+      }, TEST_DURATION_MS);
+      
+      return () => clearTimeout(timeout);
+    }
+
     const checkWeekendTime = () => {
       const now = new Date();
       const dayOfWeek = now.getDay();
