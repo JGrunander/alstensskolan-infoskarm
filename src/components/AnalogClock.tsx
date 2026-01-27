@@ -23,7 +23,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           r="46"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="4"
           className="text-foreground"
         />
         
@@ -31,10 +31,10 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
         <circle
           cx="50"
           cy="50"
-          r="42"
+          r="41"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1"
+          strokeWidth="2"
           className="text-foreground/60"
         />
         
@@ -44,10 +44,10 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           const isQuarterHour = i % 3 === 0;
           // Skip markers where numbers will be
           if (isQuarterHour) return null;
-          const x1 = 50 + 36 * Math.cos(angle);
-          const y1 = 50 + 36 * Math.sin(angle);
-          const x2 = 50 + 42 * Math.cos(angle);
-          const y2 = 50 + 42 * Math.sin(angle);
+          const x1 = 50 + 34 * Math.cos(angle);
+          const y1 = 50 + 34 * Math.sin(angle);
+          const x2 = 50 + 41 * Math.cos(angle);
+          const y2 = 50 + 41 * Math.sin(angle);
           return (
             <line
               key={i}
@@ -56,7 +56,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               x2={x2}
               y2={y2}
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="2.5"
               className="text-foreground/80"
             />
           );
@@ -66,8 +66,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
         {[12, 3, 6, 9].map((num) => {
           const i = num === 12 ? 0 : num;
           const angle = (i * 30 - 90) * (Math.PI / 180);
-          const x = 50 + 32 * Math.cos(angle);
-          const y = 50 + 32 * Math.sin(angle);
+          const x = 50 + 30 * Math.cos(angle);
+          const y = 50 + 30 * Math.sin(angle);
           return (
             <text
               key={num}
@@ -77,8 +77,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               dominantBaseline="central"
               className="fill-white"
               style={{
-                fontSize: "11px",
-                fontWeight: "400",
+                fontSize: "12px",
+                fontWeight: "500",
                 fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif",
                 letterSpacing: "0.5px",
                 fontStyle: "italic",
@@ -92,7 +92,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
         {/* Hour hand - ornate style */}
         <g style={{ transformOrigin: "50px 50px", transform: `rotate(${hourAngle}deg)` }}>
           <polygon
-            points="50,28 47,48 50,52 53,48"
+            points="50,28 46,48 50,53 54,48"
             className="fill-foreground"
           />
         </g>
@@ -100,7 +100,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
         {/* Minute hand - ornate style */}
         <g style={{ transformOrigin: "50px 50px", transform: `rotate(${minuteAngle}deg)` }}>
           <polygon
-            points="50,18 48,48 50,52 52,48"
+            points="50,18 47,48 50,53 53,48"
             className="fill-foreground"
           />
         </g>
@@ -112,7 +112,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           x2="50"
           y2="15"
           stroke="currentColor"
-          strokeWidth="1"
+          strokeWidth="1.5"
           strokeLinecap="round"
           className="text-foreground"
           style={{
