@@ -76,6 +76,16 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           );
         })}
         
+        {/* Inner ring - separates 12h from 24h numbers */}
+        <circle
+          cx="50"
+          cy="50"
+          r="33"
+          fill="none"
+          stroke="black"
+          strokeWidth="1"
+        />
+        
         {/* 24-hour numbers - inner ring */}
         {hours24.map((num, idx) => {
           const angle = (idx * 30 - 90) * (Math.PI / 180);
