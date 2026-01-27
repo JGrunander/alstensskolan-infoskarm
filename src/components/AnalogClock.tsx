@@ -63,7 +63,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               y={y}
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-white"
+              fill="black"
               style={{
                 fontSize: "9px",
                 fontWeight: "500",
@@ -98,7 +98,8 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               y={y}
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-white/70"
+              fill="black"
+              opacity="0.7"
               style={{
                 fontSize: "6px",
                 fontWeight: "400",
