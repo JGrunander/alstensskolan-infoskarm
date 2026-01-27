@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
-import { Card } from "@/components/ui/card";
 import AnalogClock from "@/components/AnalogClock";
 
-const Clock = () => {
+interface ClockProps {
+  overlay?: boolean;
+}
+
+const Clock = ({ overlay = false }: ClockProps) => {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
@@ -21,13 +24,24 @@ const Clock = () => {
     });
   };
 
+  if (overlay) {
+    return (
+      <div className="flex items-center gap-4">
+        <AnalogClock time={time} className="w-20 h-20 md:w-28 md:h-28 2xl:w-36 2xl:h-36" />
+        <p className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-white tabular-nums drop-shadow-lg">
+          {formatTime(time)}
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <Card className="p-6 2xl:p-10 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+    <div className="p-6 2xl:p-10 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 rounded-lg">
       <div className="flex items-center gap-3 2xl:gap-5">
         <AnalogClock time={time} className="w-10 h-10 2xl:w-16 2xl:h-16" />
         <p className="text-3xl 2xl:text-5xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
       </div>
-    </Card>
+    </div>
   );
 };
 
