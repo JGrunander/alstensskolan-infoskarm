@@ -30,6 +30,9 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
         {/* Hour markers */}
         {[...Array(12)].map((_, i) => {
           const angle = (i * 30 - 90) * (Math.PI / 180);
+          const isQuarterHour = i % 3 === 0;
+          // Skip markers where numbers will be
+          if (isQuarterHour) return null;
           const x1 = 50 + 38 * Math.cos(angle);
           const y1 = 50 + 38 * Math.sin(angle);
           const x2 = 50 + 44 * Math.cos(angle);
@@ -42,9 +45,34 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               x2={x2}
               y2={y2}
               stroke="currentColor"
-              strokeWidth={i % 3 === 0 ? "3.5" : "2.5"}
+              strokeWidth="2.5"
               className="text-foreground"
             />
+          );
+        })}
+        
+        {/* Hour numbers */}
+        {[12, 3, 6, 9].map((num) => {
+          const i = num === 12 ? 0 : num;
+          const angle = (i * 30 - 90) * (Math.PI / 180);
+          const x = 50 + 32 * Math.cos(angle);
+          const y = 50 + 32 * Math.sin(angle);
+          return (
+            <text
+              key={num}
+              x={x}
+              y={y}
+              textAnchor="middle"
+              dominantBaseline="central"
+              className="fill-foreground"
+              style={{
+                fontSize: "10px",
+                fontWeight: "bold",
+                fontFamily: "system-ui, sans-serif",
+              }}
+            >
+              {num}
+            </text>
           );
         })}
         
