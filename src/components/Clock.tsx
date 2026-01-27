@@ -75,9 +75,9 @@ const Clock = () => {
   return (
     <Card className="p-6 2xl:p-10 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-3 2xl:gap-5">
-          <AnalogClock time={time} className="w-10 h-10 2xl:w-16 2xl:h-16" />
-          <p className="text-3xl 2xl:text-5xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
+        <div className="flex items-center gap-4 2xl:gap-6">
+          <AnalogClock time={time} className="w-12 h-12 2xl:w-20 2xl:h-20" />
+          <p className="text-4xl 2xl:text-6xl font-bold text-foreground tabular-nums">{formatTime(time)}</p>
         </div>
         {showSunrise && sunriseTime ? (
           <div className="flex items-center gap-1.5">
