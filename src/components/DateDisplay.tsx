@@ -93,7 +93,7 @@ const DateDisplay = () => {
           <div className="flex items-center gap-1.5">
             <img src={sunsetIcon} alt="Soluppgång" className="w-8 h-8 2xl:w-10 2xl:h-10" />
             <span className="text-lg 2xl:text-xl text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-5 h-5 2xl:w-7 2xl:h-7 text-yellow-500" strokeWidth={4} /> <span className="font-semibold">{sunriseTime}</span>
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-5 h-5 2xl:w-7 2xl:h-7 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
