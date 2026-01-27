@@ -26,9 +26,10 @@ const Clock = ({ overlay = false }: ClockProps) => {
 
   if (overlay) {
     return (
-      <div className="flex items-center gap-5">
-        <div className="bg-gradient-to-r from-white/50 via-white/30 to-transparent px-2 py-1 rounded-md backdrop-blur-sm">
-          <AnalogClock time={time} className="w-20 h-20 md:w-28 md:h-28 2xl:w-36 2xl:h-36" />
+      <div className="flex items-center gap-2">
+        <div className="relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-white/50 via-white/30 to-transparent rounded-full backdrop-blur-sm" />
+          <AnalogClock time={time} className="w-20 h-20 md:w-28 md:h-28 2xl:w-36 2xl:h-36 relative" />
         </div>
         <div className="bg-gradient-to-r from-white/50 via-white/30 to-transparent px-3 py-1 rounded-md backdrop-blur-sm">
           <p className="text-6xl md:text-7xl 2xl:text-8xl font-bold text-white tabular-nums drop-shadow-lg">
