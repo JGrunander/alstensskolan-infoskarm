@@ -28,7 +28,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           r="47"
           fill="none"
           stroke="black"
-          strokeWidth="1.5"
+          strokeWidth="2.5"
         />
         
         {/* Hour tick marks */}
