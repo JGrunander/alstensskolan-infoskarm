@@ -68,7 +68,7 @@ const weekendThemes: WeekendTheme[] = [
 ];
 
 // TEST MODE: Set to true to force display for 5 minutes (for testing positioning)
-const TEST_MODE = true;
+const TEST_MODE = false;
 const TEST_DURATION_MS = 5 * 60 * 1000; // 5 minutes
 
 const WeekendGreeting = () => {
