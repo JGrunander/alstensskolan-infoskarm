@@ -16,15 +16,26 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
   return (
     <div className={`relative ${className}`}>
       <svg viewBox="0 0 100 100" className="w-full h-full">
-        {/* Clock face */}
+        {/* Clock face - outer ring */}
         <circle
           cx="50"
           cy="50"
-          r="44"
+          r="46"
           fill="none"
           stroke="currentColor"
-          strokeWidth="5"
+          strokeWidth="2"
           className="text-foreground"
+        />
+        
+        {/* Clock face - inner ring */}
+        <circle
+          cx="50"
+          cy="50"
+          r="42"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+          className="text-foreground/60"
         />
         
         {/* Hour markers */}
@@ -33,10 +44,10 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           const isQuarterHour = i % 3 === 0;
           // Skip markers where numbers will be
           if (isQuarterHour) return null;
-          const x1 = 50 + 38 * Math.cos(angle);
-          const y1 = 50 + 38 * Math.sin(angle);
-          const x2 = 50 + 44 * Math.cos(angle);
-          const y2 = 50 + 44 * Math.sin(angle);
+          const x1 = 50 + 36 * Math.cos(angle);
+          const y1 = 50 + 36 * Math.sin(angle);
+          const x2 = 50 + 42 * Math.cos(angle);
+          const y2 = 50 + 42 * Math.sin(angle);
           return (
             <line
               key={i}
@@ -45,13 +56,13 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               x2={x2}
               y2={y2}
               stroke="currentColor"
-              strokeWidth="2.5"
-              className="text-foreground"
+              strokeWidth="1.5"
+              className="text-foreground/80"
             />
           );
         })}
         
-        {/* Hour numbers */}
+        {/* Hour numbers - vintage Roman-inspired style */}
         {[12, 3, 6, 9].map((num) => {
           const i = num === 12 ? 0 : num;
           const angle = (i * 30 - 90) * (Math.PI / 180);
@@ -67,9 +78,10 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
               className="fill-white"
               style={{
                 fontSize: "11px",
-                fontWeight: "600",
-                fontFamily: "'Georgia', 'Times New Roman', serif",
+                fontWeight: "400",
+                fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif",
                 letterSpacing: "0.5px",
+                fontStyle: "italic",
               }}
             >
               {num}
@@ -77,46 +89,30 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           );
         })}
         
-        {/* Hour hand */}
-        <line
-          x1="50"
-          y1="50"
-          x2="50"
-          y2="28"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinecap="round"
-          className="text-foreground"
-          style={{
-            transformOrigin: "50px 50px",
-            transform: `rotate(${hourAngle}deg)`,
-          }}
-        />
+        {/* Hour hand - ornate style */}
+        <g style={{ transformOrigin: "50px 50px", transform: `rotate(${hourAngle}deg)` }}>
+          <polygon
+            points="50,28 47,48 50,52 53,48"
+            className="fill-foreground"
+          />
+        </g>
         
-        {/* Minute hand */}
-        <line
-          x1="50"
-          y1="50"
-          x2="50"
-          y2="18"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          className="text-foreground"
-          style={{
-            transformOrigin: "50px 50px",
-            transform: `rotate(${minuteAngle}deg)`,
-          }}
-        />
+        {/* Minute hand - ornate style */}
+        <g style={{ transformOrigin: "50px 50px", transform: `rotate(${minuteAngle}deg)` }}>
+          <polygon
+            points="50,18 48,48 50,52 52,48"
+            className="fill-foreground"
+          />
+        </g>
         
-        {/* Second hand */}
+        {/* Second hand - thin elegant */}
         <line
           x1="50"
-          y1="50"
+          y1="55"
           x2="50"
           y2="15"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1"
           strokeLinecap="round"
           className="text-foreground"
           style={{
@@ -125,11 +121,23 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
           }}
         />
         
-        {/* Center dot */}
+        {/* Center ornament */}
         <circle
           cx="50"
           cy="50"
-          r="4"
+          r="5"
+          className="fill-foreground"
+        />
+        <circle
+          cx="50"
+          cy="50"
+          r="3"
+          className="fill-background"
+        />
+        <circle
+          cx="50"
+          cy="50"
+          r="1.5"
           className="fill-foreground"
         />
       </svg>
