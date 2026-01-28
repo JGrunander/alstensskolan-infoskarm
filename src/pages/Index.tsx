@@ -29,7 +29,7 @@ const Index = () => {
           />
 
           {/* Digital clock overlay - positioned over the building clock */}
-          <div className="absolute top-[18%] left-[52%] -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute top-[20%] left-[52%] -translate-x-1/2 -translate-y-1/2">
             <Clock overlay />
           </div>
 
