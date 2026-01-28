@@ -66,13 +66,6 @@ const Nameday = () => {
           <p className="text-3xl 2xl:text-5xl font-bold text-foreground">
             {nameday}
           </p>
-          {specialDay && (
-            <div className="mt-2 2xl:mt-4 p-2 2xl:p-3 bg-primary rounded">
-              <p className="text-lg 2xl:text-2xl font-bold text-white italic">
-                ✨ {specialDay}
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </Card>
