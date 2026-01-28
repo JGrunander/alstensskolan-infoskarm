@@ -1,0 +1,142 @@
+import { cn } from "@/lib/utils";
+import { useEffect, useMemo, useState } from "react";
+
+type Props = {
+  src: string;
+  alt: string;
+  className?: string;
+  /**
+   * All pixels connected to the image edge that are close to white will be removed.
+   * 240 works well for scanned/aliased whites.
+   */
+  whiteThreshold?: number;
+};
+
+function isNearWhite(r: number, g: number, b: number, threshold: number) {
+  return r >= threshold && g >= threshold && b >= threshold;
+}
+
+/**
+ * Removes “white boxes” around logos by flood-filling from the edges and
+ * making edge-connected near-white pixels transparent. This preserves interior
+ * whites (like the figure inside a black shield).
+ */
+export default function ShieldLogo({
+  src,
+  alt,
+  className,
+  whiteThreshold = 240,
+}: Props) {
+  const [processedUrl, setProcessedUrl] = useState<string | null>(null);
+
+  const threshold = useMemo(
+    () => Math.max(0, Math.min(255, Math.round(whiteThreshold))),
+    [whiteThreshold],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    let objectUrl: string | null = null;
+
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.decoding = "async";
+
+    img.onload = () => {
+      if (cancelled) return;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return;
+
+      ctx.drawImage(img, 0, 0);
+      const { width, height } = canvas;
+      const imageData = ctx.getImageData(0, 0, width, height);
+      const data = imageData.data;
+
+      // visited map (Uint8 is enough)
+      const visited = new Uint8Array(width * height);
+      const qx = new Int32Array(width * height);
+      const qy = new Int32Array(width * height);
+      let qh = 0;
+      let qt = 0;
+
+      const push = (x: number, y: number) => {
+        const idx = y * width + x;
+        if (visited[idx]) return;
+
+        const i = idx * 4;
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const a = data[i + 3];
+
+        // Only flood-fill opaque-ish near-white pixels.
+        if (a > 0 && isNearWhite(r, g, b, threshold)) {
+          visited[idx] = 1;
+          qx[qt] = x;
+          qy[qt] = y;
+          qt++;
+        }
+      };
+
+      // Seed flood fill from all edges.
+      for (let x = 0; x < width; x++) {
+        push(x, 0);
+        push(x, height - 1);
+      }
+      for (let y = 0; y < height; y++) {
+        push(0, y);
+        push(width - 1, y);
+      }
+
+      // BFS
+      while (qh < qt) {
+        const x = qx[qh];
+        const y = qy[qh];
+        qh++;
+
+        const idx = y * width + x;
+        const i = idx * 4;
+        // Make this pixel transparent.
+        data[i + 3] = 0;
+
+        if (x > 0) push(x - 1, y);
+        if (x < width - 1) push(x + 1, y);
+        if (y > 0) push(x, y - 1);
+        if (y < height - 1) push(x, y + 1);
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+      canvas.toBlob((blob) => {
+        if (cancelled || !blob) return;
+        objectUrl = URL.createObjectURL(blob);
+        setProcessedUrl(objectUrl);
+      }, "image/png");
+    };
+
+    img.onerror = () => {
+      if (!cancelled) setProcessedUrl(null);
+    };
+
+    img.src = src;
+
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [src, threshold]);
+
+  return (
+    <img
+      src={processedUrl ?? src}
+      alt={alt}
+      className={cn(className)}
+      loading="eager"
+      decoding="async"
+    />
+  );
+}
