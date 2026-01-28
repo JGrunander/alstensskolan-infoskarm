@@ -50,7 +50,7 @@ const Index = () => {
               <img 
                 src={stockholmLogo} 
                 alt="Stockholms stad" 
-                className="h-12 md:h-14 2xl:h-16 w-auto drop-shadow-[0_0_1px_rgba(255,255,255,0.8)]"
+                className="h-12 md:h-14 2xl:h-16 w-auto"
               />
             </div>
           </div>
