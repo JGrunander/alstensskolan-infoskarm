@@ -34,7 +34,7 @@ const Index = () => {
           {/* On Thu/Fri (day 4,5) shift ~10mm (~1.2%) to the right from base position */}
           <div 
             className="absolute top-[22%] -translate-x-1/2 -translate-y-1/2"
-            style={{ left: [4, 5].includes(new Date().getDay()) ? '54.5%' : '52.5%' }}
+            style={{ left: [4, 5].includes(new Date().getDay()) ? '54.3%' : '52.5%' }}
           >
             <Clock overlay />
           </div>
