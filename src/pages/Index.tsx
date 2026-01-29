@@ -4,9 +4,10 @@ import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
 import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
+import ShieldLogo from "@/components/ShieldLogo";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
-import stockholmVapen from "@/assets/stockholm-vapen-black.png";
+import stockholmVapen from "@/assets/stockholm-vapen-white.png";
 
 const Index = () => {
   // Auto-refresh page every 10 minutes for kiosk display
@@ -51,7 +52,7 @@ const Index = () => {
               <h1 className="text-3xl md:text-4xl 2xl:text-5xl font-extrabold text-white" style={{ fontFamily: "'Nunito', sans-serif" }}>
                 Välkommen till Ålstensskolan
               </h1>
-              <img
+              <ShieldLogo
                 src={stockholmVapen}
                 alt="Stockholms stads vapen"
                 className="h-10 md:h-12 2xl:h-14 w-auto"
