@@ -55,7 +55,7 @@ const Index = () => {
               <ShieldLogo
                 src={stockholmVapen}
                 alt="Stockholms stads vapen"
-                className="absolute top-1/2 -translate-y-1/2 right-0 translate-x-[48%] h-10 md:h-12 2xl:h-14 w-auto z-10"
+                className="absolute top-1/2 -translate-y-1/2 right-0 translate-x-[56%] h-10 md:h-12 2xl:h-14 w-auto z-10"
                 invert
               />
             </div>
