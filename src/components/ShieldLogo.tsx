@@ -10,6 +10,10 @@ type Props = {
    * 240 works well for scanned/aliased whites.
    */
   whiteThreshold?: number;
+  /**
+   * If true, inverts the image colors (black becomes white, white becomes black).
+   */
+  invert?: boolean;
 };
 
 function isNearWhite(r: number, g: number, b: number, threshold: number) {
@@ -17,15 +21,17 @@ function isNearWhite(r: number, g: number, b: number, threshold: number) {
 }
 
 /**
- * Removes “white boxes” around logos by flood-filling from the edges and
+ * Removes "white boxes" around logos by flood-filling from the edges and
  * making edge-connected near-white pixels transparent. This preserves interior
  * whites (like the figure inside a black shield).
+ * Optionally inverts the image colors.
  */
 export default function ShieldLogo({
   src,
   alt,
   className,
   whiteThreshold = 240,
+  invert = false,
 }: Props) {
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
 
@@ -56,6 +62,16 @@ export default function ShieldLogo({
       const { width, height } = canvas;
       const imageData = ctx.getImageData(0, 0, width, height);
       const data = imageData.data;
+
+      // Invert colors if requested (before flood fill)
+      if (invert) {
+        for (let i = 0; i < data.length; i += 4) {
+          data[i] = 255 - data[i];       // R
+          data[i + 1] = 255 - data[i + 1]; // G
+          data[i + 2] = 255 - data[i + 2]; // B
+          // Keep alpha unchanged
+        }
+      }
 
       // visited map (Uint8 is enough)
       const visited = new Uint8Array(width * height);
@@ -128,7 +144,7 @@ export default function ShieldLogo({
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [src, threshold]);
+  }, [src, threshold, invert]);
 
   return (
     <img
