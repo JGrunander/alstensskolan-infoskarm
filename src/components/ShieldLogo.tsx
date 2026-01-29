@@ -1,19 +1,37 @@
 import { cn } from "@/lib/utils";
 import { useEffect, useMemo, useState } from "react";
 
+type RGB = readonly [number, number, number];
+
 type Props = {
   src: string;
   alt: string;
   className?: string;
   /**
-   * All pixels connected to the image edge that are close to white will be removed.
-   * 240 works well for scanned/aliased whites.
+   * Background detection is based on sampling colors along the image edges.
+   * Pixels connected to the edges that are within this tolerance (0–255) to any
+   * sampled edge color will be removed.
    */
-  whiteThreshold?: number;
+  edgeColorTolerance?: number;
 };
 
-function isNearWhite(r: number, g: number, b: number, threshold: number) {
-  return r >= threshold && g >= threshold && b >= threshold;
+function clamp255(n: number) {
+  return Math.max(0, Math.min(255, Math.round(n)));
+}
+
+function colorDistSq(a: RGB, r: number, g: number, b: number) {
+  const dr = a[0] - r;
+  const dg = a[1] - g;
+  const db = a[2] - b;
+  return dr * dr + dg * dg + db * db;
+}
+
+function isCloseToAny(colors: RGB[], r: number, g: number, b: number, tol: number) {
+  const tolSq = tol * tol;
+  for (let i = 0; i < colors.length; i++) {
+    if (colorDistSq(colors[i], r, g, b) <= tolSq) return true;
+  }
+  return false;
 }
 
 /**
@@ -25,14 +43,11 @@ export default function ShieldLogo({
   src,
   alt,
   className,
-  whiteThreshold = 240,
+  edgeColorTolerance = 28,
 }: Props) {
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
 
-  const threshold = useMemo(
-    () => Math.max(0, Math.min(255, Math.round(whiteThreshold))),
-    [whiteThreshold],
-  );
+  const tolerance = useMemo(() => clamp255(edgeColorTolerance), [edgeColorTolerance]);
 
   useEffect(() => {
     let cancelled = false;
@@ -57,6 +72,33 @@ export default function ShieldLogo({
       const imageData = ctx.getImageData(0, 0, width, height);
       const data = imageData.data;
 
+      // Sample edge colors (works even if the "transparency" is a baked checkerboard).
+      // We dedupe colors with a small threshold so the list stays compact.
+      const edgeColors: RGB[] = [];
+      const dedupeTol = 10;
+      const dedupeTolSq = dedupeTol * dedupeTol;
+      const addEdgeColor = (r: number, g: number, b: number) => {
+        for (let i = 0; i < edgeColors.length; i++) {
+          if (colorDistSq(edgeColors[i], r, g, b) <= dedupeTolSq) return;
+        }
+        edgeColors.push([r, g, b] as const);
+      };
+
+      const sampleStep = Math.max(1, Math.floor(Math.min(width, height) / 64));
+      const sampleAt = (x: number, y: number) => {
+        const idx = (y * width + x) * 4;
+        addEdgeColor(data[idx], data[idx + 1], data[idx + 2]);
+      };
+
+      for (let x = 0; x < width; x += sampleStep) {
+        sampleAt(x, 0);
+        sampleAt(x, height - 1);
+      }
+      for (let y = 0; y < height; y += sampleStep) {
+        sampleAt(0, y);
+        sampleAt(width - 1, y);
+      }
+
       // visited map (Uint8 is enough)
       const visited = new Uint8Array(width * height);
       const qx = new Int32Array(width * height);
@@ -74,8 +116,8 @@ export default function ShieldLogo({
         const b = data[i + 2];
         const a = data[i + 3];
 
-        // Only flood-fill opaque-ish near-white pixels.
-        if (a > 0 && isNearWhite(r, g, b, threshold)) {
+        // Only flood-fill pixels that look like the sampled edge background.
+        if (a > 0 && isCloseToAny(edgeColors, r, g, b, tolerance)) {
           visited[idx] = 1;
           qx[qt] = x;
           qy[qt] = y;
@@ -110,8 +152,43 @@ export default function ShieldLogo({
         if (y < height - 1) push(x, y + 1);
       }
 
+      // Crop to tight bounding box of remaining (non-transparent) pixels.
+      let minX = width,
+        minY = height,
+        maxX = -1,
+        maxY = -1;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const a = data[(y * width + x) * 4 + 3];
+          if (a > 0) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      // If we couldn't find any opaque pixels, fall back to original.
+      if (maxX < minX || maxY < minY) {
+        setProcessedUrl(null);
+        return;
+      }
+
+      const cropW = maxX - minX + 1;
+      const cropH = maxY - minY + 1;
+
+      // Put the cleaned image into ctx, then crop from it.
       ctx.putImageData(imageData, 0, 0);
-      canvas.toBlob((blob) => {
+      const cropped = ctx.getImageData(minX, minY, cropW, cropH);
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = cropW;
+      outCanvas.height = cropH;
+      const outCtx = outCanvas.getContext("2d", { willReadFrequently: true });
+      if (!outCtx) return;
+      outCtx.putImageData(cropped, 0, 0);
+
+      outCanvas.toBlob((blob) => {
         if (cancelled || !blob) return;
         objectUrl = URL.createObjectURL(blob);
         setProcessedUrl(objectUrl);
@@ -128,7 +205,7 @@ export default function ShieldLogo({
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [src, threshold]);
+  }, [src, tolerance]);
 
   return (
     <img
