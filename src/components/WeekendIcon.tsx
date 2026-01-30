@@ -103,20 +103,20 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
 
     case "sparkle":
       return (
-        <Svg className={className} style={style} title={title ?? "Gnista"}>
+        <Svg className={className} style={style} title={title ?? "Glitter"}>
           <defs>
             <linearGradient id="sparkG" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="50%" stopColor="#FFF59D" />
+              <stop offset="50%" stopColor="#FFF176" />
               <stop offset="100%" stopColor="#FFD600" />
             </linearGradient>
           </defs>
-          {/* Huvudgnista */}
-          <path d="M12 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2 2-8z" fill="url(#sparkG)" stroke="#FFB300" strokeWidth="0.5" />
-          {/* Liten gnista */}
-          <path d="M20 2l0.8 3.2L24 6l-3.2 0.8L20 10l-0.8-3.2L16 6l3.2-0.8L20 2z" fill="#FFF59D" />
-          {/* Glans i mitten */}
-          <circle cx="12" cy="10" r="2" fill="#FFFFFF" />
+          {/* STOR tydlig 4-uddig stjärna */}
+          <path d="M12 0 L14 9 L24 12 L14 15 L12 24 L10 15 L0 12 L10 9 Z" fill="url(#sparkG)" stroke="#FFB300" strokeWidth="1.5" />
+          {/* Stor vit kärna */}
+          <circle cx="12" cy="12" r="4" fill="#FFFFFF" />
+          {/* Extra strålar för mer glitter-känsla */}
+          <path d="M12 2l1 5M12 22l-1-5M2 12l5 1M22 12l-5-1" stroke="#FFF59D" strokeWidth="2" strokeLinecap="round" />
         </Svg>
       );
 
@@ -534,32 +534,24 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
 
     case "mittens":
       return (
-        <Svg className={className} style={style} title={title ?? "Vantar"}>
+        <Svg className={className} style={style} title={title ?? "Vante"}>
           <defs>
-            <linearGradient id="mittenR" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="mittenG" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#EF5350" />
-              <stop offset="100%" stopColor="#B71C1C" />
-            </linearGradient>
-            <linearGradient id="mittenB" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#42A5F5" />
-              <stop offset="100%" stopColor="#1565C0" />
+              <stop offset="100%" stopColor="#C62828" />
             </linearGradient>
           </defs>
-          {/* Vänster vante */}
-          <path d="M3 8c0-2 1.5-3 4-3h1c1.5 0 2.5 1 2.5 3v9c0 2-1 3-3.5 3S3 19 3 17V8z" fill="url(#mittenR)" />
-          <path d="M5 5V3c0-1.5 1-2.5 2.5-2.5" stroke="url(#mittenR)" strokeWidth="3" fill="none" strokeLinecap="round" />
-          {/* Muddar vänster */}
-          <rect x="2.5" y="7" width="8" height="3" rx="1" fill="#FFCDD2" />
-          <path d="M3.5 8.5h6" stroke="#FFFFFF" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
-          {/* Höger vante */}
-          <path d="M21 8c0-2-1.5-3-4-3h-1c-1.5 0-2.5 1-2.5 3v9c0 2 1 3 3.5 3s4-1 4-3V8z" fill="url(#mittenB)" />
-          <path d="M19 5V3c0-1.5-1-2.5-2.5-2.5" stroke="url(#mittenB)" strokeWidth="3" fill="none" strokeLinecap="round" />
-          {/* Muddar höger */}
-          <rect x="13.5" y="7" width="8" height="3" rx="1" fill="#BBDEFB" />
-          <path d="M14.5 8.5h6" stroke="#FFFFFF" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
-          {/* Snöflingor */}
-          <circle cx="6" cy="14" r="1.5" fill="#FFFFFF" opacity="0.8" />
-          <circle cx="18" cy="14" r="1.5" fill="#FFFFFF" opacity="0.8" />
+          {/* EN stor tydlig vante - centrerad */}
+          <path d="M6 8c0-3 2-5 6-5s6 2 6 5v11c0 3-2 5-6 5s-6-2-6-5V8z" fill="url(#mittenG)" stroke="#B71C1C" strokeWidth="1.5" />
+          {/* Tumme */}
+          <path d="M6 10c-2 0-4 1-4 3v3c0 2 1.5 3 4 3" fill="url(#mittenG)" stroke="#B71C1C" strokeWidth="1.5" />
+          {/* Tydlig vit mudd */}
+          <rect x="5" y="5" width="14" height="5" rx="2" fill="#FFFFFF" stroke="#E0E0E0" strokeWidth="0.8" />
+          {/* Mudd-mönster */}
+          <path d="M7 7.5h10M7 9h10" stroke="#FFCDD2" strokeWidth="1.2" strokeLinecap="round" />
+          {/* Stor snöflinga dekoration */}
+          <circle cx="12" cy="16" r="3" fill="#FFFFFF" opacity="0.9" />
+          <path d="M12 13v6M9 16h6" stroke="#FFCDD2" strokeWidth="1.5" strokeLinecap="round" />
         </Svg>
       );
 
@@ -657,30 +649,29 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
         <Svg className={className} style={style} title={title ?? "Bi"}>
           <defs>
             <linearGradient id="beeG" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FFE082" />
-              <stop offset="100%" stopColor="#FFA000" />
+              <stop offset="0%" stopColor="#FFD54F" />
+              <stop offset="100%" stopColor="#FF8F00" />
             </linearGradient>
           </defs>
-          {/* Vingar */}
-          <ellipse cx="6" cy="8" rx="5" ry="3" fill="#FFFFFF" opacity="0.9" stroke="#E0E0E0" strokeWidth="0.3" transform="rotate(-20 6 8)" />
-          <ellipse cx="18" cy="8" rx="5" ry="3" fill="#FFFFFF" opacity="0.9" stroke="#E0E0E0" strokeWidth="0.3" transform="rotate(20 18 8)" />
-          {/* Kropp */}
-          <ellipse cx="12" cy="14" rx="6" ry="5" fill="url(#beeG)" stroke="#FF8F00" strokeWidth="0.5" />
-          {/* Ränder */}
-          <path d="M7.5 12h9M7.5 14.5h9M7.5 17h9" stroke="#212121" strokeWidth="2" strokeLinecap="round" />
-          {/* Huvud */}
-          <circle cx="12" cy="6" r="4" fill="url(#beeG)" stroke="#FF8F00" strokeWidth="0.5" />
-          {/* Ögon */}
-          <circle cx="10" cy="5.5" r="1.5" fill="#212121" />
-          <circle cx="14" cy="5.5" r="1.5" fill="#212121" />
-          <circle cx="9.7" cy="5.2" r="0.5" fill="#FFFFFF" />
-          <circle cx="13.7" cy="5.2" r="0.5" fill="#FFFFFF" />
-          {/* Antenner */}
-          <path d="M10 2l-2-2M14 2l2-2" stroke="#212121" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="8" cy="0" r="1" fill="#212121" />
-          <circle cx="16" cy="0" r="1" fill="#212121" />
-          {/* Gadd */}
-          <path d="M12 19l0 3" stroke="#212121" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Stora tydliga vingar */}
+          <ellipse cx="5" cy="7" rx="5" ry="4" fill="#E3F2FD" stroke="#90CAF9" strokeWidth="1" />
+          <ellipse cx="19" cy="7" rx="5" ry="4" fill="#E3F2FD" stroke="#90CAF9" strokeWidth="1" />
+          {/* Stor oval kropp */}
+          <ellipse cx="12" cy="14" rx="8" ry="7" fill="url(#beeG)" stroke="#E65100" strokeWidth="1" />
+          {/* TJOCKA svarta ränder - mycket tydliga */}
+          <rect x="5" y="10" width="14" height="3" fill="#212121" />
+          <rect x="5" y="15" width="14" height="3" fill="#212121" />
+          {/* Stort runt huvud */}
+          <circle cx="12" cy="5" r="5" fill="url(#beeG)" stroke="#E65100" strokeWidth="1" />
+          {/* Stora tydliga ögon */}
+          <circle cx="9" cy="4.5" r="2" fill="#212121" />
+          <circle cx="15" cy="4.5" r="2" fill="#212121" />
+          <circle cx="8.5" cy="4" r="0.8" fill="#FFFFFF" />
+          <circle cx="14.5" cy="4" r="0.8" fill="#FFFFFF" />
+          {/* Tjocka antenner */}
+          <path d="M9 0l-1-2M15 0l1-2" stroke="#212121" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Tydlig gadd */}
+          <path d="M12 21l0 3" stroke="#212121" strokeWidth="2.5" strokeLinecap="round" />
         </Svg>
       );
 
@@ -959,27 +950,25 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
       return (
         <Svg className={className} style={style} title={title ?? "Ekollon"}>
           <defs>
-            <linearGradient id="acornBodyG" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#A1887F" />
-              <stop offset="100%" stopColor="#5D4037" />
+            <linearGradient id="acornBodyG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#FFB74D" />
+              <stop offset="100%" stopColor="#8D6E63" />
             </linearGradient>
             <linearGradient id="acornCapG" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#8D6E63" />
-              <stop offset="100%" stopColor="#4E342E" />
+              <stop offset="0%" stopColor="#6D4C41" />
+              <stop offset="100%" stopColor="#3E2723" />
             </linearGradient>
           </defs>
-          {/* Kropp */}
-          <ellipse cx="12" cy="15" rx="6" ry="8" fill="url(#acornBodyG)" stroke="#4E342E" strokeWidth="0.5" />
-          <path d="M12 23c0 0-4-3-4-8s2.5-7 4-7 4 2 4 7-4 8-4 8z" fill="#795548" opacity="0.4" />
-          {/* Hatt */}
-          <path d="M5 9c0-3 3-6 7-6s7 3 7 6c0 2-2 3-7 3s-7-1-7-3z" fill="url(#acornCapG)" stroke="#3E2723" strokeWidth="0.5" />
-          {/* Hatt textur */}
-          <path d="M6.5 8c0-1.5 2.5-3 5.5-3s5.5 1.5 5.5 3" fill="#6D4C41" opacity="0.5" />
-          <ellipse cx="12" cy="7.5" rx="4.5" ry="1.8" fill="#5D4037" opacity="0.3" />
-          {/* Stjälk */}
-          <path d="M12 3V0" stroke="#5D4037" strokeWidth="3" strokeLinecap="round" />
-          {/* Glans */}
-          <ellipse cx="10" cy="14" rx="2" ry="3" fill="#BCAAA4" opacity="0.4" />
+          {/* Stor tydlig kropp - ljusare orange/brun */}
+          <ellipse cx="12" cy="15" rx="8" ry="9" fill="url(#acornBodyG)" stroke="#5D4037" strokeWidth="1.5" />
+          {/* Tydlig hatt med mörk kontrast */}
+          <path d="M4 9c0-4 4-7 8-7s8 3 8 7c0 2-3 4-8 4s-8-2-8-4z" fill="url(#acornCapG)" stroke="#3E2723" strokeWidth="1" />
+          {/* Tydlig hattkant-linje */}
+          <ellipse cx="12" cy="9" rx="7" ry="2.5" fill="#4E342E" />
+          {/* Stor stjälk */}
+          <rect x="10" y="0" width="4" height="4" rx="1" fill="#5D4037" stroke="#3E2723" strokeWidth="0.8" />
+          {/* Tydlig highlight */}
+          <ellipse cx="9" cy="15" rx="3" ry="4" fill="#FFE0B2" opacity="0.5" />
         </Svg>
       );
 
