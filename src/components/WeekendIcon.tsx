@@ -12,7 +12,13 @@ export type WeekendIconName =
   | "lollipop"
   | "gamepad"
   | "target"
-  | "carousel";
+  | "carousel"
+  | "football"
+  | "basketball"
+  | "tennis"
+  | "bicycle"
+  | "swimming"
+  | "skateboard";
 
 type Props = {
   name: WeekendIconName;
@@ -328,6 +334,180 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
           {/* Horse shapes */}
           <circle cx="7" cy="12" r="1.5" fill="#FF80AB" />
           <circle cx="17" cy="13" r="1.5" fill="#80D8FF" />
+        </Svg>
+      );
+
+    case "football":
+      return (
+        <Svg className={className} style={style} title={title ?? "Fotboll"}>
+          {/* Ball */}
+          <circle cx="12" cy="12" r="9" fill="#FFFFFF" stroke="#333333" strokeWidth="1" />
+          {/* Pentagon pattern */}
+          <path
+            d="M12 5l3.5 2.5v5L12 15l-3.5-2.5v-5L12 5z"
+            fill="#333333"
+          />
+          <path
+            d="M12 5l-3.5 2.5L5 6M12 5l3.5 2.5L19 6"
+            stroke="#333333"
+            strokeWidth="1"
+            fill="none"
+          />
+          <path
+            d="M8.5 12.5L5 14M15.5 12.5L19 14"
+            stroke="#333333"
+            strokeWidth="1"
+            fill="none"
+          />
+          <path
+            d="M12 15l-2 4M12 15l2 4"
+            stroke="#333333"
+            strokeWidth="1"
+            fill="none"
+          />
+        </Svg>
+      );
+
+    case "basketball":
+      return (
+        <Svg className={className} style={style} title={title ?? "Basket"}>
+          {/* Ball */}
+          <circle cx="12" cy="12" r="9" fill="#FF6D00" stroke="#E65100" strokeWidth="1" />
+          {/* Lines */}
+          <path d="M3 12h18" stroke="#333333" strokeWidth="1.2" />
+          <path d="M12 3v18" stroke="#333333" strokeWidth="1.2" />
+          <path
+            d="M5.5 5.5c3 3 3 9.5 0 13"
+            stroke="#333333"
+            strokeWidth="1.2"
+            fill="none"
+          />
+          <path
+            d="M18.5 5.5c-3 3-3 9.5 0 13"
+            stroke="#333333"
+            strokeWidth="1.2"
+            fill="none"
+          />
+        </Svg>
+      );
+
+    case "tennis":
+      return (
+        <Svg className={className} style={style} title={title ?? "Tennis"}>
+          {/* Ball */}
+          <circle cx="12" cy="12" r="8" fill="#CCFF00" stroke="#9ACD32" strokeWidth="1" />
+          {/* Seam lines */}
+          <path
+            d="M6 5c2 3 2 9 0 14"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <path
+            d="M18 5c-2 3-2 9 0 14"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </Svg>
+      );
+
+    case "bicycle":
+      return (
+        <Svg className={className} style={style} title={title ?? "Cykel"}>
+          {/* Wheels */}
+          <circle cx="6" cy="16" r="4" fill="none" stroke="#333333" strokeWidth="1.5" />
+          <circle cx="18" cy="16" r="4" fill="none" stroke="#333333" strokeWidth="1.5" />
+          {/* Wheel centers */}
+          <circle cx="6" cy="16" r="1" fill="#333333" />
+          <circle cx="18" cy="16" r="1" fill="#333333" />
+          {/* Frame */}
+          <path
+            d="M6 16l6-6 6 6M12 10v6M12 10l3-4h3"
+            stroke="#E53935"
+            strokeWidth="1.8"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Seat */}
+          <path d="M11 10l1-2h2" stroke="#333333" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          {/* Handlebar */}
+          <path d="M14 6h4" stroke="#333333" strokeWidth="1.5" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "swimming":
+      return (
+        <Svg className={className} style={style} title={title ?? "Simning"}>
+          {/* Water waves */}
+          <path
+            d="M2 18c2-1 3 1 5 0s3-1 5 0 3 1 5 0 3-1 5 0"
+            stroke="#2196F3"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <path
+            d="M2 22c2-1 3 1 5 0s3-1 5 0 3 1 5 0 3-1 5 0"
+            stroke="#64B5F6"
+            strokeWidth="1.5"
+            fill="none"
+            strokeLinecap="round"
+          />
+          {/* Swimmer */}
+          <circle cx="8" cy="10" r="2.5" fill="#FFCC80" />
+          {/* Body */}
+          <path
+            d="M10 11l8 2"
+            stroke="#FFCC80"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          {/* Arms */}
+          <path
+            d="M12 10l-2-4M16 12l3-3"
+            stroke="#FFCC80"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          {/* Goggles */}
+          <ellipse cx="7" cy="9.5" rx="1.5" ry="1" fill="#29B6F6" />
+          <path d="M5.5 9.5h-1" stroke="#333" strokeWidth="0.8" />
+        </Svg>
+      );
+
+    case "skateboard":
+      return (
+        <Svg className={className} style={style} title={title ?? "Skateboard"}>
+          {/* Board */}
+          <path
+            d="M4 14c0-1 1-2 3-2h10c2 0 3 1 3 2s-1 2-3 2H7c-2 0-3-1-3-2z"
+            fill="#8D6E63"
+          />
+          {/* Board top design */}
+          <path
+            d="M6 13h12"
+            stroke="#FF5722"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M7 14.5h10"
+            stroke="#4CAF50"
+            strokeWidth="1"
+            strokeLinecap="round"
+          />
+          {/* Wheels */}
+          <circle cx="7" cy="17" r="1.5" fill="#333333" />
+          <circle cx="17" cy="17" r="1.5" fill="#333333" />
+          {/* Wheel shine */}
+          <circle cx="6.5" cy="16.5" r="0.4" fill="#666666" />
+          <circle cx="16.5" cy="16.5" r="0.4" fill="#666666" />
+          {/* Trucks */}
+          <path d="M6 16h2M16 16h2" stroke="#9E9E9E" strokeWidth="1.5" strokeLinecap="round" />
         </Svg>
       );
 
