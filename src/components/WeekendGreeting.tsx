@@ -119,15 +119,19 @@ const WeekendGreeting = () => {
   if (!showMessage) return null;
 
   return (
-    <div className="relative mb-1 text-left -ml-2">
-      <div className="flex items-center gap-3 text-4xl md:text-5xl 2xl:text-6xl">
-        {/* Left side decorations */}
-        <span className="flex items-center gap-1">
+    <div className="relative mb-1 text-left -ml-2 overflow-visible">
+      <div className="flex items-center gap-4 text-4xl md:text-5xl 2xl:text-6xl overflow-visible">
+        {/* Left side decorations - using text instead of emoji for better TV compatibility */}
+        <span className="flex items-center gap-2 text-3xl md:text-4xl 2xl:text-5xl" style={{ filter: 'none' }}>
           {theme.decorations.slice(0, 2).map((emoji, i) => (
             <span 
               key={`left-${i}`}
               className="inline-block animate-bounce-slow"
-              style={{ animationDelay: `${i * 0.2}s` }}
+              style={{ 
+                animationDelay: `${i * 0.2}s`,
+                display: 'inline-block',
+                minWidth: '1em',
+              }}
             >
               {emoji}
             </span>
@@ -153,12 +157,16 @@ const WeekendGreeting = () => {
         </span>
 
         {/* Right side decorations */}
-        <span className="flex items-center gap-1">
+        <span className="flex items-center gap-2 text-3xl md:text-4xl 2xl:text-5xl" style={{ filter: 'none' }}>
           {theme.decorations.slice(2, 4).map((emoji, i) => (
             <span 
               key={`right-${i}`}
               className="inline-block animate-bounce-slow"
-              style={{ animationDelay: `${(i + 2) * 0.2}s` }}
+              style={{ 
+                animationDelay: `${(i + 2) * 0.2}s`,
+                display: 'inline-block',
+                minWidth: '1em',
+              }}
             >
               {emoji}
             </span>
