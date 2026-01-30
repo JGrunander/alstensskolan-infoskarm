@@ -8,58 +8,123 @@ interface WeekendTheme {
   textShadow: string;
 }
 
-const weekendThemes: WeekendTheme[] = [
-  // Sport & rörelse teman
-  {
-    gradient: "from-green-400 via-emerald-500 to-teal-600",
-    decorations: ["football", "bicycle", "tennis", "basketball", "swimming"],
-    animation: "animate-bounce-slow",
-    textShadow: "drop-shadow-[0_2px_10px_rgba(34,197,94,0.5)]",
-  },
-  {
-    gradient: "from-orange-400 via-amber-500 to-yellow-500",
-    decorations: ["basketball", "skateboard", "football", "tennis", "bicycle"],
-    animation: "animate-pulse",
-    textShadow: "drop-shadow-[0_2px_10px_rgba(251,146,60,0.5)]",
-  },
-  {
-    gradient: "from-sky-400 via-blue-500 to-indigo-600",
-    decorations: ["swimming", "bicycle", "tennis", "football", "skateboard"],
-    animation: "animate-shimmer",
-    textShadow: "drop-shadow-[0_2px_10px_rgba(59,130,246,0.5)]",
-  },
-  {
-    gradient: "from-lime-400 via-green-500 to-emerald-600",
-    decorations: ["tennis", "football", "basketball", "bicycle", "swimming"],
-    animation: "animate-wiggle",
-    textShadow: "drop-shadow-[0_2px_10px_rgba(132,204,22,0.5)]",
-  },
-  // Klassiska teman med blandning
-  {
-    gradient: "from-yellow-300 via-amber-400 to-orange-500",
-    decorations: ["balloon", "star", "football", "sparkle", "bicycle"],
-    animation: "animate-pulse",
-    textShadow: "drop-shadow-[0_2px_10px_rgba(251,191,36,0.5)]",
-  },
-  {
-    gradient: "from-pink-400 via-purple-500 to-indigo-600",
-    decorations: ["sparkle", "star", "heart", "cupcake", "lollipop"],
-    animation: "animate-wiggle",
-    textShadow: "drop-shadow-[0_2px_10px_rgba(168,85,247,0.5)]",
-  },
-  {
-    gradient: "from-rose-400 via-pink-500 to-fuchsia-600",
-    decorations: ["basketball", "star", "heart", "balloon", "tennis"],
-    animation: "animate-pulse",
-    textShadow: "drop-shadow-[0_2px_10px_rgba(236,72,153,0.5)]",
-  },
-  {
-    gradient: "from-orange-400 via-red-500 to-pink-600",
-    decorations: ["carousel", "skateboard", "sparkle", "balloon", "football"],
-    animation: "animate-wiggle",
-    textShadow: "drop-shadow-[0_2px_10px_rgba(239,68,68,0.5)]",
-  },
-];
+type Season = "winter" | "spring" | "summer" | "autumn";
+
+// Bestäm årstid baserat på månad (svenskt klimat)
+const getSeason = (month: number): Season => {
+  if (month >= 11 || month <= 2) return "winter";  // Nov, Dec, Jan, Feb
+  if (month >= 3 && month <= 5) return "spring";   // Mar, Apr, Maj
+  if (month >= 6 && month <= 8) return "summer";   // Jun, Jul, Aug
+  return "autumn";                                  // Sep, Okt
+};
+
+// Säsongsbaserade teman
+const seasonalThemes: Record<Season, WeekendTheme[]> = {
+  winter: [
+    {
+      gradient: "from-sky-200 via-blue-300 to-indigo-400",
+      decorations: ["snowflake", "snowman", "mittens", "sled", "hotcocoa"],
+      animation: "animate-shimmer",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(147,197,253,0.6)]",
+    },
+    {
+      gradient: "from-cyan-200 via-sky-300 to-blue-500",
+      decorations: ["snowman", "snowflake", "hotcocoa", "mittens", "star"],
+      animation: "animate-pulse",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(56,189,248,0.5)]",
+    },
+    {
+      gradient: "from-slate-200 via-blue-200 to-indigo-300",
+      decorations: ["mittens", "sled", "snowflake", "snowman", "sparkle"],
+      animation: "animate-bounce-slow",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(165,180,252,0.5)]",
+    },
+    {
+      gradient: "from-blue-300 via-indigo-400 to-purple-500",
+      decorations: ["hotcocoa", "snowflake", "star", "snowman", "mittens"],
+      animation: "animate-wiggle",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(129,140,248,0.5)]",
+    },
+  ],
+  spring: [
+    {
+      gradient: "from-pink-300 via-rose-400 to-fuchsia-500",
+      decorations: ["tulip", "butterfly", "rainbow", "bee", "flower"],
+      animation: "animate-bounce-slow",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(244,114,182,0.5)]",
+    },
+    {
+      gradient: "from-green-300 via-emerald-400 to-teal-500",
+      decorations: ["flower", "chick", "tulip", "butterfly", "rainbow"],
+      animation: "animate-pulse",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(52,211,153,0.5)]",
+    },
+    {
+      gradient: "from-yellow-300 via-lime-400 to-green-500",
+      decorations: ["bee", "tulip", "flower", "chick", "butterfly"],
+      animation: "animate-shimmer",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(163,230,53,0.5)]",
+    },
+    {
+      gradient: "from-violet-300 via-purple-400 to-fuchsia-500",
+      decorations: ["rainbow", "butterfly", "sparkle", "flower", "tulip"],
+      animation: "animate-wiggle",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(192,132,252,0.5)]",
+    },
+  ],
+  summer: [
+    {
+      gradient: "from-yellow-300 via-orange-400 to-red-500",
+      decorations: ["sun", "icecream", "beachball", "sunglasses", "watermelon"],
+      animation: "animate-pulse",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(251,191,36,0.5)]",
+    },
+    {
+      gradient: "from-cyan-300 via-sky-400 to-blue-500",
+      decorations: ["swimming", "beachball", "sun", "icecream", "sunglasses"],
+      animation: "animate-bounce-slow",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(56,189,248,0.5)]",
+    },
+    {
+      gradient: "from-lime-300 via-green-400 to-emerald-500",
+      decorations: ["watermelon", "sun", "bicycle", "icecream", "football"],
+      animation: "animate-shimmer",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(132,204,22,0.5)]",
+    },
+    {
+      gradient: "from-orange-300 via-amber-400 to-yellow-500",
+      decorations: ["sunglasses", "icecream", "sun", "beachball", "swimming"],
+      animation: "animate-wiggle",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(251,146,60,0.5)]",
+    },
+  ],
+  autumn: [
+    {
+      gradient: "from-orange-400 via-amber-500 to-yellow-600",
+      decorations: ["leaf", "pumpkin", "mushroom", "acorn", "umbrella"],
+      animation: "animate-bounce-slow",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(251,146,60,0.5)]",
+    },
+    {
+      gradient: "from-red-400 via-orange-500 to-amber-600",
+      decorations: ["pumpkin", "leaf", "acorn", "mushroom", "football"],
+      animation: "animate-pulse",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(248,113,113,0.5)]",
+    },
+    {
+      gradient: "from-amber-400 via-yellow-500 to-orange-600",
+      decorations: ["acorn", "mushroom", "leaf", "pumpkin", "umbrella"],
+      animation: "animate-shimmer",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(251,191,36,0.5)]",
+    },
+    {
+      gradient: "from-rose-400 via-red-500 to-orange-600",
+      decorations: ["umbrella", "leaf", "pumpkin", "basketball", "acorn"],
+      animation: "animate-wiggle",
+      textShadow: "drop-shadow-[0_2px_10px_rgba(244,63,94,0.5)]",
+    },
+  ],
+};
 
 // TEST MODE: Set to true to force display for 5 minutes (for testing positioning)
 const TEST_MODE = false;
@@ -67,13 +132,21 @@ const TEST_DURATION_MS = 5 * 60 * 1000; // 5 minutes
 
 const WeekendGreeting = () => {
   const [showMessage, setShowMessage] = useState(TEST_MODE);
-  const [theme, setTheme] = useState<WeekendTheme>(weekendThemes[0]);
+  const [theme, setTheme] = useState<WeekendTheme>(seasonalThemes.winter[0]);
 
   useEffect(() => {
+    const getRandomTheme = (): WeekendTheme => {
+      const now = new Date();
+      const month = now.getMonth(); // 0-11
+      const season = getSeason(month);
+      const themes = seasonalThemes[season];
+      const randomIndex = Math.floor(Math.random() * themes.length);
+      return themes[randomIndex];
+    };
+
     // If in test mode, hide after TEST_DURATION_MS
     if (TEST_MODE) {
-      const randomIndex = Math.floor(Math.random() * weekendThemes.length);
-      setTheme(weekendThemes[randomIndex]);
+      setTheme(getRandomTheme());
       
       const timeout = setTimeout(() => {
         setShowMessage(false);
@@ -100,8 +173,7 @@ const WeekendGreeting = () => {
       setShowMessage(shouldShow);
 
       if (shouldShow) {
-        const randomIndex = Math.floor(Math.random() * weekendThemes.length);
-        setTheme(weekendThemes[randomIndex]);
+        setTheme(getRandomTheme());
       }
     };
 

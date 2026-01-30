@@ -18,7 +18,30 @@ export type WeekendIconName =
   | "tennis"
   | "bicycle"
   | "swimming"
-  | "skateboard";
+  | "skateboard"
+  // Vinter
+  | "snowflake"
+  | "snowman"
+  | "mittens"
+  | "sled"
+  | "hotcocoa"
+  // Vår
+  | "rainbow"
+  | "bee"
+  | "tulip"
+  | "chick"
+  // Sommar
+  | "sun"
+  | "icecream"
+  | "beachball"
+  | "sunglasses"
+  | "watermelon"
+  // Höst
+  | "leaf"
+  | "pumpkin"
+  | "mushroom"
+  | "acorn"
+  | "umbrella";
 
 type Props = {
   name: WeekendIconName;
@@ -508,6 +531,250 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
           <circle cx="16.5" cy="16.5" r="0.4" fill="#666666" />
           {/* Trucks */}
           <path d="M6 16h2M16 16h2" stroke="#9E9E9E" strokeWidth="1.5" strokeLinecap="round" />
+        </Svg>
+      );
+
+    // === VINTER IKONER ===
+    case "snowflake":
+      return (
+        <Svg className={className} style={style} title={title ?? "Snöflinga"}>
+          <path d="M12 2v20M2 12h20" stroke="#87CEEB" strokeWidth="2" strokeLinecap="round" />
+          <path d="M12 2l-2 3M12 2l2 3M12 22l-2-3M12 22l2-3" stroke="#87CEEB" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M2 12l3 2M2 12l3-2M22 12l-3 2M22 12l-3-2" stroke="#87CEEB" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36" stroke="#B0E0E6" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M5.64 5.64l2.12 1M5.64 5.64l1 2.12" stroke="#B0E0E6" strokeWidth="1.2" strokeLinecap="round" />
+          <path d="M18.36 5.64l-2.12 1M18.36 5.64l-1 2.12" stroke="#B0E0E6" strokeWidth="1.2" strokeLinecap="round" />
+          <circle cx="12" cy="12" r="2" fill="#E0FFFF" />
+        </Svg>
+      );
+
+    case "snowman":
+      return (
+        <Svg className={className} style={style} title={title ?? "Snögubbe"}>
+          <circle cx="12" cy="17" r="5" fill="#FFFFFF" stroke="#E0E0E0" strokeWidth="1" />
+          <circle cx="12" cy="9" r="4" fill="#FFFFFF" stroke="#E0E0E0" strokeWidth="1" />
+          <circle cx="12" cy="3" r="2.5" fill="#FFFFFF" stroke="#E0E0E0" strokeWidth="1" />
+          <circle cx="11" cy="2.5" r="0.5" fill="#333" />
+          <circle cx="13" cy="2.5" r="0.5" fill="#333" />
+          <path d="M11 4c0.5 0.3 1.5 0.3 2 0" stroke="#FF6B00" strokeWidth="1" fill="none" />
+          <path d="M12 3l1.5-1" stroke="#FF6B00" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="12" cy="8" r="0.6" fill="#333" />
+          <circle cx="12" cy="10" r="0.6" fill="#333" />
+          <circle cx="12" cy="15" r="0.6" fill="#333" />
+          <circle cx="12" cy="17" r="0.6" fill="#333" />
+          <circle cx="12" cy="19" r="0.6" fill="#333" />
+          <path d="M8 6h8" stroke="#E53935" strokeWidth="2" strokeLinecap="round" />
+          <path d="M7 6l-2-2M17 6l2-2" stroke="#8B4513" strokeWidth="1.5" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "mittens":
+      return (
+        <Svg className={className} style={style} title={title ?? "Vantar"}>
+          <path d="M6 8c-2 0-3 1-3 3v6c0 2 1 3 3 3h2c1 0 2-1 2-2V9c0-1-1-2-2-2H6z" fill="#E53935" />
+          <path d="M5 8V6c0-1 0.5-2 1.5-2" stroke="#E53935" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M4 11h5" stroke="#FFCDD2" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M18 8c2 0 3 1 3 3v6c0 2-1 3-3 3h-2c-1 0-2-1-2-2V9c0-1 1-2 2-2h2z" fill="#1E88E5" />
+          <path d="M19 8V6c0-1-0.5-2-1.5-2" stroke="#1E88E5" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M15 11h5" stroke="#BBDEFB" strokeWidth="1.5" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "sled":
+      return (
+        <Svg className={className} style={style} title={title ?? "Kälke"}>
+          <path d="M4 16c0 2 2 3 4 3h8c2 0 4-1 4-3" stroke="#8B4513" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M6 16V10c0-1 1-2 2-2h8c1 0 2 1 2 2v6" stroke="#D32F2F" strokeWidth="2" fill="none" />
+          <path d="M8 8v8M12 8v8M16 8v8" stroke="#EF5350" strokeWidth="1.5" strokeLinecap="round" />
+          <ellipse cx="5" cy="19" rx="1.5" ry="1" fill="#FFD700" />
+          <ellipse cx="19" cy="19" rx="1.5" ry="1" fill="#FFD700" />
+          <path d="M3 19h18" stroke="#A0A0A0" strokeWidth="1" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "hotcocoa":
+      return (
+        <Svg className={className} style={style} title={title ?? "Varm choklad"}>
+          <path d="M5 8h10v10c0 2-2 3-5 3s-5-1-5-3V8z" fill="#8B4513" />
+          <path d="M6 9h8v3c0 1-1 2-4 2s-4-1-4-2V9z" fill="#D2691E" />
+          <circle cx="8" cy="11" r="1.5" fill="#FFFFFF" />
+          <circle cx="11" cy="10" r="1.2" fill="#FFFFFF" />
+          <circle cx="9.5" cy="12.5" r="1" fill="#FFFFFF" />
+          <path d="M15 10c2 0 3 1 3 2.5s-1 2.5-3 2.5" stroke="#8B4513" strokeWidth="2" fill="none" />
+          <path d="M7 5c0.5-1.5 0-2.5 0.5-3M10 5c0.5-1.5 0-2.5 0.5-3M13 5c0.5-1.5 0-2.5 0.5-3" stroke="#AAAAAA" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+        </Svg>
+      );
+
+    // === VÅR IKONER ===
+    case "rainbow":
+      return (
+        <Svg className={className} style={style} title={title ?? "Regnbåge"}>
+          <path d="M2 18c0-8 4-12 10-12s10 4 10 12" stroke="#FF0000" strokeWidth="2" fill="none" />
+          <path d="M4 18c0-6 3-10 8-10s8 4 8 10" stroke="#FF8C00" strokeWidth="2" fill="none" />
+          <path d="M6 18c0-5 2.5-8 6-8s6 3 6 8" stroke="#FFFF00" strokeWidth="2" fill="none" />
+          <path d="M8 18c0-3 1.5-6 4-6s4 3 4 6" stroke="#00FF00" strokeWidth="2" fill="none" />
+          <path d="M10 18c0-2 0.8-4 2-4s2 2 2 4" stroke="#0000FF" strokeWidth="2" fill="none" />
+        </Svg>
+      );
+
+    case "bee":
+      return (
+        <Svg className={className} style={style} title={title ?? "Bi"}>
+          <ellipse cx="12" cy="13" rx="5" ry="4" fill="#FFD700" />
+          <path d="M9 11h6M9 13h6M9 15h6" stroke="#333333" strokeWidth="1.5" />
+          <circle cx="12" cy="8" r="3" fill="#FFD700" />
+          <circle cx="10.5" cy="7.5" r="1" fill="#333333" />
+          <circle cx="13.5" cy="7.5" r="1" fill="#333333" />
+          <path d="M11 5l-1-2M13 5l1-2" stroke="#333333" strokeWidth="1" strokeLinecap="round" />
+          <ellipse cx="7" cy="10" rx="3" ry="2" fill="#FFFFFF" opacity="0.8" transform="rotate(-30 7 10)" />
+          <ellipse cx="17" cy="10" rx="3" ry="2" fill="#FFFFFF" opacity="0.8" transform="rotate(30 17 10)" />
+          <path d="M12 17l0.5 2" stroke="#333333" strokeWidth="1" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "tulip":
+      return (
+        <Svg className={className} style={style} title={title ?? "Tulpan"}>
+          <path d="M12 10c-3-4-6-2-6 1 0 2 2 4 6 4" fill="#FF4081" />
+          <path d="M12 10c3-4 6-2 6 1 0 2-2 4-6 4" fill="#E91E63" />
+          <path d="M12 6c-1-2 0-4 0-4s1 2 0 4" fill="#F8BBD9" />
+          <path d="M12 14v8" stroke="#4CAF50" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M12 18c-3 0-4 1-5 2" stroke="#66BB6A" strokeWidth="2" fill="none" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "chick":
+      return (
+        <Svg className={className} style={style} title={title ?? "Kyckling"}>
+          <ellipse cx="12" cy="14" rx="6" ry="5" fill="#FFEB3B" />
+          <circle cx="12" cy="7" r="4" fill="#FFEB3B" />
+          <circle cx="10.5" cy="6.5" r="1" fill="#333333" />
+          <circle cx="13.5" cy="6.5" r="1" fill="#333333" />
+          <path d="M12 8l1.5 1.5-1.5 0.5-1.5-0.5 1.5-1.5z" fill="#FF8C00" />
+          <path d="M10 3c0-1 1-2 2-2s2 1 2 2" stroke="#FFEB3B" strokeWidth="2" fill="none" />
+          <path d="M7 18l-1 2M17 18l1 2" stroke="#FF8C00" strokeWidth="2" strokeLinecap="round" />
+          <ellipse cx="8" cy="13" rx="2" ry="3" fill="#FFF59D" />
+          <ellipse cx="16" cy="13" rx="2" ry="3" fill="#FFF59D" />
+        </Svg>
+      );
+
+    // === SOMMAR IKONER ===
+    case "sun":
+      return (
+        <Svg className={className} style={style} title={title ?? "Sol"}>
+          <circle cx="12" cy="12" r="5" fill="#FFD700" />
+          <circle cx="12" cy="12" r="3.5" fill="#FFEB3B" />
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="#FFB300" strokeWidth="2" strokeLinecap="round" />
+          <path d="M5.64 5.64l2.83 2.83M15.54 15.54l2.83 2.83M5.64 18.36l2.83-2.83M15.54 8.46l2.83-2.83" stroke="#FFB300" strokeWidth="2" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "icecream":
+      return (
+        <Svg className={className} style={style} title={title ?? "Glass"}>
+          <path d="M8 11l4 11 4-11" fill="#DEB887" />
+          <path d="M8 11l4 11 4-11" stroke="#D2691E" strokeWidth="0.5" fill="none" />
+          <circle cx="12" cy="8" r="5" fill="#FFB6C1" />
+          <circle cx="8" cy="6" r="3" fill="#87CEEB" />
+          <circle cx="16" cy="6" r="3" fill="#98FB98" />
+          <circle cx="12" cy="4" r="2.5" fill="#DDA0DD" />
+          <circle cx="10" cy="7" r="0.8" fill="#8B4513" />
+          <circle cx="14" cy="5" r="0.6" fill="#8B4513" />
+          <circle cx="12" cy="9" r="0.7" fill="#8B4513" />
+        </Svg>
+      );
+
+    case "beachball":
+      return (
+        <Svg className={className} style={style} title={title ?? "Badboll"}>
+          <circle cx="12" cy="12" r="9" fill="#FFFFFF" />
+          <path d="M12 3a9 9 0 0 1 0 18" fill="#FF4081" />
+          <path d="M12 3c-2 3-2 6 0 9s2 6 0 9" fill="#2196F3" />
+          <path d="M3 12a9 9 0 0 1 18 0" fill="none" stroke="#FFEB3B" strokeWidth="3" />
+          <circle cx="12" cy="12" r="9" fill="none" stroke="#333" strokeWidth="0.5" />
+        </Svg>
+      );
+
+    case "sunglasses":
+      return (
+        <Svg className={className} style={style} title={title ?? "Solglasögon"}>
+          <ellipse cx="7" cy="12" rx="5" ry="4" fill="#1A237E" />
+          <ellipse cx="17" cy="12" rx="5" ry="4" fill="#1A237E" />
+          <path d="M12 12c-0.5-1-1-1.5-2-1.5M12 12c0.5-1 1-1.5 2-1.5" stroke="#333" strokeWidth="1.5" fill="none" />
+          <path d="M2 11l0.5-3c0.3-1 1-1.5 2-1.5h3M22 11l-0.5-3c-0.3-1-1-1.5-2-1.5h-3" stroke="#333" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <ellipse cx="7" cy="11" rx="2" ry="1.5" fill="#3949AB" opacity="0.5" />
+          <ellipse cx="17" cy="11" rx="2" ry="1.5" fill="#3949AB" opacity="0.5" />
+        </Svg>
+      );
+
+    case "watermelon":
+      return (
+        <Svg className={className} style={style} title={title ?? "Vattenmelon"}>
+          <path d="M4 16a10 10 0 0 1 16 0z" fill="#4CAF50" />
+          <path d="M5 16a9 9 0 0 1 14 0z" fill="#81C784" />
+          <path d="M6 16a8 8 0 0 1 12 0z" fill="#EF5350" />
+          <ellipse cx="9" cy="13" rx="0.8" ry="1.2" fill="#333" />
+          <ellipse cx="12" cy="12" rx="0.8" ry="1.2" fill="#333" />
+          <ellipse cx="15" cy="13" rx="0.8" ry="1.2" fill="#333" />
+          <ellipse cx="10.5" cy="15" rx="0.6" ry="1" fill="#333" />
+          <ellipse cx="13.5" cy="15" rx="0.6" ry="1" fill="#333" />
+        </Svg>
+      );
+
+    // === HÖST IKONER ===
+    case "leaf":
+      return (
+        <Svg className={className} style={style} title={title ?? "Löv"}>
+          <path d="M12 22V12" stroke="#8B4513" strokeWidth="2" strokeLinecap="round" />
+          <path d="M12 12C8 12 4 8 4 4c4 0 8 4 8 8" fill="#FF8C00" />
+          <path d="M12 12c4 0 8-4 8-8-4 0-8 4-8 8" fill="#FF5722" />
+          <path d="M12 12c-2 0-4-2-4-4" stroke="#FFB74D" strokeWidth="1" fill="none" />
+          <path d="M12 12c2 0 4-2 4-4" stroke="#FF8A65" strokeWidth="1" fill="none" />
+        </Svg>
+      );
+
+    case "pumpkin":
+      return (
+        <Svg className={className} style={style} title={title ?? "Pumpa"}>
+          <ellipse cx="12" cy="14" rx="8" ry="6" fill="#FF8C00" />
+          <ellipse cx="8" cy="14" rx="3" ry="5" fill="#FFA726" />
+          <ellipse cx="16" cy="14" rx="3" ry="5" fill="#FB8C00" />
+          <ellipse cx="12" cy="14" rx="2" ry="5" fill="#FFB74D" />
+          <path d="M12 8c0-2 1-4 2-5" stroke="#4CAF50" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M12 8c-2 0-3-1-4-1" stroke="#66BB6A" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "mushroom":
+      return (
+        <Svg className={className} style={style} title={title ?? "Svamp"}>
+          <path d="M6 12h12c0-5-3-8-6-8s-6 3-6 8z" fill="#D32F2F" />
+          <circle cx="9" cy="8" r="1.5" fill="#FFFFFF" />
+          <circle cx="14" cy="7" r="1.2" fill="#FFFFFF" />
+          <circle cx="11" cy="10" r="1" fill="#FFFFFF" />
+          <path d="M8 12v6c0 1 1.5 2 4 2s4-1 4-2v-6" fill="#FFF8E1" />
+          <path d="M9 14c0 1 1.3 1 3 1s3 0 3-1" stroke="#D7CCC8" strokeWidth="0.8" fill="none" />
+        </Svg>
+      );
+
+    case "acorn":
+      return (
+        <Svg className={className} style={style} title={title ?? "Ekollon"}>
+          <ellipse cx="12" cy="15" rx="5" ry="6" fill="#8B4513" />
+          <path d="M12 21c0 0-3-2-3-6s1.5-5 3-5 3 1 3 5-3 6-3 6z" fill="#A0522D" />
+          <path d="M7 10c0-2 2-4 5-4s5 2 5 4c0 1-1 2-5 2s-5-1-5-2z" fill="#5D4037" />
+          <path d="M8 9c0-1 1.5-2 4-2s4 1 4 2" fill="#795548" />
+          <path d="M12 6V3" stroke="#5D4037" strokeWidth="2" strokeLinecap="round" />
+        </Svg>
+      );
+
+    case "umbrella":
+      return (
+        <Svg className={className} style={style} title={title ?? "Paraply"}>
+          <path d="M4 12c0-6 3.5-9 8-9s8 3 8 9" fill="#E91E63" />
+          <path d="M8 12c0-4 1.5-6 4-6" fill="#F48FB1" />
+          <path d="M12 12V20c0 1-1 2-2 2" stroke="#5D4037" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M4 12h16" stroke="#AD1457" strokeWidth="1" />
         </Svg>
       );
 
