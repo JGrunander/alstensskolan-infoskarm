@@ -19,12 +19,40 @@ interface UpcomingDay {
   date: string;
 }
 
-const weekdayMap: Record<string, string> = {
+const weekdayMapBefore: Record<string, string> = {
   "Måndag": "PÅ MÅNDAG",
   "Tisdag": "PÅ TISDAG",
   "Onsdag": "PÅ ONSDAG",
   "Torsdag": "PÅ TORSDAG",
   "Fredag": "PÅ FREDAG"
+};
+
+const weekdayMapToday: string = "IDAG";
+
+const weekdayMapAfter: Record<string, string> = {
+  "Måndag": "I MÅNDAGS",
+  "Tisdag": "I TISDAGS",
+  "Onsdag": "I ONSDAGS",
+  "Torsdag": "I TORSDAGS",
+  "Fredag": "I FREDAGS"
+};
+
+const getWeekdayPrefix = (dateStr: string, weekday: string): string => {
+  const [day, month] = dateStr.split("/").map(Number);
+  const today = new Date();
+  const targetDate = new Date(today.getFullYear(), month - 1, day);
+  
+  // Reset time parts for accurate comparison
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const targetStart = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+  
+  if (targetStart.getTime() === todayStart.getTime()) {
+    return weekdayMapToday;
+  } else if (targetStart > todayStart) {
+    return weekdayMapBefore[weekday] || weekday;
+  } else {
+    return weekdayMapAfter[weekday] || weekday;
+  }
 };
 
 const InfoCardsGrid = () => {
@@ -108,7 +136,7 @@ const InfoCardsGrid = () => {
               <p className="text-4xl 2xl:text-5xl font-bold text-foreground">Visste du?</p>
               {upcomingDays.map((upcoming, index) => (
                 <p key={index} className="text-3xl 2xl:text-4xl text-foreground font-semibold leading-relaxed">
-                  {weekdayMap[upcoming.weekday] || upcoming.weekday} – {upcoming.name}
+                  {getWeekdayPrefix(upcoming.date, upcoming.weekday)} – {upcoming.name}
                 </p>
               ))}
             </div>
