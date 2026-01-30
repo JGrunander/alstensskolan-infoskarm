@@ -60,7 +60,7 @@ const InfoCardsGrid = () => {
   const DEMO_MODE = true;
   
   const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>(
-    DEMO_MODE ? [{ name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "28/1" }] : []
+    DEMO_MODE ? [{ name: "Kung Carl XVI Gustafs namnsdag", weekday: "Onsdag", date: "5/2" }] : []
   );
   const [isLoading, setIsLoading] = useState(!DEMO_MODE);
   const today = new Date();
