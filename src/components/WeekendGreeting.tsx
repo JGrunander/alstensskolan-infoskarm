@@ -1,16 +1,7 @@
 import { useEffect, useState } from "react";
-import WeekendIcon, { type WeekendIconName } from "@/components/WeekendIcon";
-import WinterSpriteIcon, { WINTER_SPRITE_ICONS } from "@/components/WinterSpriteIcon";
+import SeasonSpriteIcon, { getSeasonIconCount } from "@/components/SeasonSpriteIcon";
 
 type Season = "winter" | "spring" | "summer" | "autumn";
-
-// Säsongens alla ikoner
-const seasonIcons: Record<Season, WeekendIconName[]> = {
-  winter: ["snowflake", "snowman", "mittens", "sled", "hotcocoa", "star", "sparkle"],
-  spring: ["tulip", "butterfly", "rainbow", "bee", "flower", "chick", "sparkle"],
-  summer: ["sun", "icecream", "beachball", "sunglasses", "watermelon", "star", "sparkle"],
-  autumn: ["leaf", "pumpkin", "mushroom", "acorn", "umbrella", "sparkle", "star"],
-};
 
 // Bestäm årstid baserat på månad
 const getSeason = (month: number): Season => {
@@ -63,16 +54,17 @@ const WeekendGreeting = () => {
   const [showMessage, setShowMessage] = useState(TEST_MODE);
   const [season, setSeason] = useState<Season>("winter");
   const [gradientIndex, setGradientIndex] = useState(0);
-  const [leftIcons, setLeftIcons] = useState<WeekendIconName[]>(["snowflake", "snowman"]);
-  const [rightIcons, setRightIcons] = useState<WeekendIconName[]>(["mittens", "star"]);
+  const [leftIconIndices, setLeftIconIndices] = useState<number[]>([0, 1]);
+  const [rightIconIndices, setRightIconIndices] = useState<number[]>([2, 3]);
   const [textAnimClass, setTextAnimClass] = useState("animate-bounce-slow");
 
-  // Shuffle icons helper
+  // Shuffle icons helper - now uses indices
   const shuffleIcons = (currentSeason: Season) => {
-    const icons = [...seasonIcons[currentSeason]];
-    const shuffled = icons.sort(() => Math.random() - 0.5);
-    setLeftIcons([shuffled[0], shuffled[1]]);
-    setRightIcons([shuffled[2], shuffled[3]]);
+    const count = getSeasonIconCount(currentSeason);
+    const indices = Array.from({ length: count }, (_, i) => i);
+    const shuffled = indices.sort(() => Math.random() - 0.5);
+    setLeftIconIndices([shuffled[0], shuffled[1]]);
+    setRightIconIndices([shuffled[2], shuffled[3]]);
   };
 
   // Rotate text animation
@@ -147,30 +139,18 @@ const WeekendGreeting = () => {
       <div className="flex items-center gap-5 text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl overflow-visible">
         {/* Vänster ikoner */}
         <span className="flex items-center gap-3 drop-shadow-lg">
-          {leftIcons.map((icon, i) => (
-            season === "winter" && WINTER_SPRITE_ICONS.includes(icon) ? (
-              <WinterSpriteIcon
-                key={`left-${icon}-${i}`}
-                name={icon}
-                className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700 rounded-lg"
-                style={{ 
-                  animationDelay: `${i * 0.15}s`, 
-                  filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-                  animation: i % 2 === 0 ? "bounce-slow 2s ease-in-out infinite" : "wiggle 1.5s ease-in-out infinite"
-                }}
-              />
-            ) : (
-              <WeekendIcon
-                key={`left-${icon}-${i}`}
-                name={icon}
-                className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700"
-                style={{ 
-                  animationDelay: `${i * 0.15}s`, 
-                  filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-                  animation: i % 2 === 0 ? "bounce-slow 2s ease-in-out infinite" : "wiggle 1.5s ease-in-out infinite"
-                }}
-              />
-            )
+          {leftIconIndices.map((iconIndex, i) => (
+            <SeasonSpriteIcon
+              key={`left-${iconIndex}-${i}`}
+              season={season}
+              index={iconIndex}
+              className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700 rounded-lg"
+              style={{ 
+                animationDelay: `${i * 0.15}s`, 
+                filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
+                animation: i % 2 === 0 ? "bounce-slow 2s ease-in-out infinite" : "wiggle 1.5s ease-in-out infinite"
+              }}
+            />
           ))}
         </span>
 
@@ -208,30 +188,18 @@ const WeekendGreeting = () => {
 
         {/* Höger ikoner */}
         <span className="flex items-center gap-3 drop-shadow-lg">
-          {rightIcons.map((icon, i) => (
-            season === "winter" && WINTER_SPRITE_ICONS.includes(icon) ? (
-              <WinterSpriteIcon
-                key={`right-${icon}-${i}`}
-                name={icon}
-                className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700 rounded-lg"
-                style={{ 
-                  animationDelay: `${(i + 2) * 0.15}s`, 
-                  filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-                  animation: i % 2 === 0 ? "wiggle 1.5s ease-in-out infinite" : "bounce-slow 2s ease-in-out infinite"
-                }}
-              />
-            ) : (
-              <WeekendIcon
-                key={`right-${icon}-${i}`}
-                name={icon}
-                className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700"
-                style={{ 
-                  animationDelay: `${(i + 2) * 0.15}s`, 
-                  filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-                  animation: i % 2 === 0 ? "wiggle 1.5s ease-in-out infinite" : "bounce-slow 2s ease-in-out infinite"
-                }}
-              />
-            )
+          {rightIconIndices.map((iconIndex, i) => (
+            <SeasonSpriteIcon
+              key={`right-${iconIndex}-${i}`}
+              season={season}
+              index={iconIndex}
+              className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700 rounded-lg"
+              style={{ 
+                animationDelay: `${(i + 2) * 0.15}s`, 
+                filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
+                animation: i % 2 === 0 ? "wiggle 1.5s ease-in-out infinite" : "bounce-slow 2s ease-in-out infinite"
+              }}
+            />
           ))}
         </span>
       </div>
