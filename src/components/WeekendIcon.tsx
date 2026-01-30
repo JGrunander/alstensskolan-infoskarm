@@ -565,34 +565,53 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
 
     case "sled":
       return (
-        <Svg className={className} style={style} title={title ?? "Pulka"}>
+        <Svg className={className} style={style} title={title ?? "Snowracer"}>
           <defs>
-            <linearGradient id="sledBodyG" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FF5252" />
-              <stop offset="50%" stopColor="#E53935" />
-              <stop offset="100%" stopColor="#B71C1C" />
+            <linearGradient id="snowracerBodyG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1E88E5" />
+              <stop offset="50%" stopColor="#1565C0" />
+              <stop offset="100%" stopColor="#0D47A1" />
             </linearGradient>
-            <linearGradient id="sledCurveG" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#C62828" />
-              <stop offset="100%" stopColor="#FF8A80" />
+            <linearGradient id="snowracerSeatG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#424242" />
+              <stop offset="100%" stopColor="#212121" />
+            </linearGradient>
+            <linearGradient id="skiG" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#FF7043" />
+              <stop offset="50%" stopColor="#F4511E" />
+              <stop offset="100%" stopColor="#E64A19" />
             </linearGradient>
           </defs>
-          {/* Pulkans kropp - böjd klassisk form */}
-          <path d="M2 8 Q1 14 3 18 L20 18 Q22 14 21 8 Q20 6 18 6 L5 6 Q3 6 2 8 Z" fill="url(#sledBodyG)" stroke="#B71C1C" strokeWidth="0.8" />
-          {/* Böjd framkant */}
-          <path d="M2 8 Q0 4 3 2 L6 2 Q4 4 3 6 L5 6 Q3 6 2 8" fill="url(#sledCurveG)" stroke="#C62828" strokeWidth="0.5" />
-          {/* Sits-detaljer / ribbor */}
-          <path d="M5 8h14" stroke="#FFCDD2" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M4 11h15" stroke="#FF8A80" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
-          <path d="M4 14h15" stroke="#FF8A80" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
-          {/* Medar/skidor under */}
-          <path d="M3 19 Q1 19 1 18 L1 17 Q1 16 3 16 L20 16 Q22 16 22 17 L22 18 Q22 19 20 19 Z" fill="#5D4037" stroke="#3E2723" strokeWidth="0.5" />
-          <path d="M2 17.5 L21 17.5" stroke="#8D6E63" strokeWidth="1" strokeLinecap="round" />
-          {/* Draghandtag/rep */}
-          <path d="M4.5 3 Q3 1 4 0 L6 0 Q7 1 5.5 3" stroke="#FFA726" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="5" cy="0.5" r="1" fill="#FFB74D" stroke="#F57C00" strokeWidth="0.3" />
+          {/* Bakre medar (orange skidor) */}
+          <path d="M4 21 Q1 21 1 20 L2 19 Q3 18 5 18 L9 18 Q11 18 11 19 L11 20 Q11 21 8 21 Z" fill="url(#skiG)" stroke="#BF360C" strokeWidth="0.5" />
+          <path d="M15 21 Q13 21 13 20 L13 19 Q13 18 15 18 L19 18 Q21 18 22 19 L23 20 Q23 21 20 21 Z" fill="url(#skiG)" stroke="#BF360C" strokeWidth="0.5" />
+          {/* Främre ski (styrski) */}
+          <path d="M10 22 Q8 22 8 21.5 L8.5 21 Q9 20.5 10.5 20.5 L13.5 20.5 Q15 20.5 15.5 21 L16 21.5 Q16 22 14 22 Z" fill="url(#skiG)" stroke="#BF360C" strokeWidth="0.4" />
+          {/* Ram/chassi */}
+          <path d="M6 18 L8 12 L16 12 L18 18" stroke="#1565C0" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M12 20.5 L12 12" stroke="#1565C0" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Sits */}
+          <ellipse cx="12" cy="14" rx="5" ry="2.5" fill="url(#snowracerSeatG)" stroke="#000" strokeWidth="0.4" />
+          <ellipse cx="12" cy="13.5" rx="4" ry="1.8" fill="#616161" />
+          {/* Ryggstöd */}
+          <path d="M8 12 L8 9 Q8 8 9 8 L15 8 Q16 8 16 9 L16 12" fill="url(#snowracerBodyG)" stroke="#0D47A1" strokeWidth="0.5" />
+          <path d="M9 9 L15 9" stroke="#42A5F5" strokeWidth="1" strokeLinecap="round" />
+          {/* Rattstång */}
+          <path d="M12 8 L12 4" stroke="#455A64" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Ratt */}
+          <circle cx="12" cy="3" r="2.5" fill="none" stroke="#212121" strokeWidth="1.8" />
+          <circle cx="12" cy="3" r="2.5" fill="none" stroke="#424242" strokeWidth="1" />
+          {/* Rattcentrum */}
+          <circle cx="12" cy="3" r="0.8" fill="#FFC107" stroke="#FF8F00" strokeWidth="0.3" />
+          {/* Rattkors */}
+          <path d="M10 3 L14 3 M12 1 L12 5" stroke="#616161" strokeWidth="0.8" strokeLinecap="round" />
+          {/* Handtag på ratten */}
+          <circle cx="9.5" cy="3" r="0.6" fill="#212121" />
+          <circle cx="14.5" cy="3" r="0.6" fill="#212121" />
+          {/* Stänkskärm/detalj fram */}
+          <path d="M10 8 Q12 7 14 8" stroke="#42A5F5" strokeWidth="0.8" fill="none" />
           {/* Highlight */}
-          <path d="M6 7 Q10 6.5 16 7" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M9 9.5 L15 9.5" stroke="rgba(255,255,255,0.3)" strokeWidth="0.8" strokeLinecap="round" />
         </Svg>
       );
 
