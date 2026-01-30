@@ -51,12 +51,19 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
     case "star":
       return (
         <Svg className={className} style={style} title={title ?? "Stjärna"}>
+          {/* Gold/yellow filled star */}
           <path
             d="M12 2.6l2.78 5.63 6.22.9-4.5 4.38 1.06 6.2L12 17.9 6.44 20.7l1.06-6.2L3 9.13l6.22-.9L12 2.6z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
+            fill="#FFD700"
+            stroke="#FFA500"
+            strokeWidth="1"
             strokeLinejoin="round"
+          />
+          {/* Shine highlight */}
+          <path
+            d="M12 5l1.2 2.5 2.8.4-2 2 .5 2.8L12 11.2"
+            fill="#FFEC8B"
+            opacity="0.6"
           />
         </Svg>
       );
@@ -64,19 +71,19 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
     case "sparkle":
       return (
         <Svg className={className} style={style} title={title ?? "Gnista"}>
+          {/* Main sparkle - bright yellow */}
           <path
-            d="M12 2l1.2 5.2L18.4 9 13.2 10.2 12 15.4 10.8 10.2 5.6 9l5.2-1.8L12 2z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
+            d="M12 2l1.5 6.5L20 10l-6.5 1.5L12 18l-1.5-6.5L4 10l6.5-1.5L12 2z"
+            fill="#FFE566"
+            stroke="#FFD700"
+            strokeWidth="0.8"
           />
+          {/* Small sparkle */}
           <path
-            d="M19 13l.7 3.1L23 17l-3.3.9L19 21l-.7-3.1L15 17l3.3-.9L19 13z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
+            d="M19 14l.5 2.2L22 17l-2.5.8L19 20l-.5-2.2L16 17l2.5-.8L19 14z"
+            fill="#FFFACD"
+            stroke="#FFD700"
+            strokeWidth="0.5"
           />
         </Svg>
       );
@@ -84,25 +91,18 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
     case "balloon":
       return (
         <Svg className={className} style={style} title={title ?? "Ballong"}>
+          {/* Red balloon body */}
+          <ellipse cx="12" cy="9" rx="5.5" ry="6.5" fill="#FF4444" />
+          {/* Shine */}
+          <ellipse cx="10" cy="7" rx="1.5" ry="2" fill="#FF8888" opacity="0.7" />
+          {/* Balloon knot */}
+          <path d="M10.5 15L12 16.5 13.5 15" fill="#CC3333" stroke="#CC3333" strokeWidth="1" strokeLinejoin="round" />
+          {/* String */}
           <path
-            d="M12 3c3.2 0 5.5 2.6 5.5 5.8 0 3.6-2.4 6.5-5.5 6.5S6.5 12.4 6.5 8.8C6.5 5.6 8.8 3 12 3z"
+            d="M12 16.5C12 18 10.5 19 11 21"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M10.5 15.3L12 17l1.5-1.7"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 17c0 2.5-2.2 3.4-3.2 4.7"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
+            stroke="#888888"
+            strokeWidth="1.2"
             strokeLinecap="round"
           />
         </Svg>
@@ -111,115 +111,99 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
     case "kite":
       return (
         <Svg className={className} style={style} title={title ?? "Drake"}>
+          {/* Kite body - colorful diamond */}
+          <path d="M12 3l7 8-7 8-7-8 7-8z" fill="#FF6B6B" />
+          <path d="M12 3l7 8-7 8" fill="#4ECDC4" />
+          {/* Cross detail */}
+          <path d="M12 3v16M5 11h14" stroke="#FFFFFF" strokeWidth="1" opacity="0.5" />
+          {/* Tail */}
           <path
-            d="M12 3l7 9-7 9-7-9 7-9z"
+            d="M12 19c-1 1-2 2-1.5 3s-1.5 1-2 2"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 12l7-9"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
+            stroke="#FFE66D"
+            strokeWidth="1.5"
             strokeLinecap="round"
           />
-          <path
-            d="M12 21c0-2.8-2.2-3.7-3.8-5.2"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
+          {/* Tail bows */}
+          <circle cx="11" cy="21" r="0.8" fill="#FF6B6B" />
+          <circle cx="10" cy="22.5" r="0.8" fill="#4ECDC4" />
         </Svg>
       );
 
     case "butterfly":
       return (
         <Svg className={className} style={style} title={title ?? "Fjäril"}>
+          {/* Left wing */}
           <path
-            d="M12 7c-1.4-2.6-4.7-2.9-6.2-.9C4 8.4 5.3 11 7.8 11c1.4 0 2.6-.7 3.2-2"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+            d="M12 12c-2-3-6-4-7-1s1 5 4 5c1.5 0 2.5-1 3-2"
+            fill="#E040FB"
           />
           <path
-            d="M12 7c1.4-2.6 4.7-2.9 6.2-.9C20 8.4 18.7 11 16.2 11c-1.4 0-2.6-.7-3.2-2"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+            d="M12 12c-1-2-3-3-4-1s0 3 2 3"
+            fill="#F48FB1"
+            opacity="0.7"
+          />
+          {/* Right wing */}
+          <path
+            d="M12 12c2-3 6-4 7-1s-1 5-4 5c-1.5 0-2.5-1-3-2"
+            fill="#7C4DFF"
           />
           <path
-            d="M12 7v10"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+            d="M12 12c1-2 3-3 4-1s0 3-2 3"
+            fill="#B388FF"
+            opacity="0.7"
           />
+          {/* Body */}
+          <ellipse cx="12" cy="14" rx="1" ry="4" fill="#4A148C" />
+          {/* Antennae */}
           <path
-            d="M10.5 6l-1-2M13.5 6l1-2"
+            d="M11 10c-1-2-2-3-3-3M13 10c1-2 2-3 3-3"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
+            stroke="#4A148C"
+            strokeWidth="1"
             strokeLinecap="round"
           />
+          {/* Antenna tips */}
+          <circle cx="8" cy="7" r="0.8" fill="#E040FB" />
+          <circle cx="16" cy="7" r="0.8" fill="#7C4DFF" />
         </Svg>
       );
 
     case "flower":
       return (
         <Svg className={className} style={style} title={title ?? "Blomma"}>
-          <path
-            d="M12 9c-2.2-4-6-3-6 0 0 1.6 1.2 2.7 2.8 2.7 1.2 0 2.3-.6 3.2-1.7z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 9c2.2-4 6-3 6 0 0 1.6-1.2 2.7-2.8 2.7-1.2 0-2.3-.6-3.2-1.7z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 9c-4-2.2-3-6 0-6 1.6 0 2.7 1.2 2.7 2.8 0 1.2-.6 2.3-1.7 3.2z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 9c4-2.2 3-6 0-6-1.6 0-2.7 1.2-2.7 2.8 0 1.2.6 2.3 1.7 3.2z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-          <path
-            d="M12 13.8V22"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
+          {/* Petals - pink/red */}
+          <ellipse cx="12" cy="6" rx="2.5" ry="4" fill="#FF69B4" />
+          <ellipse cx="12" cy="6" rx="2.5" ry="4" fill="#FF1493" transform="rotate(72 12 10)" />
+          <ellipse cx="12" cy="6" rx="2.5" ry="4" fill="#FF69B4" transform="rotate(144 12 10)" />
+          <ellipse cx="12" cy="6" rx="2.5" ry="4" fill="#FF1493" transform="rotate(216 12 10)" />
+          <ellipse cx="12" cy="6" rx="2.5" ry="4" fill="#FF69B4" transform="rotate(288 12 10)" />
+          {/* Center */}
+          <circle cx="12" cy="10" r="2.5" fill="#FFD700" />
+          <circle cx="12" cy="10" r="1.5" fill="#FFA500" />
+          {/* Stem */}
+          <path d="M12 13v9" stroke="#228B22" strokeWidth="2" strokeLinecap="round" />
+          {/* Leaf */}
+          <path d="M12 17c-2 0-4 1-4 2s2 0 4-1" fill="#32CD32" />
         </Svg>
       );
 
     case "heart":
       return (
         <Svg className={className} style={style} title={title ?? "Hjärta"}>
+          {/* Red heart fill */}
           <path
-            d="M12 20s-7-4.6-9-9.2C1.4 7 3.8 4 7 4c1.7 0 3.2.9 4 2.2C11.8 4.9 13.3 4 15 4c3.2 0 5.6 3 4 6.8C19 15.4 12 20 12 20z"
+            d="M12 21s-8-5-10-10c-1.5-4 1-7.5 5-7.5 2 0 3.8 1.2 5 3 1.2-1.8 3-3 5-3 4 0 6.5 3.5 5 7.5-2 5-10 10-10 10z"
+            fill="#FF4081"
+          />
+          {/* Shine highlight */}
+          <path
+            d="M7 6c1.5-1 3 0 3.5 1.5"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
+            stroke="#FF80AB"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            opacity="0.8"
           />
         </Svg>
       );
@@ -227,60 +211,59 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
     case "cupcake":
       return (
         <Svg className={className} style={style} title={title ?? "Cupcake"}>
+          {/* Wrapper/cup */}
+          <path d="M7 12h10l-1.5 9h-7L7 12z" fill="#8B4513" />
+          <path d="M7.5 12h9l-.3 2h-8.4l-.3-2z" fill="#A0522D" />
+          {/* Frosting swirl */}
           <path
-            d="M8 10c0-2 1.6-4 4-4s4 2 4 4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+            d="M8 12c0-2 1.5-3.5 4-3.5s4 1.5 4 3.5"
+            fill="#FFB6C1"
           />
           <path
-            d="M7 10h10l-1.2 10H8.2L7 10z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
+            d="M9 11c0-1.5 1.2-2.5 3-2.5s3 1 3 2.5"
+            fill="#FFC0CB"
           />
-          <path
-            d="M10 6V3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M10 3c1 0 1.6.6 2 1.4.4-.8 1-1.4 2-1.4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
+          <ellipse cx="12" cy="9" rx="2.5" ry="1.5" fill="#FFE4E1" />
+          {/* Cherry on top */}
+          <circle cx="12" cy="5.5" r="2" fill="#DC143C" />
+          <circle cx="11.2" cy="4.8" r="0.5" fill="#FF6B6B" opacity="0.8" />
+          {/* Stem */}
+          <path d="M12 3.5c0.5-1 1.5-1.5 2-1" stroke="#228B22" strokeWidth="0.8" fill="none" strokeLinecap="round" />
         </Svg>
       );
 
     case "lollipop":
       return (
         <Svg className={className} style={style} title={title ?? "Klubba"}>
-          <circle
-            cx="10"
-            cy="10"
-            r="5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
+          {/* Lollipop head with swirl colors */}
+          <circle cx="10" cy="9" r="6" fill="#FF69B4" />
+          {/* Swirl pattern */}
           <path
-            d="M13.5 13.5L20 20"
+            d="M10 3c3.3 0 6 2.7 6 6"
             fill="none"
-            stroke="currentColor"
+            stroke="#FFFFFF"
             strokeWidth="2"
             strokeLinecap="round"
           />
           <path
-            d="M8 7c2.5-1.2 4.5.8 3.3 3.3"
+            d="M10 5c2.2 0 4 1.8 4 4"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
+            stroke="#9C27B0"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M10 7c1.1 0 2 0.9 2 2"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          {/* Stick */}
+          <path
+            d="M14 13L21 20"
+            stroke="#DEB887"
+            strokeWidth="2.5"
             strokeLinecap="round"
           />
         </Svg>
@@ -289,76 +272,62 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
     case "gamepad":
       return (
         <Svg className={className} style={style} title={title ?? "Spel"}>
+          {/* Controller body */}
           <path
-            d="M7.5 11h9c1.9 0 3.5 1.6 3.5 3.5S18.4 18 16.5 18H7.5C5.6 18 4 16.4 4 14.5S5.6 11 7.5 11z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
+            d="M6 10h12c2.2 0 4 1.8 4 4s-1.8 4-4 4H6c-2.2 0-4-1.8-4-4s1.8-4 4-4z"
+            fill="#5C6BC0"
           />
+          {/* Grip shadows */}
           <path
-            d="M8 14.5h3M9.5 13v3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+            d="M4 14c0 1.5 0.8 2.8 2 3.5V10.5c-1.2.7-2 2-2 3.5zM20 14c0-1.5-.8-2.8-2-3.5v7c1.2-.7 2-2 2-3.5z"
+            fill="#3F51B5"
           />
-          <circle cx="16" cy="14" r="1" fill="currentColor" />
-          <circle cx="18" cy="15.5" r="1" fill="currentColor" />
+          {/* D-pad */}
+          <path d="M7 13h2v4H7zM6 14h4v2H6z" fill="#FFFFFF" />
+          {/* Buttons */}
+          <circle cx="16" cy="13" r="1.2" fill="#FF5252" />
+          <circle cx="18" cy="15" r="1.2" fill="#69F0AE" />
+          <circle cx="16" cy="17" r="1.2" fill="#448AFF" />
+          <circle cx="14" cy="15" r="1.2" fill="#FFEB3B" />
         </Svg>
       );
 
     case "target":
       return (
         <Svg className={className} style={style} title={title ?? "Mål"}>
-          <circle
-            cx="12"
-            cy="12"
-            r="8"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <circle
-            cx="12"
-            cy="12"
-            r="4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+          {/* Outer ring - red */}
+          <circle cx="12" cy="12" r="9" fill="#FF5252" />
+          {/* White ring */}
+          <circle cx="12" cy="12" r="7" fill="#FFFFFF" />
+          {/* Red ring */}
+          <circle cx="12" cy="12" r="5" fill="#FF5252" />
+          {/* White ring */}
+          <circle cx="12" cy="12" r="3" fill="#FFFFFF" />
+          {/* Bullseye - red */}
+          <circle cx="12" cy="12" r="1.5" fill="#FF5252" />
         </Svg>
       );
 
     case "carousel":
       return (
         <Svg className={className} style={style} title={title ?? "Karusell"}>
-          <path
-            d="M6 10c2-3 10-3 12 0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M8 10v8M12 10v10M16 10v8"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M5 18h14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M12 2l2 3h-4l2-3z"
-            fill="currentColor"
-          />
+          {/* Top canopy */}
+          <path d="M4 9c2-4 12-4 16 0" fill="#FFD54F" stroke="#FFA000" strokeWidth="1" />
+          {/* Canopy stripes */}
+          <path d="M6 9c1-2 3-3 6-3" stroke="#FF5252" strokeWidth="1.5" fill="none" />
+          <path d="M12 6c3 0 5 1 6 3" stroke="#4FC3F7" strokeWidth="1.5" fill="none" />
+          {/* Center pole and top */}
+          <path d="M12 2v18" stroke="#E0E0E0" strokeWidth="1.5" />
+          <polygon points="12,2 14,5 10,5" fill="#FFD54F" stroke="#FFA000" strokeWidth="0.5" />
+          {/* Horses/poles */}
+          <path d="M7 9v8" stroke="#FF80AB" strokeWidth="2" strokeLinecap="round" />
+          <path d="M17 9v8" stroke="#80D8FF" strokeWidth="2" strokeLinecap="round" />
+          {/* Base platform */}
+          <ellipse cx="12" cy="18" rx="9" ry="2" fill="#8D6E63" />
+          <ellipse cx="12" cy="17.5" rx="8" ry="1.5" fill="#A1887F" />
+          {/* Horse shapes */}
+          <circle cx="7" cy="12" r="1.5" fill="#FF80AB" />
+          <circle cx="17" cy="13" r="1.5" fill="#80D8FF" />
         </Svg>
       );
 

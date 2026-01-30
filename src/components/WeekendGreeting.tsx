@@ -113,14 +113,14 @@ const WeekendGreeting = () => {
   return (
     <div className="relative mb-1 text-left -ml-2 overflow-visible">
       <div className="flex items-center gap-4 text-4xl md:text-5xl 2xl:text-6xl overflow-visible">
-        {/* Left side decorations - inline SVG (TV-safe) */}
-        <span className="flex items-center gap-2 text-background drop-shadow-sm">
+        {/* Left side decorations - colorful SVG icons (TV-safe) */}
+        <span className="flex items-center gap-2 drop-shadow-lg">
           {theme.decorations.slice(0, 2).map((icon, i) => (
             <WeekendIcon
               key={`left-${i}`}
               name={icon}
-              className="w-10 h-10 md:w-11 md:h-11 2xl:w-12 2xl:h-12 inline-block animate-bounce-slow"
-              style={{ animationDelay: `${i * 0.2}s` }}
+              className="w-11 h-11 md:w-12 md:h-12 2xl:w-14 2xl:h-14 inline-block animate-bounce-slow"
+              style={{ animationDelay: `${i * 0.2}s`, filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))" }}
             />
           ))}
         </span>
@@ -143,14 +143,14 @@ const WeekendGreeting = () => {
           Trevlig helg!
         </span>
 
-        {/* Right side decorations */}
-        <span className="flex items-center gap-2 text-background drop-shadow-sm">
+        {/* Right side decorations - colorful SVG icons (TV-safe) */}
+        <span className="flex items-center gap-2 drop-shadow-lg">
           {theme.decorations.slice(2, 4).map((icon, i) => (
             <WeekendIcon
               key={`right-${i}`}
               name={icon}
-              className="w-10 h-10 md:w-11 md:h-11 2xl:w-12 2xl:h-12 inline-block animate-bounce-slow"
-              style={{ animationDelay: `${(i + 2) * 0.2}s` }}
+              className="w-11 h-11 md:w-12 md:h-12 2xl:w-14 2xl:h-14 inline-block animate-bounce-slow"
+              style={{ animationDelay: `${(i + 2) * 0.2}s`, filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))" }}
             />
           ))}
         </span>
