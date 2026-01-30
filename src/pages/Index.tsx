@@ -34,7 +34,7 @@ const Index = () => {
           {/* Thu (day 4): 54.1%, Fri (day 5): 54.0% (1mm left of Thu), other days: 52.5% */}
           <div 
             className="absolute top-[22%] -translate-x-1/2 -translate-y-1/2"
-            style={{ left: new Date().getDay() === 4 ? '54.1%' : new Date().getDay() === 5 ? '54.0%' : '52.5%' }}
+            style={{ left: new Date().getDay() === 4 ? '54.1%' : new Date().getDay() === 5 ? '53.9%' : '52.5%' }}
           >
             <Clock overlay />
           </div>
