@@ -159,28 +159,29 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
         <Svg className={className} style={style} title={title ?? "Fjäril"}>
           <defs>
             <linearGradient id="wingL" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#F06292" />
+              <stop offset="0%" stopColor="#FF4081" />
               <stop offset="100%" stopColor="#7B1FA2" />
             </linearGradient>
             <linearGradient id="wingR" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#BA68C8" />
+              <stop offset="0%" stopColor="#E040FB" />
               <stop offset="100%" stopColor="#4A148C" />
             </linearGradient>
           </defs>
-          {/* Vänster vinge */}
-          <ellipse cx="6" cy="10" rx="5" ry="6" fill="url(#wingL)" />
-          <ellipse cx="5" cy="17" rx="3.5" ry="4" fill="url(#wingL)" />
-          <circle cx="5" cy="9" r="2" fill="#FCE4EC" opacity="0.6" />
-          {/* Höger vinge */}
-          <ellipse cx="18" cy="10" rx="5" ry="6" fill="url(#wingR)" />
-          <ellipse cx="19" cy="17" rx="3.5" ry="4" fill="url(#wingR)" />
-          <circle cx="19" cy="9" r="2" fill="#E1BEE7" opacity="0.6" />
-          {/* Kropp */}
-          <ellipse cx="12" cy="12" rx="1.5" ry="8" fill="#4A148C" />
-          {/* Antenner */}
-          <path d="M11 4c-1-2-2-3-3-3M13 4c1-2 2-3 3-3" stroke="#4A148C" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-          <circle cx="8" cy="1" r="1" fill="#F06292" />
-          <circle cx="16" cy="1" r="1" fill="#BA68C8" />
+          {/* STORA tydliga vingar - vänster */}
+          <ellipse cx="5" cy="10" rx="5" ry="7" fill="url(#wingL)" stroke="#880E4F" strokeWidth="1.5" />
+          <ellipse cx="4" cy="18" rx="4" ry="5" fill="url(#wingL)" stroke="#880E4F" strokeWidth="1" />
+          <circle cx="5" cy="8" r="2.5" fill="#FCE4EC" opacity="0.8" />
+          {/* STORA tydliga vingar - höger */}
+          <ellipse cx="19" cy="10" rx="5" ry="7" fill="url(#wingR)" stroke="#4A148C" strokeWidth="1.5" />
+          <ellipse cx="20" cy="18" rx="4" ry="5" fill="url(#wingR)" stroke="#4A148C" strokeWidth="1" />
+          <circle cx="19" cy="8" r="2.5" fill="#E1BEE7" opacity="0.8" />
+          {/* TJOCK kropp */}
+          <ellipse cx="12" cy="12" rx="2.5" ry="10" fill="#4A148C" stroke="#311B92" strokeWidth="1" />
+          {/* TJOCKA antenner */}
+          <path d="M10 3c-2-2-3-3-4-3" stroke="#4A148C" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          <path d="M14 3c2-2 3-3 4-3" stroke="#4A148C" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          <circle cx="6" cy="0" r="1.5" fill="#FF4081" />
+          <circle cx="18" cy="0" r="1.5" fill="#E040FB" />
         </Svg>
       );
 
@@ -597,28 +598,30 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
           <defs>
             <linearGradient id="mugG" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#EF5350" />
-              <stop offset="100%" stopColor="#C62828" />
+              <stop offset="100%" stopColor="#B71C1C" />
             </linearGradient>
             <linearGradient id="cocoaG" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#8D6E63" />
-              <stop offset="100%" stopColor="#4E342E" />
+              <stop offset="0%" stopColor="#6D4C41" />
+              <stop offset="100%" stopColor="#3E2723" />
             </linearGradient>
           </defs>
-          {/* Mugg */}
-          <path d="M3 7h14v13c0 2-3 3-7 3s-7-1-7-3V7z" fill="url(#mugG)" stroke="#B71C1C" strokeWidth="0.5" />
-          <path d="M3 7h14" stroke="#FFCDD2" strokeWidth="2" />
-          {/* Kakao */}
-          <path d="M4 8h12v5c0 2-2.5 3-6 3s-6-1-6-3V8z" fill="url(#cocoaG)" />
-          {/* Marshmallows */}
-          <ellipse cx="7" cy="10" rx="2.5" ry="1.8" fill="#FFFFFF" stroke="#E0E0E0" strokeWidth="0.3" />
-          <ellipse cx="12" cy="9.5" rx="2" ry="1.5" fill="#FFFFFF" stroke="#E0E0E0" strokeWidth="0.3" />
-          <ellipse cx="9.5" cy="12" rx="1.8" ry="1.3" fill="#FFFFFF" stroke="#E0E0E0" strokeWidth="0.3" />
-          {/* Handtag */}
-          <path d="M17 9c3 0 4 1.5 4 3.5s-1 3.5-4 3.5" stroke="url(#mugG)" strokeWidth="3" fill="none" />
-          {/* Ånga */}
-          <path d="M7 4c0.5-2 0-3 0.5-4" stroke="#9E9E9E" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-          <path d="M10 3c0.5-1.5 0-2.5 0.5-3.5" stroke="#9E9E9E" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-          <path d="M13 4c0.5-2 0-3 0.5-4" stroke="#9E9E9E" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+          {/* STOR tydlig mugg */}
+          <path d="M2 6h15v14c0 2-3 4-7.5 4s-7.5-2-7.5-4V6z" fill="url(#mugG)" stroke="#8B0000" strokeWidth="1.5" />
+          {/* Vit kant upptill */}
+          <rect x="2" y="5" width="15" height="3" rx="1" fill="#FFCDD2" stroke="#FFEBEE" strokeWidth="0.5" />
+          {/* Kakao yta */}
+          <ellipse cx="9.5" cy="10" rx="6" ry="2" fill="url(#cocoaG)" />
+          {/* STORA tydliga marshmallows */}
+          <ellipse cx="6" cy="10" rx="3" ry="2" fill="#FFFFFF" stroke="#BDBDBD" strokeWidth="1" />
+          <ellipse cx="13" cy="10" rx="3" ry="2" fill="#FFFFFF" stroke="#BDBDBD" strokeWidth="1" />
+          <ellipse cx="9.5" cy="12" rx="2.5" ry="1.5" fill="#FFFFFF" stroke="#BDBDBD" strokeWidth="0.8" />
+          {/* TJOCKT handtag */}
+          <path d="M17 8c4 0 5 2 5 5s-1 5-5 5" stroke="#C62828" strokeWidth="4" fill="none" />
+          <path d="M17 9c3 0 4 1.5 4 4s-1 4-4 4" stroke="#EF5350" strokeWidth="2" fill="none" />
+          {/* TJOCK ånga */}
+          <path d="M6 2c0-1 1-3 0-4" stroke="#9E9E9E" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
+          <path d="M10 1c0-1 1-2 0-3" stroke="#9E9E9E" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
+          <path d="M14 2c0-1 1-3 0-4" stroke="#9E9E9E" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
         </Svg>
       );
 
@@ -629,18 +632,19 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
     case "rainbow":
       return (
         <Svg className={className} style={style} title={title ?? "Regnbåge"}>
-          {/* Regnbågens bågar */}
-          <path d="M0 20c0-10 5-16 12-16s12 6 12 16" stroke="#E53935" strokeWidth="2.8" fill="none" />
-          <path d="M2 20c0-8 4-14 10-14s10 6 10 14" stroke="#FF9800" strokeWidth="2.8" fill="none" />
-          <path d="M4 20c0-7 3.5-12 8-12s8 5 8 12" stroke="#FFEB3B" strokeWidth="2.8" fill="none" />
-          <path d="M6 20c0-5 2.5-10 6-10s6 5 6 10" stroke="#4CAF50" strokeWidth="2.8" fill="none" />
-          <path d="M8 20c0-4 1.8-8 4-8s4 4 4 8" stroke="#2196F3" strokeWidth="2.8" fill="none" />
-          <path d="M10 20c0-2 0.9-5 2-5s2 3 2 5" stroke="#9C27B0" strokeWidth="2.8" fill="none" />
-          {/* Moln */}
-          <ellipse cx="3" cy="20" rx="4" ry="2.5" fill="#ECEFF1" />
-          <circle cx="1.5" cy="19" r="2" fill="#ECEFF1" />
-          <ellipse cx="21" cy="20" rx="4" ry="2.5" fill="#ECEFF1" />
-          <circle cx="22.5" cy="19" r="2" fill="#ECEFF1" />
+          {/* TJOCKA regnbågsbågar för bättre synlighet */}
+          <path d="M-1 22c0-12 5.5-18 13-18s13 6 13 18" stroke="#E53935" strokeWidth="4" fill="none" />
+          <path d="M2 22c0-10 4-15 10-15s10 5 10 15" stroke="#FF9800" strokeWidth="4" fill="none" />
+          <path d="M5 22c0-8 3-12 7-12s7 4 7 12" stroke="#FFEB3B" strokeWidth="4" fill="none" />
+          <path d="M8 22c0-5 2-9 4-9s4 4 4 9" stroke="#4CAF50" strokeWidth="4" fill="none" />
+          <path d="M11 22c0-2 0.5-5 1-5s1 3 1 5" stroke="#2196F3" strokeWidth="3" fill="none" />
+          {/* STORA tydliga moln */}
+          <ellipse cx="2" cy="21" rx="5" ry="3" fill="#ECEFF1" stroke="#B0BEC5" strokeWidth="0.5" />
+          <circle cx="0" cy="19" r="3" fill="#FFFFFF" />
+          <circle cx="4" cy="18" r="2.5" fill="#FFFFFF" />
+          <ellipse cx="22" cy="21" rx="5" ry="3" fill="#ECEFF1" stroke="#B0BEC5" strokeWidth="0.5" />
+          <circle cx="24" cy="19" r="3" fill="#FFFFFF" />
+          <circle cx="20" cy="18" r="2.5" fill="#FFFFFF" />
         </Svg>
       );
 
@@ -704,32 +708,31 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
         <Svg className={className} style={style} title={title ?? "Kyckling"}>
           <defs>
             <radialGradient id="chickG" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FFF59D" />
-              <stop offset="100%" stopColor="#FFEB3B" />
+              <stop offset="0%" stopColor="#FFEE58" />
+              <stop offset="100%" stopColor="#FFC107" />
             </radialGradient>
           </defs>
-          {/* Kropp */}
-          <ellipse cx="12" cy="15" rx="8" ry="7" fill="url(#chickG)" stroke="#FBC02D" strokeWidth="0.5" />
-          {/* Huvud */}
-          <circle cx="12" cy="6" r="5.5" fill="url(#chickG)" stroke="#FBC02D" strokeWidth="0.5" />
-          {/* Ögon */}
-          <circle cx="10" cy="5" r="1.5" fill="#212121" />
-          <circle cx="14" cy="5" r="1.5" fill="#212121" />
-          <circle cx="9.7" cy="4.7" r="0.5" fill="#FFFFFF" />
-          <circle cx="13.7" cy="4.7" r="0.5" fill="#FFFFFF" />
-          {/* Näbb */}
-          <path d="M12 7l2.5 2-2.5 1-2.5-1 2.5-2z" fill="#FF9800" stroke="#F57C00" strokeWidth="0.3" />
-          {/* Kam */}
-          <path d="M9 1c0-1.5 1.5-2 3-2s3 0.5 3 2" fill="#EF5350" />
-          <ellipse cx="10" cy="1" rx="1.2" ry="1.5" fill="#EF5350" />
-          <ellipse cx="12" cy="0.5" rx="1.2" ry="1.5" fill="#E53935" />
-          <ellipse cx="14" cy="1" rx="1.2" ry="1.5" fill="#EF5350" />
-          {/* Vingar */}
-          <ellipse cx="6" cy="14" rx="3" ry="4" fill="#FFF176" stroke="#FFEE58" strokeWidth="0.3" />
-          <ellipse cx="18" cy="14" rx="3" ry="4" fill="#FFF176" stroke="#FFEE58" strokeWidth="0.3" />
-          {/* Fötter */}
-          <path d="M9 21l-2 3M9 21l0 3M9 21l2 2" stroke="#FF9800" strokeWidth="2" strokeLinecap="round" />
-          <path d="M15 21l-2 2M15 21l0 3M15 21l2 3" stroke="#FF9800" strokeWidth="2" strokeLinecap="round" />
+          {/* STOR kropp */}
+          <ellipse cx="12" cy="15" rx="9" ry="8" fill="url(#chickG)" stroke="#F9A825" strokeWidth="1.5" />
+          {/* STORT huvud */}
+          <circle cx="12" cy="5" r="6" fill="url(#chickG)" stroke="#F9A825" strokeWidth="1.5" />
+          {/* STORA tydliga ögon */}
+          <circle cx="9" cy="4" r="2.5" fill="#212121" />
+          <circle cx="15" cy="4" r="2.5" fill="#212121" />
+          <circle cx="8.3" cy="3.3" r="1" fill="#FFFFFF" />
+          <circle cx="14.3" cy="3.3" r="1" fill="#FFFFFF" />
+          {/* STOR näbb */}
+          <path d="M12 7l4 3-4 2-4-2 4-3z" fill="#FF6F00" stroke="#E65100" strokeWidth="1" />
+          {/* STOR tydlig kam */}
+          <ellipse cx="9" cy="0" rx="2" ry="2.5" fill="#E53935" stroke="#C62828" strokeWidth="0.5" />
+          <ellipse cx="12" cy="-0.5" rx="2" ry="2.5" fill="#EF5350" stroke="#C62828" strokeWidth="0.5" />
+          <ellipse cx="15" cy="0" rx="2" ry="2.5" fill="#E53935" stroke="#C62828" strokeWidth="0.5" />
+          {/* STORA vingar */}
+          <ellipse cx="5" cy="14" rx="4" ry="5" fill="#FFF176" stroke="#FFEE58" strokeWidth="1" />
+          <ellipse cx="19" cy="14" rx="4" ry="5" fill="#FFF176" stroke="#FFEE58" strokeWidth="1" />
+          {/* TJOCKA fötter */}
+          <path d="M8 22l-3 2M8 22l0 2M8 22l2 2" stroke="#FF6F00" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M16 22l-2 2M16 22l0 2M16 22l3 2" stroke="#FF6F00" strokeWidth="2.5" strokeLinecap="round" />
         </Svg>
       );
 
