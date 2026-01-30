@@ -565,23 +565,34 @@ export default function WeekendIcon({ name, className, style, title }: Props) {
 
     case "sled":
       return (
-        <Svg className={className} style={style} title={title ?? "Kälke"}>
+        <Svg className={className} style={style} title={title ?? "Pulka"}>
           <defs>
-            <linearGradient id="sledG" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#EF5350" />
+            <linearGradient id="sledBodyG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#FF5252" />
+              <stop offset="50%" stopColor="#E53935" />
               <stop offset="100%" stopColor="#B71C1C" />
             </linearGradient>
+            <linearGradient id="sledCurveG" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor="#C62828" />
+              <stop offset="100%" stopColor="#FF8A80" />
+            </linearGradient>
           </defs>
-          {/* Sits */}
-          <path d="M4 7h16c1 0 2 1 2 2v7c0 1-1 2-2 2H4c-1 0-2-1-2-2V9c0-1 1-2 2-2z" fill="url(#sledG)" stroke="#C62828" strokeWidth="0.5" />
-          {/* Ribbor */}
-          <path d="M4 7h16" stroke="#FFCDD2" strokeWidth="2" />
-          <path d="M7 7v11M12 7v11M17 7v11" stroke="#EF9A9A" strokeWidth="2" />
-          {/* Medar */}
-          <path d="M2 19c0-2 2-3 4-3h12c2 0 4 1 4 3" stroke="#5D4037" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <path d="M1 20h22" stroke="#8D6E63" strokeWidth="2" strokeLinecap="round" />
-          {/* Rep */}
-          <path d="M4 7l-2-4h4" stroke="#FFA726" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Pulkans kropp - böjd klassisk form */}
+          <path d="M2 8 Q1 14 3 18 L20 18 Q22 14 21 8 Q20 6 18 6 L5 6 Q3 6 2 8 Z" fill="url(#sledBodyG)" stroke="#B71C1C" strokeWidth="0.8" />
+          {/* Böjd framkant */}
+          <path d="M2 8 Q0 4 3 2 L6 2 Q4 4 3 6 L5 6 Q3 6 2 8" fill="url(#sledCurveG)" stroke="#C62828" strokeWidth="0.5" />
+          {/* Sits-detaljer / ribbor */}
+          <path d="M5 8h14" stroke="#FFCDD2" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M4 11h15" stroke="#FF8A80" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+          <path d="M4 14h15" stroke="#FF8A80" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+          {/* Medar/skidor under */}
+          <path d="M3 19 Q1 19 1 18 L1 17 Q1 16 3 16 L20 16 Q22 16 22 17 L22 18 Q22 19 20 19 Z" fill="#5D4037" stroke="#3E2723" strokeWidth="0.5" />
+          <path d="M2 17.5 L21 17.5" stroke="#8D6E63" strokeWidth="1" strokeLinecap="round" />
+          {/* Draghandtag/rep */}
+          <path d="M4.5 3 Q3 1 4 0 L6 0 Q7 1 5.5 3" stroke="#FFA726" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="5" cy="0.5" r="1" fill="#FFB74D" stroke="#F57C00" strokeWidth="0.3" />
+          {/* Highlight */}
+          <path d="M6 7 Q10 6.5 16 7" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" strokeLinecap="round" />
         </Svg>
       );
 
