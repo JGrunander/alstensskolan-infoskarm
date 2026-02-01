@@ -41,8 +41,6 @@ import autumn3 from "@/assets/icons/autumn-3.png";
 import autumn4 from "@/assets/icons/autumn-4.png";
 import autumn5 from "@/assets/icons/autumn-5.png";
 
-// Pushpin overlay
-import pushpin from "@/assets/icons/pushpin.png";
 
 type Season = "winter" | "spring" | "summer" | "autumn";
 
@@ -71,34 +69,16 @@ export default function SeasonSpriteIcon({ season, index, className, style }: Se
   const iconSrc = icons[safeIndex];
 
   return (
-    <div className="relative" style={{ display: "inline-block" }}>
-      <img
-        src={iconSrc}
-        alt={`${season} icon ${index + 1}`}
-        className={className}
-        style={{
-          objectFit: "cover",
-          borderRadius: "12px",
-          ...style,
-        }}
-      />
-      {/* Pushpin overlay - always top center, metal spike visible */}
-      <img
-        src={pushpin}
-        alt=""
-        aria-hidden="true"
-        className="absolute pointer-events-none"
-        style={{
-          width: "18%",
-          height: "auto",
-          top: "-4%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          zIndex: 10,
-          filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.3))",
-        }}
-      />
-    </div>
+    <img
+      src={iconSrc}
+      alt={`${season} icon ${index + 1}`}
+      className={className}
+      style={{
+        objectFit: "cover",
+        borderRadius: "12px",
+        ...style,
+      }}
+    />
   );
 }
 
