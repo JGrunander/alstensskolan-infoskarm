@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import sunsetIcon from "@/assets/sunset-icon.png";
@@ -9,6 +10,27 @@ const DateDisplay = () => {
   const [sunriseTime, setSunriseTime] = useState<string | null>(null);
   const [showSunrise, setShowSunrise] = useState(false);
   const today = new Date();
+  const navigate = useNavigate();
+  const clickCountRef = useRef(0);
+  const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Triple-click handler for sun icon - navigates to icon gallery
+  const handleSunClick = () => {
+    clickCountRef.current += 1;
+    
+    if (clickTimeoutRef.current) {
+      clearTimeout(clickTimeoutRef.current);
+    }
+    
+    if (clickCountRef.current >= 3) {
+      clickCountRef.current = 0;
+      navigate("/ikoner");
+    } else {
+      clickTimeoutRef.current = setTimeout(() => {
+        clickCountRef.current = 0;
+      }, 500);
+    }
+  };
 
   // Update current time every minute for sun comparison
   useEffect(() => {
@@ -91,14 +113,24 @@ const DateDisplay = () => {
         </p>
         {showSunrise && sunriseTime ? (
           <div className="flex items-center gap-1.5">
-            <img src={sunsetIcon} alt="Soluppgång" className="w-8 h-8 2xl:w-10 2xl:h-10" />
+            <img 
+              src={sunsetIcon} 
+              alt="Soluppgång" 
+              className="w-8 h-8 2xl:w-10 2xl:h-10 cursor-pointer hover:scale-110 transition-transform" 
+              onClick={handleSunClick}
+            />
             <span className="text-lg 2xl:text-xl text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
               <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-5 h-5 2xl:w-7 2xl:h-7 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
           <div className="flex items-center gap-1.5">
-            <img src={sunsetIcon} alt="Solnedgång" className="w-8 h-8 2xl:w-10 2xl:h-10" />
+            <img 
+              src={sunsetIcon} 
+              alt="Solnedgång" 
+              className="w-8 h-8 2xl:w-10 2xl:h-10 cursor-pointer hover:scale-110 transition-transform" 
+              onClick={handleSunClick}
+            />
             <span className="text-lg 2xl:text-xl text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
               <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-5 h-5 2xl:w-7 2xl:h-7 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
