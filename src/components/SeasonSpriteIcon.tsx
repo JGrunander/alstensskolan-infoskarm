@@ -82,19 +82,20 @@ export default function SeasonSpriteIcon({ season, index, className, style }: Se
           ...style,
         }}
       />
-      {/* Pushpin overlay - always top center */}
+      {/* Pushpin overlay - always top center, metal spike visible */}
       <img
         src={pushpin}
         alt=""
         aria-hidden="true"
         className="absolute pointer-events-none"
         style={{
-          width: "20%",
+          width: "18%",
           height: "auto",
-          top: "-8%",
+          top: "-4%",
           left: "50%",
           transform: "translateX(-50%)",
           zIndex: 10,
+          filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.3))",
         }}
       />
     </div>
