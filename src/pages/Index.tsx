@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
@@ -65,17 +64,8 @@ const Index = () => {
 
         {/* Info Cards Grid */}
         <InfoCardsGrid />
-
         {/* Meal Schedule */}
         <MealSchedule />
-        
-        {/* Temporary link to icon gallery - remove when done */}
-        <Link 
-          to="/ikoner" 
-          className="fixed bottom-4 right-4 bg-primary text-primary-foreground px-4 py-2 rounded-lg shadow-lg hover:opacity-90 transition-opacity z-50"
-        >
-          🎨 Visa ikongalleri
-        </Link>
       </div>
     </div>
   );
