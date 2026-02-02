@@ -27,7 +27,7 @@ const Nameday = () => {
         if (data.dagar && data.dagar.length > 0) {
           const dayData = data.dagar[0];
           
-          if (dayData.namnsdag) {
+          if (dayData.namnsdag && dayData.namnsdag.length > 0) {
             const names = dayData.namnsdag.join(", ");
             setNameday(names);
           } else {
