@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
@@ -9,7 +9,28 @@ import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 
+// Get clock position based on day and whether it's a new school week
+// Resets to default (52.5%) at 23:59 Sunday for new school week
+const getClockPosition = (): string => {
+  const now = new Date();
+  const day = now.getDay();
+  
+  // Default position for Mon-Wed and weekend
+  if (day >= 1 && day <= 3) return '52.5%';
+  if (day === 0 || day === 6) return '52.5%';
+  
+  // Thursday position
+  if (day === 4) return '54.1%';
+  
+  // Friday position
+  if (day === 5) return '53.9%';
+  
+  return '52.5%';
+};
+
 const Index = () => {
+  const [clockPosition, setClockPosition] = useState(getClockPosition());
+
   // Auto-refresh page every 10 minutes for kiosk display
   useEffect(() => {
     const interval = setInterval(() => {
@@ -17,6 +38,20 @@ const Index = () => {
     }, 10 * 60 * 1000);
     return () => clearInterval(interval);
   }, []);
+
+  // Update clock position and check for week reset (23:59 Sunday)
+  useEffect(() => {
+    const checkClockPosition = () => {
+      const newPosition = getClockPosition();
+      if (newPosition !== clockPosition) {
+        setClockPosition(newPosition);
+      }
+    };
+
+    // Check every minute
+    const interval = setInterval(checkClockPosition, 60000);
+    return () => clearInterval(interval);
+  }, [clockPosition]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
@@ -31,10 +66,10 @@ const Index = () => {
           />
 
           {/* Digital clock overlay - positioned over the building clock */}
-          {/* Thu (day 4): 54.1%, Fri (day 5): 54.0% (1mm left of Thu), other days: 52.5% */}
+          {/* Thu: 54.1%, Fri: 53.9%, other days: 52.5% - resets at 23:59 Sunday */}
           <div 
             className="absolute top-[22%] -translate-x-1/2 -translate-y-1/2"
-            style={{ left: new Date().getDay() === 4 ? '54.1%' : new Date().getDay() === 5 ? '53.9%' : '52.5%' }}
+            style={{ left: clockPosition }}
           >
             <Clock overlay />
           </div>
