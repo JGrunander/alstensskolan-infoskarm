@@ -3,9 +3,10 @@ import AnalogClock from "@/components/AnalogClock";
 
 interface ClockProps {
   overlay?: boolean;
+  slideshow?: boolean;
 }
 
-const Clock = ({ overlay = false }: ClockProps) => {
+const Clock = ({ overlay = false, slideshow = false }: ClockProps) => {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
@@ -23,6 +24,17 @@ const Clock = ({ overlay = false }: ClockProps) => {
       second: "2-digit",
     });
   };
+
+  // Slideshow mode: only digital clock with black background
+  if (slideshow) {
+    return (
+      <div className="bg-black/80 backdrop-blur-sm px-4 py-2 rounded-lg">
+        <p className="text-5xl md:text-6xl 2xl:text-7xl font-bold text-white tabular-nums">
+          {formatTime(time)}
+        </p>
+      </div>
+    );
+  }
 
   if (overlay) {
     return (
