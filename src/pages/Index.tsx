@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
 import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
+import FullscreenSlideshow from "@/components/FullscreenSlideshow";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
@@ -28,8 +29,30 @@ const getClockPosition = (): string => {
   return '52.5%';
 };
 
+type DisplayMode = 'main' | 'slideshow';
+
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
+  const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
+
+  // Slideshow cycle: Main (30s) -> Slideshow (5 images x 15s) -> Main (30s) -> ...
+  const MAIN_DISPLAY_DURATION = 30000; // 30 seconds for main page
+  const IMAGE_DURATION = 15000; // 15 seconds per image
+
+  // Handle slideshow completion (after all 5 images shown)
+  const handleSlideshowComplete = useCallback(() => {
+    setDisplayMode('main');
+  }, []);
+
+  // Timer to switch from main to slideshow
+  useEffect(() => {
+    if (displayMode === 'main') {
+      const timer = setTimeout(() => {
+        setDisplayMode('slideshow');
+      }, MAIN_DISPLAY_DURATION);
+      return () => clearTimeout(timer);
+    }
+  }, [displayMode]);
 
   // Auto-refresh page every 10 minutes for kiosk display
   useEffect(() => {
@@ -52,6 +75,19 @@ const Index = () => {
     const interval = setInterval(checkClockPosition, 60000);
     return () => clearInterval(interval);
   }, [clockPosition]);
+
+  // Show slideshow in fullscreen mode
+  if (displayMode === 'slideshow') {
+    return (
+      <>
+        <Snowflakes />
+        <FullscreenSlideshow 
+          onComplete={handleSlideshowComplete}
+          imageDuration={IMAGE_DURATION}
+        />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
