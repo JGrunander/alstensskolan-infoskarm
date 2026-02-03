@@ -35,6 +35,7 @@ type DisplayMode = 'main' | 'slideshow';
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
+  const [isTransitioningIn, setIsTransitioningIn] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
   const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -73,7 +74,10 @@ const Index = () => {
 
   // Handle slideshow completion (after all 5 images shown)
   const handleSlideshowComplete = useCallback(() => {
+    setIsTransitioningIn(true);
     setDisplayMode('main');
+    // Remove transition class after animation completes
+    setTimeout(() => setIsTransitioningIn(false), 1500);
   }, []);
 
   // Timer to switch from main to slideshow (only when not paused)
@@ -143,7 +147,10 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative" style={{ cursor: cursorVisible ? 'auto' : 'none' }}>
+    <div 
+      className={`min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative transition-opacity duration-[1500ms] ease-in-out ${isTransitioningIn ? 'animate-fade-in' : ''}`} 
+      style={{ cursor: cursorVisible ? 'auto' : 'none' }}
+    >
       <PauseButton />
       <Snowflakes />
       <div className="w-full px-4 py-4 2xl:px-6 2xl:py-6">
