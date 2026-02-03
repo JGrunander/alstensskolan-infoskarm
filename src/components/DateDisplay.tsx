@@ -112,27 +112,27 @@ const DateDisplay = () => {
           </span>
         </p>
         {showSunrise && sunriseTime ? (
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <img 
               src={sunsetIcon} 
               alt="Soluppgång" 
-              className="w-8 h-8 2xl:w-10 2xl:h-10 cursor-pointer hover:scale-110 transition-transform" 
+              className="w-10 h-10 2xl:w-14 2xl:h-14 cursor-pointer hover:scale-110 transition-transform" 
               onClick={handleSunClick}
             />
-            <span className="text-lg 2xl:text-xl text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-5 h-5 2xl:w-7 2xl:h-7 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
+            <span className="text-xl 2xl:text-3xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-6 h-6 2xl:w-9 2xl:h-9 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
-              className="w-8 h-8 2xl:w-10 2xl:h-10 cursor-pointer hover:scale-110 transition-transform" 
+              className="w-10 h-10 2xl:w-14 2xl:h-14 cursor-pointer hover:scale-110 transition-transform" 
               onClick={handleSunClick}
             />
-            <span className="text-lg 2xl:text-xl text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-5 h-5 2xl:w-7 2xl:h-7 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
+            <span className="text-xl 2xl:text-3xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-6 h-6 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
         ) : null}
