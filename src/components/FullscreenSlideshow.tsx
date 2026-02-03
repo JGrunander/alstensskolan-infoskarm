@@ -9,34 +9,46 @@ import bild5 from "@/assets/slideshow/bild-5.jpg";
 
 const images = [bild1, bild2, bild3, bild4, bild5];
 
-// Different animation sets that rotate after each full round
+// Different animation sets that rotate after every 10 complete slideshow cycles
 const animationSets = [
-  // Set 1: Fade + Scale
+  // Set 1: Elegant Fade + Scale
   {
-    enter: "animate-[fadeScale_1s_ease-out_forwards]",
-    exit: "animate-[fadeScaleOut_1s_ease-out_forwards]",
+    enter: "animate-[fadeScale_1.2s_cubic-bezier(0.4,0,0.2,1)_forwards]",
+    exit: "animate-[fadeScaleOut_1s_cubic-bezier(0.4,0,0.2,1)_forwards]",
   },
-  // Set 2: Slide from right
+  // Set 2: Smooth Slide from right
   {
-    enter: "animate-[slideInRight_1s_ease-out_forwards]",
-    exit: "animate-[slideOutLeft_1s_ease-out_forwards]",
+    enter: "animate-[slideInRight_1s_cubic-bezier(0.22,1,0.36,1)_forwards]",
+    exit: "animate-[slideOutLeft_1s_cubic-bezier(0.22,1,0.36,1)_forwards]",
   },
-  // Set 3: Zoom with blur
+  // Set 3: Cinematic Zoom with blur
   {
-    enter: "animate-[zoomBlurIn_1.2s_ease-out_forwards]",
-    exit: "animate-[zoomBlurOut_1s_ease-out_forwards]",
+    enter: "animate-[zoomBlurIn_1.4s_cubic-bezier(0.4,0,0.2,1)_forwards]",
+    exit: "animate-[zoomBlurOut_1.2s_cubic-bezier(0.4,0,0.2,1)_forwards]",
   },
-  // Set 4: Rotate in
+  // Set 4: Gentle 3D Flip
   {
-    enter: "animate-[rotateIn_1s_ease-out_forwards]",
-    exit: "animate-[rotateOut_1s_ease-out_forwards]",
+    enter: "animate-[flipIn_1.2s_cubic-bezier(0.4,0,0.2,1)_forwards]",
+    exit: "animate-[flipOut_1s_cubic-bezier(0.4,0,0.2,1)_forwards]",
   },
-  // Set 5: Ken Burns effect
+  // Set 5: Ken Burns cinematic pan
   {
     enter: "animate-[kenBurnsIn_15s_ease-out_forwards]",
     exit: "animate-[fadeOut_1s_ease-out_forwards]",
   },
+  // Set 6: Crossfade dissolve
+  {
+    enter: "animate-[dissolveIn_1.5s_ease-in-out_forwards]",
+    exit: "animate-[dissolveOut_1.5s_ease-in-out_forwards]",
+  },
+  // Set 7: Slide up reveal
+  {
+    enter: "animate-[slideUpIn_1s_cubic-bezier(0.22,1,0.36,1)_forwards]",
+    exit: "animate-[slideDownOut_1s_cubic-bezier(0.22,1,0.36,1)_forwards]",
+  },
 ];
+
+const ROUNDS_BEFORE_ANIMATION_CHANGE = 10;
 
 interface FullscreenSlideshowProps {
   onComplete: () => void;
@@ -61,10 +73,15 @@ const FullscreenSlideshow = ({
       const nextIndex = currentIndex + 1;
       
       if (nextIndex >= images.length) {
-        // Completed a round - change animation set and trigger callback
+        // Completed a round
         const newRoundCount = roundCount + 1;
         setRoundCount(newRoundCount);
-        setAnimationSetIndex((prev) => (prev + 1) % animationSets.length);
+        
+        // Change animation set every 10 rounds
+        if (newRoundCount % ROUNDS_BEFORE_ANIMATION_CHANGE === 0) {
+          setAnimationSetIndex((prev) => (prev + 1) % animationSets.length);
+        }
+        
         setCurrentIndex(0);
         onComplete();
       } else {
@@ -154,25 +171,25 @@ const FullscreenSlideshow = ({
           }
         }
         
-        @keyframes rotateIn {
+        @keyframes flipIn {
           from {
             opacity: 0;
-            transform: rotate(-5deg) scale(1.1);
+            transform: perspective(1000px) rotateY(-90deg);
           }
           to {
             opacity: 1;
-            transform: rotate(0deg) scale(1);
+            transform: perspective(1000px) rotateY(0deg);
           }
         }
         
-        @keyframes rotateOut {
+        @keyframes flipOut {
           from {
             opacity: 1;
-            transform: rotate(0deg) scale(1);
+            transform: perspective(1000px) rotateY(0deg);
           }
           to {
             opacity: 0;
-            transform: rotate(5deg) scale(0.9);
+            transform: perspective(1000px) rotateY(90deg);
           }
         }
         
@@ -196,6 +213,50 @@ const FullscreenSlideshow = ({
           }
           to {
             opacity: 0;
+          }
+        }
+        
+        @keyframes dissolveIn {
+          from {
+            opacity: 0;
+            filter: brightness(2) saturate(0);
+          }
+          to {
+            opacity: 1;
+            filter: brightness(1) saturate(1);
+          }
+        }
+        
+        @keyframes dissolveOut {
+          from {
+            opacity: 1;
+            filter: brightness(1) saturate(1);
+          }
+          to {
+            opacity: 0;
+            filter: brightness(2) saturate(0);
+          }
+        }
+        
+        @keyframes slideUpIn {
+          from {
+            opacity: 0;
+            transform: translateY(100%);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes slideDownOut {
+          from {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          to {
+            opacity: 0;
+            transform: translateY(-100%);
           }
         }
       `}</style>
@@ -227,9 +288,9 @@ const FullscreenSlideshow = ({
         ))}
       </div>
 
-      {/* Animation set indicator */}
-      <div className="absolute top-4 right-4 text-white/50 text-sm">
-        Animering {animationSetIndex + 1}/{animationSets.length}
+      {/* Animation set indicator - hidden in production, useful for debugging */}
+      <div className="absolute top-4 right-4 text-white/30 text-xs opacity-0 hover:opacity-100 transition-opacity">
+        Runda {roundCount + 1} • Animering {animationSetIndex + 1}/{animationSets.length}
       </div>
     </div>
   );
