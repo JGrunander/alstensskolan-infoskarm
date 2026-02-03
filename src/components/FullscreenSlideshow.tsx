@@ -82,9 +82,9 @@ const FullscreenSlideshow = ({
         </div>
       )}
 
-      {/* Digital clock overlay - same style as info screen */}
-      <div className="absolute top-6 left-6 z-10">
-        <Clock overlay />
+      {/* Digital clock overlay - bottom left with black background */}
+      <div className="absolute bottom-8 left-6 z-10">
+        <Clock slideshow />
       </div>
 
       {/* Progress dots */}
