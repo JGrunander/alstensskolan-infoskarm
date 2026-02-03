@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Pause, Play } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
@@ -36,6 +36,36 @@ const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isPaused, setIsPaused] = useState(false);
+  const [cursorVisible, setCursorVisible] = useState(true);
+  const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Hide cursor after 3 seconds of inactivity
+  useEffect(() => {
+    const hideCursor = () => {
+      setCursorVisible(false);
+    };
+
+    const showCursor = () => {
+      setCursorVisible(true);
+      if (cursorTimeoutRef.current) {
+        clearTimeout(cursorTimeoutRef.current);
+      }
+      cursorTimeoutRef.current = setTimeout(hideCursor, 3000);
+    };
+
+    // Initial timeout
+    cursorTimeoutRef.current = setTimeout(hideCursor, 3000);
+
+    // Listen for mouse movement
+    window.addEventListener('mousemove', showCursor);
+
+    return () => {
+      window.removeEventListener('mousemove', showCursor);
+      if (cursorTimeoutRef.current) {
+        clearTimeout(cursorTimeoutRef.current);
+      }
+    };
+  }, []);
 
   // Slideshow cycle: Main (30s) -> Slideshow (5 images x 15s) -> Main (30s) -> ...
   const MAIN_DISPLAY_DURATION = 30000; // 30 seconds for main page
@@ -101,19 +131,19 @@ const Index = () => {
   // Show slideshow in fullscreen mode
   if (displayMode === 'slideshow') {
     return (
-      <>
+      <div style={{ cursor: cursorVisible ? 'auto' : 'none' }}>
         <PauseButton />
         <Snowflakes />
         <FullscreenSlideshow 
           onComplete={handleSlideshowComplete}
           imageDuration={IMAGE_DURATION}
         />
-      </>
+      </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative" style={{ cursor: cursorVisible ? 'auto' : 'none' }}>
       <PauseButton />
       <Snowflakes />
       <div className="w-full px-4 py-4 2xl:px-6 2xl:py-6">
