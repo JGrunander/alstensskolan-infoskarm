@@ -209,7 +209,7 @@ const FullscreenSlideshow = ({
         <img
           src={images[currentIndex]}
           alt={`Bild ${currentIndex + 1}`}
-          className="w-full h-full object-contain"
+          className="w-full h-full object-cover scale-[0.85]"
         />
       </div>
 
