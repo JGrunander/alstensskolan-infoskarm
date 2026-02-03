@@ -33,18 +33,19 @@ const getWeatherDescription = (code: number): string => {
   return "Okänt";
 };
 
-// Returns color based on temperature - icy blues for cold, warm reds for hot
+// Returns striking color based on temperature - immediately conveys cold/warm
 const getTemperatureColor = (temp: number): string => {
-  if (temp <= -15) return "text-cyan-200";
-  if (temp <= -10) return "text-cyan-300";
-  if (temp <= -5) return "text-sky-300";
-  if (temp <= 0) return "text-sky-400";
-  if (temp <= 5) return "text-cyan-500";
-  if (temp <= 10) return "text-teal-500";
-  if (temp <= 15) return "text-emerald-500";
-  if (temp <= 20) return "text-yellow-500";
-  if (temp <= 25) return "text-orange-500";
-  return "text-red-500";
+  if (temp <= -15) return "text-blue-300 drop-shadow-[0_0_8px_rgba(147,197,253,0.8)]"; // Extremt kallt - isblå med glöd
+  if (temp <= -10) return "text-cyan-300 drop-shadow-[0_0_6px_rgba(103,232,249,0.7)]"; // Mycket kallt - ljus cyan
+  if (temp <= -5) return "text-sky-400 drop-shadow-[0_0_4px_rgba(56,189,248,0.6)]"; // Kallt - ljusblå
+  if (temp <= 0) return "text-sky-500"; // Runt fryspunkten
+  if (temp <= 5) return "text-cyan-600"; // Kyligt
+  if (temp <= 10) return "text-teal-500"; // Svalt
+  if (temp <= 15) return "text-emerald-500"; // Behagligt
+  if (temp <= 20) return "text-yellow-500"; // Varmt
+  if (temp <= 25) return "text-orange-500 drop-shadow-[0_0_4px_rgba(251,146,60,0.5)]"; // Mycket varmt
+  if (temp <= 30) return "text-orange-600 drop-shadow-[0_0_6px_rgba(234,88,12,0.6)]"; // Hett
+  return "text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.7)]"; // Extremt varmt
 };
 
 const WeatherIcon = ({ code, className }: { code: number; className?: string }) => {
@@ -130,8 +131,8 @@ const WeatherCard = () => {
             <p className="text-base 2xl:text-lg text-muted-foreground font-medium">
               {weather.today.description}
             </p>
-            <p className={`text-xl 2xl:text-2xl italic font-bold drop-shadow-sm ${getTemperatureColor(weather.today.feelsLike)}`}>
-              (Känns som {weather.today.feelsLike}°C)
+            <p className={`text-2xl 2xl:text-3xl font-extrabold tracking-wide ${getTemperatureColor(weather.today.feelsLike)}`}>
+              Känns som {weather.today.feelsLike}°
             </p>
           </div>
         </div>
@@ -149,8 +150,8 @@ const WeatherCard = () => {
             <p className="text-base 2xl:text-lg text-muted-foreground font-medium">
               {weather.tomorrow.description}
             </p>
-            <p className={`text-xl 2xl:text-2xl italic font-bold drop-shadow-sm ${getTemperatureColor(weather.tomorrow.feelsLike)}`}>
-              (Känns som {weather.tomorrow.feelsLike}°C)
+            <p className={`text-2xl 2xl:text-3xl font-extrabold tracking-wide ${getTemperatureColor(weather.tomorrow.feelsLike)}`}>
+              Känns som {weather.tomorrow.feelsLike}°
             </p>
           </div>
         </div>
