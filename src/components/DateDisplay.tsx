@@ -116,7 +116,7 @@ const DateDisplay = () => {
             <img 
               src={sunsetIcon} 
               alt="Soluppgång" 
-              className="w-14 h-auto 2xl:w-20 cursor-pointer hover:scale-110 transition-transform" 
+              className="w-20 h-auto 2xl:w-28 rounded-xl cursor-pointer hover:scale-110 transition-transform" 
               onClick={handleSunClick}
             />
             <span className="text-xl 2xl:text-3xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
@@ -128,7 +128,7 @@ const DateDisplay = () => {
             <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
-              className="w-14 h-auto 2xl:w-20 cursor-pointer hover:scale-110 transition-transform" 
+              className="w-20 h-auto 2xl:w-28 rounded-xl cursor-pointer hover:scale-110 transition-transform" 
               onClick={handleSunClick}
             />
             <span className="text-xl 2xl:text-3xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
