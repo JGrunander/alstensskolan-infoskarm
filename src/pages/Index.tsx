@@ -6,6 +6,7 @@ import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 import FullscreenSlideshow from "@/components/FullscreenSlideshow";
+import MaintenanceOverlay from "@/components/MaintenanceOverlay";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
@@ -34,6 +35,18 @@ type DisplayMode = 'main' | 'slideshow';
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
+  const [maintenanceMode, setMaintenanceMode] = useState(false);
+
+  // Keyboard shortcut: Press 'M' to toggle maintenance mode
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'm' || e.key === 'M') {
+        setMaintenanceMode(prev => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // Slideshow cycle: Main (30s) -> Slideshow (5 images x 15s) -> Main (30s) -> ...
   const MAIN_DISPLAY_DURATION = 30000; // 30 seconds for main page
@@ -80,6 +93,9 @@ const Index = () => {
   if (displayMode === 'slideshow') {
     return (
       <>
+        {maintenanceMode && (
+          <MaintenanceOverlay onExit={() => setMaintenanceMode(false)} />
+        )}
         <Snowflakes />
         <FullscreenSlideshow 
           onComplete={handleSlideshowComplete}
@@ -91,6 +107,9 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
+      {maintenanceMode && (
+        <MaintenanceOverlay onExit={() => setMaintenanceMode(false)} />
+      )}
       <Snowflakes />
       <div className="w-full px-4 py-4 2xl:px-6 2xl:py-6">
         {/* School Image Header */}
