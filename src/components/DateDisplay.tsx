@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import sunsetIcon from "@/assets/sunset-icon.png";
+import sunsetIcon from "@/assets/sunset-icon-new.png";
 
 const DateDisplay = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
