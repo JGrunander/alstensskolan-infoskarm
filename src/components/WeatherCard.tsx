@@ -33,6 +33,19 @@ const getWeatherDescription = (code: number): string => {
   return "Okänt";
 };
 
+// Returns color based on temperature - blue for cold, red for warm
+const getTemperatureColor = (temp: number): string => {
+  if (temp <= -10) return "text-blue-600";
+  if (temp <= -5) return "text-blue-500";
+  if (temp <= 0) return "text-sky-500";
+  if (temp <= 5) return "text-cyan-500";
+  if (temp <= 10) return "text-teal-500";
+  if (temp <= 15) return "text-emerald-500";
+  if (temp <= 20) return "text-yellow-500";
+  if (temp <= 25) return "text-orange-500";
+  return "text-red-500";
+};
+
 const WeatherIcon = ({ code, className }: { code: number; className?: string }) => {
   if (code === 0) return <Sun className={className} />;
   if (code >= 1 && code <= 2) return <CloudSun className={className} />;
@@ -116,7 +129,7 @@ const WeatherCard = () => {
             <p className="text-base 2xl:text-lg text-muted-foreground font-medium">
               {weather.today.description}
             </p>
-            <p className="text-base 2xl:text-lg text-foreground/80 italic font-medium">
+            <p className={`text-lg 2xl:text-xl italic font-bold ${getTemperatureColor(weather.today.feelsLike)}`}>
               (Känns som {weather.today.feelsLike}°C)
             </p>
           </div>
@@ -135,7 +148,7 @@ const WeatherCard = () => {
             <p className="text-base 2xl:text-lg text-muted-foreground font-medium">
               {weather.tomorrow.description}
             </p>
-            <p className="text-base 2xl:text-lg text-foreground/80 italic font-medium">
+            <p className={`text-lg 2xl:text-xl italic font-bold ${getTemperatureColor(weather.tomorrow.feelsLike)}`}>
               (Känns som {weather.tomorrow.feelsLike}°C)
             </p>
           </div>
