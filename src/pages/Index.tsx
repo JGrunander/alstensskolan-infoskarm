@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { Pause, Play } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
@@ -6,7 +7,6 @@ import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 import FullscreenSlideshow from "@/components/FullscreenSlideshow";
-import MaintenanceOverlay from "@/components/MaintenanceOverlay";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
@@ -35,18 +35,7 @@ type DisplayMode = 'main' | 'slideshow';
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
-  const [maintenanceMode, setMaintenanceMode] = useState(false);
-
-  // Keyboard shortcut: Press 'M' to toggle maintenance mode
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'm' || e.key === 'M') {
-        setMaintenanceMode(prev => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  const [isPaused, setIsPaused] = useState(false);
 
   // Slideshow cycle: Main (30s) -> Slideshow (5 images x 15s) -> Main (30s) -> ...
   const MAIN_DISPLAY_DURATION = 30000; // 30 seconds for main page
@@ -57,15 +46,22 @@ const Index = () => {
     setDisplayMode('main');
   }, []);
 
-  // Timer to switch from main to slideshow
+  // Timer to switch from main to slideshow (only when not paused)
   useEffect(() => {
-    if (displayMode === 'main') {
+    if (displayMode === 'main' && !isPaused) {
       const timer = setTimeout(() => {
         setDisplayMode('slideshow');
       }, MAIN_DISPLAY_DURATION);
       return () => clearTimeout(timer);
     }
-  }, [displayMode]);
+  }, [displayMode, isPaused]);
+
+  // When paused, force display to main
+  useEffect(() => {
+    if (isPaused) {
+      setDisplayMode('main');
+    }
+  }, [isPaused]);
 
   // Auto-refresh page every 10 minutes for kiosk display
   useEffect(() => {
@@ -89,13 +85,24 @@ const Index = () => {
     return () => clearInterval(interval);
   }, [clockPosition]);
 
+  // Hidden pause button component
+  const PauseButton = () => (
+    <div className="fixed bottom-4 left-4 z-50 group">
+      <button
+        onClick={() => setIsPaused(prev => !prev)}
+        className="w-12 h-12 rounded-full bg-black/20 hover:bg-black/60 text-white/30 hover:text-white flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100"
+        title={isPaused ? "Starta bildspel" : "Pausa bildspel"}
+      >
+        {isPaused ? <Play className="w-6 h-6" /> : <Pause className="w-6 h-6" />}
+      </button>
+    </div>
+  );
+
   // Show slideshow in fullscreen mode
   if (displayMode === 'slideshow') {
     return (
       <>
-        {maintenanceMode && (
-          <MaintenanceOverlay onExit={() => setMaintenanceMode(false)} />
-        )}
+        <PauseButton />
         <Snowflakes />
         <FullscreenSlideshow 
           onComplete={handleSlideshowComplete}
@@ -107,9 +114,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative">
-      {maintenanceMode && (
-        <MaintenanceOverlay onExit={() => setMaintenanceMode(false)} />
-      )}
+      <PauseButton />
       <Snowflakes />
       <div className="w-full px-4 py-4 2xl:px-6 2xl:py-6">
         {/* School Image Header */}
