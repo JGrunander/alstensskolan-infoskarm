@@ -10,6 +10,7 @@ import FullscreenSlideshow from "@/components/FullscreenSlideshow";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
+import alertImage from "@/assets/alert-image.png";
 
 // Get clock position based on day and whether it's a new school week
 // Resets to default (52.5%) at 23:59 Sunday for new school week
@@ -30,29 +31,40 @@ const getClockPosition = (): string => {
   return '52.5%';
 };
 
-// Check if slideshow should be active based on schedule
-// Currently: Only Friday 08:00-14:00
-const isSlideshowScheduleActive = (): boolean => {
+// Determine which schedule mode is active
+// Alert mode: Until Friday 08:00 (alternates alert image <-> info screen, 30s each)
+// Slideshow mode: Friday 08:00-14:00 (regular 5-image slideshow)
+// Paused: Outside scheduled times
+type ScheduleMode = 'alert' | 'slideshow' | 'paused';
+
+const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
-  const day = now.getDay();
+  const day = now.getDay(); // 0=Sunday, 5=Friday
   const hour = now.getHours();
   
-  // Friday = 5, between 08:00 and 14:00
+  // Friday 08:00-14:00: Regular slideshow
   if (day === 5 && hour >= 8 && hour < 14) {
-    return true;
+    return 'slideshow';
   }
   
-  return false;
+  // Before Friday 08:00 this week: Alert mode
+  // This includes Mon-Thu all day, and Friday before 08:00
+  if ((day >= 1 && day <= 4) || (day === 5 && hour < 8)) {
+    return 'alert';
+  }
+  
+  // Weekend and Friday after 14:00: Paused
+  return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow';
+type DisplayMode = 'main' | 'slideshow' | 'alert';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
+  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
-  // Slideshow is paused by default, only active during scheduled times
-  const [isPaused, setIsPaused] = useState(!isSlideshowScheduleActive());
+  const [isPaused, setIsPaused] = useState(getScheduleMode() === 'paused');
   const [cursorVisible, setCursorVisible] = useState(true);
   const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -84,9 +96,10 @@ const Index = () => {
     };
   }, []);
 
-  // Slideshow cycle: Main (30s) -> Slideshow (5 images x 15s) -> Main (30s) -> ...
+  // Slideshow cycle: Main (30s) -> Slideshow/Alert -> Main (30s) -> ...
   const MAIN_DISPLAY_DURATION = 30000; // 30 seconds for main page
-  const IMAGE_DURATION = 15000; // 15 seconds per image
+  const ALERT_DISPLAY_DURATION = 30000; // 30 seconds for alert image
+  const IMAGE_DURATION = 15000; // 15 seconds per image in regular slideshow
 
   // Handle slideshow completion (after all 5 images shown)
   const handleSlideshowComplete = useCallback(() => {
@@ -96,15 +109,30 @@ const Index = () => {
     setTimeout(() => setIsTransitioningIn(false), 1500);
   }, []);
 
-  // Timer to switch from main to slideshow (only when not paused)
+  // Timer to switch between display modes based on schedule
   useEffect(() => {
-    if (displayMode === 'main' && !isPaused) {
+    if (isPaused) return;
+
+    if (displayMode === 'main') {
       const timer = setTimeout(() => {
-        setDisplayMode('slideshow');
+        if (scheduleMode === 'slideshow') {
+          setDisplayMode('slideshow');
+        } else if (scheduleMode === 'alert') {
+          setDisplayMode('alert');
+        }
       }, MAIN_DISPLAY_DURATION);
       return () => clearTimeout(timer);
     }
-  }, [displayMode, isPaused]);
+
+    if (displayMode === 'alert') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, ALERT_DISPLAY_DURATION);
+      return () => clearTimeout(timer);
+    }
+  }, [displayMode, isPaused, scheduleMode]);
 
   // When paused, force display to main
   useEffect(() => {
@@ -121,15 +149,12 @@ const Index = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Check schedule and update isPaused accordingly
+  // Check schedule and update mode accordingly
   useEffect(() => {
     const checkSchedule = () => {
-      const shouldBeActive = isSlideshowScheduleActive();
-      setIsPaused(prev => {
-        // Only auto-update if we're following the schedule (not manually overridden)
-        // This allows manual pause/play to work during scheduled time
-        return !shouldBeActive;
-      });
+      const newMode = getScheduleMode();
+      setScheduleMode(newMode);
+      setIsPaused(newMode === 'paused');
     };
 
     // Check every minute
@@ -174,6 +199,34 @@ const Index = () => {
           onComplete={handleSlideshowComplete}
           imageDuration={IMAGE_DURATION}
         />
+      </div>
+    );
+  }
+
+  // Show alert image in fullscreen mode
+  if (displayMode === 'alert') {
+    return (
+      <div 
+        className="fixed inset-0 z-50 bg-black overflow-hidden"
+        style={{ cursor: cursorVisible ? 'auto' : 'none' }}
+      >
+        <PauseButton />
+        <Snowflakes />
+        <div 
+          className="absolute inset-0"
+          style={{ willChange: 'opacity', transform: 'translateZ(0)' }}
+        >
+          <img
+            src={alertImage}
+            alt="Varning: Se upp i backen idag!"
+            className="w-full h-full object-cover"
+            style={{ transform: 'translateZ(0)' }}
+          />
+        </div>
+        {/* Digital clock overlay - bottom left with black background */}
+        <div className="absolute bottom-8 left-6 z-10">
+          <Clock slideshow />
+        </div>
       </div>
     );
   }
