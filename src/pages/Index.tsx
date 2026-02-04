@@ -211,7 +211,6 @@ const Index = () => {
         style={{ cursor: cursorVisible ? 'auto' : 'none' }}
       >
         <PauseButton />
-        <Snowflakes />
         <div 
           className="absolute inset-0"
           style={{ willChange: 'opacity', transform: 'translateZ(0)' }}
