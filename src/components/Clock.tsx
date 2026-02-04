@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, memo } from "react";
 import AnalogClock from "@/components/AnalogClock";
 
 interface ClockProps {
@@ -6,7 +6,7 @@ interface ClockProps {
   slideshow?: boolean;
 }
 
-const Clock = ({ overlay = false, slideshow = false }: ClockProps) => {
+const Clock = memo(({ overlay = false, slideshow = false }: ClockProps) => {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
@@ -26,9 +26,13 @@ const Clock = ({ overlay = false, slideshow = false }: ClockProps) => {
   };
 
   // Slideshow mode: only digital clock with black background
+  // Using transform: translateZ(0) to create a separate compositing layer and avoid repaint flickering
   if (slideshow) {
     return (
-      <div className="bg-black/80 backdrop-blur-sm px-4 py-2 rounded-lg">
+      <div 
+        className="bg-black/85 px-4 py-2 rounded-lg"
+        style={{ transform: 'translateZ(0)', willChange: 'contents' }}
+      >
         <p className="text-5xl md:text-6xl 2xl:text-7xl font-bold text-white tabular-nums">
           {formatTime(time)}
         </p>
@@ -55,6 +59,8 @@ const Clock = ({ overlay = false, slideshow = false }: ClockProps) => {
       </div>
     </div>
   );
-};
+});
+
+Clock.displayName = 'Clock';
 
 export default Clock;

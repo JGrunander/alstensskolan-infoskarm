@@ -54,16 +54,18 @@ const FullscreenSlideshow = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black overflow-hidden">
-      {/* Current image */}
+      {/* Current image - using will-change and translateZ for GPU acceleration */}
       <div 
         className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${
           isTransitioning ? 'opacity-0' : 'opacity-100'
         }`}
+        style={{ willChange: 'opacity', transform: 'translateZ(0)' }}
       >
         <img
           src={images[currentIndex]}
           alt={`Bild ${currentIndex + 1}`}
           className="w-full h-full object-cover"
+          style={{ transform: 'translateZ(0)' }}
         />
       </div>
 
@@ -73,11 +75,13 @@ const FullscreenSlideshow = ({
           className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${
             isTransitioning ? 'opacity-100' : 'opacity-0'
           }`}
+          style={{ willChange: 'opacity', transform: 'translateZ(0)' }}
         >
           <img
             src={images[nextIndex]}
             alt={`Bild ${nextIndex + 1}`}
             className="w-full h-full object-cover"
+            style={{ transform: 'translateZ(0)' }}
           />
         </div>
       )}
