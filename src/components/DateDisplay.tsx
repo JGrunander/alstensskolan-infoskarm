@@ -105,12 +105,19 @@ const DateDisplay = () => {
   return (
     <Card className="p-6 2xl:p-10 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20">
       <div className="flex flex-col gap-2">
-        <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize">
-          {formatDate(today)}{" "}
-          <span className="italic font-bold">
-            Vecka {getWeekNumber(today)}
-          </span>
-        </p>
+        <div className="flex items-center gap-4 flex-wrap">
+          <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize">
+            {formatDate(today)}
+          </p>
+          <div className="relative inline-flex items-center">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-accent/40 to-primary/30 rounded-2xl blur-md" />
+            <div className="relative bg-gradient-to-br from-primary/90 to-primary/70 px-5 py-1.5 2xl:px-7 2xl:py-2.5 rounded-2xl shadow-lg border border-primary/20">
+              <span className="text-2xl 2xl:text-4xl font-black text-primary-foreground tracking-wide">
+                V.{getWeekNumber(today)}
+              </span>
+            </div>
+          </div>
+        </div>
         {showSunrise && sunriseTime ? (
           <div className="flex items-center gap-2">
             <img 
