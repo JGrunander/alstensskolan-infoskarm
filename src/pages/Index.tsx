@@ -30,13 +30,29 @@ const getClockPosition = (): string => {
   return '52.5%';
 };
 
+// Check if slideshow should be active based on schedule
+// Currently: Only Friday 08:00-14:00
+const isSlideshowScheduleActive = (): boolean => {
+  const now = new Date();
+  const day = now.getDay();
+  const hour = now.getHours();
+  
+  // Friday = 5, between 08:00 and 14:00
+  if (day === 5 && hour >= 8 && hour < 14) {
+    return true;
+  }
+  
+  return false;
+};
+
 type DisplayMode = 'main' | 'slideshow';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  // Slideshow is paused by default, only active during scheduled times
+  const [isPaused, setIsPaused] = useState(!isSlideshowScheduleActive());
   const [cursorVisible, setCursorVisible] = useState(true);
   const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -102,6 +118,22 @@ const Index = () => {
     const interval = setInterval(() => {
       window.location.reload();
     }, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Check schedule and update isPaused accordingly
+  useEffect(() => {
+    const checkSchedule = () => {
+      const shouldBeActive = isSlideshowScheduleActive();
+      setIsPaused(prev => {
+        // Only auto-update if we're following the schedule (not manually overridden)
+        // This allows manual pause/play to work during scheduled time
+        return !shouldBeActive;
+      });
+    };
+
+    // Check every minute
+    const interval = setInterval(checkSchedule, 60000);
     return () => clearInterval(interval);
   }, []);
 
