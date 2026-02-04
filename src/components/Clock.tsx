@@ -30,10 +30,18 @@ const Clock = memo(({ overlay = false, slideshow = false }: ClockProps) => {
   if (slideshow) {
     return (
       <div 
-        className="bg-black/85 px-4 py-2 rounded-lg"
+        className="bg-black px-5 py-3 rounded-lg border-2 border-gray-800"
         style={{ transform: 'translateZ(0)', willChange: 'contents' }}
       >
-        <p className="text-5xl md:text-6xl 2xl:text-7xl font-bold text-white tabular-nums">
+        <p 
+          className="text-5xl md:text-6xl 2xl:text-7xl tabular-nums tracking-wider"
+          style={{ 
+            fontFamily: '"Segment7", "DS-Digital", "DSEG7 Classic", monospace',
+            color: '#00ff00',
+            textShadow: '0 0 10px rgba(0, 255, 0, 0.7), 0 0 20px rgba(0, 255, 0, 0.4)',
+            letterSpacing: '0.1em'
+          }}
+        >
           {formatTime(time)}
         </p>
       </div>
