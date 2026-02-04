@@ -37,8 +37,8 @@ const Clock = memo(({ overlay = false, slideshow = false }: ClockProps) => {
           className="text-5xl md:text-6xl 2xl:text-7xl tabular-nums tracking-wider"
           style={{ 
             fontFamily: '"Segment7", "DS-Digital", "DSEG7 Classic", monospace',
-            color: '#00ff00',
-            textShadow: '0 0 10px rgba(0, 255, 0, 0.7), 0 0 20px rgba(0, 255, 0, 0.4)',
+            color: '#ffffff',
+            textShadow: '0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3)',
             letterSpacing: '0.1em'
           }}
         >
