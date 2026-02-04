@@ -7,8 +7,14 @@ import bild2 from "@/assets/slideshow/bild-2.jpg";
 import bild3 from "@/assets/slideshow/bild-3.jpg";
 import bild4 from "@/assets/slideshow/bild-4.jpg";
 import bild5 from "@/assets/slideshow/bild-5.jpg";
+import bild6 from "@/assets/slideshow/bild-6.jpg";
+import bild7 from "@/assets/slideshow/bild-7.jpg";
+import bild8 from "@/assets/slideshow/bild-8.jpg";
+import bild9 from "@/assets/slideshow/bild-9.jpg";
+import bild10 from "@/assets/slideshow/bild-10.jpg";
+import bild11 from "@/assets/slideshow/bild-11.jpg";
 
-const images = [bild1, bild2, bild3, bild4, bild5];
+const images = [bild1, bild2, bild3, bild4, bild5, bild6, bild7, bild8, bild9, bild10, bild11];
 
 const TRANSITION_DURATION = 1500; // 1.5 second crossfade
 
