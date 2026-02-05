@@ -106,7 +106,7 @@ const DateDisplay = () => {
     <Card className="p-6 2xl:p-10 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20">
       <div className="flex flex-col gap-2">
         <div className="flex items-baseline gap-3 flex-wrap">
-          <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize inline">
+          <p className="text-2xl 2xl:text-4xl font-bold text-foreground capitalize inline">
             {formatDate(today)}
             <span className="relative inline-flex items-center ml-3">
               <span className="absolute inset-0 bg-gradient-to-r from-primary/30 via-accent/40 to-primary/30 rounded-xl blur-md" />
