@@ -112,7 +112,7 @@ const DateDisplay = () => {
               <span className="absolute inset-0 bg-gradient-to-r from-primary/30 via-accent/40 to-primary/30 rounded-xl blur-md" />
               <span className="relative bg-gradient-to-br from-primary/90 to-primary/70 px-4 py-1 2xl:px-5 2xl:py-1.5 rounded-xl shadow-lg border border-primary/20">
                 <span className="text-xl 2xl:text-3xl font-black text-primary-foreground tracking-wide">
-                V.{getWeekNumber(today)}
+                Vecka {getWeekNumber(today)}
                 </span>
               </span>
             </span>
