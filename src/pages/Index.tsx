@@ -196,7 +196,7 @@ const Index = () => {
 
   // Control buttons component
   const ControlButtons = () => (
-    <div className="fixed bottom-4 left-4 z-[60]">
+    <div className={`fixed bottom-4 left-4 z-[60] transition-opacity duration-300 ${cursorVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
       <div className="flex gap-2">
         <button
           onClick={() => setIsPaused(prev => !prev)}
