@@ -154,7 +154,10 @@ const Index = () => {
     const checkSchedule = () => {
       const newMode = getScheduleMode();
       setScheduleMode(newMode);
-      setIsPaused(newMode === 'paused');
+      // Only auto-pause when schedule becomes 'paused', never auto-unpause
+      if (newMode === 'paused') {
+        setIsPaused(true);
+      }
     };
 
     // Check every minute
