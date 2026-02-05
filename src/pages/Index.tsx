@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, SkipForward } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import Snowflakes from "@/components/Snowflakes";
@@ -67,6 +67,28 @@ const Index = () => {
   const [isPaused, setIsPaused] = useState(getScheduleMode() === 'paused');
   const [cursorVisible, setCursorVisible] = useState(true);
   const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  
+  // Manual navigation to next view
+  const goToNextView = useCallback(() => {
+    if (displayMode === 'main') {
+      // From main, go to slideshow or alert based on schedule
+      if (scheduleMode === 'slideshow') {
+        setDisplayMode('slideshow');
+      } else if (scheduleMode === 'alert') {
+        setDisplayMode('alert');
+      }
+    } else if (displayMode === 'alert') {
+      // From alert, go back to main
+      setIsTransitioningIn(true);
+      setDisplayMode('main');
+      setTimeout(() => setIsTransitioningIn(false), 1500);
+    } else if (displayMode === 'slideshow') {
+      // From slideshow, go back to main (skip rest of slideshow)
+      setIsTransitioningIn(true);
+      setDisplayMode('main');
+      setTimeout(() => setIsTransitioningIn(false), 1500);
+    }
+  }, [displayMode, scheduleMode]);
 
   // Hide cursor after 3 seconds of inactivity
   useEffect(() => {
@@ -172,20 +194,29 @@ const Index = () => {
     return () => clearInterval(interval);
   }, [clockPosition]);
 
-  // Hidden pause button component
-  const PauseButton = () => (
+  // Control buttons component
+  const ControlButtons = () => (
     <div className="fixed bottom-4 left-4 z-[60]">
-      <button
-        onClick={() => setIsPaused(prev => !prev)}
-        className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-          isPaused 
-            ? 'bg-red-600 hover:bg-red-700 text-white' 
-            : 'bg-black/30 hover:bg-black/70 text-white/50 hover:text-white'
-        }`}
-        title={isPaused ? "Starta bildspel" : "Pausa bildspel"}
-      >
-        {isPaused ? <Play className="w-6 h-6" /> : <Pause className="w-6 h-6" />}
-      </button>
+      <div className="flex gap-2">
+        <button
+          onClick={() => setIsPaused(prev => !prev)}
+          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+            isPaused 
+              ? 'bg-red-600 hover:bg-red-700 text-white' 
+              : 'bg-black/30 hover:bg-black/70 text-white/50 hover:text-white'
+          }`}
+          title={isPaused ? "Starta bildspel" : "Pausa bildspel"}
+        >
+          {isPaused ? <Play className="w-6 h-6" /> : <Pause className="w-6 h-6" />}
+        </button>
+        <button
+          onClick={goToNextView}
+          className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white"
+          title="Nästa vy"
+        >
+          <SkipForward className="w-6 h-6" />
+        </button>
+      </div>
     </div>
   );
 
@@ -193,7 +224,7 @@ const Index = () => {
   if (displayMode === 'slideshow') {
     return (
       <div className="fixed inset-0" style={{ cursor: cursorVisible ? 'auto' : 'none' }}>
-        <PauseButton />
+        <ControlButtons />
         <Snowflakes />
         <FullscreenSlideshow 
           onComplete={handleSlideshowComplete}
@@ -210,7 +241,7 @@ const Index = () => {
         className="fixed inset-0 z-50 bg-black overflow-hidden"
         style={{ cursor: cursorVisible ? 'auto' : 'none' }}
       >
-        <PauseButton />
+      <ControlButtons />
         <div 
           className="absolute inset-0"
           style={{ willChange: 'opacity', transform: 'translateZ(0)' }}
@@ -235,7 +266,7 @@ const Index = () => {
       className={`min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative transition-opacity duration-[1500ms] ease-in-out ${isTransitioningIn ? 'animate-fade-in' : ''}`} 
       style={{ cursor: cursorVisible ? 'auto' : 'none' }}
     >
-      <PauseButton />
+      <ControlButtons />
       <Snowflakes />
       <div className="w-full px-4 py-4 2xl:px-6 2xl:py-6">
         {/* School Image Header */}
