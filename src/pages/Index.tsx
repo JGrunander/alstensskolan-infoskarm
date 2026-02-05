@@ -196,11 +196,13 @@ const Index = () => {
 
   // Control buttons component
   const ControlButtons = () => (
-    <div className={`fixed bottom-4 left-4 z-[60] transition-opacity duration-300 ${cursorVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+    <div className="fixed bottom-4 left-4 z-[60] group">
+      {/* Invisible hover area - larger than buttons for easier targeting */}
+      <div className="absolute -inset-4 rounded-xl" />
       <div className="flex gap-2">
         <button
           onClick={() => setIsPaused(prev => !prev)}
-          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100 ${
             isPaused 
               ? 'bg-red-600 hover:bg-red-700 text-white' 
               : 'bg-black/30 hover:bg-black/70 text-white/50 hover:text-white'
@@ -211,7 +213,7 @@ const Index = () => {
         </button>
         <button
           onClick={goToNextView}
-          className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white"
+          className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white"
           title="Nästa vy"
         >
           <SkipForward className="w-6 h-6" />
