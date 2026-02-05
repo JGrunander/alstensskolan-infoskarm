@@ -103,8 +103,8 @@ const DateDisplay = () => {
   };
 
   return (
-    <Card className="p-3 2xl:p-4 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20">
-      <div className="flex flex-col gap-2">
+    <Card className="p-2 2xl:p-2.5 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20">
+      <div className="flex flex-col gap-1.5">
         <div className="flex items-baseline gap-3 flex-wrap">
           <p className="text-2xl 2xl:text-4xl font-bold text-foreground capitalize inline">
             {formatDate(today)}
