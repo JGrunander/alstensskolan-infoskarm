@@ -178,10 +178,10 @@ const Index = () => {
 
   // Hidden pause button component
   const PauseButton = () => (
-    <div className="fixed bottom-4 left-4 z-50 group">
+    <div className="fixed bottom-4 left-4 z-[60]">
       <button
         onClick={() => setIsPaused(prev => !prev)}
-        className="w-12 h-12 rounded-full bg-black/20 hover:bg-black/60 text-white/30 hover:text-white flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100"
+        className="w-12 h-12 rounded-full bg-black/30 hover:bg-black/70 text-white/50 hover:text-white flex items-center justify-center transition-all duration-300"
         title={isPaused ? "Starta bildspel" : "Pausa bildspel"}
       >
         {isPaused ? <Play className="w-6 h-6" /> : <Pause className="w-6 h-6" />}
@@ -192,7 +192,7 @@ const Index = () => {
   // Show slideshow in fullscreen mode
   if (displayMode === 'slideshow') {
     return (
-      <div style={{ cursor: cursorVisible ? 'auto' : 'none' }}>
+      <div className="fixed inset-0" style={{ cursor: cursorVisible ? 'auto' : 'none' }}>
         <PauseButton />
         <Snowflakes />
         <FullscreenSlideshow 
