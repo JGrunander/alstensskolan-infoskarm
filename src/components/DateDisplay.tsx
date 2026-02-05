@@ -105,18 +105,18 @@ const DateDisplay = () => {
   return (
     <Card className="p-6 2xl:p-10 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20">
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-4 flex-wrap">
-          <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize">
+        <div className="flex items-baseline gap-3 flex-wrap">
+          <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize inline">
             {formatDate(today)}
-          </p>
-          <div className="relative inline-flex items-center">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-accent/40 to-primary/30 rounded-2xl blur-md" />
-            <div className="relative bg-gradient-to-br from-primary/90 to-primary/70 px-5 py-1.5 2xl:px-7 2xl:py-2.5 rounded-2xl shadow-lg border border-primary/20">
-              <span className="text-2xl 2xl:text-4xl font-black text-primary-foreground tracking-wide">
+            <span className="relative inline-flex items-center ml-3">
+              <span className="absolute inset-0 bg-gradient-to-r from-primary/30 via-accent/40 to-primary/30 rounded-xl blur-md" />
+              <span className="relative bg-gradient-to-br from-primary/90 to-primary/70 px-4 py-1 2xl:px-5 2xl:py-1.5 rounded-xl shadow-lg border border-primary/20">
+                <span className="text-xl 2xl:text-3xl font-black text-primary-foreground tracking-wide">
                 V.{getWeekNumber(today)}
+                </span>
               </span>
-            </div>
-          </div>
+            </span>
+          </p>
         </div>
         {showSunrise && sunriseTime ? (
           <div className="flex items-center gap-2">
