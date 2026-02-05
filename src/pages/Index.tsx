@@ -134,13 +134,6 @@ const Index = () => {
     }
   }, [displayMode, isPaused, scheduleMode]);
 
-  // When paused, force display to main
-  useEffect(() => {
-    if (isPaused) {
-      setDisplayMode('main');
-    }
-  }, [isPaused]);
-
   // Auto-refresh page every 10 minutes for kiosk display
   useEffect(() => {
     const interval = setInterval(() => {
