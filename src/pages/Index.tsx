@@ -184,7 +184,11 @@ const Index = () => {
     <div className="fixed bottom-4 left-4 z-[60]">
       <button
         onClick={() => setIsPaused(prev => !prev)}
-        className="w-12 h-12 rounded-full bg-black/30 hover:bg-black/70 text-white/50 hover:text-white flex items-center justify-center transition-all duration-300"
+        className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+          isPaused 
+            ? 'bg-red-600 hover:bg-red-700 text-white' 
+            : 'bg-black/30 hover:bg-black/70 text-white/50 hover:text-white'
+        }`}
         title={isPaused ? "Starta bildspel" : "Pausa bildspel"}
       >
         {isPaused ? <Play className="w-6 h-6" /> : <Pause className="w-6 h-6" />}
