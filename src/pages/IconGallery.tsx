@@ -42,6 +42,7 @@ const winterIcons = [
   { id: 20, src: winter20 },
 ];
 
+// Icon Gallery Component
 export default function IconGallery() {
   return (
     <div className="min-h-screen bg-slate-900 p-8">
