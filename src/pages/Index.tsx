@@ -31,6 +31,18 @@ const getClockPosition = (): string => {
   return '52.5%';
 };
 
+// Get page zoom based on day (97% for Mon-Wed to fit TV monitor better)
+const getPageZoom = (): string => {
+  const now = new Date();
+  const day = now.getDay();
+  
+  // Monday (1), Tuesday (2), Wednesday (3): 97% zoom
+  if (day >= 1 && day <= 3) return '0.97';
+  
+  // Other days: normal zoom
+  return '1';
+};
+
 // Determine which schedule mode is active
 // Alert mode: Until Friday 08:00 (alternates alert image <-> info screen, 30s each)
 // Slideshow mode: Friday 08:00-14:00 (regular 5-image slideshow)
@@ -66,6 +78,7 @@ const Index = () => {
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
   const [isPaused, setIsPaused] = useState(getScheduleMode() === 'paused');
   const [cursorVisible, setCursorVisible] = useState(true);
+  const [pageZoom, setPageZoom] = useState(getPageZoom());
   const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   // Manual navigation to next view
@@ -194,6 +207,20 @@ const Index = () => {
     return () => clearInterval(interval);
   }, [clockPosition]);
 
+  // Update page zoom based on day (97% for Mon-Wed)
+  useEffect(() => {
+    const checkPageZoom = () => {
+      const newZoom = getPageZoom();
+      if (newZoom !== pageZoom) {
+        setPageZoom(newZoom);
+      }
+    };
+
+    // Check every minute
+    const interval = setInterval(checkPageZoom, 60000);
+    return () => clearInterval(interval);
+  }, [pageZoom]);
+
   // Control buttons component
   const ControlButtons = () => (
     <div className="fixed bottom-4 left-4 z-[60] flex gap-2">
@@ -221,7 +248,10 @@ const Index = () => {
   // Show slideshow in fullscreen mode
   if (displayMode === 'slideshow') {
     return (
-      <div className="fixed inset-0" style={{ cursor: cursorVisible ? 'auto' : 'none' }}>
+      <div 
+        className="fixed inset-0" 
+        style={{ cursor: cursorVisible ? 'auto' : 'none', transform: `scale(${pageZoom})`, transformOrigin: 'top left', width: `${100 / parseFloat(pageZoom)}%`, height: `${100 / parseFloat(pageZoom)}%` }}
+      >
         <ControlButtons />
         <Snowflakes />
         <FullscreenSlideshow 
@@ -237,7 +267,7 @@ const Index = () => {
     return (
       <div 
         className="fixed inset-0 z-50 bg-black overflow-hidden"
-        style={{ cursor: cursorVisible ? 'auto' : 'none' }}
+        style={{ cursor: cursorVisible ? 'auto' : 'none', transform: `scale(${pageZoom})`, transformOrigin: 'top left', width: `${100 / parseFloat(pageZoom)}%`, height: `${100 / parseFloat(pageZoom)}%` }}
       >
       <ControlButtons />
         <div 
@@ -262,7 +292,7 @@ const Index = () => {
   return (
     <div 
       className={`min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative transition-opacity duration-[1500ms] ease-in-out ${isTransitioningIn ? 'animate-fade-in' : ''}`} 
-      style={{ cursor: cursorVisible ? 'auto' : 'none' }}
+      style={{ cursor: cursorVisible ? 'auto' : 'none', transform: `scale(${pageZoom})`, transformOrigin: 'top left', width: `${100 / parseFloat(pageZoom)}%`, minHeight: `${100 / parseFloat(pageZoom)}vh` }}
     >
       <ControlButtons />
       <Snowflakes />
