@@ -31,13 +31,13 @@ const getClockPosition = (): string => {
   return '52.5%';
 };
 
-// Get page zoom based on day (97% for Mon-Wed to fit TV monitor better)
+// Get page zoom based on day (90% for Mon-Wed to fit TV monitor better)
 const getPageZoom = (): string => {
   const now = new Date();
   const day = now.getDay();
   
-  // Monday (1), Tuesday (2), Wednesday (3): 97% zoom
-  if (day >= 1 && day <= 3) return '0.97';
+  // Monday (1), Tuesday (2), Wednesday (3): 90% zoom
+  if (day >= 1 && day <= 3) return '0.90';
   
   // Other days: normal zoom
   return '1';
