@@ -12,7 +12,7 @@ const DateDisplay = () => {
   const today = new Date();
   const navigate = useNavigate();
   const clickCountRef = useRef(0);
-  const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Triple-click handler for sun icon - navigates to icon gallery
   const handleSunClick = () => {

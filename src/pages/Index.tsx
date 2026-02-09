@@ -79,7 +79,7 @@ const Index = () => {
   const [isPaused, setIsPaused] = useState(getScheduleMode() === 'paused');
   const [cursorVisible, setCursorVisible] = useState(true);
   const [pageZoom, setPageZoom] = useState(getPageZoom());
-  const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const cursorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   
   // Manual navigation to next view
   const goToNextView = useCallback(() => {
