@@ -62,7 +62,7 @@ const Nameday = () => {
       <div className="flex items-center gap-3 2xl:gap-5">
         <Heart className="w-12 h-12 2xl:w-20 2xl:h-20 text-red-500 fill-red-500" />
         <div className="flex-1">
-          <p className="text-lg 2xl:text-2xl text-muted-foreground font-medium">Namnsdag</p>
+          <p className="text-xl 2xl:text-3xl text-muted-foreground font-bold">Namnsdag</p>
           <p className="text-3xl 2xl:text-5xl font-bold text-foreground">
             {nameday}
           </p>
