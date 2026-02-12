@@ -155,7 +155,7 @@ const InfoCardsGrid = () => {
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-3 2xl:gap-5 mb-4 2xl:mb-6`}>
       <WeatherCard />
-      <DateDisplay />
+      <DateDisplay compact={hasSpecialDays} />
       {hasSpecialDays && (
         <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
           <div className="flex items-start gap-3 2xl:gap-5">
