@@ -98,6 +98,18 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
     });
   };
 
+  const formatDateShort = (date: Date) => {
+    return date.toLocaleDateString("sv-SE", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    });
+  };
+
+  const formatYear = (date: Date) => {
+    return date.getFullYear().toString();
+  };
+
   const getWeekNumber = (date: Date) => {
     const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
     const dayNum = d.getUTCDay() || 7;
@@ -109,26 +121,44 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
   return (
     <Card className="p-2 2xl:p-2.5 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden">
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-center gap-2 flex-wrap">
-          <p className={`${compact ? 'text-2xl 2xl:text-3xl' : 'text-3xl 2xl:text-5xl'} font-bold text-foreground capitalize whitespace-nowrap`}>
-            {formatDate(today)}
-          </p>
-          <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 inline-flex items-center justify-center">
-            <span className={`${compact ? 'text-xl 2xl:text-2xl' : 'text-2xl 2xl:text-4xl'} font-black text-yellow-300 tracking-wide uppercase`}>
-              Vecka {getWeekNumber(today)}
+        {compact ? (
+          <>
+            <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap">
+              {formatDateShort(today)}
+            </p>
+            <div className="flex items-center justify-between">
+              <p className="text-2xl 2xl:text-3xl font-bold text-foreground">
+                {formatYear(today)}
+              </p>
+              <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 inline-flex items-center justify-center">
+                <span className="text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase">
+                  Vecka {getWeekNumber(today)}
+                </span>
+              </span>
+            </div>
+          </>
+        ) : (
+          <div className="flex items-center gap-2 flex-wrap">
+            <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap">
+              {formatDate(today)}
+            </p>
+            <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 inline-flex items-center justify-center">
+              <span className="text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase">
+                Vecka {getWeekNumber(today)}
+              </span>
             </span>
-          </span>
-        </div>
+          </div>
+        )}
         {showSunrise && sunriseTime ? (
           <div className="flex items-center gap-2">
             <img 
               src={sunsetIcon} 
               alt="Soluppgång" 
-              className={`${compact ? 'w-16 2xl:w-24' : 'w-24 2xl:w-32'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
+              className="w-24 h-auto 2xl:w-32 rounded-xl cursor-pointer hover:scale-110 transition-transform"
               onClick={handleSunClick}
             />
-            <span className={`${compact ? 'text-xl 2xl:text-2xl' : 'text-2xl 2xl:text-4xl'} text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap`}>
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className={`${compact ? 'w-5 h-5 2xl:w-7 2xl:h-7' : 'w-6 h-6 2xl:w-9 2xl:h-9'} text-yellow-500`} strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
+            <span className="text-2xl 2xl:text-4xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-6 h-6 2xl:w-9 2xl:h-9 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
@@ -136,11 +166,11 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
-              className={`${compact ? 'w-16 2xl:w-24' : 'w-24 2xl:w-32'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`} 
+              className="w-24 h-auto 2xl:w-32 rounded-xl cursor-pointer hover:scale-110 transition-transform" 
               onClick={handleSunClick}
             />
-            <span className={`${compact ? 'text-xl 2xl:text-2xl' : 'text-2xl 2xl:text-4xl'} text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap`}>
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className={`${compact ? 'w-5 h-5 2xl:w-7 2xl:h-7' : 'w-6 h-6 2xl:w-9 2xl:h-9'} text-foreground`} strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
+            <span className="text-2xl 2xl:text-4xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-6 h-6 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
         ) : null}
