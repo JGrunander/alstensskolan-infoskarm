@@ -166,7 +166,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
-              className="w-28 h-auto 2xl:w-36 rounded-xl cursor-pointer hover:scale-110 transition-transform mt-4" 
+              className="w-24 h-auto 2xl:w-32 rounded-xl cursor-pointer hover:scale-110 transition-transform mt-4" 
               onClick={handleSunClick}
             />
             <span className="text-2xl 2xl:text-4xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
