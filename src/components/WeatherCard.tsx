@@ -125,7 +125,7 @@ const WeatherCard = () => {
         {/* Today's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-lg 2xl:text-xl text-foreground font-bold">Idag</p>
+            <p className="text-xl 2xl:text-2xl text-foreground font-bold">Idag</p>
             <p className="text-3xl 2xl:text-4xl font-bold text-foreground">
               {weather.today.temperature}°C
             </p>
@@ -144,7 +144,7 @@ const WeatherCard = () => {
         {/* Tomorrow's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-lg 2xl:text-xl text-foreground font-bold">Imorgon</p>
+            <p className="text-xl 2xl:text-2xl text-foreground font-bold">Imorgon</p>
             <p className="text-3xl 2xl:text-4xl font-bold text-foreground">
               {weather.tomorrow.temperature}°C
             </p>
