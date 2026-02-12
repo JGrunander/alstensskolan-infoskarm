@@ -142,7 +142,14 @@ const InfoCardsGrid = () => {
     fetchWeekSpecialDays();
   }, [weekKey]);
 
-  const hasSpecialDays = upcomingDays.length > 0;
+  // DEMO: Temporary fake event for 5 minutes - REMOVE AFTER
+  const DEMO_MODE = true;
+  const demoData: UpcomingDay[] = DEMO_MODE ? [
+    { name: "Internationella Pannkaksdagen", weekday: "Torsdag", date: `${new Date().getDate()}/${new Date().getMonth() + 1}` }
+  ] : [];
+  const displayDays = DEMO_MODE ? demoData : upcomingDays;
+
+  const hasSpecialDays = displayDays.length > 0;
   const gridCols = hasSpecialDays ? "md:grid-cols-4" : "md:grid-cols-3";
 
   return (
@@ -155,7 +162,7 @@ const InfoCardsGrid = () => {
             <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />
             <div className="flex flex-col gap-2" style={{ fontFamily: "'Caveat', cursive" }}>
               <p className="text-4xl 2xl:text-5xl font-bold text-foreground">Visste du?</p>
-              {upcomingDays.map((upcoming, index) => (
+              {displayDays.map((upcoming, index) => (
                 <p key={index} className="text-3xl 2xl:text-4xl text-foreground font-semibold leading-relaxed">
                   {getWeekdayPrefix(upcoming.date, upcoming.weekday)} – {upcoming.name}
                 </p>
