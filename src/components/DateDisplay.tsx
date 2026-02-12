@@ -138,7 +138,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             </div>
           </>
         ) : (
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex flex-col items-center gap-1">
             <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap">
               {formatDate(today)}
             </p>
