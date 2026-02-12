@@ -4,7 +4,11 @@ import { Card } from "@/components/ui/card";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import sunsetIcon from "@/assets/sunset-icon-new.png";
 
-const DateDisplay = () => {
+interface DateDisplayProps {
+  compact?: boolean;
+}
+
+const DateDisplay = ({ compact = false }: DateDisplayProps) => {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [sunsetTime, setSunsetTime] = useState<string | null>(null);
   const [sunriseTime, setSunriseTime] = useState<string | null>(null);
@@ -106,11 +110,11 @@ const DateDisplay = () => {
     <Card className="p-2 2xl:p-2.5 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden">
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap">
+          <p className={`${compact ? 'text-2xl 2xl:text-3xl' : 'text-3xl 2xl:text-5xl'} font-bold text-foreground capitalize whitespace-nowrap`}>
             {formatDate(today)}
           </p>
           <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 inline-flex items-center justify-center">
-            <span className="text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase">
+            <span className={`${compact ? 'text-xl 2xl:text-2xl' : 'text-2xl 2xl:text-4xl'} font-black text-yellow-300 tracking-wide uppercase`}>
               Vecka {getWeekNumber(today)}
             </span>
           </span>
@@ -120,11 +124,11 @@ const DateDisplay = () => {
             <img 
               src={sunsetIcon} 
               alt="Soluppgång" 
-             className="w-24 h-auto 2xl:w-32 rounded-xl cursor-pointer hover:scale-110 transition-transform" 
+              className={`${compact ? 'w-16 2xl:w-24' : 'w-24 2xl:w-32'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
               onClick={handleSunClick}
             />
-            <span className="text-2xl 2xl:text-4xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-6 h-6 2xl:w-9 2xl:h-9 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
+            <span className={`${compact ? 'text-xl 2xl:text-2xl' : 'text-2xl 2xl:text-4xl'} text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap`}>
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className={`${compact ? 'w-5 h-5 2xl:w-7 2xl:h-7' : 'w-6 h-6 2xl:w-9 2xl:h-9'} text-yellow-500`} strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
@@ -132,11 +136,11 @@ const DateDisplay = () => {
             <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
-              className="w-24 h-auto 2xl:w-32 rounded-xl cursor-pointer hover:scale-110 transition-transform" 
+              className={`${compact ? 'w-16 2xl:w-24' : 'w-24 2xl:w-32'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`} 
               onClick={handleSunClick}
             />
-            <span className="text-2xl 2xl:text-4xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-6 h-6 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
+            <span className={`${compact ? 'text-xl 2xl:text-2xl' : 'text-2xl 2xl:text-4xl'} text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap`}>
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className={`${compact ? 'w-5 h-5 2xl:w-7 2xl:h-7' : 'w-6 h-6 2xl:w-9 2xl:h-9'} text-foreground`} strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
         ) : null}
