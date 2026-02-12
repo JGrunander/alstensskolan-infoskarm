@@ -143,7 +143,7 @@ const InfoCardsGrid = () => {
   }, [weekKey]);
 
   // DEMO: Temporary fake event for 5 minutes - REMOVE AFTER
-  const DEMO_MODE = true;
+  const DEMO_MODE = false;
   const demoData: UpcomingDay[] = DEMO_MODE ? [
     { name: "Internationella Pannkaksdagen", weekday: "Torsdag", date: `${new Date().getDate()}/${new Date().getMonth() + 1}` }
   ] : [];
