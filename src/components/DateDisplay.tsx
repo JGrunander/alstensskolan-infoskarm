@@ -150,7 +150,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
           </div>
         )}
         {showSunrise && sunriseTime ? (
-          <div className={`flex ${compact ? 'flex-col items-center' : 'items-center -mt-1'} gap-2`} style={!compact ? { marginLeft: '-5mm' } : undefined}>
+          <div className={`flex ${compact ? 'flex-col items-center' : 'items-center -mt-1'} gap-2`} style={!compact ? { marginLeft: '-12mm' } : undefined}>
             <img 
               src={sunsetIcon} 
               alt="Soluppgång" 
@@ -162,7 +162,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             </span>
           </div>
         ) : sunsetTime ? (
-          <div className={`flex ${compact ? 'flex-col items-center' : 'items-center -mt-1'} gap-2`} style={!compact ? { marginLeft: '-5mm' } : undefined}>
+          <div className={`flex ${compact ? 'flex-col items-center' : 'items-center -mt-1'} gap-2`} style={!compact ? { marginLeft: '-12mm' } : undefined}>
             <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
