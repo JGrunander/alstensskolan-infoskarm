@@ -126,7 +126,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <p className="text-2xl 2xl:text-4xl font-bold text-foreground capitalize whitespace-nowrap">
               {formatDateShort(today)}
             </p>
-            <div className="flex items-center gap-3 w-full">
+            <div className="flex items-center justify-between w-full">
               <p className="text-2xl 2xl:text-4xl font-bold text-foreground">
                 {formatYear(today)}
               </p>
