@@ -123,7 +123,7 @@ const DateDisplay = () => {
              className="w-24 h-auto 2xl:w-32 rounded-xl cursor-pointer hover:scale-110 transition-transform" 
               onClick={handleSunClick}
             />
-            <span className="text-xl 2xl:text-3xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+            <span className="text-2xl 2xl:text-4xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-6 h-6 2xl:w-9 2xl:h-9 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
             </span>
           </div>
@@ -135,7 +135,7 @@ const DateDisplay = () => {
               className="w-24 h-auto 2xl:w-32 rounded-xl cursor-pointer hover:scale-110 transition-transform" 
               onClick={handleSunClick}
             />
-            <span className="text-xl 2xl:text-3xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+            <span className="text-2xl 2xl:text-4xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-6 h-6 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
