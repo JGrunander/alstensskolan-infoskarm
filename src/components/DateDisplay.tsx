@@ -162,7 +162,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             </span>
           </div>
         ) : sunsetTime ? (
-          <div className="flex items-center justify-center gap-2">
+           <div className="flex items-center justify-center gap-2" style={{ marginTop: '-4mm' }}>
             <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
