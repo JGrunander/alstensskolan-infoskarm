@@ -103,20 +103,17 @@ const DateDisplay = () => {
   };
 
   return (
-    <Card className="p-2 pr-4 2xl:p-2.5 2xl:pr-5 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20">
+    <Card className="p-2 2xl:p-2.5 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden">
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-baseline gap-3">
-          <p className="text-2xl 2xl:text-4xl font-bold text-foreground capitalize inline whitespace-nowrap">
+        <div className="flex items-center gap-2 flex-wrap">
+          <p className="text-2xl 2xl:text-4xl font-bold text-foreground capitalize whitespace-nowrap">
             {formatDate(today)}
-            <span className="relative inline-flex items-center ml-1.5">
-              <span className="absolute inset-0 bg-gradient-to-r from-primary/30 via-accent/40 to-primary/30 rounded-xl blur-md" />
-              <span className="relative bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 flex items-center justify-center">
-                <span className="text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase text-center">
-                Vecka {getWeekNumber(today)}
-                </span>
-              </span>
-            </span>
           </p>
+          <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 inline-flex items-center justify-center">
+            <span className="text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase">
+              Vecka {getWeekNumber(today)}
+            </span>
+          </span>
         </div>
         {showSunrise && sunriseTime ? (
           <div className="flex items-center gap-2">
