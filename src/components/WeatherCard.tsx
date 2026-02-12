@@ -129,7 +129,7 @@ const WeatherCard = () => {
             <p className="text-3xl 2xl:text-4xl font-bold text-foreground">
               {weather.today.temperature}°C
             </p>
-            <p className="text-base 2xl:text-lg text-muted-foreground font-medium">
+            <p className="text-lg 2xl:text-xl text-muted-foreground font-semibold">
               {weather.today.description}
             </p>
             <p className={`text-2xl 2xl:text-3xl font-extrabold tracking-wide ${getTemperatureGlow(weather.today.feelsLike)}`}>
@@ -148,7 +148,7 @@ const WeatherCard = () => {
             <p className="text-3xl 2xl:text-4xl font-bold text-foreground">
               {weather.tomorrow.temperature}°C
             </p>
-            <p className="text-base 2xl:text-lg text-muted-foreground font-medium">
+            <p className="text-lg 2xl:text-xl text-muted-foreground font-semibold">
               {weather.tomorrow.description}
             </p>
             <p className={`text-2xl 2xl:text-3xl font-extrabold tracking-wide ${getTemperatureGlow(weather.tomorrow.feelsLike)}`}>
