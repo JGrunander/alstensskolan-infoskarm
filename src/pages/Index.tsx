@@ -210,7 +210,7 @@ const Index = () => {
             alt="Karta över Ålstensskolan"
             className="absolute top-2 right-2 md:top-3 md:right-3 2xl:top-4 2xl:right-4 w-auto max-w-[55%] max-h-[calc(100%-1rem)] md:max-h-[calc(100%-1.5rem)] 2xl:max-h-[calc(100%-2rem)] object-contain rounded-lg shadow-xl"
           />
-          <div className="absolute bottom-0 left-0 right-0 pt-4 md:pt-6 2xl:pt-8 pb-0 px-4 md:px-6 2xl:px-8 bg-gradient-to-t from-black/60 to-transparent">
+          <div className="absolute left-0 right-0 pt-4 md:pt-6 2xl:pt-8 pb-0 px-4 md:px-6 2xl:px-8 bg-gradient-to-t from-black/60 to-transparent" style={{ bottom: '-5mm' }}>
             <WeekendGreeting />
             <div className="relative inline-block">
               <h1 className="text-[2.7rem] md:text-[3.4rem] 2xl:text-[4.2rem] font-extrabold text-white" style={{ fontFamily: "'Nunito', sans-serif" }}>
