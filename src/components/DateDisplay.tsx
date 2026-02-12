@@ -103,7 +103,7 @@ const DateDisplay = () => {
   };
 
   return (
-    <Card className="p-2 pr-6 2xl:p-2.5 2xl:pr-8 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden">
+    <Card className="p-2 pr-10 2xl:p-2.5 2xl:pr-12 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden">
       <div className="flex flex-col gap-1.5">
         <div className="flex items-baseline gap-3">
           <p className="text-2xl 2xl:text-4xl font-bold text-foreground capitalize inline whitespace-nowrap">
