@@ -120,7 +120,7 @@ const WeatherCard = () => {
   if (!weather) return null;
 
   return (
-    <Card className="p-4 2xl:p-6 bg-card/80 backdrop-blur-sm border-border/50 shadow-lg">
+    <Card className="p-2 2xl:p-2.5 bg-card/80 backdrop-blur-sm border-border/50 shadow-lg h-full">
       <div className="flex items-start justify-center gap-6 2xl:gap-8">
         {/* Today's weather */}
         <div className="flex items-center gap-2">
