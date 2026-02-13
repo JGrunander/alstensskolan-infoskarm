@@ -88,7 +88,7 @@ const FullscreenSlideshow = ({
       )}
 
       {/* Digital clock overlay - bottom left with black background */}
-      <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', left: 'calc(0.75rem - 3mm)' }}>
+      <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', right: 'calc(0.75rem - 3mm)' }}>
         <Clock slideshow />
       </div>
 
