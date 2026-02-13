@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,19 +10,52 @@ import IconGallery from "./pages/IconGallery";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
+const useCursorAutoHide = (delayMs = 2000) => {
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const showCursor = () => {
+      document.body.style.cursor = "auto";
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => {
+        document.body.style.cursor = "none";
+      }, delayMs);
+    };
+
+    document.addEventListener("mousemove", showCursor);
+    timerRef.current = setTimeout(() => {
+      document.body.style.cursor = "none";
+    }, delayMs);
+
+    return () => {
+      document.removeEventListener("mousemove", showCursor);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      document.body.style.cursor = "auto";
+    };
+  }, [delayMs]);
+};
+
+const AppContent = () => {
+  useCursorAutoHide(2000);
+  return (
+    <>
       <Toaster />
       <Sonner />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/ikoner" element={<IconGallery />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
+    </>
+  );
+};
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <AppContent />
     </TooltipProvider>
   </QueryClientProvider>
 );
