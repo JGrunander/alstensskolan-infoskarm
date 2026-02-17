@@ -173,7 +173,7 @@ const Index = () => {
     return (
       <div 
         className="fixed inset-0" 
-        style={{ cursor: cursorVisible ? 'auto' : 'none', transform: `scale(${pageZoom})`, transformOrigin: 'top center' }}
+        style={{ cursor: cursorVisible ? 'auto' : 'none', transform: `scale(${pageZoom})`, transformOrigin: 'top center', width: `${100 / parseFloat(pageZoom)}%`, height: `${100 / parseFloat(pageZoom)}%`, margin: '0 auto' }}
       >
         <ControlButtons />
         <Snowflakes />
@@ -188,7 +188,7 @@ const Index = () => {
   return (
     <div 
       className={`min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative transition-opacity duration-[1500ms] ease-in-out ${isTransitioningIn ? 'animate-fade-in' : ''}`} 
-      style={{ cursor: cursorVisible ? 'auto' : 'none', transform: `scale(${pageZoom})`, transformOrigin: 'top center' }}
+      style={{ cursor: cursorVisible ? 'auto' : 'none', transform: `scale(${pageZoom})`, transformOrigin: 'top center', width: `${100 / parseFloat(pageZoom)}%`, minHeight: `${100 / parseFloat(pageZoom)}vh`, margin: '0 auto' }}
     >
       <ControlButtons />
       <Snowflakes />
