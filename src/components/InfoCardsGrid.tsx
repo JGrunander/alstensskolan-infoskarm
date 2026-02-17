@@ -85,7 +85,7 @@ const getEasterDate = (year: number): Date => {
 };
 
 const themeDayIcons: Record<string, string> = {
-  "Semeldagen (Fettisdagen)": semlaIcon,
+  "Semmeldagen (Fettisdagen)": semlaIcon,
   "Kanelbullens dag": kanelbulleIcon,
 };
 
@@ -96,7 +96,7 @@ const getSwedishThemeDays = (year: number): { month: number; day: number; name: 
 
   return [
     { month: 1, day: 13, name: "Tjugondag Knut" },
-    { month: fettisdagen.getMonth() + 1, day: fettisdagen.getDate(), name: "Semeldagen (Fettisdagen)" },
+    { month: fettisdagen.getMonth() + 1, day: fettisdagen.getDate(), name: "Semmeldagen (Fettisdagen)" },
     { month: 2, day: 14, name: "Alla hjärtans dag" },
     { month: 3, day: 8, name: "Internationella kvinnodagen" },
     { month: 3, day: 25, name: "Våffeldagen" },
