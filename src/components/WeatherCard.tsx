@@ -125,14 +125,14 @@ const WeatherCard = () => {
         {/* Today's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-3xl 2xl:text-4xl text-foreground font-bold">Idag</p>
-            <p className="text-4xl 2xl:text-5xl font-bold text-foreground">
+            <p className="text-[1.7rem] 2xl:text-[2.5rem] text-foreground font-bold">Idag</p>
+            <p className="text-[2.1rem] 2xl:text-[2.8rem] font-bold text-foreground">
               {weather.today.temperature}°C
             </p>
-            <p className="text-3xl 2xl:text-4xl text-foreground font-bold italic">
+            <p className="text-[1.7rem] 2xl:text-[2.5rem] text-foreground font-bold italic">
               {weather.today.description}
             </p>
-            <p className={`text-3xl 2xl:text-4xl font-extrabold tracking-wide ${getTemperatureGlow(weather.today.feelsLike)}`}>
+            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getTemperatureGlow(weather.today.feelsLike)}`}>
               Känns som {weather.today.feelsLike}°
             </p>
           </div>
@@ -144,14 +144,14 @@ const WeatherCard = () => {
         {/* Tomorrow's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-3xl 2xl:text-4xl text-foreground font-bold">Imorgon</p>
-            <p className="text-4xl 2xl:text-5xl font-bold text-foreground">
+            <p className="text-[1.7rem] 2xl:text-[2.5rem] text-foreground font-bold">Imorgon</p>
+            <p className="text-[2.1rem] 2xl:text-[2.8rem] font-bold text-foreground">
               {weather.tomorrow.temperature}°C
             </p>
-            <p className="text-3xl 2xl:text-4xl text-foreground font-bold italic">
+            <p className="text-[1.7rem] 2xl:text-[2.5rem] text-foreground font-bold italic">
               {weather.tomorrow.description}
             </p>
-            <p className={`text-3xl 2xl:text-4xl font-extrabold tracking-wide ${getTemperatureGlow(weather.tomorrow.feelsLike)}`}>
+            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getTemperatureGlow(weather.tomorrow.feelsLike)}`}>
               Känns som {weather.tomorrow.feelsLike}°
             </p>
           </div>
