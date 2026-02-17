@@ -52,7 +52,7 @@ const getWeekdayPrefix = (dateStr: string, weekday: string, isThemeDay?: boolean
   
   if (diffDays === 0) {
     return weekdayMapToday;
-  } else if (diffDays === 1 && isThemeDay) {
+  } else if (diffDays === 1) {
     return "IMORGON";
   } else if (targetStart > todayStart) {
     return weekdayMapBefore[weekday] || weekday;
