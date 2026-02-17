@@ -52,7 +52,7 @@ const Clock = memo(({ overlay = false, slideshow = false }: ClockProps) => {
     return (
       <div className="flex items-center gap-1">
         <AnalogClock time={time} className="w-18 h-18 md:w-28 md:h-28 2xl:w-36 2xl:h-36" />
-        <p className="text-6xl md:text-7xl 2xl:text-8xl font-bold text-white tabular-nums drop-shadow-lg" style={{ marginTop: 'calc(-1.5rem - 3mm)' }}>
+        <p className="text-6xl md:text-7xl 2xl:text-8xl font-bold text-white tabular-nums drop-shadow-lg" style={{ marginTop: 'calc(-1.5rem - 6mm)' }}>
           {formatTime(time)}
         </p>
       </div>
