@@ -4,6 +4,8 @@ import Nameday from "@/components/Nameday";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
 import { Star } from "lucide-react";
+import semlaIcon from "@/assets/icons/semla.png";
+import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
 
 interface CalendarData {
   datum: string;
@@ -80,6 +82,11 @@ const getEasterDate = (year: number): Date => {
   const month = Math.floor((h + l - 7 * m + 114) / 31);
   const day = ((h + l - 7 * m + 114) % 31) + 1;
   return new Date(year, month - 1, day);
+};
+
+const themeDayIcons: Record<string, string> = {
+  "Semeldagen (Fettisdagen)": semlaIcon,
+  "Kanelbullens dag": kanelbulleIcon,
 };
 
 const getSwedishThemeDays = (year: number): { month: number; day: number; name: string }[] => {
@@ -224,7 +231,13 @@ const InfoCardsGrid = () => {
       {hasSpecialDays && (
         <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
           <div className="flex items-start gap-3 2xl:gap-5">
-            <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />
+            {(() => {
+              const themeIcon = displayDays.find(d => d.isThemeDay && themeDayIcons[d.name]);
+              if (themeIcon) {
+                return <img src={themeDayIcons[themeIcon.name]} alt={themeIcon.name} className="w-14 h-14 2xl:w-20 2xl:h-20 flex-shrink-0 object-contain" />;
+              }
+              return <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />;
+            })()}
             <div className="flex flex-col gap-2" style={{ fontFamily: "'Caveat', cursive" }}>
               <p className="text-5xl 2xl:text-6xl font-bold text-foreground">Visste du?</p>
               {displayDays.map((upcoming, index) => (
