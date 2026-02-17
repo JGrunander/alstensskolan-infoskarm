@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import sunsetIcon from "@/assets/sunset-icon-new.png";
+import veckaCloud from "@/assets/vecka-cloud.png";
 
 interface DateDisplayProps {
   compact?: boolean;
@@ -131,16 +132,8 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {formatYear(today)}
               </p>
               <div className="relative inline-flex items-center justify-center">
-                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 70" preserveAspectRatio="none">
-                  <path d="M30,55 C10,55 5,45 8,35 C5,25 15,15 30,18 C35,8 50,2 65,5 C75,2 90,2 100,8 C110,2 125,2 135,5 C150,2 165,8 170,18 C185,15 195,25 192,35 C195,45 190,55 170,55 Z" fill="url(#cloudGrad)" stroke="hsl(var(--primary)/0.3)" strokeWidth="1.5"/>
-                  <defs>
-                    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="hsl(var(--primary) / 0.9)"/>
-                      <stop offset="100%" stopColor="hsl(var(--primary) / 0.7)"/>
-                    </linearGradient>
-                  </defs>
-                </svg>
-                <span className="relative text-[1.65rem] 2xl:text-[2.5rem] font-black text-yellow-300 tracking-wide uppercase px-5 py-1">
+                <img src={veckaCloud} alt="" className="w-full h-full absolute inset-0 object-contain" />
+                <span className="relative text-[1.65rem] 2xl:text-[2.5rem] font-black text-yellow-300 tracking-wide uppercase px-8 py-2" style={{ textShadow: '1px 2px 0 hsl(var(--primary)), -1px -1px 0 hsl(var(--primary))' }}>
                   Vecka {getWeekNumber(today)}
                 </span>
               </div>
@@ -152,16 +145,8 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               {formatDate(today)}
             </p>
             <div className="relative inline-flex items-center justify-center">
-              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 70" preserveAspectRatio="none">
-                <path d="M30,55 C10,55 5,45 8,35 C5,25 15,15 30,18 C35,8 50,2 65,5 C75,2 90,2 100,8 C110,2 125,2 135,5 C150,2 165,8 170,18 C185,15 195,25 192,35 C195,45 190,55 170,55 Z" fill="url(#cloudGrad2)" stroke="hsl(var(--primary)/0.3)" strokeWidth="1.5"/>
-                <defs>
-                  <linearGradient id="cloudGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="hsl(var(--primary) / 0.9)"/>
-                    <stop offset="100%" stopColor="hsl(var(--primary) / 0.7)"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-              <span className="relative text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase px-6 py-1.5">
+              <img src={veckaCloud} alt="" className="w-full h-full absolute inset-0 object-contain" />
+              <span className="relative text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase px-10 py-2.5" style={{ textShadow: '1px 2px 0 hsl(var(--primary)), -1px -1px 0 hsl(var(--primary))' }}>
                 Vecka {getWeekNumber(today)}
               </span>
             </div>
