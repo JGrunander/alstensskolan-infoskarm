@@ -17,6 +17,7 @@ interface UpcomingDay {
   name: string;
   weekday: string;
   date: string;
+  isThemeDay?: boolean;
 }
 
 const weekdayMapBefore: Record<string, string> = {
@@ -37,7 +38,7 @@ const weekdayMapAfter: Record<string, string> = {
   "Fredag": "I FREDAGS"
 };
 
-const getWeekdayPrefix = (dateStr: string, weekday: string): string => {
+const getWeekdayPrefix = (dateStr: string, weekday: string, isThemeDay?: boolean): string => {
   const [day, month] = dateStr.split("/").map(Number);
   const today = new Date();
   const targetDate = new Date(today.getFullYear(), month - 1, day);
@@ -46,8 +47,13 @@ const getWeekdayPrefix = (dateStr: string, weekday: string): string => {
   const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const targetStart = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
   
-  if (targetStart.getTime() === todayStart.getTime()) {
+  const diffMs = targetStart.getTime() - todayStart.getTime();
+  const diffDays = diffMs / (1000 * 60 * 60 * 24);
+  
+  if (diffDays === 0) {
     return weekdayMapToday;
+  } else if (diffDays === 1 && isThemeDay) {
+    return "IMORGON";
   } else if (targetStart > todayStart) {
     return weekdayMapBefore[weekday] || weekday;
   } else {
@@ -139,6 +145,7 @@ const InfoCardsGrid = () => {
     const fetchWeekSpecialDays = async () => {
       try {
         const today = new Date();
+        const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
         const upcoming: UpcomingDay[] = [];
         const themeDays = getSwedishThemeDays(today.getFullYear());
         
@@ -151,15 +158,15 @@ const InfoCardsGrid = () => {
           checkDate.setDate(today.getDate() + i);
           
           const dayOfWeek = checkDate.getDay();
-          // Only check Mon-Fri (1-5)
           if (dayOfWeek === 0 || dayOfWeek === 6) continue;
-          // Skip if we're past this day in current week
           if (i === 0 && currentDayOfWeek > 5) continue;
           
           const fYear = checkDate.getFullYear();
           const fMonth = checkDate.getMonth() + 1;
           const fDay = checkDate.getDate();
+          const checkDateStart = new Date(fYear, fMonth - 1, fDay);
           
+          // Official days from API — show whole week (before and after)
           const response = await fetch(
             `https://sholiday.faboul.se/dagar/v2.1/${fYear}/${fMonth}/${fDay}`
           );
@@ -172,20 +179,24 @@ const InfoCardsGrid = () => {
               upcoming.push({
                 name: special,
                 weekday: dayInfo.veckodag,
-                date: `${fDay}/${fMonth}`
+                date: `${fDay}/${fMonth}`,
+                isThemeDay: false,
               });
             }
           }
 
-          // Check hardcoded theme days
-          const themeMatch = themeDays.find(td => td.month === fMonth && td.day === fDay);
-          if (themeMatch && !upcoming.some(u => u.date === `${fDay}/${fMonth}`)) {
-            const weekdays = ["Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"];
-            upcoming.push({
-              name: themeMatch.name,
-              weekday: weekdays[checkDate.getDay()],
-              date: `${fDay}/${fMonth}`
-            });
+          // Theme days — only show today and future days (not past)
+          if (checkDateStart.getTime() >= todayStart.getTime()) {
+            const themeMatch = themeDays.find(td => td.month === fMonth && td.day === fDay);
+            if (themeMatch && !upcoming.some(u => u.date === `${fDay}/${fMonth}`)) {
+              const weekdays = ["Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"];
+              upcoming.push({
+                name: themeMatch.name,
+                weekday: weekdays[checkDate.getDay()],
+                date: `${fDay}/${fMonth}`,
+                isThemeDay: true,
+              });
+            }
           }
         }
         
@@ -222,7 +233,7 @@ const InfoCardsGrid = () => {
               <p className="text-4xl 2xl:text-5xl font-bold text-foreground">Visste du?</p>
               {displayDays.map((upcoming, index) => (
                 <p key={index} className="text-3xl 2xl:text-4xl text-foreground font-semibold leading-relaxed">
-                  {getWeekdayPrefix(upcoming.date, upcoming.weekday)} – {upcoming.name}
+                  {getWeekdayPrefix(upcoming.date, upcoming.weekday, upcoming.isThemeDay)} – {upcoming.name}
                 </p>
               ))}
             </div>
