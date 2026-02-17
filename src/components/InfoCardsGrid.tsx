@@ -234,7 +234,7 @@ const InfoCardsGrid = () => {
             {(() => {
               const themeIcon = displayDays.find(d => d.isThemeDay && themeDayIcons[d.name]);
               if (themeIcon) {
-                return <img src={themeDayIcons[themeIcon.name]} alt={themeIcon.name} className="w-14 h-14 2xl:w-20 2xl:h-20 flex-shrink-0 object-contain" />;
+                return <img src={themeDayIcons[themeIcon.name]} alt={themeIcon.name} className="w-24 h-24 2xl:w-32 2xl:h-32 flex-shrink-0 object-contain rounded-xl" />;
               }
               return <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />;
             })()}
