@@ -130,11 +130,20 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[1.65rem] 2xl:text-[2.5rem] font-bold text-foreground">
                 {formatYear(today)}
               </p>
-              <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 inline-flex items-center justify-center">
-                <span className="text-[1.65rem] 2xl:text-[2.5rem] font-black text-yellow-300 tracking-wide uppercase">
+              <div className="relative inline-flex items-center justify-center">
+                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 70" preserveAspectRatio="none">
+                  <path d="M30,55 C10,55 5,45 8,35 C5,25 15,15 30,18 C35,8 50,2 65,5 C75,2 90,2 100,8 C110,2 125,2 135,5 C150,2 165,8 170,18 C185,15 195,25 192,35 C195,45 190,55 170,55 Z" fill="url(#cloudGrad)" stroke="hsl(var(--primary)/0.3)" strokeWidth="1.5"/>
+                  <defs>
+                    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="hsl(var(--primary) / 0.9)"/>
+                      <stop offset="100%" stopColor="hsl(var(--primary) / 0.7)"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span className="relative text-[1.65rem] 2xl:text-[2.5rem] font-black text-yellow-300 tracking-wide uppercase px-5 py-1">
                   Vecka {getWeekNumber(today)}
                 </span>
-              </span>
+              </div>
             </div>
           </>
         ) : (
@@ -142,11 +151,20 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap">
               {formatDate(today)}
             </p>
-            <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-4 py-1 2xl:px-5 2xl:py-1.5 shadow-md border border-primary/20 inline-flex items-center justify-center" style={{ borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%' }}>
-              <span className="text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase">
+            <div className="relative inline-flex items-center justify-center">
+              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 70" preserveAspectRatio="none">
+                <path d="M30,55 C10,55 5,45 8,35 C5,25 15,15 30,18 C35,8 50,2 65,5 C75,2 90,2 100,8 C110,2 125,2 135,5 C150,2 165,8 170,18 C185,15 195,25 192,35 C195,45 190,55 170,55 Z" fill="url(#cloudGrad2)" stroke="hsl(var(--primary)/0.3)" strokeWidth="1.5"/>
+                <defs>
+                  <linearGradient id="cloudGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="hsl(var(--primary) / 0.9)"/>
+                    <stop offset="100%" stopColor="hsl(var(--primary) / 0.7)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span className="relative text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase px-6 py-1.5">
                 Vecka {getWeekNumber(today)}
               </span>
-            </span>
+            </div>
           </div>
         )}
         {showSunrise && sunriseTime ? (
