@@ -131,6 +131,12 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[1.65rem] 2xl:text-[2.5rem] font-bold text-foreground">
                 {formatYear(today)}
               </p>
+              <div className="relative inline-flex items-center justify-center min-w-[140px] 2xl:min-w-[200px] min-h-[40px] 2xl:min-h-[55px]">
+                <img src={veckaCloud} alt="" className="absolute inset-[-40%] w-[180%] h-[180%] object-contain" />
+                <span className="relative text-lg 2xl:text-2xl font-black text-yellow-300 tracking-wide uppercase" style={{ textShadow: '1px 2px 0 hsl(var(--primary)), -1px -1px 0 hsl(var(--primary))' }}>
+                  Vecka {getWeekNumber(today)}
+                </span>
+              </div>
             </div>
           </>
         ) : (
