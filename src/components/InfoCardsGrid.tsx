@@ -149,17 +149,13 @@ const InfoCardsGrid = () => {
         const upcoming: UpcomingDay[] = [];
         const themeDays = getSwedishThemeDays(today.getFullYear());
         
-        // Get days remaining in current school week (Mon-Fri)
-        const currentDayOfWeek = today.getDay();
+        // Start from Monday of the current school week
+        const monday = getSchoolWeekStart();
         
-        // Check today and remaining weekdays until Friday
-        for (let i = 0; i <= 5; i++) {
-          const checkDate = new Date(today);
-          checkDate.setDate(today.getDate() + i);
-          
-          const dayOfWeek = checkDate.getDay();
-          if (dayOfWeek === 0 || dayOfWeek === 6) continue;
-          if (i === 0 && currentDayOfWeek > 5) continue;
+        // Loop Mon-Fri (5 days)
+        for (let i = 0; i < 5; i++) {
+          const checkDate = new Date(monday);
+          checkDate.setDate(monday.getDate() + i);
           
           const fYear = checkDate.getFullYear();
           const fMonth = checkDate.getMonth() + 1;
