@@ -3,9 +3,10 @@ import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
-import { Star } from "lucide-react";
+import { Star, AlertTriangle } from "lucide-react";
 import semlaIcon from "@/assets/icons/semla.png";
 import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
+import aptAlertIcon from "@/assets/icons/apt-alert.png";
 
 interface CalendarData {
   datum: string;
@@ -125,10 +126,47 @@ const getSchoolWeekStart = (): Date => {
   return monday;
 };
 
+// Check if this week contains the first Thursday of the month
+const isFirstThursdayWeek = (): { isAptWeek: boolean; aptDate: Date | null } => {
+  const monday = getSchoolWeekStart();
+  for (let i = 0; i < 5; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    // Thursday = day 4, and date <= 7 means it's the first Thursday
+    if (d.getDay() === 4 && d.getDate() <= 7) {
+      return { isAptWeek: true, aptDate: d };
+    }
+  }
+  return { isAptWeek: false, aptDate: null };
+};
+
+const getAptDayLabel = (aptDate: Date): string => {
+  const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const aptStart = new Date(aptDate.getFullYear(), aptDate.getMonth(), aptDate.getDate());
+  const diff = (aptStart.getTime() - todayStart.getTime()) / (1000 * 60 * 60 * 24);
+  if (diff === 0) return "IDAG";
+  if (diff === 1) return "IMORGON";
+  if (diff > 1) return "PÅ TORSDAG";
+  return "I TORSDAGS";
+};
+
 const InfoCardsGrid = () => {
   const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [weekKey, setWeekKey] = useState<string>(getSchoolWeekStart().toISOString());
+  const [showApt, setShowApt] = useState(true); // Start with APT card visible
+
+  const { isAptWeek, aptDate } = isFirstThursdayWeek();
+
+  // Alternate between APT and Visste du every 10 minutes
+  useEffect(() => {
+    if (!isAptWeek) return;
+    const interval = setInterval(() => {
+      setShowApt(prev => !prev);
+    }, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [isAptWeek]);
 
   // Check for week reset at 23:59 Sunday (Swedish time)
   useEffect(() => {
@@ -221,33 +259,59 @@ const InfoCardsGrid = () => {
   ] : [];
   const displayDays = DEMO_MODE ? demoData : upcomingDays;
 
-  const hasSpecialDays = displayDays.length > 0;
-  const gridCols = hasSpecialDays ? "md:grid-cols-4" : "md:grid-cols-3";
+  const hasSpecialDaysData = displayDays.length > 0;
+  const showSpecialCard = hasSpecialDaysData || isAptWeek;
+  const gridCols = showSpecialCard ? "md:grid-cols-4" : "md:grid-cols-3";
+
+  // Determine what to show in the special card slot
+  const shouldShowAptCard = isAptWeek && (showApt || !hasSpecialDaysData);
 
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-3 2xl:gap-5 mb-4 2xl:mb-6`}>
       <WeatherCard />
-      <DateDisplay compact={hasSpecialDays} />
-      {hasSpecialDays && (
-        <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
-          <div className="flex items-start gap-3 2xl:gap-5">
-            {(() => {
-              const themeIcon = displayDays.find(d => d.isThemeDay && themeDayIcons[d.name]);
-              if (themeIcon) {
-                return <img src={themeDayIcons[themeIcon.name]} alt={themeIcon.name} className="w-24 h-24 2xl:w-32 2xl:h-32 flex-shrink-0 object-contain rounded-xl" />;
-              }
-              return <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />;
-            })()}
-            <div className="flex flex-col gap-2" style={{ fontFamily: "'Caveat', cursive" }}>
-              <p className="text-5xl 2xl:text-6xl font-bold text-foreground">Visste du?</p>
-              {displayDays.map((upcoming, index) => (
-                <p key={index} className="text-4xl 2xl:text-5xl text-foreground font-semibold leading-relaxed">
-                  {getWeekdayPrefix(upcoming.date, upcoming.weekday, upcoming.isThemeDay)} – {upcoming.name}
-                </p>
-              ))}
-            </div>
-          </div>
-        </Card>
+      <DateDisplay compact={showSpecialCard} />
+      {showSpecialCard && (
+        <>
+          {shouldShowAptCard && aptDate ? (
+            <Card className="p-6 2xl:p-10 border-2 border-red-400 overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #fff1f0 0%, #ffe0de 40%, #ffd4d1 100%)' }}>
+              <div className="absolute top-0 right-0 w-32 h-32 2xl:w-40 2xl:h-40 opacity-10" style={{ background: 'radial-gradient(circle, #ef4444 0%, transparent 70%)' }} />
+              <div className="flex items-start gap-3 2xl:gap-5 relative z-10">
+                <img src={aptAlertIcon} alt="Viktigt meddelande" className="w-20 h-20 2xl:w-28 2xl:h-28 flex-shrink-0 object-contain" />
+                <div className="flex flex-col gap-1">
+                  <p className="text-2xl 2xl:text-3xl font-extrabold text-red-600 uppercase tracking-wide">
+                    ⚠️ Tidig stängning
+                  </p>
+                  <p className="text-3xl 2xl:text-4xl font-bold text-red-800 leading-snug">
+                    {getAptDayLabel(aptDate)} stänger skolan kl. 15:15
+                  </p>
+                  <p className="text-xl 2xl:text-2xl text-red-700/80 font-medium mt-1">
+                    Arbetsplatsträff (APT) för personalen
+                  </p>
+                </div>
+              </div>
+            </Card>
+          ) : hasSpecialDaysData ? (
+            <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
+              <div className="flex items-start gap-3 2xl:gap-5">
+                {(() => {
+                  const themeIcon = displayDays.find(d => d.isThemeDay && themeDayIcons[d.name]);
+                  if (themeIcon) {
+                    return <img src={themeDayIcons[themeIcon.name]} alt={themeIcon.name} className="w-24 h-24 2xl:w-32 2xl:h-32 flex-shrink-0 object-contain rounded-xl" />;
+                  }
+                  return <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />;
+                })()}
+                <div className="flex flex-col gap-2" style={{ fontFamily: "'Caveat', cursive" }}>
+                  <p className="text-5xl 2xl:text-6xl font-bold text-foreground">Visste du?</p>
+                  {displayDays.map((upcoming, index) => (
+                    <p key={index} className="text-4xl 2xl:text-5xl text-foreground font-semibold leading-relaxed">
+                      {getWeekdayPrefix(upcoming.date, upcoming.weekday, upcoming.isThemeDay)} – {upcoming.name}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </Card>
+          ) : null}
+        </>
       )}
       <Nameday />
     </div>
