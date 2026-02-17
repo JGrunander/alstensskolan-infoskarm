@@ -142,7 +142,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap">
               {formatDate(today)}
             </p>
-            <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 inline-flex items-center justify-center">
+            <span className="bg-gradient-to-br from-primary/90 to-primary/70 px-2 py-0.5 2xl:px-3 2xl:py-1 rounded-lg shadow-md border border-primary/20 inline-flex items-center justify-center overflow-hidden" style={{ borderRadius: '30% 70% 70% 30% / 60% 40% 60% 40%' }}>
               <span className="text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase">
                 Vecka {getWeekNumber(today)}
               </span>
