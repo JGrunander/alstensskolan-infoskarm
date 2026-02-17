@@ -55,6 +55,52 @@ const getWeekdayPrefix = (dateStr: string, weekday: string): string => {
   }
 };
 
+// Hardcoded Swedish theme days (inofficiella temadagar)
+// Some have fixed dates, others depend on Easter
+const getEasterDate = (year: number): Date => {
+  // Meeus/Jones/Butcher algorithm
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+};
+
+const getSwedishThemeDays = (year: number): { month: number; day: number; name: string }[] => {
+  const easter = getEasterDate(year);
+  const fettisdagen = new Date(easter);
+  fettisdagen.setDate(easter.getDate() - 47);
+
+  return [
+    { month: 1, day: 13, name: "Tjugondag Knut" },
+    { month: fettisdagen.getMonth() + 1, day: fettisdagen.getDate(), name: "Semeldagen (Fettisdagen)" },
+    { month: 2, day: 14, name: "Alla hjärtans dag" },
+    { month: 3, day: 8, name: "Internationella kvinnodagen" },
+    { month: 3, day: 25, name: "Våffeldagen" },
+    { month: 4, day: 7, name: "Världshälsodagen" },
+    { month: 4, day: 22, name: "Jordens dag" },
+    { month: 5, day: 4, name: "Star Wars-dagen" },
+    { month: 6, day: 6, name: "Sveriges nationaldag" },
+    { month: 8, day: 8, name: "Internationella kattdagen" },
+    { month: 9, day: 19, name: "Pratas som en pirat-dagen" },
+    { month: 10, day: 1, name: "Kanelbullens dag" },
+    { month: 10, day: 4, name: "Världsdjursdagen" },
+    { month: 11, day: 6, name: "Gustav Adolfsdagen" },
+    { month: 12, day: 10, name: "Nobeldagen" },
+    { month: 12, day: 13, name: "Luciadagen" },
+  ];
+};
+
 // Get Monday 00:00 of current school week (resets Sunday 23:59 -> Monday 00:00)
 const getSchoolWeekStart = (): Date => {
   const now = new Date();
@@ -94,6 +140,7 @@ const InfoCardsGrid = () => {
       try {
         const today = new Date();
         const upcoming: UpcomingDay[] = [];
+        const themeDays = getSwedishThemeDays(today.getFullYear());
         
         // Get days remaining in current school week (Mon-Fri)
         const currentDayOfWeek = today.getDay();
@@ -128,6 +175,17 @@ const InfoCardsGrid = () => {
                 date: `${fDay}/${fMonth}`
               });
             }
+          }
+
+          // Check hardcoded theme days
+          const themeMatch = themeDays.find(td => td.month === fMonth && td.day === fDay);
+          if (themeMatch && !upcoming.some(u => u.date === `${fDay}/${fMonth}`)) {
+            const weekdays = ["Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"];
+            upcoming.push({
+              name: themeMatch.name,
+              weekday: weekdays[checkDate.getDay()],
+              date: `${fDay}/${fMonth}`
+            });
           }
         }
         
