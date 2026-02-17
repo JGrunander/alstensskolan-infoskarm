@@ -268,20 +268,31 @@ const InfoCardsGrid = () => {
       <DateDisplay compact={showSpecialCard} />
       {showSpecialCard && (
         <>
-          {shouldShowAptCard && aptDate ? (
-            <Card className="p-6 2xl:p-10 border-2 border-red-400 overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #fff1f0 0%, #ffe0de 40%, #ffd4d1 100%)' }}>
-              <div className="absolute top-0 right-0 w-32 h-32 2xl:w-40 2xl:h-40 opacity-10" style={{ background: 'radial-gradient(circle, #ef4444 0%, transparent 70%)' }} />
-              <div className="flex items-start gap-3 2xl:gap-5 relative z-10">
-                <img src={aptAlertIcon} alt="Viktigt meddelande" className="w-20 h-20 2xl:w-28 2xl:h-28 flex-shrink-0 object-contain" />
+           {shouldShowAptCard && aptDate ? (
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%)' }}>
+              {/* Decorative circles */}
+              <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #fbbf24 0%, transparent 70%)' }} />
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
+              
+              {/* Top banner */}
+              <div className="px-5 pt-4 pb-2 2xl:px-7 2xl:pt-5 flex items-center gap-2" style={{ background: 'rgba(0,0,0,0.15)' }}>
+                <span className="text-2xl">🔔</span>
+                <p className="text-xl 2xl:text-2xl font-black text-white uppercase tracking-[0.15em]">
+                  Viktigt meddelande
+                </p>
+              </div>
+
+              <div className="px-5 py-4 2xl:px-7 2xl:py-5 relative z-10 flex items-center gap-4 2xl:gap-5">
+                <img src={aptAlertIcon} alt="Viktigt meddelande" className="w-24 h-24 2xl:w-28 2xl:h-28 flex-shrink-0 object-contain drop-shadow-lg" />
                 <div className="flex flex-col gap-1">
-                  <p className="text-2xl 2xl:text-3xl font-extrabold text-red-600 uppercase tracking-wide">
-                    ⚠️ Tidig stängning
+                  <p className="text-3xl 2xl:text-4xl font-black text-white leading-tight drop-shadow-md">
+                    Tidig stängning
                   </p>
-                  <p className="text-3xl 2xl:text-4xl font-bold text-red-800 leading-snug">
-                    {getAptDayLabel(aptDate)} stänger skolan kl. 15:15
+                  <p className="text-4xl 2xl:text-5xl font-black leading-none drop-shadow-md" style={{ color: '#fde68a' }}>
+                    kl. 15:15
                   </p>
-                  <p className="text-xl 2xl:text-2xl text-red-700/80 font-medium mt-1">
-                    Arbetsplatsträff (APT) för personalen
+                  <p className="text-lg 2xl:text-xl text-white/80 font-semibold mt-1">
+                    {getAptDayLabel(aptDate)} · APT för personalen
                   </p>
                 </div>
               </div>
