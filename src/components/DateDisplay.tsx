@@ -180,24 +180,24 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <img 
               src={sunsetIcon} 
               alt="Soluppgång" 
-              className="w-24 h-auto 2xl:w-32 rounded-xl cursor-pointer hover:scale-110 transition-transform"
+              className="w-[19px] h-auto 2xl:w-[26px] rounded-lg cursor-pointer hover:scale-110 transition-transform"
               onClick={handleSunClick}
             />
-            <span className="text-2xl 2xl:text-4xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-6 h-6 2xl:w-9 2xl:h-9 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
+            <span className="text-[1.6rem] 2xl:text-[2.56rem] text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-5 h-5 2xl:w-7 2xl:h-7 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
             </span>
           </div>
         ) : sunsetTime ? (
            <div className="flex items-center justify-center gap-2" style={{ marginTop: '0mm' }}>
-            <img 
+           <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
-              className="w-28 h-auto 2xl:w-36 rounded-xl cursor-pointer hover:scale-110 transition-transform"
+              className="w-[22px] h-auto 2xl:w-[29px] rounded-lg cursor-pointer hover:scale-110 transition-transform"
               style={{ marginTop: '1mm' }}
               onClick={handleSunClick}
             />
-            <span className="text-[2rem] 2xl:text-[3.2rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-6 h-6 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
+            <span className="text-[1.6rem] 2xl:text-[2.56rem] text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-5 h-5 2xl:w-7 2xl:h-7 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
         ) : null}
