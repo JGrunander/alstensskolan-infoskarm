@@ -167,7 +167,7 @@ const MealSchedule = () => {
     <Card className="p-8 2xl:p-10 bg-card">
       <div className="flex items-center gap-4 mb-5">
         <div className="p-3 rounded-2xl bg-primary/15 shadow-sm">
-          <UtensilsCrossed className="w-10 h-10 2xl:w-12 2xl:h-12 text-primary" strokeWidth={2.5} />
+          <UtensilsCrossed className="w-10 h-10 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={2.5} />
         </div>
         <div>
           <h2 className="text-3xl 2xl:text-4xl font-extrabold text-foreground tracking-tight">Veckans Matsedel</h2>
