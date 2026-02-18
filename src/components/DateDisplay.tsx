@@ -131,12 +131,18 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[1.65rem] 2xl:text-[2.5rem] font-bold text-foreground">
                 {formatYear(today)}
               </p>
-              <div className="relative inline-flex items-center justify-center w-[140px] 2xl:w-[200px] h-[40px] 2xl:h-[58px]">
-                <img src={veckaCloud} alt="" className="absolute inset-0 w-full h-full object-contain scale-[1.8]" />
-                <span className="relative text-[1.1rem] 2xl:text-[1.6rem] font-black text-yellow-300 tracking-wide uppercase" style={{ textShadow: '1px 2px 0 hsl(var(--primary)), -1px -1px 0 hsl(var(--primary))' }}>
-                  Vecka {getWeekNumber(today)}
-                </span>
-              </div>
+              <svg viewBox="0 0 220 80" className="w-[140px] 2xl:w-[200px] h-auto">
+                <path
+                  d="M30,58 Q20,62 12,52 Q4,42 12,34 Q8,24 20,18 Q28,10 42,14 Q52,4 70,8 Q85,2 100,6 Q115,1 130,6 Q145,2 160,8 Q172,4 182,14 Q194,10 202,18 Q210,24 208,34 Q216,42 208,52 Q200,62 190,58 Q180,64 168,60 Q155,66 140,60 Q125,66 110,62 Q95,66 80,60 Q65,66 50,60 Q38,64 30,58 Z"
+                  fill="#d4eaf7"
+                  stroke="#2b8fd4"
+                  strokeWidth="4"
+                />
+                <text x="110" y="40" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="28" letterSpacing="2">
+                  <tspan stroke="#ffffff" strokeWidth="3" fill="none">VECKA {getWeekNumber(today)}</tspan>
+                  <tspan fill="#1a1a1a" x="110" dy="0">VECKA {getWeekNumber(today)}</tspan>
+                </text>
+              </svg>
             </div>
           </>
         ) : (
