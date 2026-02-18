@@ -197,7 +197,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               onClick={handleSunClick}
             />
             <span className="text-[1.7rem] 2xl:text-[2.72rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-7 h-7 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={3.5} /> <span className="font-semibold underline">{sunsetTime}</span>
+              <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-7 h-7 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={4} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
         ) : null}
