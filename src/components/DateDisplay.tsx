@@ -147,10 +147,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
           </>
         ) : (
           <div className="flex flex-col items-center gap-1">
-            <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '2mm' }}>
+            <p className="text-4xl 2xl:text-6xl font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '2mm' }}>
               {formatDate(today)}
             </p>
-            <svg viewBox="0 0 220 80" className="w-[200px] 2xl:w-[280px] h-auto" style={{ marginTop: '3mm' }}>
+            <svg viewBox="0 0 220 80" className="w-[230px] 2xl:w-[320px] h-auto" style={{ marginTop: '3mm' }}>
               {/* Cloud shape */}
               <path
                 d="M30,58 Q20,62 12,52 Q4,42 12,34 Q8,24 20,18 Q28,10 42,14 Q52,4 70,8 Q85,2 100,6 Q115,1 130,6 Q145,2 160,8 Q172,4 182,14 Q194,10 202,18 Q210,24 208,34 Q216,42 208,52 Q200,62 190,58 Q180,64 168,60 Q155,66 140,60 Q125,66 110,62 Q95,66 80,60 Q65,66 50,60 Q38,64 30,58 Z"
@@ -196,7 +196,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               style={{ marginTop: '1mm' }}
               onClick={handleSunClick}
             />
-            <span className="text-[1.7rem] 2xl:text-[2.8rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+            <span className="text-[2rem] 2xl:text-[3.2rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-6 h-6 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
