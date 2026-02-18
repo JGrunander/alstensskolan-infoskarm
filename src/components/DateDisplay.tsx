@@ -144,12 +144,6 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap">
               {formatDate(today)}
             </p>
-            <div className="relative inline-flex items-center justify-center min-w-[220px] 2xl:min-w-[320px] min-h-[60px] 2xl:min-h-[85px]">
-              <img src={veckaCloud} alt="" className="absolute inset-[-40%] w-[180%] h-[180%] object-contain" />
-              <span className="relative text-2xl 2xl:text-4xl font-black text-yellow-300 tracking-wide uppercase" style={{ textShadow: '1px 2px 0 hsl(var(--primary)), -1px -1px 0 hsl(var(--primary))' }}>
-                Vecka {getWeekNumber(today)}
-              </span>
-            </div>
           </div>
         )}
         {showSunrise && sunriseTime ? (
