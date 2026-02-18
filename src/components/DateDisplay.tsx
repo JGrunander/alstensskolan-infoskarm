@@ -163,11 +163,11 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
-              className="w-32 h-auto 2xl:w-40 rounded-xl cursor-pointer hover:scale-110 transition-transform"
+              className="w-28 h-auto 2xl:w-36 rounded-xl cursor-pointer hover:scale-110 transition-transform"
               style={{ marginTop: '1mm' }}
               onClick={handleSunClick}
             />
-            <span className="text-3xl 2xl:text-5xl text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+            <span className="text-[1.7rem] 2xl:text-[2.8rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-6 h-6 2xl:w-9 2xl:h-9 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
