@@ -131,20 +131,11 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[1.65rem] 2xl:text-[2.5rem] font-bold text-foreground">
                 {formatYear(today)}
               </p>
-              <div className="relative inline-flex items-center justify-center">
-                <svg viewBox="0 0 200 90" className="w-[160px] 2xl:w-[220px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <ellipse cx="100" cy="48" rx="90" ry="32" fill="#d4eaf7" stroke="#2b8fd4" strokeWidth="6"/>
-                  <ellipse cx="60" cy="38" rx="40" ry="28" fill="#d4eaf7" stroke="#2b8fd4" strokeWidth="6"/>
-                  <ellipse cx="130" cy="40" rx="35" ry="25" fill="#d4eaf7" stroke="#2b8fd4" strokeWidth="6"/>
-                  <ellipse cx="90" cy="30" rx="35" ry="24" fill="#d4eaf7" stroke="#2b8fd4" strokeWidth="6"/>
-                  <ellipse cx="100" cy="48" rx="86" ry="28" fill="#ddeefa"/>
-                  <ellipse cx="60" cy="40" rx="36" ry="24" fill="#ddeefa"/>
-                  <ellipse cx="130" cy="42" rx="31" ry="21" fill="#ddeefa"/>
-                  <ellipse cx="90" cy="33" rx="31" ry="20" fill="#ddeefa"/>
-                  <text x="100" y="56" textAnchor="middle" fontWeight="900" fontSize="26" fill="#1a1a1a" stroke="#ffffff" strokeWidth="2" paintOrder="stroke" letterSpacing="2" fontFamily="system-ui, sans-serif">
-                    VECKA {getWeekNumber(today)}
-                  </text>
-                </svg>
+              <div className="relative inline-flex items-center justify-center min-w-[160px] 2xl:min-w-[220px] min-h-[45px] 2xl:min-h-[65px]">
+                <img src={veckaCloud} alt="" className="absolute inset-[-40%] w-[180%] h-[180%] object-contain" />
+                <span className="relative text-xl 2xl:text-3xl font-black text-yellow-300 tracking-wide uppercase" style={{ textShadow: '1px 2px 0 hsl(var(--primary)), -1px -1px 0 hsl(var(--primary))' }}>
+                  Vecka {getWeekNumber(today)}
+                </span>
               </div>
             </div>
           </>
