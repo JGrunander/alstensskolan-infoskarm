@@ -164,12 +164,12 @@ const MealSchedule = () => {
   const { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals } = getOrganizedMeals();
 
   return (
-    <Card className="p-6 2xl:p-8 bg-card">
-      <div className="flex items-center gap-3 mb-4">
-        <UtensilsCrossed className="w-8 h-8 2xl:w-10 2xl:h-10 text-primary" />
+    <Card className="p-8 2xl:p-10 bg-card">
+      <div className="flex items-center gap-3 mb-5">
+        <UtensilsCrossed className="w-9 h-9 2xl:w-12 2xl:h-12 text-primary" />
         <div>
-          <h2 className="text-2xl 2xl:text-3xl font-bold text-foreground">Veckans Matsedel</h2>
-          <p className="text-muted-foreground text-sm">Måndagar till Fredagar</p>
+          <h2 className="text-3xl 2xl:text-4xl font-bold text-foreground">Veckans Matsedel</h2>
+          <p className="text-muted-foreground text-base">Måndagar till Fredagar</p>
         </div>
       </div>
 
@@ -227,11 +227,11 @@ const MealSchedule = () => {
                   IDAG
                 </span>
               </div>
-              <h3 className="text-2xl 2xl:text-3xl font-bold text-foreground leading-tight">
+              <h3 className="text-3xl 2xl:text-4xl font-bold text-foreground leading-tight">
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
-                <p className="text-base 2xl:text-lg text-muted-foreground mt-2">{todayMeal.description}</p>
+                <p className="text-lg 2xl:text-xl text-muted-foreground mt-2">{todayMeal.description}</p>
               )}
             </div>
           )}
@@ -247,7 +247,7 @@ const MealSchedule = () => {
                   IMORGON
                 </span>
               </div>
-              <h3 className="text-lg font-semibold text-foreground">
+              <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
                 {tomorrowMeal.meal_name}
               </h3>
             </div>
@@ -259,7 +259,7 @@ const MealSchedule = () => {
               <span className="text-xs font-semibold uppercase text-muted-foreground block mb-1">
                 {formatDate(meal.date)}
               </span>
-              <h3 className="text-lg font-semibold text-foreground">
+              <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
                 {meal.meal_name}
               </h3>
             </div>
@@ -276,7 +276,7 @@ const MealSchedule = () => {
                   <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <p className="text-xs font-medium text-foreground line-clamp-2">
+                  <p className="text-sm font-medium text-foreground line-clamp-2">
                     {meal.meal_name}
                   </p>
                 </div>
