@@ -144,6 +144,29 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '2mm' }}>
               {formatDate(today)}
             </p>
+            <svg viewBox="0 0 220 80" className="w-[200px] 2xl:w-[280px] h-auto" style={{ marginTop: '8mm' }}>
+              {/* Cloud shape */}
+              <path
+                d="M30,55 Q10,55 10,42 Q10,30 25,28 Q28,15 45,15 Q55,8 75,10 Q90,5 110,8 Q130,3 145,10 Q160,5 175,10 Q195,12 200,28 Q212,30 212,42 Q212,55 195,55 Z"
+                fill="#d4eaf7"
+                stroke="#2b8fd4"
+                strokeWidth="5"
+              />
+              {/* Text with white outline */}
+              <text
+                x="110"
+                y="43"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fontFamily="'Nunito', sans-serif"
+                fontWeight="900"
+                fontSize="28"
+                letterSpacing="2"
+              >
+                <tspan stroke="#ffffff" strokeWidth="3" fill="none">VECKA {getWeekNumber(today)}</tspan>
+                <tspan fill="#1a1a1a" x="110" dy="0">VECKA {getWeekNumber(today)}</tspan>
+              </text>
+            </svg>
           </div>
         )}
         {showSunrise && sunriseTime ? (
