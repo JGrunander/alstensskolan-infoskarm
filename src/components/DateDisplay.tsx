@@ -155,7 +155,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               {/* Text with white outline */}
               <text
                 x="110"
-                y="43"
+                y="40"
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fontFamily="'Nunito', sans-serif"
