@@ -141,7 +141,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
           </>
         ) : (
           <div className="flex flex-col items-center gap-1">
-            <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '3mm' }}>
+            <p className="text-3xl 2xl:text-5xl font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '2mm' }}>
               {formatDate(today)}
             </p>
           </div>
