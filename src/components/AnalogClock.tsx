@@ -1,9 +1,10 @@
 interface AnalogClockProps {
   time: Date;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
+const AnalogClock = ({ time, className = "", style }: AnalogClockProps) => {
   const hours = time.getHours() % 12;
   const minutes = time.getMinutes();
   const seconds = time.getSeconds();
@@ -19,7 +20,7 @@ const AnalogClock = ({ time, className = "" }: AnalogClockProps) => {
   const hours24 = [24, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative ${className}`} style={style}>
       <svg viewBox="0 0 100 100" className="w-full h-full">
         {/* Clock face - outer ring */}
         <circle
