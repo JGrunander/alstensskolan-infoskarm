@@ -193,7 +193,7 @@ const Index = () => {
       <ControlButtons />
       <Snowflakes />
       <div className="w-full py-4 2xl:py-6" style={{ paddingLeft: '0', paddingRight: '0' }}>
-        <div className="relative mb-4 2xl:mb-6 rounded-2xl overflow-hidden shadow-lg">
+        <div className="relative mb-2 2xl:mb-3 overflow-hidden shadow-lg">
           <img
             src={schoolImage}
             alt="Ålstensskolan - skolbyggnad med klocka"
