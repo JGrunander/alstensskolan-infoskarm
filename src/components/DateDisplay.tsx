@@ -180,10 +180,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             <img 
               src={sunsetIcon} 
               alt="Soluppgång" 
-              className="w-[19px] h-auto 2xl:w-[26px] rounded-lg cursor-pointer hover:scale-110 transition-transform"
+              className="w-[77px] h-auto 2xl:w-[102px] rounded-xl cursor-pointer hover:scale-110 transition-transform"
               onClick={handleSunClick}
             />
-            <span className="text-[1.6rem] 2xl:text-[2.56rem] text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
+            <span className="text-[1.6rem] 2xl:text-[2.56rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-yellow-500 font-bold">Solen</span> går <ArrowUp className="w-5 h-5 2xl:w-7 2xl:h-7 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
             </span>
           </div>
@@ -192,11 +192,11 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
            <img 
               src={sunsetIcon} 
               alt="Solnedgång" 
-              className="w-[22px] h-auto 2xl:w-[29px] rounded-lg cursor-pointer hover:scale-110 transition-transform"
+              className="w-[90px] h-auto 2xl:w-[115px] rounded-xl cursor-pointer hover:scale-110 transition-transform"
               style={{ marginTop: '1mm' }}
               onClick={handleSunClick}
             />
-            <span className="text-[1.6rem] 2xl:text-[2.56rem] text-muted-foreground font-semibold flex items-center gap-1 whitespace-nowrap">
+            <span className="text-[1.6rem] 2xl:text-[2.56rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-yellow-500 font-bold">Solen</span> går <ArrowDown className="w-5 h-5 2xl:w-7 2xl:h-7 text-foreground" strokeWidth={5} /> <span className="font-semibold underline">{sunsetTime}</span>
             </span>
           </div>
