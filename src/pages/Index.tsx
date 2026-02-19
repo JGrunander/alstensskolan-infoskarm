@@ -18,7 +18,7 @@ const getClockPosition = (): string => {
   
   if (day >= 1 && day <= 3) return 'calc(52.5% - 5mm)';
   if (day === 0 || day === 6) return 'calc(52.5% - 5mm)';
-  if (day === 4) return 'calc(53.9% - 5mm)';
+  if (day === 4) return 'calc(53.9% - 5mm - 4mm)';
   if (day === 5) return 'calc(53.9% - 5mm)';
   
   return '52.5%';
