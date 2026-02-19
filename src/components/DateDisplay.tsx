@@ -151,7 +151,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               {formatDateShort(today)}
             </p>
             <div className="flex items-center justify-between w-full" style={{ marginTop: '-2mm' }}>
-              <p className="text-[2.21rem] 2xl:text-[3.66rem] font-bold italic text-foreground" style={{ marginTop: '-7mm', marginLeft: '1mm', fontFamily: "'Georgia', serif" }}>
+              <p className="text-[2.21rem] 2xl:text-[3.66rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0.5 rounded-lg" style={{ marginTop: '-7mm', marginLeft: '1mm', fontFamily: "'Georgia', serif" }}>
                 {formatYear(today)}
               </p>
               <svg viewBox="0 0 220 80" className="w-[230px] 2xl:w-[320px] h-auto" style={{ marginRight: '-2mm' }}>
