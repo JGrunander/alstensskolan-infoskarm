@@ -151,10 +151,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               {formatDateShort(today)}
             </p>
             <div className="flex items-center justify-between w-full" style={{ marginTop: '-2mm' }}>
-              <p className="text-[1.8rem] 2xl:text-[3rem] font-bold text-foreground">
+              <p className="text-[2.21rem] 2xl:text-[3.66rem] font-bold italic text-foreground">
                 {formatYear(today)}
               </p>
-              <svg viewBox="0 0 220 80" className="w-[180px] 2xl:w-[250px] h-auto">
+              <svg viewBox="0 0 220 80" className="w-[230px] 2xl:w-[320px] h-auto">
                 {/* Cloud shape */}
                 <path
                   d="M30,58 Q20,62 12,52 Q4,42 12,34 Q8,24 20,18 Q28,10 42,14 Q52,4 70,8 Q85,2 100,6 Q115,1 130,6 Q145,2 160,8 Q172,4 182,14 Q194,10 202,18 Q210,24 208,34 Q216,42 208,52 Q200,62 190,58 Q180,64 168,60 Q155,66 140,60 Q125,66 110,62 Q95,66 80,60 Q65,66 50,60 Q38,64 30,58 Z"
