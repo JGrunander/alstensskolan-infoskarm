@@ -151,6 +151,9 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               {formatDateShort(today)}
             </p>
             <div className="flex items-center justify-between w-full" style={{ marginTop: '-2mm' }}>
+              <p className="text-[1.8rem] 2xl:text-[3rem] font-bold text-foreground">
+                {formatYear(today)}
+              </p>
               <svg viewBox="0 0 220 80" className="w-[180px] 2xl:w-[250px] h-auto">
                 {/* Cloud shape */}
                 <path
@@ -164,9 +167,6 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   <tspan fill="#1a1a1a" x="110" dy="0">VECKA {getWeekNumber(today)}</tspan>
                 </text>
               </svg>
-              <p className="text-[1.8rem] 2xl:text-[3rem] font-bold text-foreground">
-                {formatYear(today)}
-              </p>
             </div>
           </div>
         )}
