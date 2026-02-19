@@ -148,7 +148,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
         ) : (
           <div className="flex flex-col items-center gap-1">
             <p className="text-[2.21rem] 2xl:text-[3.66rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-0.5mm' }}>
-              {formatDate(today)}
+              {formatDateShort(today)}
+            </p>
+            <p className="text-[1.8rem] 2xl:text-[3rem] font-bold text-foreground" style={{ marginTop: '-2mm' }}>
+              {formatYear(today)}
             </p>
             <svg viewBox="0 0 220 80" className="w-[230px] 2xl:w-[320px] h-auto" style={{ marginTop: '1mm' }}>
               {/* Cloud shape */}
