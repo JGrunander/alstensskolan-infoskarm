@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Card } from "@/components/ui/card";
+
 import { UtensilsCrossed } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -155,16 +155,16 @@ const MealSchedule = () => {
 
   if (loading) {
     return (
-      <Card className="p-6">
+      <div className="p-6 bg-card border-t border-border">
         <p className="text-center text-muted-foreground">Laddar matsedel...</p>
-      </Card>
+      </div>
     );
   }
 
   const { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals } = getOrganizedMeals();
 
   return (
-    <Card className="p-8 2xl:p-10 bg-card w-full rounded-none border-x-0">
+    <div className="p-8 2xl:p-10 bg-card w-full border-t border-border relative z-20">
       <div className="flex items-center gap-4 mb-5">
         <div className="p-3 rounded-2xl bg-primary/15 shadow-sm">
           <UtensilsCrossed className="w-10 h-10 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={2.5} />
@@ -287,7 +287,7 @@ const MealSchedule = () => {
           )}
         </div>
       )}
-    </Card>
+    </div>
   );
 };
 
