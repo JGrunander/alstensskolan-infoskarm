@@ -168,6 +168,11 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 </text>
               </svg>
             </div>
+            {getWeekNumber(today) === 9 && (
+              <p className="text-4xl 2xl:text-5xl text-primary font-bold" style={{ fontFamily: "'Georgia', cursive", fontStyle: 'italic', marginTop: '-3mm', letterSpacing: '3px' }}>
+                ✨ SPORTLOV ✨
+              </p>
+            )}
           </div>
         )}
         {showSunrise && sunriseTime ? (
