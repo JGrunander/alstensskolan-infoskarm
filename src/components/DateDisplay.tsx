@@ -198,11 +198,6 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
           ) : null}
         </div>
     </Card>
-      {getWeekNumber(today) === 9 && (
-        <p className="text-4xl 2xl:text-5xl text-primary font-bold mt-1" style={{ fontFamily: "'Georgia', cursive", fontStyle: 'italic', letterSpacing: '3px' }}>
-          ✨ SPORTLOV ✨
-        </p>
-      )}
     </div>
   );
 };
