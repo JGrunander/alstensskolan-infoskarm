@@ -16,12 +16,12 @@ const getClockPosition = (): string => {
   const now = new Date();
   const day = now.getDay();
   
-  if (day >= 1 && day <= 3) return 'calc(52.5% - 5mm)';
-  if (day === 0 || day === 6) return 'calc(52.5% - 5mm)';
-  if (day === 4) return 'calc(53.9% - 5mm - 4mm)';
-  if (day === 5) return 'calc(53.9% - 5mm)';
+  if (day >= 1 && day <= 3) return '51%';
+  if (day === 0 || day === 6) return '51%';
+  if (day === 4) return '51.5%';
+  if (day === 5) return '52.5%';
   
-  return '52.5%';
+  return '51%';
 };
 
 // Get page zoom based on day (90% for Mon-Wed)
