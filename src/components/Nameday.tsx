@@ -59,7 +59,27 @@ const Nameday = () => {
   return (
     <Card className="p-2 2xl:p-2.5 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20 h-full flex items-start justify-center overflow-visible">
       <div className="flex flex-col items-center text-center gap-2 2xl:gap-3" style={{ marginTop: '1mm' }}>
-        <span className="text-5xl 2xl:text-7xl leading-none select-none" role="img" aria-label="hjärta">❤️</span>
+        <svg
+          viewBox="0 0 24 24"
+          className="w-14 h-14 2xl:w-20 2xl:h-20 drop-shadow-lg"
+          aria-label="hjärta"
+          role="img"
+        >
+          <defs>
+            <linearGradient id="heart-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="hsl(350, 80%, 55%)" />
+              <stop offset="100%" stopColor="hsl(330, 70%, 45%)" />
+            </linearGradient>
+            <filter id="heart-shadow">
+              <feDropShadow dx="0" dy="1" stdDeviation="1.5" floodColor="hsl(350, 80%, 40%)" floodOpacity="0.4" />
+            </filter>
+          </defs>
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            fill="url(#heart-grad)"
+            filter="url(#heart-shadow)"
+          />
+        </svg>
         <p className="text-3xl 2xl:text-5xl text-muted-foreground font-bold">Namnsdag</p>
         <p className="text-4xl 2xl:text-6xl font-bold text-foreground">
           {nameday}
