@@ -174,12 +174,10 @@ const MealSchedule = () => {
           <p className="text-muted-foreground text-base font-medium">Måndagar till Fredagar</p>
         </div>
         {getWeekNumber(new Date()) === 9 && (
-          <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-3 bg-primary/15 px-6 py-2 rounded-full border border-primary/30 shadow-sm">
-            <Snowflake className="w-8 h-8 2xl:w-10 2xl:h-10 text-primary" strokeWidth={2.5} />
-            <span className="text-4xl 2xl:text-5xl font-extrabold text-foreground tracking-widest" style={{ letterSpacing: '4px' }}>
-              SPORTLOV
+          <div className="absolute left-1/2 -translate-x-1/2">
+            <span className="text-5xl 2xl:text-6xl text-primary font-bold" style={{ fontFamily: "'Caveat', cursive" }}>
+              Sportlov
             </span>
-            <Snowflake className="w-8 h-8 2xl:w-10 2xl:h-10 text-primary" strokeWidth={2.5} />
           </div>
         )}
       </div>
