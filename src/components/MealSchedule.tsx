@@ -242,7 +242,7 @@ const MealSchedule = () => {
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
-                <p className="text-2xl 2xl:text-3xl font-semibold text-foreground/80 mt-3">{todayMeal.description}</p>
+                <p className="text-xl 2xl:text-2xl font-semibold text-foreground/80 mt-2">{todayMeal.description}</p>
               )}
             </div>
           )}
