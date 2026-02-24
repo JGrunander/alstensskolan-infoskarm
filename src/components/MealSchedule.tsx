@@ -175,7 +175,7 @@ const MealSchedule = () => {
         </div>
         {getWeekNumber(new Date()) === 9 && (
           <div className="absolute left-1/2 -translate-x-1/2">
-            <span className="text-5xl 2xl:text-6xl text-primary font-bold" style={{ fontFamily: "'Caveat', cursive" }}>
+            <span className="text-6xl 2xl:text-7xl text-primary font-bold" style={{ fontFamily: "'Caveat', cursive" }}>
               Sportlov
             </span>
           </div>
