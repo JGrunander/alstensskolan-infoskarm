@@ -165,7 +165,7 @@ const MealSchedule = () => {
 
   return (
     <div className="p-8 2xl:p-10 bg-card w-full border-t border-border relative z-20">
-      <div className="flex items-center gap-4 mb-5">
+      <div className="flex items-center gap-4 mb-5 relative">
         <div className="p-3 rounded-2xl bg-primary/15 shadow-sm">
           <UtensilsCrossed className="w-10 h-10 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={2.5} />
         </div>
@@ -174,7 +174,7 @@ const MealSchedule = () => {
           <p className="text-muted-foreground text-base font-medium">Måndagar till Fredagar</p>
         </div>
         {getWeekNumber(new Date()) === 9 && (
-          <p className="ml-auto text-4xl 2xl:text-5xl text-primary font-bold" style={{ fontFamily: "'Georgia', cursive", fontStyle: 'italic', letterSpacing: '3px' }}>
+          <p className="absolute left-1/2 -translate-x-1/2 text-4xl 2xl:text-5xl text-primary font-bold" style={{ fontFamily: "'Georgia', cursive", fontStyle: 'italic', letterSpacing: '3px' }}>
             ✨ SPORTLOV ✨
           </p>
         )}
