@@ -16,8 +16,8 @@ const getClockPosition = (): string => {
   const now = new Date();
   const day = now.getDay();
   
-  if (day >= 1 && day <= 3) return '51%';
-  if (day === 0 || day === 6) return '51%';
+  if (day >= 1 && day <= 3) return '51.5%';
+  if (day === 0 || day === 6) return '51.5%';
   if (day === 4) return '51.5%';
   if (day === 5) return '52.5%';
   
