@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { UtensilsCrossed } from "lucide-react";
+import { UtensilsCrossed, Snowflake } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
@@ -174,8 +174,10 @@ const MealSchedule = () => {
           <p className="text-muted-foreground text-base font-medium">Måndagar till Fredagar</p>
         </div>
         {getWeekNumber(new Date()) === 9 && (
-          <p className="absolute left-1/2 -translate-x-1/2 text-4xl 2xl:text-5xl text-primary font-bold" style={{ fontFamily: "'Georgia', cursive", fontStyle: 'italic', letterSpacing: '3px' }}>
-            ✨ SPORTLOV ✨
+          <p className="absolute left-1/2 -translate-x-1/2 text-4xl 2xl:text-5xl text-primary font-bold flex items-center gap-3" style={{ fontFamily: "'Georgia', cursive", fontStyle: 'italic', letterSpacing: '3px' }}>
+            <Snowflake className="w-10 h-10 2xl:w-12 2xl:h-12 text-primary" strokeWidth={2} />
+            SPORTLOV
+            <Snowflake className="w-10 h-10 2xl:w-12 2xl:h-12 text-primary" strokeWidth={2} />
           </p>
         )}
       </div>
