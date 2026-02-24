@@ -59,14 +59,7 @@ const Nameday = () => {
   return (
     <Card className="p-2 2xl:p-2.5 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20 h-full flex items-start justify-center overflow-visible">
       <div className="flex flex-col items-center text-center gap-2 2xl:gap-3" style={{ marginTop: '1mm' }}>
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          className="w-12 h-12 2xl:w-20 2xl:h-20 text-destructive"
-          fill="currentColor"
-        >
-          <path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z" />
-        </svg>
+        <span className="text-5xl 2xl:text-7xl leading-none select-none" role="img" aria-label="hjärta">❤️</span>
         <p className="text-3xl 2xl:text-5xl text-muted-foreground font-bold">Namnsdag</p>
         <p className="text-4xl 2xl:text-6xl font-bold text-foreground">
           {nameday}
