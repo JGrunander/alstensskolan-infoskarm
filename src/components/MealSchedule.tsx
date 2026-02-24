@@ -173,15 +173,12 @@ const MealSchedule = () => {
           <h2 className="text-3xl 2xl:text-4xl font-extrabold text-foreground tracking-tight">Veckans Matsedel</h2>
           <p className="text-muted-foreground text-base font-medium">Måndagar till Fredagar</p>
         </div>
-      </div>
-
-      {getWeekNumber(new Date()) === 9 && (
-        <div className="text-center py-2">
-          <p className="text-4xl 2xl:text-5xl text-primary font-bold" style={{ fontFamily: "'Georgia', cursive", fontStyle: 'italic', letterSpacing: '3px' }}>
+        {getWeekNumber(new Date()) === 9 && (
+          <p className="ml-auto text-4xl 2xl:text-5xl text-primary font-bold" style={{ fontFamily: "'Georgia', cursive", fontStyle: 'italic', letterSpacing: '3px' }}>
             ✨ SPORTLOV ✨
           </p>
-        </div>
-      )}
+        )}
+      </div>
 
       {meals.length === 0 ? (
         <div className="text-center py-6">
