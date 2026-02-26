@@ -47,7 +47,7 @@ const seasonTextShadows: Record<Season, string> = {
 };
 
 // TEST MODE - visa alltid tills manuellt avstängd
-const TEST_MODE = true;
+const TEST_MODE = false;
 
 const WeekendGreeting = () => {
   const [showMessage, setShowMessage] = useState(TEST_MODE);
