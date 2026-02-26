@@ -133,7 +133,7 @@ const WeekendGreeting = () => {
   const letters = text.split("");
 
   return (
-    <div className="relative mb-2 text-left -ml-2 overflow-visible">
+    <div className="relative mb-2 text-left -ml-2 overflow-visible" style={{ marginTop: '4mm' }}>
       <div className="flex items-center gap-5 text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl overflow-visible">
         {/* Vänster ikoner */}
         <span className="flex items-center gap-3 drop-shadow-lg">
