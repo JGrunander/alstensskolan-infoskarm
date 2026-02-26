@@ -46,9 +46,9 @@ const seasonTextShadows: Record<Season, string> = {
   autumn: "drop-shadow-[0_2px_12px_rgba(251,146,60,0.6)]",
 };
 
-// TEST MODE
+// TEST MODE - visa alltid tills manuellt avstängd
 const TEST_MODE = true;
-const TEST_DURATION_MS = 5 * 60 * 1000;
+const TEST_DURATION_MS = Infinity;
 
 const WeekendGreeting = () => {
   const [showMessage, setShowMessage] = useState(TEST_MODE);
