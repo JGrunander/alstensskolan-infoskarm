@@ -47,7 +47,7 @@ const seasonTextShadows: Record<Season, string> = {
 };
 
 // TEST MODE
-const TEST_MODE = false;
+const TEST_MODE = true;
 const TEST_DURATION_MS = 5 * 60 * 1000;
 
 const WeekendGreeting = () => {
