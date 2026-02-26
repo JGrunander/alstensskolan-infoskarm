@@ -48,7 +48,6 @@ const seasonTextShadows: Record<Season, string> = {
 
 // TEST MODE - visa alltid tills manuellt avstängd
 const TEST_MODE = true;
-const TEST_DURATION_MS = Infinity;
 
 const WeekendGreeting = () => {
   const [showMessage, setShowMessage] = useState(TEST_MODE);
@@ -88,8 +87,7 @@ const WeekendGreeting = () => {
     shuffleIcons(currentSeason);
 
     if (TEST_MODE) {
-      const timeout = setTimeout(() => setShowMessage(false), TEST_DURATION_MS);
-      return () => clearTimeout(timeout);
+      return;
     }
 
     const checkWeekendTime = () => {
