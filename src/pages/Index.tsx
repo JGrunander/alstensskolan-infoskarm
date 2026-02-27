@@ -10,6 +10,7 @@ import FullscreenSlideshow from "@/components/FullscreenSlideshow";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
+import gladiatorerna from "@/assets/gladiatorerna.png";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
@@ -32,7 +33,7 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'paused';
 
 const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
@@ -42,11 +43,16 @@ const getScheduleMode = (): ScheduleMode => {
   if (day === 5 && hour >= 8 && hour < 14) {
     return 'slideshow';
   }
+
+  // Tuesday 10:00-17:00: gladiatorerna slideshow
+  if (day === 2 && hour >= 10 && hour < 17) {
+    return 'tuesday-slideshow';
+  }
   
   return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
@@ -62,8 +68,14 @@ const Index = () => {
     if (displayMode === 'main') {
       if (scheduleMode === 'slideshow') {
         setDisplayMode('slideshow');
+      } else if (scheduleMode === 'tuesday-slideshow') {
+        setDisplayMode('tuesday-image');
       }
     } else if (displayMode === 'slideshow') {
+      setIsTransitioningIn(true);
+      setDisplayMode('main');
+      setTimeout(() => setIsTransitioningIn(false), 1500);
+    } else if (displayMode === 'tuesday-image') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -87,6 +99,7 @@ const Index = () => {
   }, []);
 
   const MAIN_DISPLAY_DURATION = 30000;
+  const TUESDAY_IMAGE_DURATION = 10000;
   const IMAGE_DURATION = 15000;
 
   const handleSlideshowComplete = useCallback(() => {
@@ -103,8 +116,19 @@ const Index = () => {
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
           setDisplayMode('slideshow');
+        } else if (scheduleMode === 'tuesday-slideshow') {
+          setDisplayMode('tuesday-image');
         }
       }, MAIN_DISPLAY_DURATION);
+      return () => clearTimeout(timer);
+    }
+
+    if (displayMode === 'tuesday-image') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, TUESDAY_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
@@ -168,6 +192,25 @@ const Index = () => {
         </button>
     </div>
   );
+
+  if (displayMode === 'tuesday-image') {
+    return (
+      <div 
+        className="fixed inset-0 z-50 bg-black overflow-hidden"
+        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
+      >
+        <ControlButtons />
+        <img
+          src={gladiatorerna}
+          alt="Gladiatorerna - Hälsningar från sportlovet"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', right: 'calc(0.75rem - 3mm)' }}>
+          <Clock slideshow />
+        </div>
+      </div>
+    );
+  }
 
   if (displayMode === 'slideshow') {
     return (
