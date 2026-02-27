@@ -10,6 +10,7 @@ import FullscreenSlideshow from "@/components/FullscreenSlideshow";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
+import gladiatorerna from "@/assets/gladiatorerna.png";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
