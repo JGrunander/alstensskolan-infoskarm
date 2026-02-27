@@ -19,7 +19,7 @@ const getClockPosition = (): string => {
   if (day >= 1 && day <= 3) return '52%';
   if (day === 0 || day === 6) return '52%';
   if (day === 4) return '52%';
-  if (day === 5) return '52.5%';
+  if (day === 5) return 'calc(52.5% + 3mm)';
   
   return '51%';
 };
