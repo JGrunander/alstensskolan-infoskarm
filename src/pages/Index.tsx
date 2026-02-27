@@ -116,8 +116,19 @@ const Index = () => {
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
           setDisplayMode('slideshow');
+        } else if (scheduleMode === 'tuesday-slideshow') {
+          setDisplayMode('tuesday-image');
         }
       }, MAIN_DISPLAY_DURATION);
+      return () => clearTimeout(timer);
+    }
+
+    if (displayMode === 'tuesday-image') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, TUESDAY_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
