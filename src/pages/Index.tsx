@@ -68,8 +68,14 @@ const Index = () => {
     if (displayMode === 'main') {
       if (scheduleMode === 'slideshow') {
         setDisplayMode('slideshow');
+      } else if (scheduleMode === 'tuesday-slideshow') {
+        setDisplayMode('tuesday-image');
       }
     } else if (displayMode === 'slideshow') {
+      setIsTransitioningIn(true);
+      setDisplayMode('main');
+      setTimeout(() => setIsTransitioningIn(false), 1500);
+    } else if (displayMode === 'tuesday-image') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
