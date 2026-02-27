@@ -52,7 +52,7 @@ const getScheduleMode = (): ScheduleMode => {
   return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
