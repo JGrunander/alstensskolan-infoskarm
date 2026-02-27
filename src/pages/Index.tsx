@@ -193,6 +193,25 @@ const Index = () => {
     </div>
   );
 
+  if (displayMode === 'tuesday-image') {
+    return (
+      <div 
+        className="fixed inset-0 z-50 bg-black overflow-hidden"
+        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
+      >
+        <ControlButtons />
+        <img
+          src={gladiatorerna}
+          alt="Gladiatorerna - Hälsningar från sportlovet"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', right: 'calc(0.75rem - 3mm)' }}>
+          <Clock slideshow />
+        </div>
+      </div>
+    );
+  }
+
   if (displayMode === 'slideshow') {
     return (
       <div 
