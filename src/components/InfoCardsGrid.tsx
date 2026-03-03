@@ -279,12 +279,12 @@ const InfoCardsGrid = () => {
               <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
               
               {/* Top banner */}
-              <div className="px-5 pt-4 pb-2 2xl:px-7 2xl:pt-5 flex items-center justify-center gap-3" style={{ background: 'rgba(0,0,0,0.15)' }}>
-                <span className="text-2xl">🔔</span>
+              <div className="px-5 pt-4 pb-2 2xl:px-7 2xl:pt-5 relative flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.15)' }}>
+                <span className="absolute left-5 2xl:left-7 text-2xl">🔔</span>
                 <p className="text-xl 2xl:text-2xl font-black text-white uppercase tracking-[0.15em]">
                   Viktigt meddelande
                 </p>
-                <span className="text-2xl">🔔</span>
+                <span className="absolute right-5 2xl:right-7 text-2xl">🔔</span>
               </div>
 
               <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '0mm' }}>
