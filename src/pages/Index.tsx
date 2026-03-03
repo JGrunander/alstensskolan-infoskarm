@@ -27,9 +27,6 @@ const getClockPosition = (): string => {
 
 // Get page zoom based on day (90% for Mon-Wed)
 const getPageZoom = (): string => {
-  const now = new Date();
-  const day = now.getDay();
-  if (day >= 1 && day <= 3) return '0.90';
   return '1';
 };
 
@@ -239,7 +236,7 @@ const Index = () => {
           <img
             src={schoolImage}
             alt="Ålstensskolan - skolbyggnad med klocka"
-            className="w-full h-56 md:h-72 2xl:h-80 object-cover object-[center_60%]"
+            className="w-full h-56 md:h-64 2xl:h-72 object-cover object-[center_60%]"
           />
           <div 
             className="absolute top-[22%] -translate-x-1/2 -translate-y-1/2"

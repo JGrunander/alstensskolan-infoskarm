@@ -148,14 +148,14 @@ const MealSchedule = () => {
   const { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals } = getOrganizedMeals();
 
   return (
-    <div className="p-8 2xl:p-10 bg-card w-full border-t border-border relative z-20">
-      <div className="flex items-center gap-4 mb-5 relative">
+    <div className="p-6 2xl:p-8 bg-card w-full border-t border-border relative z-20">
+      <div className="flex items-center gap-4 mb-4 relative">
         <div className="p-3 rounded-2xl bg-primary/15 shadow-sm">
           <UtensilsCrossed className="w-10 h-10 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={2.5} />
         </div>
         <div>
-          <h2 className="text-3xl 2xl:text-4xl font-extrabold text-foreground tracking-tight">Veckans Matsedel</h2>
-          <p className="text-muted-foreground text-xl 2xl:text-2xl font-medium">Måndagar till Fredagar</p>
+          <h2 className="text-[2rem] 2xl:text-[2.5rem] font-extrabold text-foreground tracking-tight">Veckans Matsedel</h2>
+          <p className="text-muted-foreground text-lg 2xl:text-xl font-medium">Måndagar till Fredagar</p>
         </div>
         {getWeekNumber(new Date()) === 9 && (
           <div className="absolute left-1/2 -translate-x-1/2" style={{ marginTop: '-3mm' }}>
@@ -220,7 +220,7 @@ const MealSchedule = () => {
                   IDAG
                 </span>
               </div>
-              <h3 className="text-4xl 2xl:text-5xl font-bold text-foreground leading-tight">
+              <h3 className="text-[2.5rem] 2xl:text-[3rem] font-bold text-foreground leading-tight">
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (

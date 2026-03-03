@@ -200,39 +200,39 @@ const WeatherCard = () => {
   const showSun = weather && (isClearWeather(weather.today.weatherCode) || isClearWeather(weather.tomorrow.weatherCode));
 
   return (
-    <Card className={`p-2 2xl:p-2.5 backdrop-blur-sm border-border/50 shadow-lg h-full relative ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : 'bg-card/80'}`}>
+    <Card className={`p-3 2xl:p-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : 'bg-card/80'}`}>
       {showSun && <Sunshine />}
       <div className="flex items-start justify-center gap-6 2xl:gap-8 relative z-10">
         {/* Today's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-[2rem] 2xl:text-[3rem] text-foreground font-bold">Idag</p>
-            <p className="text-[2.1rem] 2xl:text-[2.8rem] font-bold text-foreground">
+            <p className="text-[2.3rem] 2xl:text-[3.2rem] text-foreground font-bold">Idag</p>
+            <p className="text-[2.5rem] 2xl:text-[3.2rem] font-bold text-foreground">
               {weather.today.temperature}°C
             </p>
-            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold italic ${isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
+            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic ${isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.today.description}
             </p>
-            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
+            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold tracking-wide ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
               Känns som {weather.today.feelsLike}°
             </p>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="h-16 2xl:h-24 w-px bg-border/50" />
+        <div className="h-20 2xl:h-28 w-px bg-border/50" />
 
         {/* Tomorrow's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-[2rem] 2xl:text-[3rem] text-foreground font-bold">Imorgon</p>
-            <p className="text-[2.1rem] 2xl:text-[2.8rem] font-bold text-foreground">
+            <p className="text-[2.3rem] 2xl:text-[3.2rem] text-foreground font-bold">Imorgon</p>
+            <p className="text-[2.5rem] 2xl:text-[3.2rem] font-bold text-foreground">
               {weather.tomorrow.temperature}°C
             </p>
-            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold italic ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
+            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.tomorrow.description}
             </p>
-            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`}>
+            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold tracking-wide ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`}>
               Känns som {weather.tomorrow.feelsLike}°
             </p>
           </div>
