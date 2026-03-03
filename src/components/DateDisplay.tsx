@@ -132,16 +132,26 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 <p className="text-[1.65rem] 2xl:text-[2.5rem] font-bold text-foreground">
                   {formatYear(today)}
                 </p>
-                <svg viewBox="0 0 220 80" className="w-[140px] 2xl:w-[200px] h-auto">
+                <svg viewBox="0 0 240 90" className="w-[150px] 2xl:w-[210px] h-auto" style={{ filter: 'drop-shadow(0 3px 6px rgba(43,143,212,0.3))' }}>
+                  <defs>
+                    <linearGradient id="cloudGradCompact" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#e8f4fd" />
+                      <stop offset="100%" stopColor="#b8ddf5" />
+                    </linearGradient>
+                    <linearGradient id="cloudStrokeCompact" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#5bb8f0" />
+                      <stop offset="100%" stopColor="#2b8fd4" />
+                    </linearGradient>
+                  </defs>
                   <path
-                    d="M30,58 Q20,62 12,52 Q4,42 12,34 Q8,24 20,18 Q28,10 42,14 Q52,4 70,8 Q85,2 100,6 Q115,1 130,6 Q145,2 160,8 Q172,4 182,14 Q194,10 202,18 Q210,24 208,34 Q216,42 208,52 Q200,62 190,58 Q180,64 168,60 Q155,66 140,60 Q125,66 110,62 Q95,66 80,60 Q65,66 50,60 Q38,64 30,58 Z"
-                    fill="#d4eaf7"
-                    stroke="#2b8fd4"
-                    strokeWidth="4"
+                    d="M32,60 Q18,65 10,54 Q2,43 10,34 Q5,22 18,16 Q28,6 46,12 Q56,2 76,6 Q92,0 110,5 Q128,-1 146,5 Q162,0 176,6 Q190,2 200,12 Q214,6 222,16 Q232,22 230,34 Q238,43 230,54 Q222,65 208,60 Q196,68 180,62 Q164,70 148,62 Q132,70 116,64 Q100,70 84,62 Q68,68 52,62 Q40,66 32,60 Z"
+                    fill="url(#cloudGradCompact)"
+                    stroke="url(#cloudStrokeCompact)"
+                    strokeWidth="3"
                   />
-                  <text x="110" y="40" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="28" letterSpacing="2">
-                    <tspan stroke="#ffffff" strokeWidth="3" fill="none">VECKA {getWeekNumber(today)}</tspan>
-                    <tspan fill="#1a1a1a" x="110" dy="0">VECKA {getWeekNumber(today)}</tspan>
+                  <text x="120" y="38" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="26" letterSpacing="3">
+                    <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">VECKA {getWeekNumber(today)}</tspan>
+                    <tspan fill="#1e3a5f" x="120" dy="0">VECKA {getWeekNumber(today)}</tspan>
                   </text>
                 </svg>
               </div>
@@ -155,16 +165,40 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 <p className="text-[2.21rem] 2xl:text-[3.66rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0.5 rounded-lg" style={{ marginTop: '-5mm', marginLeft: '1mm', fontFamily: "'Georgia', serif" }}>
                   {formatYear(today)}
                 </p>
-                <svg viewBox="0 0 220 80" className="w-[230px] 2xl:w-[320px] h-auto" style={{ marginRight: '-2mm' }}>
+                <svg viewBox="0 0 240 90" className="w-[240px] 2xl:w-[330px] h-auto" style={{ marginRight: '-2mm', filter: 'drop-shadow(0 4px 8px rgba(43,143,212,0.35))' }}>
+                  <defs>
+                    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#e8f4fd" />
+                      <stop offset="50%" stopColor="#cce7f8" />
+                      <stop offset="100%" stopColor="#a8d4f0" />
+                    </linearGradient>
+                    <linearGradient id="cloudStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#6dc4f5" />
+                      <stop offset="100%" stopColor="#2b8fd4" />
+                    </linearGradient>
+                    <filter id="innerGlow">
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
+                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                  </defs>
                   <path
-                    d="M30,58 Q20,62 12,52 Q4,42 12,34 Q8,24 20,18 Q28,10 42,14 Q52,4 70,8 Q85,2 100,6 Q115,1 130,6 Q145,2 160,8 Q172,4 182,14 Q194,10 202,18 Q210,24 208,34 Q216,42 208,52 Q200,62 190,58 Q180,64 168,60 Q155,66 140,60 Q125,66 110,62 Q95,66 80,60 Q65,66 50,60 Q38,64 30,58 Z"
-                    fill="#d4eaf7"
-                    stroke="#2b8fd4"
-                    strokeWidth="4"
+                    d="M32,60 Q18,65 10,54 Q2,43 10,34 Q5,22 18,16 Q28,6 46,12 Q56,2 76,6 Q92,0 110,5 Q128,-1 146,5 Q162,0 176,6 Q190,2 200,12 Q214,6 222,16 Q232,22 230,34 Q238,43 230,54 Q222,65 208,60 Q196,68 180,62 Q164,70 148,62 Q132,70 116,64 Q100,70 84,62 Q68,68 52,62 Q40,66 32,60 Z"
+                    fill="url(#cloudGrad)"
+                    stroke="url(#cloudStroke)"
+                    strokeWidth="3.5"
+                    strokeLinejoin="round"
                   />
-                  <text x="110" y="40" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="28" letterSpacing="2">
-                    <tspan stroke="#ffffff" strokeWidth="3" fill="none">VECKA {getWeekNumber(today)}</tspan>
-                    <tspan fill="#1a1a1a" x="110" dy="0">VECKA {getWeekNumber(today)}</tspan>
+                  {/* Inner highlight for depth */}
+                  <path
+                    d="M40,56 Q28,60 22,52 Q16,44 22,38 Q18,28 28,22 Q36,14 50,18 Q58,10 74,13 Q88,7 104,11 Q120,6 136,10 Q150,6 164,12 Q176,8 186,16 Q196,12 204,20 Q212,26 210,36 Q216,44 210,52 Q204,60 194,56"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.5)"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <text x="120" y="38" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="28" letterSpacing="3">
+                    <tspan stroke="#ffffff" strokeWidth="5" fill="none" strokeLinejoin="round">VECKA {getWeekNumber(today)}</tspan>
+                    <tspan fill="#1a3a5c" x="120" dy="0">VECKA {getWeekNumber(today)}</tspan>
                   </text>
                 </svg>
               </div>
