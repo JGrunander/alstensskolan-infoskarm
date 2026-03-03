@@ -80,7 +80,7 @@ const Sunshine = () => (
   </div>
 );
 
-const isClearWeather = (code: number): boolean => code <= 1;
+const isClearWeather = (code: number): boolean => code <= 2;
 
 const WeatherCard = () => {
   const [weather, setWeather] = useState<WeatherData | null>(null);
