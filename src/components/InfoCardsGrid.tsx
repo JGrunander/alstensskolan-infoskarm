@@ -291,7 +291,7 @@ const InfoCardsGrid = () => {
                 <img src={aptAlertIcon} alt="Viktigt meddelande" className="w-24 h-24 2xl:w-28 2xl:h-28 flex-shrink-0 object-contain drop-shadow-lg" />
                 <div className="flex flex-col gap-1">
                   <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
-                    Tidig stängning
+                    Tidig stängning<br /><span className="underline">{getAptDayLabel(aptDate)}</span>
                   </p>
                   <p className="text-[2.5rem] 2xl:text-[3rem] font-black leading-none drop-shadow-md" style={{ color: '#fde68a' }}>
                     kl. 15:15
