@@ -46,32 +46,7 @@ const MealSchedule = () => {
         .order("date", { ascending: true });
 
       if (mealsError) throw mealsError;
-
-      // If no meals found in database, fetch from API
-      if (!mealsData || mealsData.length === 0) {
-        console.log("No meals in database, fetching from API...");
-        const { data: apiData, error: apiError } = await supabase.functions.invoke(
-          "fetch-meals",
-          {
-            body: { week: weekNumber, year }
-          }
-        );
-
-        if (apiError) throw apiError;
-        
-        // Fetch again from database after API call
-        const { data: newMealsData, error: newMealsError } = await supabase
-          .from("meals")
-          .select("*")
-          .gte("date", startOfWeek.toISOString().split("T")[0])
-          .lte("date", endOfWeek.toISOString().split("T")[0])
-          .order("date", { ascending: true });
-          
-        if (newMealsError) throw newMealsError;
-        setMeals(newMealsData || []);
-      } else {
-        setMeals(mealsData);
-      }
+      setMeals(mealsData || []);
     } catch (error) {
       console.error("Error fetching meals:", error);
       toast({
