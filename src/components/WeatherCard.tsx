@@ -33,19 +33,20 @@ const getWeatherDescription = (code: number): string => {
   return "Okänt";
 };
 
-// Returns glow effect based on feels-like vs actual temperature difference
+// Returns glow effect based on feels-like vs actual temperature difference — dark text with colored glow
 const getFeelsLikeStyle = (feelsLike: number, actual: number): string => {
-  const diff = feelsLike - actual; // negative = feels colder, positive = feels warmer
+  const diff = feelsLike - actual;
+  const base = 'text-foreground';
   
-  if (diff <= -8) return 'text-blue-400 [text-shadow:0_0_20px_rgba(96,165,250,1),0_0_40px_rgba(96,165,250,0.7),0_0_60px_rgba(59,130,246,0.4)]';
-  if (diff <= -5) return 'text-blue-400 [text-shadow:0_0_16px_rgba(96,165,250,0.9),0_0_32px_rgba(96,165,250,0.6)]';
-  if (diff <= -3) return 'text-sky-500 [text-shadow:0_0_12px_rgba(14,165,233,0.8),0_0_24px_rgba(14,165,233,0.5)]';
-  if (diff <= -1) return 'text-cyan-600 [text-shadow:0_0_10px_rgba(8,145,178,0.7),0_0_20px_rgba(8,145,178,0.4)]';
-  if (diff >= 8) return 'text-red-500 [text-shadow:0_0_20px_rgba(239,68,68,1),0_0_40px_rgba(239,68,68,0.7),0_0_60px_rgba(239,68,68,0.4)]';
-  if (diff >= 5) return 'text-orange-500 [text-shadow:0_0_16px_rgba(249,115,22,0.9),0_0_32px_rgba(249,115,22,0.6)]';
-  if (diff >= 3) return 'text-amber-500 [text-shadow:0_0_12px_rgba(245,158,11,0.8),0_0_24px_rgba(245,158,11,0.5)]';
-  if (diff >= 1) return 'text-yellow-600 [text-shadow:0_0_10px_rgba(202,138,4,0.7),0_0_20px_rgba(202,138,4,0.4)]';
-  return 'text-foreground'; // feels same as actual
+  if (diff <= -8) return `${base} [text-shadow:0_0_20px_rgba(96,165,250,1),0_0_40px_rgba(96,165,250,0.8),0_0_60px_rgba(59,130,246,0.5),0_0_80px_rgba(59,130,246,0.3)]`;
+  if (diff <= -5) return `${base} [text-shadow:0_0_16px_rgba(96,165,250,0.9),0_0_32px_rgba(96,165,250,0.7),0_0_50px_rgba(59,130,246,0.4)]`;
+  if (diff <= -3) return `${base} [text-shadow:0_0_12px_rgba(14,165,233,0.85),0_0_28px_rgba(14,165,233,0.6),0_0_40px_rgba(14,165,233,0.3)]`;
+  if (diff <= -1) return `${base} [text-shadow:0_0_10px_rgba(8,145,178,0.8),0_0_22px_rgba(8,145,178,0.5),0_0_34px_rgba(8,145,178,0.3)]`;
+  if (diff >= 8) return `${base} [text-shadow:0_0_20px_rgba(239,68,68,1),0_0_40px_rgba(239,68,68,0.8),0_0_60px_rgba(239,68,68,0.5),0_0_80px_rgba(239,68,68,0.3)]`;
+  if (diff >= 5) return `${base} [text-shadow:0_0_16px_rgba(249,115,22,0.9),0_0_32px_rgba(249,115,22,0.7),0_0_50px_rgba(249,115,22,0.4)]`;
+  if (diff >= 3) return `${base} [text-shadow:0_0_12px_rgba(245,158,11,0.85),0_0_28px_rgba(245,158,11,0.6),0_0_40px_rgba(245,158,11,0.3)]`;
+  if (diff >= 1) return `${base} [text-shadow:0_0_10px_rgba(202,138,4,0.8),0_0_22px_rgba(202,138,4,0.5),0_0_34px_rgba(202,138,4,0.3)]`;
+  return base;
 };
 
 const WeatherIcon = ({ code, className }: { code: number; className?: string }) => {
