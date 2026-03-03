@@ -296,7 +296,7 @@ const InfoCardsGrid = () => {
                     kl. 15:15
                   </p>
                   <p className="text-xl 2xl:text-2xl text-white/80 font-semibold mt-1">
-                    {getAptDayLabel(aptDate)} · APT för personalen
+                    APT för personalen
                   </p>
                 </div>
               </div>
