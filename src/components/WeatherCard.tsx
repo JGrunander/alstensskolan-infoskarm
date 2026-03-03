@@ -85,6 +85,34 @@ const isClearWeather = (code: number): boolean => code <= 2;
 const WeatherCard = () => {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isAfterSunset, setIsAfterSunset] = useState(false);
+
+  // Check if it's after sunset to disable clear weather styling
+  useEffect(() => {
+    const checkSunset = async () => {
+      try {
+        const lat = 59.34;
+        const lon = 17.95;
+        const response = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset&timezone=Europe/Stockholm&forecast_days=1`
+        );
+        const data = await response.json();
+        if (data.daily?.sunset?.[0]) {
+          const sunsetDateTime = data.daily.sunset[0];
+          const [sunsetHour, sunsetMinute] = sunsetDateTime.split("T")[1].split(":").map(Number);
+          const now = new Date();
+          const sunsetDate = new Date(now);
+          sunsetDate.setHours(sunsetHour, sunsetMinute, 0, 0);
+          setIsAfterSunset(now > sunsetDate);
+        }
+      } catch (error) {
+        console.error("Failed to check sunset:", error);
+      }
+    };
+    checkSunset();
+    const interval = setInterval(checkSunset, 60000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const fetchWeather = async () => {
@@ -197,7 +225,7 @@ const WeatherCard = () => {
 
   if (!weather) return null;
 
-  const showSun = isClearWeather(weather.today.weatherCode);
+  const showSun = !isAfterSunset && isClearWeather(weather.today.weatherCode);
 
   return (
     <Card className={`p-3 2xl:p-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : 'bg-card/80'}`}>
@@ -210,7 +238,7 @@ const WeatherCard = () => {
             <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground">
               {weather.today.temperature}°C
             </p>
-            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic ${isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
+            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic ${!isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.today.description}
             </p>
             <p className={`text-[1.7rem] 2xl:text-[2.4rem] font-bold italic tracking-wide ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
