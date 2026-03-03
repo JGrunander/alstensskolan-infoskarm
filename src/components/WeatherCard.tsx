@@ -197,7 +197,7 @@ const WeatherCard = () => {
 
   if (!weather) return null;
 
-  const showSun = weather && (isClearWeather(weather.today.weatherCode) || isClearWeather(weather.tomorrow.weatherCode));
+  const showSun = isClearWeather(weather.today.weatherCode);
 
   return (
     <Card className={`p-3 2xl:p-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : 'bg-card/80'}`}>
