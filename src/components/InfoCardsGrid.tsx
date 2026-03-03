@@ -286,7 +286,7 @@ const InfoCardsGrid = () => {
                 </p>
               </div>
 
-              <div className="px-5 py-4 2xl:px-7 2xl:py-5 relative z-10 flex items-center gap-4 2xl:gap-5">
+              <div className="px-5 pt-2 pb-4 2xl:px-7 2xl:pt-2 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5">
                 <img src={aptAlertIcon} alt="Viktigt meddelande" className="w-24 h-24 2xl:w-28 2xl:h-28 flex-shrink-0 object-contain drop-shadow-lg" />
                 <div className="flex flex-col gap-1">
                   <p className="text-3xl 2xl:text-4xl font-black text-white leading-tight drop-shadow-md">
