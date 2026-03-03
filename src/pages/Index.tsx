@@ -100,7 +100,7 @@ const Index = () => {
 
   const MAIN_DISPLAY_DURATION = 30000;
   const TUESDAY_IMAGE_DURATION = 10000;
-  const IMAGE_DURATION = 15000;
+  const IMAGE_DURATION = 20000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
