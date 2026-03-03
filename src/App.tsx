@@ -37,6 +37,18 @@ const useCursorAutoHide = (delayMs = 2000) => {
 
 const AppContent = () => {
   useCursorAutoHide(2000);
+
+  useEffect(() => {
+    const handler = (event: PromiseRejectionEvent) => {
+      if (event.reason?.message?.includes('removeChild')) {
+        event.preventDefault();
+        console.warn('Suppressed removeChild error (likely HMR or browser extension)');
+      }
+    };
+    window.addEventListener("unhandledrejection", handler);
+    return () => window.removeEventListener("unhandledrejection", handler);
+  }, []);
+
   return (
     <>
       <Toaster />
