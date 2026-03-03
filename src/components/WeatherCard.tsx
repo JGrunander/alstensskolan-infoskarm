@@ -213,7 +213,7 @@ const WeatherCard = () => {
             <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic ${isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.today.description}
             </p>
-            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold tracking-wide ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
+            <p className={`text-[1.5rem] 2xl:text-[2.1rem] font-semibold italic tracking-wide ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
               Känns som {weather.today.feelsLike}°
             </p>
           </div>
@@ -232,7 +232,7 @@ const WeatherCard = () => {
             <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.tomorrow.description}
             </p>
-            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold tracking-wide ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`}>
+            <p className={`text-[1.5rem] 2xl:text-[2.1rem] font-semibold italic tracking-wide ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`}>
               Känns som {weather.tomorrow.feelsLike}°
             </p>
           </div>
