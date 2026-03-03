@@ -210,7 +210,7 @@ const WeatherCard = () => {
             <p className="text-[2.1rem] 2xl:text-[2.8rem] font-bold text-foreground">
               {weather.today.temperature}°C
             </p>
-            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-bold italic ${isClearWeather(weather.today.weatherCode) ? 'text-amber-500 [text-shadow:0_0_12px_rgba(251,191,36,0.6),0_0_24px_rgba(245,158,11,0.3)]' : 'text-foreground'}`}>
+            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold italic ${isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.today.description}
             </p>
             <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getTemperatureGlow(weather.today.feelsLike)}`}>
@@ -229,7 +229,7 @@ const WeatherCard = () => {
             <p className="text-[2.1rem] 2xl:text-[2.8rem] font-bold text-foreground">
               {weather.tomorrow.temperature}°C
             </p>
-            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-bold italic ${isClearWeather(weather.tomorrow.weatherCode) ? 'text-amber-500 [text-shadow:0_0_12px_rgba(251,191,36,0.6),0_0_24px_rgba(245,158,11,0.3)]' : 'text-foreground'}`}>
+            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold italic ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.tomorrow.description}
             </p>
             <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getTemperatureGlow(weather.tomorrow.feelsLike)}`}>
