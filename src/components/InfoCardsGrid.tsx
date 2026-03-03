@@ -267,7 +267,7 @@ const InfoCardsGrid = () => {
   const shouldShowAptCard = isAptWeek && (showApt || !hasSpecialDaysData);
 
   return (
-    <div className={`grid grid-cols-1 ${gridCols} gap-1.5 2xl:gap-2 relative z-20`}>
+    <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
       <WeatherCard />
       <DateDisplay compact={showSpecialCard} />
       {showSpecialCard && (
@@ -289,13 +289,13 @@ const InfoCardsGrid = () => {
               <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '0mm' }}>
                 <img src={aptAlertIcon} alt="Viktigt meddelande" className="w-24 h-24 2xl:w-28 2xl:h-28 flex-shrink-0 object-contain drop-shadow-lg" />
                 <div className="flex flex-col gap-1">
-                  <p className="text-3xl 2xl:text-4xl font-black text-white leading-tight drop-shadow-md">
+                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
                     Tidig stängning
                   </p>
-                  <p className="text-4xl 2xl:text-5xl font-black leading-none drop-shadow-md" style={{ color: '#fde68a' }}>
+                  <p className="text-[2.5rem] 2xl:text-[3rem] font-black leading-none drop-shadow-md" style={{ color: '#fde68a' }}>
                     kl. 15:15
                   </p>
-                  <p className="text-lg 2xl:text-xl text-white/80 font-semibold mt-1">
+                  <p className="text-xl 2xl:text-2xl text-white/80 font-semibold mt-1">
                     {getAptDayLabel(aptDate)} · APT för personalen
                   </p>
                 </div>

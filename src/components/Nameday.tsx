@@ -57,11 +57,11 @@ const Nameday = () => {
   }, [toast]);
 
   return (
-    <Card className="p-2 2xl:p-2.5 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20 h-full flex items-start justify-center overflow-visible">
+    <Card className="p-3 2xl:p-4 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20 h-full flex items-start justify-center overflow-visible">
       <div className="flex flex-col items-center text-center gap-2 2xl:gap-3" style={{ marginTop: '1mm' }}>
         <svg
           viewBox="0 0 24 24"
-          className="w-14 h-14 2xl:w-20 2xl:h-20 drop-shadow-lg"
+          className="w-16 h-16 2xl:w-22 2xl:h-22 drop-shadow-lg"
           aria-label="hjärta"
           role="img"
         >
@@ -80,8 +80,8 @@ const Nameday = () => {
             filter="url(#heart-shadow)"
           />
         </svg>
-        <p className="text-3xl 2xl:text-5xl text-muted-foreground font-bold">Namnsdag</p>
-        <p className="text-4xl 2xl:text-6xl font-bold text-foreground">
+        <p className="text-[2rem] 2xl:text-[3rem] text-muted-foreground font-bold">Namnsdag</p>
+        <p className="text-[2.5rem] 2xl:text-[3.5rem] font-bold text-foreground">
           {nameday}
         </p>
       </div>
