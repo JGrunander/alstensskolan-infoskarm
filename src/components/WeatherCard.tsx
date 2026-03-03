@@ -33,20 +33,19 @@ const getWeatherDescription = (code: number): string => {
   return "Okänt";
 };
 
-// Returns glow effect based on temperature - black text with colored glow for readability
-const getTemperatureGlow = (temp: number): string => {
-  const baseStyle = "text-foreground"; // Svart/mörk text som bas
-  if (temp <= -15) return `${baseStyle} [text-shadow:0_0_20px_rgba(147,197,253,1),0_0_40px_rgba(147,197,253,0.8),0_0_60px_rgba(147,197,253,0.5)]`; // Extremt kallt - stark isblå glöd
-  if (temp <= -10) return `${baseStyle} [text-shadow:0_0_16px_rgba(103,232,249,0.9),0_0_32px_rgba(103,232,249,0.7),0_0_48px_rgba(103,232,249,0.4)]`; // Mycket kallt - cyan glöd
-  if (temp <= -5) return `${baseStyle} [text-shadow:0_0_14px_rgba(56,189,248,0.85),0_0_28px_rgba(56,189,248,0.6),0_0_42px_rgba(56,189,248,0.35)]`; // Kallt - ljusblå glöd
-  if (temp <= 0) return `${baseStyle} [text-shadow:0_0_12px_rgba(14,165,233,0.8),0_0_24px_rgba(14,165,233,0.5)]`; // Runt fryspunkten - sky glöd
-  if (temp <= 5) return `${baseStyle} [text-shadow:0_0_10px_rgba(8,145,178,0.7),0_0_20px_rgba(8,145,178,0.4)]`; // Kyligt - cyan-600 glöd
-  if (temp <= 10) return `${baseStyle} [text-shadow:0_0_10px_rgba(20,184,166,0.7),0_0_20px_rgba(20,184,166,0.4)]`; // Svalt - teal glöd
-  if (temp <= 15) return `${baseStyle} [text-shadow:0_0_10px_rgba(16,185,129,0.7),0_0_20px_rgba(16,185,129,0.4)]`; // Behagligt - grön glöd
-  if (temp <= 20) return `${baseStyle} [text-shadow:0_0_12px_rgba(234,179,8,0.8),0_0_24px_rgba(234,179,8,0.5)]`; // Varmt - gul glöd
-  if (temp <= 25) return `${baseStyle} [text-shadow:0_0_14px_rgba(251,146,60,0.85),0_0_28px_rgba(251,146,60,0.6),0_0_42px_rgba(251,146,60,0.35)]`; // Mycket varmt - orange glöd
-  if (temp <= 30) return `${baseStyle} [text-shadow:0_0_16px_rgba(234,88,12,0.9),0_0_32px_rgba(234,88,12,0.7),0_0_48px_rgba(234,88,12,0.4)]`; // Hett - stark orange glöd
-  return `${baseStyle} [text-shadow:0_0_20px_rgba(239,68,68,1),0_0_40px_rgba(239,68,68,0.8),0_0_60px_rgba(239,68,68,0.5)]`; // Extremt varmt - röd glöd
+// Returns glow effect based on feels-like vs actual temperature difference
+const getFeelsLikeStyle = (feelsLike: number, actual: number): string => {
+  const diff = feelsLike - actual; // negative = feels colder, positive = feels warmer
+  
+  if (diff <= -8) return 'text-blue-400 [text-shadow:0_0_20px_rgba(96,165,250,1),0_0_40px_rgba(96,165,250,0.7),0_0_60px_rgba(59,130,246,0.4)]';
+  if (diff <= -5) return 'text-blue-400 [text-shadow:0_0_16px_rgba(96,165,250,0.9),0_0_32px_rgba(96,165,250,0.6)]';
+  if (diff <= -3) return 'text-sky-500 [text-shadow:0_0_12px_rgba(14,165,233,0.8),0_0_24px_rgba(14,165,233,0.5)]';
+  if (diff <= -1) return 'text-cyan-600 [text-shadow:0_0_10px_rgba(8,145,178,0.7),0_0_20px_rgba(8,145,178,0.4)]';
+  if (diff >= 8) return 'text-red-500 [text-shadow:0_0_20px_rgba(239,68,68,1),0_0_40px_rgba(239,68,68,0.7),0_0_60px_rgba(239,68,68,0.4)]';
+  if (diff >= 5) return 'text-orange-500 [text-shadow:0_0_16px_rgba(249,115,22,0.9),0_0_32px_rgba(249,115,22,0.6)]';
+  if (diff >= 3) return 'text-amber-500 [text-shadow:0_0_12px_rgba(245,158,11,0.8),0_0_24px_rgba(245,158,11,0.5)]';
+  if (diff >= 1) return 'text-yellow-600 [text-shadow:0_0_10px_rgba(202,138,4,0.7),0_0_20px_rgba(202,138,4,0.4)]';
+  return 'text-foreground'; // feels same as actual
 };
 
 const WeatherIcon = ({ code, className }: { code: number; className?: string }) => {
@@ -213,7 +212,7 @@ const WeatherCard = () => {
             <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold italic ${isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.today.description}
             </p>
-            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getTemperatureGlow(weather.today.feelsLike)}`}>
+            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
               Känns som {weather.today.feelsLike}°
             </p>
           </div>
@@ -232,7 +231,7 @@ const WeatherCard = () => {
             <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold italic ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.tomorrow.description}
             </p>
-            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getTemperatureGlow(weather.tomorrow.feelsLike)}`}>
+            <p className={`text-[1.7rem] 2xl:text-[2.5rem] font-extrabold tracking-wide ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`}>
               Känns som {weather.tomorrow.feelsLike}°
             </p>
           </div>
