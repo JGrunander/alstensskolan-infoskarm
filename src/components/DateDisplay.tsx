@@ -158,14 +158,14 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             </>
           ) : (
             <div className="flex flex-col items-center gap-1">
-              <p className="text-[2.35rem] 2xl:text-[3.9rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-0.5mm' }}>
+              <p className="text-[2.6rem] 2xl:text-[4.2rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-0.5mm' }}>
                 {formatDateShort(today)}
               </p>
               <div className="flex items-center justify-between w-full" style={{ marginTop: '-2mm' }}>
-                <p className="text-[2.35rem] 2xl:text-[3.9rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0.5 rounded-lg" style={{ marginTop: '-5mm', marginLeft: '1mm', fontFamily: "'Georgia', serif" }}>
+                <p className="text-[2.6rem] 2xl:text-[4.2rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0.5 rounded-lg" style={{ marginTop: '-5mm', marginLeft: '1mm', fontFamily: "'Georgia', serif" }}>
                   {formatYear(today)}
                 </p>
-                <svg viewBox="0 0 240 90" className="w-[255px] 2xl:w-[350px] h-auto" style={{ marginRight: '-2mm', filter: 'drop-shadow(0 4px 8px rgba(43,143,212,0.35))' }}>
+                <svg viewBox="0 0 240 90" className="w-[270px] 2xl:w-[370px] h-auto" style={{ marginRight: '-2mm', filter: 'drop-shadow(0 4px 8px rgba(43,143,212,0.35))' }}>
                   <defs>
                     <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stopColor="#e8f4fd" />
