@@ -213,7 +213,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 onClick={handleSunClick}
               />
               <span className="text-[1.7rem] 2xl:text-[2.72rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-                <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowUp className="w-9 h-9 2xl:w-12 2xl:h-12 text-yellow-500" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
+                <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowUp className="w-9 h-9 2xl:w-12 2xl:h-12 text-yellow-500 [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
               </span>
             </div>
           ) : sunsetTime ? (
