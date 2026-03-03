@@ -147,7 +147,7 @@ const getAptDayLabel = (aptDate: Date): string => {
   const diff = (aptStart.getTime() - todayStart.getTime()) / (1000 * 60 * 60 * 24);
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
-  if (diff > 1) return "PÅ TORSDAG";
+  if (diff > 1) return "TORSDAG";
   return "I TORSDAGS";
 };
 
