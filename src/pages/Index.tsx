@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { Pause, Play, SkipForward } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
-import Snowflakes from "@/components/Snowflakes";
+
 import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
@@ -219,7 +219,6 @@ const Index = () => {
         style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
       >
         <ControlButtons />
-        <Snowflakes />
         <FullscreenSlideshow 
           onComplete={handleSlideshowComplete}
           imageDuration={IMAGE_DURATION}
@@ -234,7 +233,7 @@ const Index = () => {
       style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
     >
       <ControlButtons />
-      <Snowflakes />
+      
       <div className="w-full" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <div className="relative overflow-hidden shadow-lg">
           <img
