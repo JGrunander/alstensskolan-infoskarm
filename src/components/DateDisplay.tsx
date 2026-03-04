@@ -121,7 +121,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
 
   return (
     <div className="flex flex-col items-center">
-      <Card className="px-3 pt-1 pb-3 2xl:px-4 2xl:pt-1.5 2xl:pb-4 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden h-full flex items-start justify-center w-full">
+      <Card className="px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden h-full flex items-start justify-center w-full">
         <div className="flex flex-col gap-1.5 items-center text-center">
           {compact ? (
             <>
