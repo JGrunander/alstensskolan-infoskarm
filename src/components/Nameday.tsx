@@ -57,8 +57,8 @@ const Nameday = () => {
   }, [toast]);
 
   return (
-    <Card className="p-3 2xl:p-4 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20 h-full flex items-start justify-center overflow-visible">
-      <div className="flex flex-col items-center text-center gap-2 2xl:gap-3" style={{ marginTop: '1mm' }}>
+    <Card className="px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20 h-full flex items-start justify-center overflow-visible">
+      <div className="flex flex-col items-center text-center gap-2 2xl:gap-3">
         <svg
           viewBox="0 0 24 24"
           className="w-16 h-16 2xl:w-22 2xl:h-22 drop-shadow-lg"
