@@ -125,14 +125,14 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
         <div className="flex flex-col gap-1.5 items-center text-center">
           {compact ? (
             <>
-              <p className="text-[1.65rem] 2xl:text-[2.5rem] font-bold text-foreground capitalize whitespace-nowrap">
+              <p className="text-[2.1rem] 2xl:text-[3.2rem] font-bold text-foreground capitalize whitespace-nowrap">
                 {formatDateShort(today)}
               </p>
               <div className="flex items-center justify-center gap-2 w-full">
-                <p className="text-[1.65rem] 2xl:text-[2.5rem] font-bold text-foreground">
+                <p className="text-[2.1rem] 2xl:text-[3.2rem] font-bold text-foreground">
                   {formatYear(today)}
                 </p>
-                <svg viewBox="0 0 240 90" className="w-[150px] 2xl:w-[210px] h-auto" style={{ filter: 'drop-shadow(0 3px 6px rgba(43,143,212,0.3))' }}>
+                <svg viewBox="0 0 240 90" className="w-[180px] 2xl:w-[260px] h-auto" style={{ filter: 'drop-shadow(0 3px 6px rgba(43,143,212,0.3))' }}>
                   <defs>
                     <linearGradient id="cloudGradCompact" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stopColor="#e8f4fd" />
