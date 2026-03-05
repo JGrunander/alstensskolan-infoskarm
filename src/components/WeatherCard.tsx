@@ -247,8 +247,8 @@ const WeatherCard = () => {
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="h-20 2xl:h-28 w-px bg-border/50" />
+
+
 
         {/* Tomorrow's weather */}
         <div className="flex items-center gap-2">
