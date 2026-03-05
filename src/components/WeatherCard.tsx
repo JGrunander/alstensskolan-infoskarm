@@ -60,23 +60,21 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
 
 const Sunshine = () => (
   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
-    {/* Warm golden glow */}
-    <div className="absolute top-8 left-1/2 -translate-x-1/2 w-40 h-40 2xl:w-56 2xl:h-56 rounded-full bg-yellow-300/20 blur-3xl animate-pulse" />
-    {/* Sun rays rotating */}
-    <div className="absolute top-12 left-1/2 -translate-x-1/2 w-24 h-24 2xl:w-32 2xl:h-32">
-      <div className="w-full h-full animate-[spin_20s_linear_infinite]">
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute top-1/2 left-1/2 w-0.5 h-10 2xl:h-14 bg-gradient-to-b from-yellow-400/40 to-transparent origin-bottom"
-            style={{ transform: `translate(-50%, -100%) rotate(${i * 45}deg)` }}
-          />
-        ))}
+    {/* Soft ambient glow */}
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 2xl:w-80 2xl:h-80 rounded-full bg-gradient-radial from-amber-200/25 via-yellow-100/10 to-transparent blur-2xl" />
+    {/* Sun core with layered glow */}
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+      <div className="relative w-16 h-16 2xl:w-20 2xl:h-20">
+        {/* Outer halo */}
+        <div className="absolute inset-[-12px] 2xl:inset-[-16px] rounded-full bg-gradient-to-br from-yellow-300/20 via-amber-200/10 to-orange-200/15 blur-xl animate-pulse" style={{ animationDuration: '4s' }} />
+        {/* Sun disc */}
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-yellow-300/30 via-amber-300/25 to-orange-300/20 blur-md" />
+        <div className="absolute inset-1 rounded-full bg-gradient-to-br from-yellow-200/20 via-amber-100/15 to-yellow-300/10 blur-sm" />
       </div>
     </div>
-    {/* Corner sparkles */}
-    <div className="absolute top-2 right-3 w-2 h-2 bg-yellow-400/60 rounded-full animate-ping" style={{ animationDuration: '3s' }} />
-    <div className="absolute top-4 left-4 w-1.5 h-1.5 bg-amber-300/50 rounded-full animate-ping" style={{ animationDuration: '4s', animationDelay: '1s' }} />
+    {/* Subtle warm wash on edges */}
+    <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-amber-100/10 to-transparent" />
+    <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-orange-50/8 to-transparent" />
   </div>
 );
 
