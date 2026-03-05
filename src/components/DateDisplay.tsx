@@ -129,7 +129,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {formatDateShort(today)}
               </p>
               <div className="flex items-center justify-center gap-2 w-full">
-                <p className="text-[2.1rem] 2xl:text-[3.2rem] font-bold text-foreground">
+                <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground">
                   {formatYear(today)}
                 </p>
                 <svg viewBox="0 0 240 90" className="w-[180px] 2xl:w-[260px] h-auto" style={{ filter: 'drop-shadow(0 3px 6px rgba(43,143,212,0.3))' }}>
@@ -149,7 +149,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     stroke="url(#cloudStrokeCompact)"
                     strokeWidth="3"
                   />
-                  <text x="120" y="38" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="26" letterSpacing="3">
+                  <text x="120" y="38" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="30" letterSpacing="3">
                     <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">VECKA {getWeekNumber(today)}</tspan>
                     <tspan fill="#1e3a5f" x="120" dy="0">VECKA {getWeekNumber(today)}</tspan>
                   </text>
