@@ -59,22 +59,38 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
 };
 
 const Sunshine = () => (
-  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
-    {/* Soft ambient glow */}
-    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 2xl:w-80 2xl:h-80 rounded-full bg-gradient-radial from-amber-200/25 via-yellow-100/10 to-transparent blur-2xl" />
-    {/* Sun core with layered glow */}
-    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-      <div className="relative w-16 h-16 2xl:w-20 2xl:h-20">
-        {/* Outer halo */}
-        <div className="absolute inset-[-12px] 2xl:inset-[-16px] rounded-full bg-gradient-to-br from-yellow-300/20 via-amber-200/10 to-orange-200/15 blur-xl animate-pulse" style={{ animationDuration: '4s' }} />
-        {/* Sun disc */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-yellow-300/30 via-amber-300/25 to-orange-300/20 blur-md" />
-        <div className="absolute inset-1 rounded-full bg-gradient-to-br from-yellow-200/20 via-amber-100/15 to-yellow-300/10 blur-sm" />
+  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl flex items-center justify-center">
+    {/* Soft ambient background */}
+    <div className="absolute inset-0 bg-gradient-to-b from-amber-50/30 via-yellow-50/10 to-transparent" />
+    {/* Sun positioned between the two temperature columns */}
+    <div className="relative w-20 h-20 2xl:w-28 2xl:h-28 mt-2">
+      {/* Outer glow */}
+      <div className="absolute inset-[-16px] 2xl:inset-[-20px] rounded-full bg-yellow-300/15 blur-xl animate-pulse" style={{ animationDuration: '3s' }} />
+      {/* Rays */}
+      <div className="absolute inset-[-8px] 2xl:inset-[-12px]">
+        <div className="w-full h-full animate-[spin_30s_linear_infinite]">
+          {[...Array(12)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute top-1/2 left-1/2 w-[3px] 2xl:w-1 rounded-full origin-bottom"
+              style={{
+                height: i % 2 === 0 ? '120%' : '90%',
+                transform: `translate(-50%, -100%) rotate(${i * 30}deg)`,
+                background: i % 2 === 0
+                  ? 'linear-gradient(to top, rgba(251,191,36,0.5), rgba(251,191,36,0))'
+                  : 'linear-gradient(to top, rgba(245,158,11,0.35), rgba(245,158,11,0))',
+              }}
+            />
+          ))}
+        </div>
       </div>
+      {/* Sun disc - cartoon style with border */}
+      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-400 opacity-40 blur-[2px]" />
+      <div className="absolute inset-1 rounded-full bg-gradient-to-br from-yellow-200 via-yellow-300 to-amber-400 opacity-50" />
+      <div className="absolute inset-2 2xl:inset-3 rounded-full bg-gradient-to-br from-yellow-100 via-yellow-200 to-amber-300 opacity-40" />
+      {/* Highlight spot */}
+      <div className="absolute top-3 left-3 2xl:top-4 2xl:left-4 w-4 h-3 2xl:w-5 2xl:h-4 rounded-full bg-white/40 blur-[1px] rotate-[-30deg]" />
     </div>
-    {/* Subtle warm wash on edges */}
-    <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-amber-100/10 to-transparent" />
-    <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-orange-50/8 to-transparent" />
   </div>
 );
 
