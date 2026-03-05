@@ -61,9 +61,9 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
 const Sunshine = () => (
   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
     {/* Warm golden glow */}
-    <div className="absolute top-[30%] left-[48%] -translate-x-1/2 -translate-y-1/2 w-40 h-40 2xl:w-56 2xl:h-56 rounded-full bg-yellow-300/20 blur-3xl animate-pulse" />
+    <div className="absolute top-[32%] left-[49%] -translate-x-1/2 -translate-y-1/2 w-40 h-40 2xl:w-56 2xl:h-56 rounded-full bg-yellow-300/20 blur-3xl animate-pulse" />
     {/* Sun rays rotating */}
-    <div className="absolute top-[30%] left-[48%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 2xl:w-32 2xl:h-32">
+    <div className="absolute top-[32%] left-[49%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 2xl:w-32 2xl:h-32">
       <div className="w-full h-full animate-[spin_20s_linear_infinite]">
         {[...Array(8)].map((_, i) => (
           <div
