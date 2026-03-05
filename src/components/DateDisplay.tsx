@@ -221,7 +221,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
              <img 
                 src={sunsetIcon} 
                 alt="Solnedgång" 
-                className="w-[95px] h-auto 2xl:w-[122px] rounded-xl cursor-pointer hover:scale-110 transition-transform"
+                className="w-[105px] h-auto 2xl:w-[135px] rounded-xl cursor-pointer hover:scale-110 transition-transform"
                 style={{ marginTop: '1mm' }}
                 onClick={handleSunClick}
               />
