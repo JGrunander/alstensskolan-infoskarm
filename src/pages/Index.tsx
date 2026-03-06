@@ -17,10 +17,10 @@ const getClockPosition = (): string => {
   const now = new Date();
   const day = now.getDay();
   
-  if (day >= 1 && day <= 3) return 'calc(52% + 5mm)';
-  if (day === 0 || day === 6) return 'calc(52% + 2mm)';
-  if (day === 4) return 'calc(52% + 5mm)';
-  if (day === 5) return 'calc(52.5% + 5mm)';
+  if (day >= 1 && day <= 3) return 'calc(52% + 4mm)';
+  if (day === 0 || day === 6) return 'calc(52% + 1mm)';
+  if (day === 4) return 'calc(52% + 4mm)';
+  if (day === 5) return 'calc(52.5% + 4mm)';
   
   return '51%';
 };
