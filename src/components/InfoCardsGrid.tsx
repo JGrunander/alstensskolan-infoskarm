@@ -127,14 +127,23 @@ const getSchoolWeekStart = (): Date => {
 };
 
 // Check if current school week contains the first Thursday of the month
+// Only show APT card up to and including the APT day (not after)
 const isFirstThursdayWeek = (): { isAptWeek: boolean; aptDate: Date | null } => {
   const monday = getSchoolWeekStart();
+  const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  
   for (let i = 0; i < 5; i++) {
     const d = new Date(monday);
     d.setDate(monday.getDate() + i);
     // Thursday (getDay() === 4) and date 1-7 means it's the first Thursday
     if (d.getDay() === 4 && d.getDate() <= 7) {
-      return { isAptWeek: true, aptDate: d };
+      const aptStart = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      // Only show if today is on or before the APT day
+      if (todayStart.getTime() <= aptStart.getTime()) {
+        return { isAptWeek: true, aptDate: d };
+      }
+      return { isAptWeek: false, aptDate: null };
     }
   }
   return { isAptWeek: false, aptDate: null };
