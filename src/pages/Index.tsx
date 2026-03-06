@@ -33,19 +33,7 @@ const getPageZoom = (): string => {
 type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'paused';
 
 const getScheduleMode = (): ScheduleMode => {
-  const now = new Date();
-  const day = now.getDay();
-  const hour = now.getHours();
-  
-  if (day === 5 && hour >= 8 && hour < 14) {
-    return 'slideshow';
-  }
-
-  // Tuesday 10:00-17:00: gladiatorerna slideshow
-  if (day === 2 && hour >= 10 && hour < 17) {
-    return 'tuesday-slideshow';
-  }
-  
+  // Paused until manually re-enabled
   return 'paused';
 };
 
