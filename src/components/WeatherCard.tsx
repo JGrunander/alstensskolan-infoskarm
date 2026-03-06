@@ -234,8 +234,8 @@ const WeatherCard = () => {
         {/* Today's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-[2.3rem] 2xl:text-[3.2rem] text-foreground font-bold">Idag</p>
-            <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground">
+            <p className="text-[2.5rem] 2xl:text-[3.5rem] text-foreground font-bold">Idag</p>
+            <p className="text-[2.5rem] 2xl:text-[3.5rem] font-bold text-foreground">
               {weather.today.temperature}°C
             </p>
             <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic ${!isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
@@ -253,8 +253,8 @@ const WeatherCard = () => {
         {/* Tomorrow's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center">
-            <p className="text-[2.3rem] 2xl:text-[3.2rem] text-foreground font-bold">Imorgon</p>
-            <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground">
+            <p className="text-[2.5rem] 2xl:text-[3.5rem] text-foreground font-bold">Imorgon</p>
+            <p className="text-[2.5rem] 2xl:text-[3.5rem] font-bold text-foreground">
               {weather.tomorrow.temperature}°C
             </p>
             <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
