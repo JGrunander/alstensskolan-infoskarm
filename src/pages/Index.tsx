@@ -250,7 +250,7 @@ const Index = () => {
             className="absolute top-0 right-0 bottom-0 w-auto max-w-[60%] h-full object-cover object-center rounded-2xl shadow-xl"
           />
           <div className="absolute left-0 right-0 pt-4 md:pt-6 2xl:pt-8 pb-0 px-4 md:px-6 2xl:px-8 bg-gradient-to-t from-black/60 to-transparent" style={{ bottom: '-5mm' }}>
-            <WeekendGreeting />
+            <div style={{ marginTop: '4mm' }}><WeekendGreeting /></div>
             <div className="relative inline-block">
               <h1 className="text-[3.2rem] md:text-[4rem] 2xl:text-[5rem] font-extrabold text-white" style={{ fontFamily: "'Nunito', sans-serif" }}>
                 Välkommen till Ålstensskolan
