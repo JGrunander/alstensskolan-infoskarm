@@ -84,7 +84,7 @@ const Sunshine = ({ compact = false }: { compact?: boolean }) => {
 
 const isClearWeather = (code: number): boolean => code <= 2;
 
-const WeatherCard = () => {
+const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(true);
   const [isAfterSunset, setIsAfterSunset] = useState(false);
