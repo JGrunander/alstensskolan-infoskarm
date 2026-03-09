@@ -244,13 +244,14 @@ const Index = () => {
               <h1 className="text-[3.2rem] md:text-[4rem] 2xl:text-[5rem] font-extrabold text-white" style={{ fontFamily: "'Nunito', sans-serif" }}>
                 Välkommen till Ålstensskolan
               </h1>
-              <ShieldLogo
-                src={stockholmVapen}
-                alt="Stockholms stads vapen"
-                className="h-[4.5rem] md:h-[5.5rem] 2xl:h-[6.5rem] w-auto flex-shrink-0"
-                style={{ marginLeft: '-5mm' }}
-                invert
-              />
+              <div style={{ marginLeft: '-5mm' }}>
+                <ShieldLogo
+                  src={stockholmVapen}
+                  alt="Stockholms stads vapen"
+                  className="h-[4.5rem] md:h-[5.5rem] 2xl:h-[6.5rem] w-auto flex-shrink-0"
+                  invert
+                />
+              </div>
             </div>
           </div>
         </div>
