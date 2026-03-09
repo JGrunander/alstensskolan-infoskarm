@@ -244,7 +244,7 @@ const Index = () => {
               <h1 className="text-[3.2rem] md:text-[4rem] 2xl:text-[5rem] font-extrabold text-white" style={{ fontFamily: "'Nunito', sans-serif" }}>
                 Välkommen till Ålstensskolan
               </h1>
-              <div style={{ marginLeft: '-5mm' }}>
+              <div style={{ marginLeft: '-10mm' }}>
                 <ShieldLogo
                   src={stockholmVapen}
                   alt="Stockholms stads vapen"
