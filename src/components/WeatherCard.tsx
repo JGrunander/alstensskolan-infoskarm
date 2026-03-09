@@ -231,7 +231,7 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   return (
     <Card className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      {showSun && <Sunshine />}
+      {showSun && <Sunshine compact={compact} />}
       <div className="flex items-start justify-center gap-6 2xl:gap-8 relative z-10">
         {/* Today's weather */}
         <div className="flex items-center gap-2">
