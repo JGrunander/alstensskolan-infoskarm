@@ -80,7 +80,8 @@ const Sunshine = ({ compact = false }: { compact?: boolean }) => {
     <div className="absolute top-2 right-3 w-2 h-2 bg-yellow-400/60 rounded-full animate-ping" style={{ animationDuration: '3s' }} />
     <div className="absolute top-4 left-4 w-1.5 h-1.5 bg-amber-300/50 rounded-full animate-ping" style={{ animationDuration: '4s', animationDelay: '1s' }} />
   </div>
-);
+  );
+};
 
 const isClearWeather = (code: number): boolean => code <= 2;
 
