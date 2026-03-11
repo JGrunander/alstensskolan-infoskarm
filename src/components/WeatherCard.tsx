@@ -218,7 +218,7 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
             temperature: tomorrowTemp,
             feelsLike: calcFeelsLike(tomorrowEntry),
             weatherCode: tomorrowWmo,
-            description: getWeatherDescription(tomorrowWmo),
+            description: getWeatherDescription(tomorrowWmo, tomorrowTemp),
           },
         });
       } catch (error) {
