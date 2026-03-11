@@ -14,12 +14,27 @@ interface WeatherData {
   tomorrow: DayWeather;
 }
 
-const getWeatherDescription = (code: number): string => {
+const getWeatherDescription = (code: number, temperature?: number): string => {
   if (code === 0) return "Klart";
   if (code === 1) return "Mestadels klart";
   if (code === 2) return "Delvis molnigt";
   if (code === 3) return "Mulet";
   if (code === 45 || code === 48) return "Dimma";
+  
+  // Precipitation codes — adjust description based on temperature
+  const isPrecipitation = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 71 && code <= 77) || (code >= 85 && code <= 86) || code >= 95;
+  if (isPrecipitation && temperature !== undefined) {
+    if (code >= 95) {
+      if (temperature >= 1) return "Åskväder med regn";
+      if (temperature === 0) return "Åskväder med snöblandat regn";
+      return "Åskväder med snö";
+    }
+    if (temperature >= 1) return "Regn";
+    if (temperature === 0) return "Snöblandat regn";
+    return "Snöfall";
+  }
+  
+  // Fallback without temperature
   if (code >= 51 && code <= 55) return "Duggregn";
   if (code >= 56 && code <= 57) return "Underkylt duggregn";
   if (code >= 61 && code <= 65) return "Regn";
