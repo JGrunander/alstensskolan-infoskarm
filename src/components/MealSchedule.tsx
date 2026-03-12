@@ -155,7 +155,7 @@ const MealSchedule = () => {
         </div>
         <div>
           <h2 className="text-[2rem] 2xl:text-[2.5rem] font-extrabold text-foreground tracking-tight">Veckans Matsedel</h2>
-          <p className="text-muted-foreground text-lg 2xl:text-xl font-medium">Måndagar till Fredagar</p>
+          <p className="text-muted-foreground text-lg 2xl:text-xl font-medium" style={{ marginTop: '-3mm' }}>Måndagar till Fredagar</p>
         </div>
         {getWeekNumber(new Date()) === 9 && (
           <div className="absolute left-1/2 -translate-x-1/2" style={{ marginTop: '-3mm' }}>
