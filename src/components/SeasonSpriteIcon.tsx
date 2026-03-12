@@ -20,12 +20,27 @@ import winter18 from "@/assets/icons/winter-18.png";
 import winter19 from "@/assets/icons/winter-19.png";
 import winter20 from "@/assets/icons/winter-20.png";
 
-// Spring icons
+// Spring icons (20 icons)
 import spring1 from "@/assets/icons/spring-1.png";
 import spring2 from "@/assets/icons/spring-2.png";
 import spring3 from "@/assets/icons/spring-3.png";
 import spring4 from "@/assets/icons/spring-4.png";
 import spring5 from "@/assets/icons/spring-5.png";
+import spring6 from "@/assets/icons/spring-6.png";
+import spring7 from "@/assets/icons/spring-7.png";
+import spring8 from "@/assets/icons/spring-8.png";
+import spring9 from "@/assets/icons/spring-9.png";
+import spring10 from "@/assets/icons/spring-10.png";
+import spring11 from "@/assets/icons/spring-11.png";
+import spring12 from "@/assets/icons/spring-12.png";
+import spring13 from "@/assets/icons/spring-13.png";
+import spring14 from "@/assets/icons/spring-14.png";
+import spring15 from "@/assets/icons/spring-15.png";
+import spring16 from "@/assets/icons/spring-16.png";
+import spring17 from "@/assets/icons/spring-17.png";
+import spring18 from "@/assets/icons/spring-18.png";
+import spring19 from "@/assets/icons/spring-19.png";
+import spring20 from "@/assets/icons/spring-20.png";
 
 // Summer icons
 import summer1 from "@/assets/icons/summer-1.png";
@@ -51,7 +66,12 @@ const seasonIcons: Record<Season, string[]> = {
     winter11, winter12, winter13, winter14, winter15,
     winter16, winter17, winter18, winter19, winter20
   ],
-  spring: [spring1, spring2, spring3, spring4, spring5],
+  spring: [
+    spring1, spring2, spring3, spring4, spring5,
+    spring6, spring7, spring8, spring9, spring10,
+    spring11, spring12, spring13, spring14, spring15,
+    spring16, spring17, spring18, spring19, spring20
+  ],
   summer: [summer1, summer2, summer3, summer4, summer5],
   autumn: [autumn1, autumn2, autumn3, autumn4, autumn5],
 };
