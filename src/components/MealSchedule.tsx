@@ -211,7 +211,7 @@ const MealSchedule = () => {
         <div className="space-y-3">
           {/* Today's meal - prominent */}
           {todayMeal && (
-            <div className="p-4 2xl:p-5 rounded-xl border-2 bg-primary/10 border-primary shadow-md" style={{ marginTop: '-1mm' }}>
+            <div className="p-4 2xl:p-5 rounded-xl border-2 bg-primary/10 border-primary shadow-md" style={{ marginTop: '-3mm' }}>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-sm font-semibold uppercase text-primary">
                   {formatDate(todayMeal.date)}
