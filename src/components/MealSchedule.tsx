@@ -208,7 +208,7 @@ const MealSchedule = () => {
         </div>
       ) : (
         /* Other days: Show today first, tomorrow, then others */
-        <div className="space-y-3">
+        <div className="space-y-1.5">
           {/* Today's meal - prominent */}
           {todayMeal && (
             <div className="p-4 2xl:p-5 rounded-xl border-2 bg-primary/10 border-primary shadow-md" style={{ marginTop: '-3mm' }}>
