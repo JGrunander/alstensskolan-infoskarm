@@ -232,7 +232,7 @@ const MealSchedule = () => {
           {/* Tomorrow's meal */}
           {tomorrowMeal && (
             <div className="p-3 2xl:p-4 rounded-lg border bg-muted/30 border-border">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex items-center gap-2 mb-1" style={{ marginTop: '-1mm' }}>
                 <span className="text-xs font-semibold uppercase text-muted-foreground">
                   {formatDate(tomorrowMeal.date)}
                 </span>
