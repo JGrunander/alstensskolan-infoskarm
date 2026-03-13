@@ -41,7 +41,7 @@ const seasonGradients: Record<Season, string[]> = {
 
 const seasonTextShadows: Record<Season, string> = {
   winter: "drop-shadow-[0_2px_12px_rgba(147,197,253,0.7)]",
-  spring: "drop-shadow-[0_2px_12px_rgba(244,114,182,0.6)]",
+  spring: "drop-shadow-[0_2px_12px_rgba(134,239,172,0.6)]",
   summer: "drop-shadow-[0_2px_12px_rgba(251,191,36,0.6)]",
   autumn: "drop-shadow-[0_2px_12px_rgba(251,146,60,0.6)]",
 };
