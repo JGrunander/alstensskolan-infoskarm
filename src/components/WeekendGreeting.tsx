@@ -135,22 +135,7 @@ const WeekendGreeting = () => {
   return (
     <div className="relative mb-2 text-left -ml-2 overflow-visible" style={{ marginTop: '12mm' }}>
       <div className="flex items-center gap-5 text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl overflow-visible">
-        {/* Vänster ikoner */}
-        <span className="flex items-center gap-3 drop-shadow-lg">
-          {leftIconIndices.map((iconIndex, i) => (
-            <SeasonSpriteIcon
-              key={`left-${iconIndex}-${i}`}
-              season={season}
-              index={iconIndex}
-              className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700 rounded-lg"
-              style={{ 
-                animationDelay: `${i * 0.15}s`, 
-                filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-                animation: i % 2 === 0 ? "bounce-slow 2s ease-in-out infinite" : "wiggle 1.5s ease-in-out infinite"
-              }}
-            />
-          ))}
-        </span>
+        {/* Vänster ikoner - döljs tills vårtemat är klart */}
 
         {/* Animerad text med individuella bokstäver */}
         <span className="flex">
