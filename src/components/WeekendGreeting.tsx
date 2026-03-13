@@ -20,10 +20,10 @@ const seasonGradients: Record<Season, string[]> = {
     "from-blue-300 via-indigo-400 to-purple-500",
   ],
   spring: [
-    "from-pink-300 via-rose-400 to-fuchsia-500",
-    "from-green-300 via-emerald-400 to-teal-500",
-    "from-yellow-300 via-lime-400 to-green-500",
-    "from-violet-300 via-purple-400 to-fuchsia-500",
+    "from-pink-300 via-rose-300 to-green-400",
+    "from-lime-300 via-emerald-400 to-cyan-400",
+    "from-yellow-200 via-pink-300 to-rose-400",
+    "from-green-300 via-lime-300 to-yellow-300",
   ],
   summer: [
     "from-yellow-300 via-orange-400 to-red-500",
