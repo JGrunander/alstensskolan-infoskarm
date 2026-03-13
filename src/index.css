@@ -8,53 +8,53 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Snow theme - cool winter blues */
-    --background: 210 50% 96%;
-    --foreground: 210 40% 15%;
+    /* Spring theme - fresh greens, soft pinks, warm light */
+    --background: 90 40% 96%;
+    --foreground: 140 30% 15%;
 
-    --card: 200 40% 99%;
-    --card-foreground: 210 40% 15%;
+    --card: 80 30% 99%;
+    --card-foreground: 140 30% 15%;
 
-    --popover: 200 40% 99%;
-    --popover-foreground: 210 40% 15%;
+    --popover: 80 30% 99%;
+    --popover-foreground: 140 30% 15%;
 
-    --primary: 200 85% 55%;
+    --primary: 145 55% 42%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 195 70% 45%;
+    --secondary: 340 60% 65%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 94%;
-    --muted-foreground: 210 25% 45%;
+    --muted: 100 30% 93%;
+    --muted-foreground: 130 20% 40%;
 
-    --accent: 200 60% 70%;
-    --accent-foreground: 210 40% 15%;
+    --accent: 50 80% 60%;
+    --accent-foreground: 140 30% 15%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 200 30% 88%;
-    --input: 200 30% 88%;
-    --ring: 200 85% 55%;
+    --border: 110 25% 86%;
+    --input: 110 25% 86%;
+    --ring: 145 55% 42%;
 
     --radius: 1rem;
 
-    /* Snow theme colors */
-    --school-primary: 200 85% 55%;
-    --school-secondary: 195 70% 45%;
-    --school-accent: 200 60% 70%;
-    --snow-frost: 200 100% 97%;
-    --snow-ice: 195 80% 85%;
+    /* Spring theme colors */
+    --school-primary: 145 55% 42%;
+    --school-secondary: 340 60% 65%;
+    --school-accent: 50 80% 60%;
+    --spring-blossom: 330 80% 95%;
+    --spring-leaf: 130 50% 85%;
     
-    /* Gradients - winter feel */
-    --gradient-primary: linear-gradient(135deg, hsl(200 85% 55%), hsl(200 85% 70%));
-    --gradient-secondary: linear-gradient(135deg, hsl(195 70% 45%), hsl(195 70% 60%));
-    --gradient-frost: linear-gradient(180deg, hsl(200 100% 97%), hsl(210 50% 96%));
+    /* Gradients - spring feel */
+    --gradient-primary: linear-gradient(135deg, hsl(145 55% 42%), hsl(145 55% 58%));
+    --gradient-secondary: linear-gradient(135deg, hsl(340 60% 65%), hsl(340 60% 75%));
+    --gradient-frost: linear-gradient(180deg, hsl(90 40% 98%), hsl(90 40% 96%));
     
-    /* Shadows - frosty glow */
-    --shadow-soft: 0 4px 6px -1px hsl(200 85% 55% / 0.15), 0 2px 4px -1px hsl(200 85% 55% / 0.1);
-    --shadow-medium: 0 10px 15px -3px hsl(200 85% 55% / 0.15), 0 4px 6px -2px hsl(200 85% 55% / 0.1);
-    --shadow-frost: 0 0 20px hsl(200 100% 90% / 0.5);
+    /* Shadows - soft spring glow */
+    --shadow-soft: 0 4px 6px -1px hsl(145 55% 42% / 0.12), 0 2px 4px -1px hsl(145 55% 42% / 0.08);
+    --shadow-medium: 0 10px 15px -3px hsl(145 55% 42% / 0.12), 0 4px 6px -2px hsl(145 55% 42% / 0.08);
+    --shadow-frost: 0 0 20px hsl(130 50% 85% / 0.4);
     
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
