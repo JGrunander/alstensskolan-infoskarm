@@ -20,10 +20,10 @@ const seasonGradients: Record<Season, string[]> = {
     "from-blue-300 via-indigo-400 to-purple-500",
   ],
   spring: [
-    "from-pink-300 via-rose-400 to-fuchsia-500",
-    "from-green-300 via-emerald-400 to-teal-500",
-    "from-yellow-300 via-lime-400 to-green-500",
-    "from-violet-300 via-purple-400 to-fuchsia-500",
+    "from-pink-300 via-rose-300 to-green-400",
+    "from-lime-300 via-emerald-400 to-cyan-400",
+    "from-yellow-200 via-pink-300 to-rose-400",
+    "from-green-300 via-lime-300 to-yellow-300",
   ],
   summer: [
     "from-yellow-300 via-orange-400 to-red-500",
@@ -41,7 +41,7 @@ const seasonGradients: Record<Season, string[]> = {
 
 const seasonTextShadows: Record<Season, string> = {
   winter: "drop-shadow-[0_2px_12px_rgba(147,197,253,0.7)]",
-  spring: "drop-shadow-[0_2px_12px_rgba(244,114,182,0.6)]",
+  spring: "drop-shadow-[0_2px_12px_rgba(134,239,172,0.6)]",
   summer: "drop-shadow-[0_2px_12px_rgba(251,191,36,0.6)]",
   autumn: "drop-shadow-[0_2px_12px_rgba(251,146,60,0.6)]",
 };
@@ -135,22 +135,7 @@ const WeekendGreeting = () => {
   return (
     <div className="relative mb-2 text-left -ml-2 overflow-visible" style={{ marginTop: '12mm' }}>
       <div className="flex items-center gap-5 text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl overflow-visible">
-        {/* Vänster ikoner */}
-        <span className="flex items-center gap-3 drop-shadow-lg">
-          {leftIconIndices.map((iconIndex, i) => (
-            <SeasonSpriteIcon
-              key={`left-${iconIndex}-${i}`}
-              season={season}
-              index={iconIndex}
-              className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700 rounded-lg"
-              style={{ 
-                animationDelay: `${i * 0.15}s`, 
-                filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-                animation: i % 2 === 0 ? "bounce-slow 2s ease-in-out infinite" : "wiggle 1.5s ease-in-out infinite"
-              }}
-            />
-          ))}
-        </span>
+        {/* Vänster ikoner - döljs tills vårtemat är klart */}
 
         {/* Animerad text med individuella bokstäver */}
         <span className="flex">
@@ -184,22 +169,7 @@ const WeekendGreeting = () => {
           ))}
         </span>
 
-        {/* Höger ikoner */}
-        <span className="flex items-center gap-3 drop-shadow-lg">
-          {rightIconIndices.map((iconIndex, i) => (
-            <SeasonSpriteIcon
-              key={`right-${iconIndex}-${i}`}
-              season={season}
-              index={iconIndex}
-              className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 2xl:w-20 2xl:h-20 inline-block transition-all duration-700 rounded-lg"
-              style={{ 
-                animationDelay: `${(i + 2) * 0.15}s`, 
-                filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-                animation: i % 2 === 0 ? "wiggle 1.5s ease-in-out infinite" : "bounce-slow 2s ease-in-out infinite"
-              }}
-            />
-          ))}
-        </span>
+        {/* Höger ikoner - döljs tills vårtemat är klart */}
       </div>
     </div>
   );
