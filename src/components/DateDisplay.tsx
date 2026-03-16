@@ -203,39 +203,48 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
-                <svg viewBox="0 0 240 90" className="w-[300px] 2xl:w-[400px] h-auto" style={{ marginRight: '-2mm', filter: `drop-shadow(0 4px 8px ${theme.strokeEnd}55)` }}>
+                <svg viewBox="0 0 200 200" className="w-[170px] 2xl:w-[230px] h-auto" style={{ marginRight: '-2mm', filter: `drop-shadow(0 4px 10px ${theme.strokeEnd}55)`, marginBottom: '-15px' }}>
                   <defs>
-                    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stopColor={theme.gradTop} />
                       <stop offset="50%" stopColor={`${theme.gradTop}dd`} />
                       <stop offset="100%" stopColor={theme.gradBottom} />
                     </linearGradient>
-                    <linearGradient id="cloudStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <linearGradient id="leafStroke" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor={theme.strokeStart} />
                       <stop offset="100%" stopColor={theme.strokeEnd} />
                     </linearGradient>
-                    <filter id="innerGlow">
-                      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
-                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                    </filter>
                   </defs>
                   <path
-                    d="M32,60 Q18,65 10,54 Q2,43 10,34 Q5,22 18,16 Q28,6 46,12 Q56,2 76,6 Q92,0 110,5 Q128,-1 146,5 Q162,0 176,6 Q190,2 200,12 Q214,6 222,16 Q232,22 230,34 Q238,43 230,54 Q222,65 208,60 Q196,68 180,62 Q164,70 148,62 Q132,70 116,64 Q100,70 84,62 Q68,68 52,62 Q40,66 32,60 Z"
-                    fill="url(#cloudGrad)"
-                    stroke="url(#cloudStroke)"
+                    d="M100,10 L112,40 L145,15 L130,50 L170,35 L140,65 L180,60 L145,82 L175,100 L140,100 L155,130 L120,110 L110,145 L100,115 L90,145 L80,110 L45,130 L60,100 L25,100 L55,82 L20,60 L60,65 L30,35 L70,50 L55,15 L88,40 L100,10 Z"
+                    fill="url(#leafGrad)"
+                    stroke="url(#leafStroke)"
                     strokeWidth="3.5"
                     strokeLinejoin="round"
                   />
+                  {/* Inner highlight */}
                   <path
-                    d="M40,56 Q28,60 22,52 Q16,44 22,38 Q18,28 28,22 Q36,14 50,18 Q58,10 74,13 Q88,7 104,11 Q120,6 136,10 Q150,6 164,12 Q176,8 186,16 Q196,12 204,20 Q212,26 210,36 Q216,44 210,52 Q204,60 194,56"
+                    d="M100,25 L108,45 L135,28 L124,55 L155,44 L134,68 L165,65 L140,84 L162,97 L137,97 L148,120 L122,106 L112,132 L100,108 L88,132 L78,106 L52,120 L63,97 L38,97 L60,84 L35,65 L66,68 L45,44 L76,55 L65,28 L92,45 L100,25 Z"
                     fill="none"
-                    stroke="rgba(255,255,255,0.5)"
-                    strokeWidth="2"
+                    stroke="rgba(255,255,255,0.4)"
+                    strokeWidth="1.5"
                     strokeLinejoin="round"
                   />
-                  <text x="120" y="38" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="28" letterSpacing="3">
-                    <tspan stroke="#ffffff" strokeWidth="5" fill="none" strokeLinejoin="round">{theme.symbol} VECKA {getWeekNumber(today)}</tspan>
-                    <tspan fill={theme.textFill} x="120" dy="0">{theme.symbol} VECKA {getWeekNumber(today)}</tspan>
+                  {/* Leaf veins */}
+                  <line x1="100" y1="40" x2="100" y2="115" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" />
+                  <line x1="100" y1="70" x2="70" y2="50" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+                  <line x1="100" y1="70" x2="130" y2="50" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+                  <line x1="100" y1="90" x2="65" y2="95" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+                  <line x1="100" y1="90" x2="135" y2="95" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+                  {/* Stem */}
+                  <line x1="100" y1="115" x2="100" y2="192" stroke={theme.strokeEnd} strokeWidth="4.5" strokeLinecap="round" />
+                  <text x="100" y="72" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="20" letterSpacing="1">
+                    <tspan stroke="#ffffff" strokeWidth="5" fill="none" strokeLinejoin="round">{theme.symbol}</tspan>
+                    <tspan fill={theme.textFill} x="100" dy="0">{theme.symbol}</tspan>
+                  </text>
+                  <text x="100" y="96" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="20" letterSpacing="2">
+                    <tspan stroke="#ffffff" strokeWidth="5" fill="none" strokeLinejoin="round">V.{getWeekNumber(today)}</tspan>
+                    <tspan fill={theme.textFill} x="100" dy="0">V.{getWeekNumber(today)}</tspan>
                   </text>
                 </svg>
                   );
