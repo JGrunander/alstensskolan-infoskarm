@@ -27,9 +27,9 @@ const getSeasonCloudTheme = (month: number) => {
     textFill: "#1a3a5c", symbol: "🍃",
   };
   return {
-    gradTop: "#fde8d0", gradBottom: "#f0c490",
-    strokeStart: "#d4a050", strokeEnd: "#b07830",
-    textFill: "#4a2e10", symbol: "🍁",
+    gradTop: "#e84030", gradBottom: "#c02818",
+    strokeStart: "#a82010", strokeEnd: "#801808",
+    textFill: "#fff8f0", symbol: "🍁",
   };
 };
 
