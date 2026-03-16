@@ -159,26 +159,32 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
-                <svg viewBox="0 0 240 90" className="w-[180px] 2xl:w-[260px] h-auto" style={{ filter: `drop-shadow(0 3px 6px ${theme.strokeEnd}44)` }}>
+                <svg viewBox="0 0 200 200" className="w-[130px] 2xl:w-[190px] h-auto" style={{ filter: `drop-shadow(0 3px 8px ${theme.strokeEnd}55)`, marginBottom: '-10px' }}>
                   <defs>
-                    <linearGradient id="cloudGradCompact" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <linearGradient id="leafGradCompact" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stopColor={theme.gradTop} />
                       <stop offset="100%" stopColor={theme.gradBottom} />
                     </linearGradient>
-                    <linearGradient id="cloudStrokeCompact" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <linearGradient id="leafStrokeCompact" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor={theme.strokeStart} />
                       <stop offset="100%" stopColor={theme.strokeEnd} />
                     </linearGradient>
                   </defs>
                   <path
-                    d="M32,60 Q18,65 10,54 Q2,43 10,34 Q5,22 18,16 Q28,6 46,12 Q56,2 76,6 Q92,0 110,5 Q128,-1 146,5 Q162,0 176,6 Q190,2 200,12 Q214,6 222,16 Q232,22 230,34 Q238,43 230,54 Q222,65 208,60 Q196,68 180,62 Q164,70 148,62 Q132,70 116,64 Q100,70 84,62 Q68,68 52,62 Q40,66 32,60 Z"
-                    fill="url(#cloudGradCompact)"
-                    stroke="url(#cloudStrokeCompact)"
+                    d="M100,10 L112,40 L145,15 L130,50 L170,35 L140,65 L180,60 L145,82 L175,100 L140,100 L155,130 L120,110 L110,145 L100,115 L90,145 L80,110 L45,130 L60,100 L25,100 L55,82 L20,60 L60,65 L30,35 L70,50 L55,15 L88,40 L100,10 Z"
+                    fill="url(#leafGradCompact)"
+                    stroke="url(#leafStrokeCompact)"
                     strokeWidth="3"
+                    strokeLinejoin="round"
                   />
-                  <text x="120" y="38" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="30" letterSpacing="3">
-                    <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">{theme.symbol} VECKA {getWeekNumber(today)}</tspan>
-                    <tspan fill={theme.textFill} x="120" dy="0">{theme.symbol} VECKA {getWeekNumber(today)}</tspan>
+                  <line x1="100" y1="115" x2="100" y2="190" stroke={theme.strokeEnd} strokeWidth="4" strokeLinecap="round" />
+                  <text x="100" y="78" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="18" letterSpacing="1">
+                    <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">{theme.symbol}</tspan>
+                    <tspan fill={theme.textFill} x="100" dy="0">{theme.symbol}</tspan>
+                  </text>
+                  <text x="100" y="98" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="16" letterSpacing="2">
+                    <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">V.{getWeekNumber(today)}</tspan>
+                    <tspan fill={theme.textFill} x="100" dy="0">V.{getWeekNumber(today)}</tspan>
                   </text>
                 </svg>
                   );
