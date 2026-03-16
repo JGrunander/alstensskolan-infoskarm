@@ -156,15 +156,18 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground">
                   {formatYear(today)}
                 </p>
-                <svg viewBox="0 0 240 90" className="w-[180px] 2xl:w-[260px] h-auto" style={{ filter: 'drop-shadow(0 3px 6px rgba(43,143,212,0.3))' }}>
+                {(() => {
+                  const theme = getSeasonCloudTheme(today.getMonth());
+                  return (
+                <svg viewBox="0 0 240 90" className="w-[180px] 2xl:w-[260px] h-auto" style={{ filter: `drop-shadow(0 3px 6px ${theme.strokeEnd}44)` }}>
                   <defs>
                     <linearGradient id="cloudGradCompact" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#e8f4fd" />
-                      <stop offset="100%" stopColor="#b8ddf5" />
+                      <stop offset="0%" stopColor={theme.gradTop} />
+                      <stop offset="100%" stopColor={theme.gradBottom} />
                     </linearGradient>
                     <linearGradient id="cloudStrokeCompact" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#5bb8f0" />
-                      <stop offset="100%" stopColor="#2b8fd4" />
+                      <stop offset="0%" stopColor={theme.strokeStart} />
+                      <stop offset="100%" stopColor={theme.strokeEnd} />
                     </linearGradient>
                   </defs>
                   <path
@@ -174,10 +177,12 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     strokeWidth="3"
                   />
                   <text x="120" y="38" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="30" letterSpacing="3">
-                    <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">VECKA {getWeekNumber(today)}</tspan>
-                    <tspan fill="#1e3a5f" x="120" dy="0">VECKA {getWeekNumber(today)}</tspan>
+                    <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">{theme.symbol} VECKA {getWeekNumber(today)}</tspan>
+                    <tspan fill={theme.textFill} x="120" dy="0">{theme.symbol} VECKA {getWeekNumber(today)}</tspan>
                   </text>
                 </svg>
+                  );
+                })()}
               </div>
             </>
           ) : (
