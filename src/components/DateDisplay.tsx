@@ -189,7 +189,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     <div className="relative flex items-center justify-center" style={{ width: '200px', marginRight: 'calc(-2mm + 4mm)', marginBottom: '-20px', marginTop: '-4mm' }}>
                       <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[260px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 4px 10px ${theme.strokeEnd}55)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ paddingBottom: '15%' }}>
-                        <span style={{ fontSize: '20px', lineHeight: 1, color: theme.textFill, fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '1.5px', textShadow: '0 1px 3px rgba(0,0,0,0.6), 0 0 8px rgba(0,0,0,0.3)', whiteSpace: 'nowrap', WebkitTextStroke: '0.5px rgba(0,0,0,0.3)' }}>VECKA {getWeekNumber(today)}</span>
+                        <span style={{ fontSize: '22px', lineHeight: 1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.5), 0 0 20px rgba(0,0,0,0.3)', whiteSpace: 'nowrap', WebkitTextStroke: '1px rgba(0,0,0,0.4)', paintOrder: 'stroke fill' }}>VECKA {getWeekNumber(today)}</span>
                       </div>
                     </div>
                   );
