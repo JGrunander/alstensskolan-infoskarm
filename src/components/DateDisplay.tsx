@@ -12,25 +12,29 @@ interface DateDisplayProps {
 
 // Season-based cloud theme
 const getSeasonCloudTheme = (month: number) => {
+  // Winter (Dec-Feb): frosty grey-blue bare leaf
   if (month >= 11 || month <= 1) return {
-    gradTop: "#e0eef8", gradBottom: "#b0cfe8",
-    strokeStart: "#7bafd4", strokeEnd: "#4a8ab8",
-    textFill: "#3a3a3a", symbol: "❄️",
+    strokeEnd: "#4a8ab8",
+    textFill: "#ffffff", symbol: "❄️",
+    leafFilter: "saturate(0.15) brightness(1.1) hue-rotate(180deg)",
   };
+  // Spring (Mar-May): fresh bright green
   if (month >= 2 && month <= 4) return {
-    gradTop: "#e4f5e0", gradBottom: "#b4dda8",
-    strokeStart: "#6cb860", strokeEnd: "#3a8a30",
-    textFill: "#1a4a18", symbol: "🌱",
+    strokeEnd: "#3a8a30",
+    textFill: "#ffffff", symbol: "🌱",
+    leafFilter: "hue-rotate(80deg) saturate(1.4) brightness(1.15)",
   };
+  // Summer (Jun-Aug): deep rich green
   if (month >= 5 && month <= 7) return {
-    gradTop: "#ddeefb", gradBottom: "#a4d4f4",
-    strokeStart: "#5bb8f0", strokeEnd: "#2b8fd4",
-    textFill: "#1a3a5c", symbol: "🍃",
+    strokeEnd: "#2b7d24",
+    textFill: "#ffffff", symbol: "🍃",
+    leafFilter: "hue-rotate(90deg) saturate(1.2) brightness(0.95)",
   };
+  // Autumn (Sep-Nov): natural red/orange (original image)
   return {
-    gradTop: "#e84030", gradBottom: "#c02818",
-    strokeStart: "#a82010", strokeEnd: "#801808",
-    textFill: "#fff8f0", symbol: "🍁",
+    strokeEnd: "#801808",
+    textFill: "#ffffff", symbol: "🍁",
+    leafFilter: "saturate(1.2) brightness(1.0)",
   };
 };
 
@@ -161,7 +165,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '130px', marginBottom: '-15px' }}>
-                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full h-auto" style={{ filter: `drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
+                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ paddingBottom: '18%' }}>
                         
                         <span style={{ fontSize: '15px', lineHeight: 1, color: theme.textFill, fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>V.{getWeekNumber(today)}</span>
@@ -184,7 +188,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '170px', marginRight: '-2mm', marginBottom: '-20px' }}>
-                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[230px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${theme.strokeEnd}55)` }} />
+                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[230px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 4px 10px ${theme.strokeEnd}55)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ paddingBottom: '18%' }}>
                         
                         <span style={{ fontSize: '19px', lineHeight: 1, color: theme.textFill, fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 1px 5px rgba(0,0,0,0.5)' }}>V.{getWeekNumber(today)}</span>
