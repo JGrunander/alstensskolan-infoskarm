@@ -160,42 +160,13 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
-                <svg viewBox="0 0 220 250" className="w-[130px] 2xl:w-[190px] h-auto" style={{ filter: `drop-shadow(0 3px 8px ${theme.strokeEnd}55)`, marginBottom: '-15px' }}>
-                  <defs>
-                    <linearGradient id="leafGradCompact" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor={theme.gradTop} />
-                      <stop offset="100%" stopColor={theme.gradBottom} />
-                    </linearGradient>
-                    <linearGradient id="leafStrokeCompact" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor={theme.strokeStart} />
-                      <stop offset="100%" stopColor={theme.strokeEnd} />
-                    </linearGradient>
-                  </defs>
-                  {/* Realistic maple leaf */}
-                  <path
-                    d="M110,12 C112,20 115,30 118,38 C124,32 138,18 148,12 C146,22 142,34 138,42 C144,40 158,36 170,34 C162,42 150,54 142,62 C150,60 168,58 184,58 C172,66 154,76 144,82 C152,84 166,92 178,100 C164,98 148,96 138,96 C142,102 150,116 156,128 C146,120 132,110 124,104 C122,112 118,128 116,142 C114,142 112,142 110,142 C108,128 104,112 102,104 C94,110 80,120 70,128 C76,116 84,102 88,96 C78,96 62,98 48,100 C60,92 74,84 82,82 C72,76 54,66 42,58 C58,58 76,60 84,62 C76,54 64,42 56,34 C68,36 82,40 88,42 C84,34 80,22 78,12 C88,18 102,32 108,38 C111,30 114,20 110,12 Z"
-                    fill="url(#leafGradCompact)"
-                    stroke="url(#leafStrokeCompact)"
-                    strokeWidth="2.5"
-                    strokeLinejoin="round"
-                  />
-                  {/* Stem */}
-                  <path d="M110,142 Q112,165 108,190 Q106,200 110,210" stroke={theme.strokeEnd} strokeWidth="4" fill="none" strokeLinecap="round" />
-                  {/* Veins */}
-                  <line x1="110" y1="42" x2="110" y2="140" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
-                  <line x1="110" y1="65" x2="80" y2="42" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                  <line x1="110" y1="65" x2="140" y2="42" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                  <line x1="110" y1="82" x2="145" y2="82" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
-                  <line x1="110" y1="82" x2="75" y2="82" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
-                  <text x="110" y="78" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="18" letterSpacing="1">
-                    <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">{theme.symbol}</tspan>
-                    <tspan fill={theme.textFill} x="110" dy="0">{theme.symbol}</tspan>
-                  </text>
-                  <text x="110" y="100" textAnchor="middle" dominantBaseline="middle" fontFamily="'Nunito', sans-serif" fontWeight="900" fontSize="16" letterSpacing="2">
-                    <tspan stroke="#ffffff" strokeWidth="4" fill="none" strokeLinejoin="round">V.{getWeekNumber(today)}</tspan>
-                    <tspan fill={theme.textFill} x="110" dy="0">V.{getWeekNumber(today)}</tspan>
-                  </text>
-                </svg>
+                    <div className="relative flex items-center justify-center" style={{ width: '130px', marginBottom: '-15px' }}>
+                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full h-auto" style={{ filter: `drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ paddingBottom: '18%' }}>
+                        <span style={{ fontSize: '16px', lineHeight: 1, color: theme.textFill, fontFamily: "'Nunito', sans-serif", fontWeight: 900, textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>{theme.symbol}</span>
+                        <span style={{ fontSize: '15px', lineHeight: 1, color: theme.textFill, fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>V.{getWeekNumber(today)}</span>
+                      </div>
+                    </div>
                   );
                 })()}
               </div>
