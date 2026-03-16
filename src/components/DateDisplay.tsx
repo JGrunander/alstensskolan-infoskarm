@@ -9,6 +9,30 @@ interface DateDisplayProps {
   compact?: boolean;
 }
 
+// Season-based cloud theme
+const getSeasonCloudTheme = (month: number) => {
+  if (month >= 11 || month <= 1) return {
+    gradTop: "#e0eef8", gradBottom: "#b0cfe8",
+    strokeStart: "#7bafd4", strokeEnd: "#4a8ab8",
+    textFill: "#3a3a3a", symbol: "❄️",
+  };
+  if (month >= 2 && month <= 4) return {
+    gradTop: "#e4f5e0", gradBottom: "#b4dda8",
+    strokeStart: "#6cb860", strokeEnd: "#3a8a30",
+    textFill: "#1a4a18", symbol: "🌱",
+  };
+  if (month >= 5 && month <= 7) return {
+    gradTop: "#ddeefb", gradBottom: "#a4d4f4",
+    strokeStart: "#5bb8f0", strokeEnd: "#2b8fd4",
+    textFill: "#1a3a5c", symbol: "🍃",
+  };
+  return {
+    gradTop: "#fde8d0", gradBottom: "#f0c490",
+    strokeStart: "#d4a050", strokeEnd: "#b07830",
+    textFill: "#4a2e10", symbol: "🍁",
+  };
+};
+
 const DateDisplay = ({ compact = false }: DateDisplayProps) => {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [sunsetTime, setSunsetTime] = useState<string | null>(null);
