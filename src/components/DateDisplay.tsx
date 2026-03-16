@@ -167,7 +167,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     <div className="relative flex items-center justify-center" style={{ width: '150px', marginBottom: '-15px' }}>
                       <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[200px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ paddingBottom: '15%' }}>
-                        <span style={{ fontSize: '14px', lineHeight: 1, color: theme.textFill, fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '1px', textShadow: '0 1px 4px rgba(0,0,0,0.4)', background: 'rgba(0,0,0,0.25)', padding: '4px 8px', borderRadius: '6px', whiteSpace: 'nowrap' }}>VECKA {getWeekNumber(today)}</span>
+                        <span style={{ fontSize: '16px', lineHeight: 1, color: theme.textFill, fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '1.5px', textShadow: '0 1px 3px rgba(0,0,0,0.6), 0 0 8px rgba(0,0,0,0.3)', whiteSpace: 'nowrap', WebkitTextStroke: '0.5px rgba(0,0,0,0.3)' }}>VECKA {getWeekNumber(today)}</span>
                       </div>
                     </div>
                   );
