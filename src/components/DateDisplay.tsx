@@ -165,7 +165,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '130px', marginBottom: '-15px' }}>
-                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full h-auto" style={{ filter: `drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
+                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ paddingBottom: '18%' }}>
                         
                         <span style={{ fontSize: '15px', lineHeight: 1, color: theme.textFill, fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>V.{getWeekNumber(today)}</span>
