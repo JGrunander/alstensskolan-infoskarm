@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import sunsetIcon from "@/assets/sunset-icon-new.png";
 import veckaCloud from "@/assets/vecka-cloud.png";
-import mapleLeaf from "@/assets/maple-leaf-hd.png";
+import mapleLeaf from "@/assets/maple-leaf.webp";
 
 interface DateDisplayProps {
   compact?: boolean;
@@ -166,7 +166,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '170px', marginBottom: '-15px' }}>
                       <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[220px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
-                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ paddingBottom: '15%' }}>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span style={{ fontSize: '18px', lineHeight: 1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.5), 0 0 20px rgba(0,0,0,0.3)', whiteSpace: 'nowrap', WebkitTextStroke: '1px rgba(0,0,0,0.4)', paintOrder: 'stroke fill' }}>VECKA {getWeekNumber(today)}</span>
                       </div>
                     </div>
@@ -188,7 +188,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '220px', marginRight: 'calc(-2mm + 4mm)', marginBottom: '-20px', marginTop: '-4mm' }}>
                       <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[285px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 4px 10px ${theme.strokeEnd}55)` }} />
-                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ paddingBottom: '15%', marginLeft: '-2mm', marginTop: '-1mm' }}>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span style={{ fontSize: '22px', lineHeight: 1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.5), 0 0 20px rgba(0,0,0,0.3)', whiteSpace: 'nowrap', WebkitTextStroke: '1px rgba(0,0,0,0.4)', paintOrder: 'stroke fill' }}>VECKA {getWeekNumber(today)}</span>
                       </div>
                     </div>
