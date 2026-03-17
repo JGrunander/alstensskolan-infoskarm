@@ -34,7 +34,7 @@ const getSeasonCloudTheme = (month: number) => {
   return {
     strokeEnd: "#801808",
     textFill: "#ffffff", symbol: "🍁",
-    leafFilter: "saturate(1.2) brightness(1.0)",
+    leafFilter: "saturate(1.35) brightness(1.05) contrast(1.1)",
   };
 };
 
