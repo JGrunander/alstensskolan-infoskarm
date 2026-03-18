@@ -166,6 +166,19 @@ const MealSchedule = () => {
         )}
       </div>
 
+      {/* Challenge banner - compact single row */}
+      <div className="flex items-center justify-center text-center flex-wrap gap-x-2 py-1 px-3 mb-2 rounded-lg bg-secondary/10 border border-secondary/20" style={{ marginTop: '-2mm' }}>
+        <span className="text-[1rem] 2xl:text-[1.15rem] font-extrabold text-foreground uppercase tracking-wider">
+          ⭐ Utmaningen:
+        </span>
+        <span className="text-[0.9rem] 2xl:text-[1.05rem] font-semibold text-foreground/80">
+          Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
+        </span>
+        <span className="text-[0.9rem] 2xl:text-[1.05rem] font-bold text-foreground/90 uppercase">
+          — Lämna tillbaka PARKIS Leksaker
+        </span>
+      </div>
+
       {meals.length === 0 ? (
         <div className="text-center py-6">
           <p className="text-lg font-semibold text-foreground mb-1">🎄 Skolan är stängd</p>
@@ -279,21 +292,6 @@ const MealSchedule = () => {
         </div>
       )}
 
-      {/* Challenge banner */}
-      <div className="flex flex-col items-center justify-center text-center mt-4 py-3 px-4 rounded-xl bg-secondary/10 border border-secondary/20">
-        <p className="text-[1.3rem] 2xl:text-[1.5rem] font-extrabold text-foreground uppercase tracking-wider">
-          Utmaningen
-        </p>
-        <p className="text-[1.05rem] 2xl:text-[1.2rem] font-semibold text-foreground/80 uppercase tracking-wide leading-snug">
-          Bra återlämnande under skoldagen och fritids ger en stjärna ⭐
-        </p>
-        <p className="text-[1.05rem] 2xl:text-[1.2rem] font-semibold text-foreground/80 uppercase tracking-wide leading-snug">
-          Vid 30 stjärnor händer något skoj!
-        </p>
-        <p className="text-[1.1rem] 2xl:text-[1.3rem] font-bold text-foreground/90 uppercase tracking-wide mt-1">
-          Lämna tillbaka PARKIS Leksaker
-        </p>
-      </div>
     </div>
   );
 };
