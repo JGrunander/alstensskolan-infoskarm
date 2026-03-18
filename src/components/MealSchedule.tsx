@@ -164,19 +164,17 @@ const MealSchedule = () => {
             </span>
           </div>
         )}
-      </div>
-
-      {/* Challenge banner - compact single row */}
-      <div className="flex items-center justify-center text-center flex-wrap gap-x-2 py-1 px-3 mb-2 rounded-lg bg-secondary/10 border border-secondary/20" style={{ marginTop: '-2mm' }}>
-        <span className="text-[1rem] 2xl:text-[1.15rem] font-extrabold text-foreground uppercase tracking-wider">
-          ⭐ Utmaningen:
-        </span>
-        <span className="text-[0.9rem] 2xl:text-[1.05rem] font-semibold text-foreground/80">
-          Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
-        </span>
-        <span className="text-[0.9rem] 2xl:text-[1.05rem] font-bold text-foreground/90 uppercase">
-          — Lämna tillbaka PARKIS Leksaker
-        </span>
+        <div className="ml-auto flex items-center gap-x-2 py-1.5 px-4 rounded-lg bg-secondary/10 border border-secondary/20">
+          <span className="text-[1rem] 2xl:text-[1.15rem] font-extrabold text-foreground uppercase tracking-wider whitespace-nowrap">
+            ⭐ Utmaningen:
+          </span>
+          <span className="text-[0.9rem] 2xl:text-[1.05rem] font-semibold text-foreground/80">
+            Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
+          </span>
+          <span className="text-[0.9rem] 2xl:text-[1.05rem] font-bold text-foreground/90 uppercase whitespace-nowrap">
+            — Lämna tillbaka PARKIS Leksaker
+          </span>
+        </div>
       </div>
 
       {meals.length === 0 ? (
