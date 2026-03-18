@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import mapleLeaf from "@/assets/maple-leaf.webp";
-import mapleLeaf from "@/assets/maple-leaf.webp";
 
 interface DateDisplayProps {
   compact?: boolean;

@@ -3,7 +3,6 @@ import { Cloud, CloudRain, CloudSnow, Sun, CloudSun, ArrowDown, ArrowUp } from "
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import sunsetIcon from "@/assets/sunset-icon-new.png";
-import { Card } from "@/components/ui/card";
 
 interface DayWeather {
   temperature: number;
