@@ -310,6 +310,32 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
           </div>
         </div>
       </div>
+      {/* Sun time display */}
+      {isAfterSunset && sunriseTime ? (
+        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '-2mm' }}>
+          <img 
+            src={sunsetIcon} 
+            alt="Soluppgång"
+            className={`${compact ? 'w-[70px] 2xl:w-[95px]' : 'w-[100px] 2xl:w-[130px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
+            onClick={handleSunClick}
+          />
+          <span className="text-[1.7rem] 2xl:text-[2.5rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+            <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowUp className="w-8 h-8 2xl:w-11 2xl:h-11 text-yellow-500 [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
+          </span>
+        </div>
+      ) : sunsetTime ? (
+        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '-2mm' }}>
+          <img 
+            src={sunsetIcon} 
+            alt="Solnedgång" 
+            className={`${compact ? 'w-[70px] 2xl:w-[95px]' : 'w-[100px] 2xl:w-[130px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
+            onClick={handleSunClick}
+          />
+          <span className="text-[1.7rem] 2xl:text-[2.5rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+            <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowDown className="w-8 h-8 2xl:w-11 2xl:h-11 text-foreground" strokeWidth={4} /> <span className="font-semibold underline">{sunsetTime}</span>
+          </span>
+        </div>
+      ) : null}
     </Card>
   );
 };
