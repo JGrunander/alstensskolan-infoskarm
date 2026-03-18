@@ -37,58 +37,6 @@ const getSeasonCloudTheme = (month: number) => {
 const DateDisplay = ({ compact = false }: DateDisplayProps) => {
   const today = new Date();
 
-  // Update current time every minute for sun comparison
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 60000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Fetch sun times
-  useEffect(() => {
-    const fetchSunTimes = async () => {
-      try {
-        const lat = 59.34;
-        const lon = 17.95;
-        const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset,sunrise&timezone=Europe/Stockholm&forecast_days=2`
-        );
-        const data = await response.json();
-        
-        if (data.daily) {
-          if (data.daily.sunset && data.daily.sunset[0]) {
-            const sunsetDateTime = data.daily.sunset[0];
-            const timeOnly = sunsetDateTime.split("T")[1];
-            setSunsetTime(timeOnly);
-          }
-          if (data.daily.sunrise && data.daily.sunrise[1]) {
-            const sunriseDateTime = data.daily.sunrise[1];
-            const timeOnly = sunriseDateTime.split("T")[1];
-            setSunriseTime(timeOnly);
-          }
-        }
-      } catch (error) {
-        console.error("Failed to fetch sun times:", error);
-      }
-    };
-
-    fetchSunTimes();
-    const interval = setInterval(fetchSunTimes, 60 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Check if current time is after sunset
-  useEffect(() => {
-    if (sunsetTime) {
-      const now = currentTime;
-      const [sunsetHour, sunsetMinute] = sunsetTime.split(":").map(Number);
-      const sunsetDate = new Date(now);
-      sunsetDate.setHours(sunsetHour, sunsetMinute, 0, 0);
-      
-      setShowSunrise(now > sunsetDate);
-    }
-  }, [currentTime, sunsetTime]);
 
   const formatDate = (date: Date) => {
     return date.toLocaleDateString("sv-SE", {
