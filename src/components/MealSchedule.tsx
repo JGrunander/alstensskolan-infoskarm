@@ -165,7 +165,7 @@ const MealSchedule = () => {
           </div>
         )}
         {/* Challenge banner - beside header */}
-        <div className="ml-auto flex items-center gap-x-3 py-1.5 px-4 rounded-lg border-2 border-primary/40 bg-primary/10">
+        <div className="ml-auto flex items-center gap-x-3 py-1.5 px-4 rounded-lg border-2 bg-amber-50" style={{ borderColor: 'hsl(35, 80%, 50%)' }}>
           <span className="text-[1rem] 2xl:text-[1.15rem] font-semibold text-foreground/85">
             Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
           </span>
