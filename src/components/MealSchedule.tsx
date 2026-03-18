@@ -171,9 +171,6 @@ const MealSchedule = () => {
           <span className="text-[0.9rem] 2xl:text-[1.05rem] font-semibold text-foreground/80">
             Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
           </span>
-          <span className="text-[0.9rem] 2xl:text-[1.05rem] font-bold text-foreground/90 uppercase whitespace-nowrap">
-            — Lämna tillbaka PARKIS Leksaker
-          </span>
         </div>
       </div>
 
