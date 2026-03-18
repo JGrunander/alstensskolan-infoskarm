@@ -165,10 +165,10 @@ const MealSchedule = () => {
           </div>
         )}
         <div className="ml-auto flex items-center gap-x-2 py-1.5 px-4 rounded-lg bg-secondary/10 border border-secondary/20">
-          <span className="text-[1rem] 2xl:text-[1.15rem] font-extrabold text-foreground uppercase tracking-wider whitespace-nowrap">
+          <span className="text-[1.2rem] 2xl:text-[1.4rem] font-extrabold text-foreground uppercase tracking-wider whitespace-nowrap">
             ⭐ Utmaningen:
           </span>
-          <span className="text-[0.9rem] 2xl:text-[1.05rem] font-semibold text-foreground/80">
+          <span className="text-[1.1rem] 2xl:text-[1.25rem] font-semibold text-foreground/80">
             Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
           </span>
         </div>
