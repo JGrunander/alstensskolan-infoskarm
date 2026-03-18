@@ -277,15 +277,15 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
       <div className="flex items-start justify-center gap-6 2xl:gap-8 relative z-10" style={{ marginTop: '-0.5mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
-          <div className="text-center leading-[1.3]">
-            <p className="text-[2.5rem] 2xl:text-[3.5rem] text-foreground font-bold leading-[1.3]">Idag</p>
-            <p className="text-[2.5rem] 2xl:text-[3.5rem] font-bold text-foreground leading-[1.3]">
+          <div className="text-center leading-[1.15]">
+            <p className="text-[2.5rem] 2xl:text-[3.5rem] text-foreground font-bold leading-[1.15]">Idag</p>
+            <p className="text-[2.5rem] 2xl:text-[3.5rem] font-bold text-foreground leading-[1.15]">
               {weather.today.temperature}°C
             </p>
-            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic leading-[1.3] ${!isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
+            <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic leading-[1.15] ${!isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.today.description}
             </p>
-            <p className={`text-[1.36rem] 2xl:text-[1.92rem] font-bold italic tracking-wide leading-[1.3] ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
+            <p className={`text-[1.36rem] 2xl:text-[1.92rem] font-bold italic tracking-wide leading-[1.15] ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
               Känns som {weather.today.feelsLike}°
             </p>
           </div>
