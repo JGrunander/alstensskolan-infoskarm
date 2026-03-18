@@ -1,5 +1,8 @@
-import { useEffect, useState } from "react";
-import { Cloud, CloudRain, CloudSnow, Sun, CloudSun } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { Cloud, CloudRain, CloudSnow, Sun, CloudSun, ArrowDown, ArrowUp } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Card } from "@/components/ui/card";
+import sunsetIcon from "@/assets/sunset-icon-new.png";
 import { Card } from "@/components/ui/card";
 
 interface DayWeather {

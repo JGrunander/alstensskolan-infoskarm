@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
-import { ArrowDown, ArrowUp } from "lucide-react";
-import sunsetIcon from "@/assets/sunset-icon-new.png";
-import veckaCloud from "@/assets/vecka-cloud.png";
+import mapleLeaf from "@/assets/maple-leaf.webp";
 import mapleLeaf from "@/assets/maple-leaf.webp";
 
 interface DateDisplayProps {
