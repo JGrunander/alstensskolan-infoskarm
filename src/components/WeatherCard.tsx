@@ -76,8 +76,8 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
 };
 
 const Sunshine = ({ compact = false }: { compact?: boolean }) => {
-  const topOffset = compact ? 'calc(32% + 2.5mm)' : 'calc(32% + 1.5mm)';
-  const leftOffset = compact ? 'calc(49%)' : 'calc(49% + 3mm)';
+  const topOffset = compact ? 'calc(38%)' : 'calc(35%)';
+  const leftOffset = '50%';
   return (
   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
     {/* Warm golden glow */}
