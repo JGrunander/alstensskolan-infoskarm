@@ -118,7 +118,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   ⭐ Utmaningen
                 </p>
                 <p className="text-[1rem] 2xl:text-[1.2rem] font-bold text-foreground/90 uppercase tracking-wide leading-snug mt-0.5">
-                  Lämna tillbaka PARKIS Leksaker
+                  Lämna tillbaka PARKIS-LEKSAKER
                 </p>
               </div>
             </div>
