@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { Card } from "@/components/ui/card";
 import { Card } from "@/components/ui/card";
 import mapleLeaf from "@/assets/maple-leaf.webp";
 
