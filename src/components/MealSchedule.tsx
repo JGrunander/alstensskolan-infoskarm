@@ -154,7 +154,7 @@ const MealSchedule = () => {
           <UtensilsCrossed className="w-10 h-10 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={2.5} />
         </div>
         <div>
-          <h2 className="text-[2rem] 2xl:text-[2.5rem] font-extrabold text-foreground tracking-tight">Veckans Matsedel</h2>
+          <h2 className="text-[2rem] 2xl:text-[2.5rem] font-extrabold text-foreground tracking-tight whitespace-nowrap">Veckans Matsedel</h2>
           <p className="text-foreground/90 text-lg 2xl:text-xl font-medium" style={{ marginTop: '-3mm', marginLeft: '1mm' }}>Måndagar till Fredagar</p>
         </div>
         {getWeekNumber(new Date()) === 9 && (
@@ -164,15 +164,16 @@ const MealSchedule = () => {
             </span>
           </div>
         )}
-        {/* Challenge banner - beside header */}
-        <div className="ml-auto flex items-center gap-x-3 py-1.5 px-4 rounded-lg border-2 bg-amber-50" style={{ borderColor: 'hsl(35, 80%, 50%)' }}>
-          <span className="text-[1rem] 2xl:text-[1.2rem] font-bold text-foreground/90 uppercase tracking-wide">
-            Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
-          </span>
-          <span className="text-[1.3rem] 2xl:text-[1.5rem] font-extrabold uppercase tracking-wider whitespace-nowrap" style={{ color: 'hsl(25, 85%, 40%)' }}>
-            ⭐ 0/30
-          </span>
-        </div>
+      </div>
+
+      {/* Challenge banner - centered below header */}
+      <div className="flex items-center justify-center gap-x-3 py-1.5 px-4 rounded-lg border-2 bg-amber-50" style={{ borderColor: 'hsl(35, 80%, 50%)', marginTop: '-3mm', marginBottom: '2mm' }}>
+        <span className="text-[1rem] 2xl:text-[1.2rem] font-bold text-foreground/90 uppercase tracking-wide">
+          Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
+        </span>
+        <span className="text-[1.3rem] 2xl:text-[1.5rem] font-extrabold uppercase tracking-wider whitespace-nowrap" style={{ color: 'hsl(25, 85%, 40%)' }}>
+          ⭐ 0/30
+        </span>
       </div>
 
       {meals.length === 0 ? (
