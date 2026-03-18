@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
-import { Cloud, CloudRain, CloudSnow, Sun, CloudSun } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { Cloud, CloudRain, CloudSnow, Sun, CloudSun, ArrowDown, ArrowUp } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
+import sunsetIcon from "@/assets/sunset-icon-new.png";
 
 interface DayWeather {
   temperature: number;
@@ -105,31 +107,54 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(true);
   const [isAfterSunset, setIsAfterSunset] = useState(false);
+  const [sunsetTime, setSunsetTime] = useState<string | null>(null);
+  const [sunriseTime, setSunriseTime] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const clickCountRef = useRef(0);
+  const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Check if it's after sunset to disable clear weather styling
+  // Triple-click handler for sun icon - navigates to icon gallery
+  const handleSunClick = () => {
+    clickCountRef.current += 1;
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    if (clickCountRef.current >= 3) {
+      clickCountRef.current = 0;
+      navigate("/ikoner");
+    } else {
+      clickTimeoutRef.current = setTimeout(() => { clickCountRef.current = 0; }, 500);
+    }
+  };
+
+  // Fetch sun times (sunset + tomorrow's sunrise)
   useEffect(() => {
-    const checkSunset = async () => {
+    const fetchSunTimes = async () => {
       try {
         const lat = 59.34;
         const lon = 17.95;
         const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset&timezone=Europe/Stockholm&forecast_days=1`
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset,sunrise&timezone=Europe/Stockholm&forecast_days=2`
         );
         const data = await response.json();
-        if (data.daily?.sunset?.[0]) {
-          const sunsetDateTime = data.daily.sunset[0];
-          const [sunsetHour, sunsetMinute] = sunsetDateTime.split("T")[1].split(":").map(Number);
-          const now = new Date();
-          const sunsetDate = new Date(now);
-          sunsetDate.setHours(sunsetHour, sunsetMinute, 0, 0);
-          setIsAfterSunset(now > sunsetDate);
+        if (data.daily) {
+          if (data.daily.sunset?.[0]) {
+            const timeOnly = data.daily.sunset[0].split("T")[1];
+            setSunsetTime(timeOnly);
+            const [h, m] = timeOnly.split(":").map(Number);
+            const now = new Date();
+            const sunsetDate = new Date(now);
+            sunsetDate.setHours(h, m, 0, 0);
+            setIsAfterSunset(now > sunsetDate);
+          }
+          if (data.daily.sunrise?.[1]) {
+            setSunriseTime(data.daily.sunrise[1].split("T")[1]);
+          }
         }
       } catch (error) {
-        console.error("Failed to check sunset:", error);
+        console.error("Failed to fetch sun times:", error);
       }
     };
-    checkSunset();
-    const interval = setInterval(checkSunset, 60000);
+    fetchSunTimes();
+    const interval = setInterval(fetchSunTimes, 60000);
     return () => clearInterval(interval);
   }, []);
 
@@ -285,6 +310,32 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
           </div>
         </div>
       </div>
+      {/* Sun time display */}
+      {isAfterSunset && sunriseTime ? (
+        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '-2mm' }}>
+          <img 
+            src={sunsetIcon} 
+            alt="Soluppgång"
+            className={`${compact ? 'w-[70px] 2xl:w-[95px]' : 'w-[100px] 2xl:w-[130px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
+            onClick={handleSunClick}
+          />
+          <span className="text-[1.7rem] 2xl:text-[2.5rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+            <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowUp className="w-8 h-8 2xl:w-11 2xl:h-11 text-yellow-500 [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
+          </span>
+        </div>
+      ) : sunsetTime ? (
+        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '-2mm' }}>
+          <img 
+            src={sunsetIcon} 
+            alt="Solnedgång" 
+            className={`${compact ? 'w-[70px] 2xl:w-[95px]' : 'w-[100px] 2xl:w-[130px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
+            onClick={handleSunClick}
+          />
+          <span className="text-[1.7rem] 2xl:text-[2.5rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
+            <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowDown className="w-8 h-8 2xl:w-11 2xl:h-11 text-foreground" strokeWidth={4} /> <span className="font-semibold underline">{sunsetTime}</span>
+          </span>
+        </div>
+      ) : null}
     </Card>
   );
 };

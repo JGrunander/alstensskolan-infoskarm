@@ -1,9 +1,4 @@
-import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
-import { ArrowDown, ArrowUp } from "lucide-react";
-import sunsetIcon from "@/assets/sunset-icon-new.png";
-import veckaCloud from "@/assets/vecka-cloud.png";
 import mapleLeaf from "@/assets/maple-leaf.webp";
 
 interface DateDisplayProps {
@@ -39,85 +34,8 @@ const getSeasonCloudTheme = (month: number) => {
 };
 
 const DateDisplay = ({ compact = false }: DateDisplayProps) => {
-  const [currentTime, setCurrentTime] = useState(new Date());
-  const [sunsetTime, setSunsetTime] = useState<string | null>(null);
-  const [sunriseTime, setSunriseTime] = useState<string | null>(null);
-  const [showSunrise, setShowSunrise] = useState(false);
   const today = new Date();
-  const navigate = useNavigate();
-  const clickCountRef = useRef(0);
-  const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Triple-click handler for sun icon - navigates to icon gallery
-  const handleSunClick = () => {
-    clickCountRef.current += 1;
-    
-    if (clickTimeoutRef.current) {
-      clearTimeout(clickTimeoutRef.current);
-    }
-    
-    if (clickCountRef.current >= 3) {
-      clickCountRef.current = 0;
-      navigate("/ikoner");
-    } else {
-      clickTimeoutRef.current = setTimeout(() => {
-        clickCountRef.current = 0;
-      }, 500);
-    }
-  };
-
-  // Update current time every minute for sun comparison
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 60000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Fetch sun times
-  useEffect(() => {
-    const fetchSunTimes = async () => {
-      try {
-        const lat = 59.34;
-        const lon = 17.95;
-        const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset,sunrise&timezone=Europe/Stockholm&forecast_days=2`
-        );
-        const data = await response.json();
-        
-        if (data.daily) {
-          if (data.daily.sunset && data.daily.sunset[0]) {
-            const sunsetDateTime = data.daily.sunset[0];
-            const timeOnly = sunsetDateTime.split("T")[1];
-            setSunsetTime(timeOnly);
-          }
-          if (data.daily.sunrise && data.daily.sunrise[1]) {
-            const sunriseDateTime = data.daily.sunrise[1];
-            const timeOnly = sunriseDateTime.split("T")[1];
-            setSunriseTime(timeOnly);
-          }
-        }
-      } catch (error) {
-        console.error("Failed to fetch sun times:", error);
-      }
-    };
-
-    fetchSunTimes();
-    const interval = setInterval(fetchSunTimes, 60 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Check if current time is after sunset
-  useEffect(() => {
-    if (sunsetTime) {
-      const now = currentTime;
-      const [sunsetHour, sunsetMinute] = sunsetTime.split(":").map(Number);
-      const sunsetDate = new Date(now);
-      sunsetDate.setHours(sunsetHour, sunsetMinute, 0, 0);
-      
-      setShowSunrise(now > sunsetDate);
-    }
-  }, [currentTime, sunsetTime]);
 
   const formatDate = (date: Date) => {
     return date.toLocaleDateString("sv-SE", {
@@ -197,46 +115,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </div>
             </div>
           )}
-          {showSunrise && sunriseTime ? (
-            <div className="flex items-center justify-center gap-2" style={{ marginLeft: '-3mm' }}>
-              <img 
-                src={sunsetIcon} 
-                alt="Soluppgång"
-                className={`${compact ? 'w-[82px] 2xl:w-[109px]' : 'w-[120px] 2xl:w-[155px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
-                onClick={handleSunClick}
-              />
-              {compact ? (
-                <span className="text-[1.7rem] 2xl:text-[2.72rem] text-muted-foreground font-semibold flex flex-col items-center gap-0">
-                  <span className="flex items-center gap-1.5"><span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går</span>
-                  <span className="flex items-center gap-1.5"><ArrowUp className="w-9 h-9 2xl:w-12 2xl:h-12 text-yellow-500 [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]" strokeWidth={4} /><span className="font-semibold underline">{sunriseTime}</span></span>
-                </span>
-              ) : (
-                <span className="text-[2rem] 2xl:text-[3rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowUp className="w-10 h-10 2xl:w-14 2xl:h-14 text-yellow-500 [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
-                </span>
-              )}
-            </div>
-          ) : sunsetTime ? (
-             <div className="flex items-center justify-center gap-2" style={{ marginTop: compact ? undefined : '-14mm', marginLeft: '-3mm' }}>
-             <img 
-                src={sunsetIcon} 
-                alt="Solnedgång" 
-                className={`${compact ? 'w-[82px] 2xl:w-[109px]' : 'w-[120px] 2xl:w-[155px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
-                style={{ marginTop: compact ? undefined : '1mm' }}
-                onClick={handleSunClick}
-              />
-              {compact ? (
-                <span className="text-[1.7rem] 2xl:text-[2.72rem] text-muted-foreground font-semibold flex flex-col items-center gap-0">
-                  <span className="flex items-center gap-1.5"><span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går</span>
-                  <span className="flex items-center gap-1.5"><ArrowDown className="w-9 h-9 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={4} /><span className="font-semibold underline">{sunsetTime}</span></span>
-                </span>
-              ) : (
-                <span className="text-[2rem] 2xl:text-[3rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowDown className="w-10 h-10 2xl:w-14 2xl:h-14 text-foreground" strokeWidth={4} /> <span className="font-semibold underline">{sunsetTime}</span>
-                </span>
-              )}
-            </div>
-          ) : null}
+
         </div>
     </Card>
     </div>
