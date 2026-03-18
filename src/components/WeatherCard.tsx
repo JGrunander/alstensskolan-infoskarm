@@ -285,7 +285,7 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
             <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic leading-[1.15] ${!isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.today.description}
             </p>
-            <p className={`text-[1.36rem] 2xl:text-[1.92rem] font-bold italic tracking-wide leading-[1.15] ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
+            <p className={`text-[1.36rem] 2xl:text-[1.92rem] font-bold italic tracking-wide leading-[1.15] ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`} style={{ marginTop: '0.5mm', marginBottom: '0.5mm' }}>
               Känns som {weather.today.feelsLike}°
             </p>
           </div>
@@ -304,7 +304,7 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
             <p className={`text-[1.9rem] 2xl:text-[2.7rem] font-extrabold italic leading-[1.15] ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {weather.tomorrow.description}
             </p>
-            <p className={`text-[1.36rem] 2xl:text-[1.92rem] font-bold italic tracking-wide leading-[1.15] ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`}>
+            <p className={`text-[1.36rem] 2xl:text-[1.92rem] font-bold italic tracking-wide leading-[1.15] ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`} style={{ marginTop: '0.5mm', marginBottom: '0.5mm' }}>
               Känns som {weather.tomorrow.feelsLike}°
             </p>
           </div>
