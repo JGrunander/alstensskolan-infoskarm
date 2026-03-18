@@ -97,7 +97,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-2mm' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="flex items-center justify-center gap-3 w-full" style={{ marginTop: '-2mm' }}>
+              <div className="flex items-center justify-center gap-3" style={{ marginTop: '-2mm' }}>
                 <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0 rounded-lg" style={{ fontFamily: "'Georgia', serif" }}>
                   {formatYear(today)}
                 </p>
