@@ -35,32 +35,7 @@ const getSeasonCloudTheme = (month: number) => {
 };
 
 const DateDisplay = ({ compact = false }: DateDisplayProps) => {
-  const [currentTime, setCurrentTime] = useState(new Date());
-  const [sunsetTime, setSunsetTime] = useState<string | null>(null);
-  const [sunriseTime, setSunriseTime] = useState<string | null>(null);
-  const [showSunrise, setShowSunrise] = useState(false);
   const today = new Date();
-  const navigate = useNavigate();
-  const clickCountRef = useRef(0);
-  const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Triple-click handler for sun icon - navigates to icon gallery
-  const handleSunClick = () => {
-    clickCountRef.current += 1;
-    
-    if (clickTimeoutRef.current) {
-      clearTimeout(clickTimeoutRef.current);
-    }
-    
-    if (clickCountRef.current >= 3) {
-      clickCountRef.current = 0;
-      navigate("/ikoner");
-    } else {
-      clickTimeoutRef.current = setTimeout(() => {
-        clickCountRef.current = 0;
-      }, 500);
-    }
-  };
 
   // Update current time every minute for sun comparison
   useEffect(() => {
