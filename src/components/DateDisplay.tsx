@@ -180,7 +180,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {formatDateShort(today)}
               </p>
               <div className="flex items-center justify-between w-full" style={{ marginTop: '-2mm' }}>
-                <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0.5 rounded-lg" style={{ marginTop: '-5mm', marginLeft: '1mm', fontFamily: "'Georgia', serif" }}>
+                <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0 rounded-lg" style={{ marginTop: '-5mm', marginLeft: '1mm', fontFamily: "'Georgia', serif" }}>
                   {formatYear(today)}
                 </p>
                 {(() => {
