@@ -278,6 +278,22 @@ const MealSchedule = () => {
           )}
         </div>
       )}
+
+      {/* Challenge banner */}
+      <div className="flex flex-col items-center justify-center text-center mt-4 py-3 px-4 rounded-xl bg-secondary/10 border border-secondary/20">
+        <p className="text-[1.3rem] 2xl:text-[1.5rem] font-extrabold text-foreground uppercase tracking-wider">
+          Utmaningen
+        </p>
+        <p className="text-[1.05rem] 2xl:text-[1.2rem] font-semibold text-foreground/80 uppercase tracking-wide leading-snug">
+          Bra återlämnande under skoldagen och fritids ger en stjärna ⭐
+        </p>
+        <p className="text-[1.05rem] 2xl:text-[1.2rem] font-semibold text-foreground/80 uppercase tracking-wide leading-snug">
+          Vid 30 stjärnor händer något skoj!
+        </p>
+        <p className="text-[1.1rem] 2xl:text-[1.3rem] font-bold text-foreground/90 uppercase tracking-wide mt-1">
+          Lämna tillbaka PARKIS Leksaker
+        </p>
+      </div>
     </div>
   );
 };
