@@ -116,46 +116,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </div>
             </div>
           )}
-          {showSunrise && sunriseTime ? (
-            <div className="flex items-center justify-center gap-2" style={{ marginLeft: '-3mm' }}>
-              <img 
-                src={sunsetIcon} 
-                alt="Soluppgång"
-                className={`${compact ? 'w-[82px] 2xl:w-[109px]' : 'w-[120px] 2xl:w-[155px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
-                onClick={handleSunClick}
-              />
-              {compact ? (
-                <span className="text-[1.7rem] 2xl:text-[2.72rem] text-muted-foreground font-semibold flex flex-col items-center gap-0">
-                  <span className="flex items-center gap-1.5"><span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går</span>
-                  <span className="flex items-center gap-1.5"><ArrowUp className="w-9 h-9 2xl:w-12 2xl:h-12 text-yellow-500 [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]" strokeWidth={4} /><span className="font-semibold underline">{sunriseTime}</span></span>
-                </span>
-              ) : (
-                <span className="text-[2rem] 2xl:text-[3rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowUp className="w-10 h-10 2xl:w-14 2xl:h-14 text-yellow-500 [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]" strokeWidth={4} /> <span className="font-semibold underline">{sunriseTime}</span>
-                </span>
-              )}
-            </div>
-          ) : sunsetTime ? (
-             <div className="flex items-center justify-center gap-2" style={{ marginTop: compact ? undefined : '-14mm', marginLeft: '-3mm' }}>
-             <img 
-                src={sunsetIcon} 
-                alt="Solnedgång" 
-                className={`${compact ? 'w-[82px] 2xl:w-[109px]' : 'w-[120px] 2xl:w-[155px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
-                style={{ marginTop: compact ? undefined : '1mm' }}
-                onClick={handleSunClick}
-              />
-              {compact ? (
-                <span className="text-[1.7rem] 2xl:text-[2.72rem] text-muted-foreground font-semibold flex flex-col items-center gap-0">
-                  <span className="flex items-center gap-1.5"><span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går</span>
-                  <span className="flex items-center gap-1.5"><ArrowDown className="w-9 h-9 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={4} /><span className="font-semibold underline">{sunsetTime}</span></span>
-                </span>
-              ) : (
-                <span className="text-[2rem] 2xl:text-[3rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowDown className="w-10 h-10 2xl:w-14 2xl:h-14 text-foreground" strokeWidth={4} /> <span className="font-semibold underline">{sunsetTime}</span>
-                </span>
-              )}
-            </div>
-          ) : null}
+
         </div>
     </Card>
     </div>
