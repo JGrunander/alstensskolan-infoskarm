@@ -93,21 +93,21 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </div>
             </>
           ) : (
-            <div className="flex flex-col items-center gap-1">
+            <div className="flex flex-col items-center gap-0">
               <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-2mm' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="flex items-center justify-between w-full" style={{ marginTop: '-2mm' }}>
-                <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0 rounded-lg" style={{ marginTop: '-7mm', marginLeft: '4mm', fontFamily: "'Georgia', serif" }}>
+              <div className="flex items-center justify-center gap-3 w-full" style={{ marginTop: '-3mm' }}>
+                <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0 rounded-lg" style={{ fontFamily: "'Georgia', serif" }}>
                   {formatYear(today)}
                 </p>
                 {(() => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '240px', marginRight: 'calc(-2mm + 4mm)', marginBottom: '-20px', marginTop: '-8mm' }}>
-                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[285px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 4px 10px ${theme.strokeEnd}55)` }} />
-                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: '9mm' }}>
-                        <span style={{ fontSize: '32px', lineHeight: 1.1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '3px', textShadow: '0 2px 6px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6), 0 0 24px rgba(0,0,0,0.3)', WebkitTextStroke: '1.5px rgba(0,0,0,0.5)', paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '38px', letterSpacing: '2px' }}>{getWeekNumber(today)}</span></span>
+                    <div className="relative flex items-center justify-center" style={{ width: '160px', marginBottom: '-12px' }}>
+                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[190px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: '6mm' }}>
+                        <span style={{ fontSize: '22px', lineHeight: 1.1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 2px 6px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6), 0 0 24px rgba(0,0,0,0.3)', WebkitTextStroke: '1px rgba(0,0,0,0.5)', paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '26px', letterSpacing: '2px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
