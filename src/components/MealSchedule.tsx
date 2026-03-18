@@ -165,12 +165,17 @@ const MealSchedule = () => {
           </div>
         )}
         {/* Challenge banner - same row as header */}
-        <div className="ml-auto flex items-center gap-x-3 py-1.5 px-4 rounded-lg border-2 bg-amber-50" style={{ borderColor: 'hsl(35, 80%, 50%)' }}>
+        <div className="ml-auto flex flex-col py-1.5 px-4 rounded-lg border-2 bg-amber-50" style={{ borderColor: 'hsl(35, 80%, 50%)' }}>
+          <div className="flex items-center gap-x-3">
+            <span className="text-[1rem] 2xl:text-[1.2rem] font-bold text-foreground/90 uppercase tracking-wide">
+              Bra återlämnande under skoldagen och fritids ger en stjärna.
+            </span>
+            <span className="text-[1.7rem] 2xl:text-[1.9rem] font-extrabold uppercase tracking-wider whitespace-nowrap" style={{ color: 'hsl(25, 85%, 40%)' }}>
+              ⭐ 0/30
+            </span>
+          </div>
           <span className="text-[1rem] 2xl:text-[1.2rem] font-bold text-foreground/90 uppercase tracking-wide">
-            Bra återlämnande under skoldagen och fritids ger en stjärna. Vid 30 stjärnor händer något skoj!
-          </span>
-          <span className="text-[1.7rem] 2xl:text-[1.9rem] font-extrabold uppercase tracking-wider whitespace-nowrap" style={{ color: 'hsl(25, 85%, 40%)' }}>
-            ⭐ 0/30
+            Vid 30 stjärnor händer något skoj!
           </span>
         </div>
       </div>
