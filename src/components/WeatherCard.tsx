@@ -107,31 +107,54 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(true);
   const [isAfterSunset, setIsAfterSunset] = useState(false);
+  const [sunsetTime, setSunsetTime] = useState<string | null>(null);
+  const [sunriseTime, setSunriseTime] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const clickCountRef = useRef(0);
+  const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Check if it's after sunset to disable clear weather styling
+  // Triple-click handler for sun icon - navigates to icon gallery
+  const handleSunClick = () => {
+    clickCountRef.current += 1;
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    if (clickCountRef.current >= 3) {
+      clickCountRef.current = 0;
+      navigate("/ikoner");
+    } else {
+      clickTimeoutRef.current = setTimeout(() => { clickCountRef.current = 0; }, 500);
+    }
+  };
+
+  // Fetch sun times (sunset + tomorrow's sunrise)
   useEffect(() => {
-    const checkSunset = async () => {
+    const fetchSunTimes = async () => {
       try {
         const lat = 59.34;
         const lon = 17.95;
         const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset&timezone=Europe/Stockholm&forecast_days=1`
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset,sunrise&timezone=Europe/Stockholm&forecast_days=2`
         );
         const data = await response.json();
-        if (data.daily?.sunset?.[0]) {
-          const sunsetDateTime = data.daily.sunset[0];
-          const [sunsetHour, sunsetMinute] = sunsetDateTime.split("T")[1].split(":").map(Number);
-          const now = new Date();
-          const sunsetDate = new Date(now);
-          sunsetDate.setHours(sunsetHour, sunsetMinute, 0, 0);
-          setIsAfterSunset(now > sunsetDate);
+        if (data.daily) {
+          if (data.daily.sunset?.[0]) {
+            const timeOnly = data.daily.sunset[0].split("T")[1];
+            setSunsetTime(timeOnly);
+            const [h, m] = timeOnly.split(":").map(Number);
+            const now = new Date();
+            const sunsetDate = new Date(now);
+            sunsetDate.setHours(h, m, 0, 0);
+            setIsAfterSunset(now > sunsetDate);
+          }
+          if (data.daily.sunrise?.[1]) {
+            setSunriseTime(data.daily.sunrise[1].split("T")[1]);
+          }
         }
       } catch (error) {
-        console.error("Failed to check sunset:", error);
+        console.error("Failed to fetch sun times:", error);
       }
     };
-    checkSunset();
-    const interval = setInterval(checkSunset, 60000);
+    fetchSunTimes();
+    const interval = setInterval(fetchSunTimes, 60000);
     return () => clearInterval(interval);
   }, []);
 
