@@ -61,23 +61,20 @@ const Nameday = () => {
       <div className="flex flex-col items-center text-center gap-2 2xl:gap-3">
         <svg
           viewBox="0 0 24 24"
-          className="w-16 h-16 2xl:w-22 2xl:h-22 drop-shadow-lg"
+          className="w-16 h-16 2xl:w-22 2xl:h-22"
           aria-label="hjärta"
           role="img"
+          style={{ filter: 'drop-shadow(0 0 8px rgba(239, 68, 68, 0.7)) drop-shadow(0 0 20px rgba(239, 68, 68, 0.5)) drop-shadow(0 0 40px rgba(220, 38, 38, 0.3))' }}
         >
           <defs>
             <linearGradient id="heart-grad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="hsl(350, 80%, 55%)" />
               <stop offset="100%" stopColor="hsl(330, 70%, 45%)" />
             </linearGradient>
-            <filter id="heart-shadow">
-              <feDropShadow dx="0" dy="1" stdDeviation="1.5" floodColor="hsl(350, 80%, 40%)" floodOpacity="0.4" />
-            </filter>
           </defs>
           <path
             d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
             fill="url(#heart-grad)"
-            filter="url(#heart-shadow)"
           />
         </svg>
         <p className="text-[2rem] 2xl:text-[3rem] text-muted-foreground font-bold">Namnsdag</p>
