@@ -312,7 +312,7 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
       </div>
       {/* Sun time display */}
       {isAfterSunset && sunriseTime ? (
-        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '-2mm' }}>
+        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '-4mm' }}>
           <img 
             src={sunsetIcon} 
             alt="Soluppgång"
