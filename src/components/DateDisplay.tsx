@@ -113,16 +113,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   );
                 })()}
               </div>
-              <div className="flex justify-center mt-1" style={{ marginBottom: '-2mm' }}>
-                <div className="text-center py-2 px-4 rounded-lg border-2 bg-amber-50" style={{ borderColor: 'hsl(35, 80%, 50%)' }}>
-                  <p className="text-[1rem] 2xl:text-[1.15rem] font-extrabold uppercase tracking-wider leading-tight" style={{ color: 'hsl(25, 85%, 40%)' }}>
-                    ⭐ Utmaningen
-                  </p>
-                  <p className="text-[0.8rem] 2xl:text-[0.95rem] font-bold text-foreground/90 uppercase tracking-wide leading-snug mt-0.5">
-                    Lämna tillbaka PARKIS-LEKSAKER
-                  </p>
-                </div>
-              </div>
+              {/* PARKIS UTMANINGEN - disabled until re-enabled */}
             </div>
           )}
 
