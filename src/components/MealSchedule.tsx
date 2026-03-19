@@ -164,22 +164,7 @@ const MealSchedule = () => {
             </span>
           </div>
         )}
-        {/* Challenge banner - absolutely positioned, centered under the cards above */}
-        <div className="absolute left-1/2 -translate-x-1/2" style={{ top: '0.5rem' }}>
-          <div className="flex flex-col items-center py-1 px-3 rounded-lg border-2 bg-amber-50" style={{ borderColor: 'hsl(35, 80%, 50%)' }}>
-            <div className="flex items-center gap-x-2">
-              <span className="text-[0.8rem] 2xl:text-[0.95rem] font-bold text-foreground/90 uppercase tracking-wide whitespace-nowrap">
-                Bra återlämnande under skoldagen och fritids ger en stjärna.
-              </span>
-              <span className="text-[1.2rem] 2xl:text-[1.4rem] font-extrabold uppercase tracking-wider whitespace-nowrap" style={{ color: 'hsl(25, 85%, 40%)' }}>
-                ⭐ 0/30
-              </span>
-            </div>
-            <span className="text-[0.8rem] 2xl:text-[0.95rem] font-bold text-foreground/90 uppercase tracking-wide">
-              Vid 30 stjärnor händer något skoj!
-            </span>
-          </div>
-        </div>
+        {/* PARKIS UTMANINGEN - disabled until re-enabled */}
       </div>
 
       {meals.length === 0 ? (
