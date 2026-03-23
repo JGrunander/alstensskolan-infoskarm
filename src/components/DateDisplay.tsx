@@ -104,7 +104,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '230px', marginTop: '-8mm', marginBottom: '-15px' }}>
+                    <div className="relative flex items-center justify-center" style={{ width: '270px', marginTop: '-8mm', marginBottom: '-15px' }}>
                       <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[275px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: '7mm' }}>
                         <span style={{ fontSize: '32px', lineHeight: 1.1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 2px 6px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6), 0 0 24px rgba(0,0,0,0.3)', WebkitTextStroke: '1px rgba(0,0,0,0.5)', paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '40px', letterSpacing: '2px' }}>{getWeekNumber(today)}</span></span>
