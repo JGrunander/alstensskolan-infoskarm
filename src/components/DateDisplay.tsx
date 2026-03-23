@@ -75,17 +75,17 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground capitalize whitespace-nowrap">
                 {formatDateShort(today)}
               </p>
-              <div className="flex items-center justify-center gap-2 w-full">
+              <div className="flex items-center justify-center gap-1 w-full">
                 <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground">
                   {formatYear(today)}
                 </p>
                 {(() => {
                   const theme = getSeasonCloudTheme(today.getMonth());
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '170px', marginBottom: '-15px' }}>
-                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[220px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
-                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: '4mm' }}>
-                        <span style={{ fontSize: '20px', lineHeight: 1.1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '3px', textShadow: '0 2px 6px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6), 0 0 24px rgba(0,0,0,0.3)', WebkitTextStroke: '1.5px rgba(0,0,0,0.5)', paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '26px', letterSpacing: '2px' }}>{getWeekNumber(today)}</span></span>
+                    <div className="relative flex items-center justify-center" style={{ width: '150px', marginTop: '-4px' }}>
+                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[195px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: '3mm' }}>
+                        <span style={{ fontSize: '18px', lineHeight: 1.1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '3px', textShadow: '0 2px 6px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6), 0 0 24px rgba(0,0,0,0.3)', WebkitTextStroke: '1.5px rgba(0,0,0,0.5)', paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '24px', letterSpacing: '2px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
