@@ -122,11 +122,73 @@ const loadWeatherCache = (): WeatherData | null => {
   } catch { return null; }
 };
 
-const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
-  const lat = 59.34;
-  const lon = 17.95;
+const LAT = 59.3293;
+const LON = 17.9504;
+
+const fetchFromYrNo = async (): Promise<WeatherData> => {
   const res = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,apparent_temperature,weather_code&timezone=Europe/Stockholm&forecast_days=2`
+    `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}`,
+    { headers: { 'User-Agent': 'AlstenskolanInfoskarm/1.0 github.com/lovable' } }
+  );
+  if (!res.ok) throw new Error(`YR.no returned ${res.status}`);
+  const data = await res.json();
+  const timeseries = data.properties.timeseries;
+
+  const now = new Date();
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(12, 0, 0, 0);
+
+  const findClosest = (target: Date) => timeseries.reduce((best: any, entry: any) => {
+    const diff = Math.abs(new Date(entry.time).getTime() - target.getTime());
+    const bestDiff = Math.abs(new Date(best.time).getTime() - target.getTime());
+    return diff < bestDiff ? entry : best;
+  });
+
+  const todayEntry = findClosest(now);
+  const tomorrowEntry = findClosest(tomorrow);
+
+  const parseEntry = (entry: any): DayWeather => {
+    const instant = entry.data.instant.details;
+    const temp = Math.round(instant.air_temperature);
+    const wind = instant.wind_speed || 0;
+    // Wind chill calculation
+    const feelsLike = temp <= 10 && wind > 0
+      ? Math.round(13.12 + 0.6215 * instant.air_temperature - 11.37 * Math.pow(wind * 3.6, 0.16) + 0.3965 * instant.air_temperature * Math.pow(wind * 3.6, 0.16))
+      : temp;
+    // YR.no symbol_code to WMO mapping
+    const symbolCode: string = entry.data.next_1_hours?.summary?.symbol_code || entry.data.next_6_hours?.summary?.symbol_code || 'cloudy';
+    const wmoCode = yrSymbolToWmo(symbolCode);
+    return { temperature: temp, feelsLike, weatherCode: wmoCode, description: getWeatherDescription(wmoCode, temp) };
+  };
+
+  return { today: parseEntry(todayEntry), tomorrow: parseEntry(tomorrowEntry) };
+};
+
+const yrSymbolToWmo = (symbol: string): number => {
+  const base = symbol.replace(/_day|_night|_polartwilight/g, '');
+  const map: Record<string, number> = {
+    clearsky: 0, fair: 1, partlycloudy: 2, cloudy: 3,
+    fog: 45, lightrain: 61, rain: 63, heavyrain: 65,
+    lightrainshowers: 80, rainshowers: 80, heavyrainshowers: 82,
+    lightsleet: 66, sleet: 66, heavysleet: 67,
+    lightsleetshowers: 66, sleetshowers: 66, heavysleetshowers: 67,
+    lightsnow: 71, snow: 73, heavysnow: 75,
+    lightsnowshowers: 85, snowshowers: 85, heavysnowshowers: 86,
+    rainandthunder: 95, heavyrainandthunder: 95,
+    sleetandthunder: 95, snowandthunder: 95,
+    lightrainshowersandthunder: 95, rainshowersandthunder: 95, heavyrainshowersandthunder: 95,
+    lightsleetshowersandthunder: 95, sleetshowersandthunder: 95, heavysleetshowersandthunder: 95,
+    lightsnowshowersandthunder: 95, snowshowersandthunder: 95, heavysnowshowersandthunder: 95,
+    lightrainandthunder: 95, lightsleetandthunder: 95, lightsnowandthunder: 95,
+    heavysleetandthunder: 95, heavysnowandthunder: 95,
+  };
+  return map[base] ?? 3;
+};
+
+const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
+  const res = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,apparent_temperature,weather_code&timezone=Europe/Stockholm&forecast_days=2`
   );
   const data = await res.json();
 
@@ -134,7 +196,6 @@ const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
   const todayFeels = Math.round(data.current.apparent_temperature);
   const todayCode = data.current.weather_code;
 
-  // Find tomorrow ~12:00 index
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   tomorrow.setHours(12, 0, 0, 0);
@@ -149,18 +210,8 @@ const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
   const tomorrowCode = data.hourly.weather_code[tomorrowIdx];
 
   return {
-    today: {
-      temperature: todayTemp,
-      feelsLike: todayFeels,
-      weatherCode: todayCode,
-      description: getWeatherDescription(todayCode, todayTemp),
-    },
-    tomorrow: {
-      temperature: tomorrowTemp,
-      feelsLike: tomorrowFeels,
-      weatherCode: tomorrowCode,
-      description: getWeatherDescription(tomorrowCode, tomorrowTemp),
-    },
+    today: { temperature: todayTemp, feelsLike: todayFeels, weatherCode: todayCode, description: getWeatherDescription(todayCode, todayTemp) },
+    tomorrow: { temperature: tomorrowTemp, feelsLike: tomorrowFeels, weatherCode: tomorrowCode, description: getWeatherDescription(tomorrowCode, tomorrowTemp) },
   };
 };
 
