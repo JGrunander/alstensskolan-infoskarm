@@ -241,10 +241,8 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
   useEffect(() => {
     const fetchSunTimes = async () => {
       try {
-        const lat = 59.34;
-        const lon = 17.95;
         const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunset,sunrise&timezone=Europe/Stockholm&forecast_days=2`
+          `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&daily=sunset,sunrise&timezone=Europe/Stockholm&forecast_days=2`
         );
         const data = await response.json();
         if (data.daily) {
