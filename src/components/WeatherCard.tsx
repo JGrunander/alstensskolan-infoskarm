@@ -103,9 +103,70 @@ const Sunshine = ({ compact = false }: { compact?: boolean }) => {
 
 const isClearWeather = (code: number): boolean => code <= 2;
 
+const WEATHER_CACHE_KEY = 'weather_cache';
+
+const saveWeatherCache = (data: WeatherData) => {
+  try {
+    localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
+  } catch {}
+};
+
+const loadWeatherCache = (): WeatherData | null => {
+  try {
+    const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+    if (!raw) return null;
+    const { data, timestamp } = JSON.parse(raw);
+    // Accept cache up to 3 hours old
+    if (Date.now() - timestamp < 3 * 60 * 60 * 1000) return data;
+    return null;
+  } catch { return null; }
+};
+
+const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
+  const lat = 59.34;
+  const lon = 17.95;
+  const res = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,apparent_temperature,weather_code&timezone=Europe/Stockholm&forecast_days=2`
+  );
+  const data = await res.json();
+
+  const todayTemp = Math.round(data.current.temperature_2m);
+  const todayFeels = Math.round(data.current.apparent_temperature);
+  const todayCode = data.current.weather_code;
+
+  // Find tomorrow ~12:00 index
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(12, 0, 0, 0);
+  const tomorrowIdx = data.hourly.time.reduce((best: number, t: string, i: number) => {
+    const diff = Math.abs(new Date(t).getTime() - tomorrow.getTime());
+    const bestDiff = Math.abs(new Date(data.hourly.time[best]).getTime() - tomorrow.getTime());
+    return diff < bestDiff ? i : best;
+  }, 0);
+
+  const tomorrowTemp = Math.round(data.hourly.temperature_2m[tomorrowIdx]);
+  const tomorrowFeels = Math.round(data.hourly.apparent_temperature[tomorrowIdx]);
+  const tomorrowCode = data.hourly.weather_code[tomorrowIdx];
+
+  return {
+    today: {
+      temperature: todayTemp,
+      feelsLike: todayFeels,
+      weatherCode: todayCode,
+      description: getWeatherDescription(todayCode, todayTemp),
+    },
+    tomorrow: {
+      temperature: tomorrowTemp,
+      feelsLike: tomorrowFeels,
+      weatherCode: tomorrowCode,
+      description: getWeatherDescription(tomorrowCode, tomorrowTemp),
+    },
+  };
+};
+
 const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
-  const [weather, setWeather] = useState<WeatherData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
+  const [loading, setLoading] = useState(!loadWeatherCache());
   const [isAfterSunset, setIsAfterSunset] = useState(false);
   const [sunsetTime, setSunsetTime] = useState<string | null>(null);
   const [sunriseTime, setSunriseTime] = useState<string | null>(null);
@@ -160,12 +221,10 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   useEffect(() => {
     const fetchWeather = async () => {
+      // Try SMHI first
       try {
-        // Ålsten/Bromma, Stockholm coordinates for SMHI
         const lat = 59.34;
         const lon = 17.95;
-        
-        // SMHI PMP3g API - official Swedish meteorological data
         const response = await fetch(
           `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/geotype/point/lon/${lon}/lat/${lat}/data.json`
         );
@@ -177,13 +236,11 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
         tomorrow.setDate(tomorrow.getDate() + 1);
         tomorrow.setHours(12, 0, 0, 0);
         
-        // Helper to extract parameter value from SMHI time series entry
         const getParam = (entry: any, name: string): number => {
           const param = entry.parameters.find((p: any) => p.name === name);
           return param ? param.values[0] : 0;
         };
         
-        // Find closest entry to now for today's weather
         const todayEntry = timeSeries.reduce((closest: any, entry: any) => {
           const entryTime = new Date(entry.validTime);
           const closestTime = new Date(closest.validTime);
@@ -191,7 +248,6 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
             ? entry : closest;
         });
         
-        // Find closest entry to tomorrow noon
         const tomorrowEntry = timeSeries.reduce((closest: any, entry: any) => {
           const entryTime = new Date(entry.validTime);
           const closestTime = new Date(closest.validTime);
@@ -199,17 +255,15 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
             ? entry : closest;
         });
         
-        // SMHI Wsymb2 codes to WMO-style codes for our existing description/icon system
         const smhiToWmo = (wsymb2: number): number => {
           const map: Record<number, number> = {
-            1: 0, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3, // Clear to overcast
-            7: 3, // Fog
-            8: 61, 9: 61, 10: 65, // Rain
-            11: 80, 12: 61, 13: 65, // Rain variants
-            14: 80, 15: 71, 16: 71, 17: 75, // Snow
-            18: 71, 19: 71, 20: 75, // Snow variants
-            21: 95, 22: 71, 23: 71, 24: 71, // Thunder/sleet
-            25: 65, 26: 75, 27: 75, // Heavy
+            1: 0, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3,
+            7: 3, 8: 61, 9: 61, 10: 65,
+            11: 80, 12: 61, 13: 65,
+            14: 80, 15: 71, 16: 71, 17: 75,
+            18: 71, 19: 71, 20: 75,
+            21: 95, 22: 71, 23: 71, 24: 71,
+            25: 65, 26: 75, 27: 75,
           };
           return map[wsymb2] ?? 3;
         };
@@ -222,18 +276,16 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
         const tomorrowWsymb = getParam(tomorrowEntry, 'Wsymb2');
         const tomorrowWmo = smhiToWmo(tomorrowWsymb);
         
-        // Calculate feels-like using wind chill / heat index approximation
         const calcFeelsLike = (entry: any): number => {
           const t = getParam(entry, 't');
-          const ws = getParam(entry, 'ws'); // wind speed m/s
+          const ws = getParam(entry, 'ws');
           if (t <= 10 && ws > 0) {
-            // Wind chill formula
             return Math.round(13.12 + 0.6215 * t - 11.37 * Math.pow(ws * 3.6, 0.16) + 0.3965 * t * Math.pow(ws * 3.6, 0.16));
           }
           return Math.round(t);
         };
         
-        setWeather({
+        const weatherData: WeatherData = {
           today: {
             temperature: todayTemp,
             feelsLike: calcFeelsLike(todayEntry),
@@ -246,9 +298,24 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
             weatherCode: tomorrowWmo,
             description: getWeatherDescription(tomorrowWmo, tomorrowTemp),
           },
-        });
-      } catch (error) {
-        console.error("Failed to fetch weather from SMHI:", error);
+        };
+        
+        setWeather(weatherData);
+        saveWeatherCache(weatherData);
+        console.log("Weather loaded from SMHI");
+      } catch (smhiError) {
+        console.warn("SMHI failed, trying Open-Meteo fallback:", smhiError);
+        
+        // Fallback: Open-Meteo
+        try {
+          const fallbackData = await fetchFromOpenMeteo();
+          setWeather(fallbackData);
+          saveWeatherCache(fallbackData);
+          console.log("Weather loaded from Open-Meteo (fallback)");
+        } catch (fallbackError) {
+          console.error("Both SMHI and Open-Meteo failed:", fallbackError);
+          // Keep cached data if available (already in state from init)
+        }
       } finally {
         setLoading(false);
       }
