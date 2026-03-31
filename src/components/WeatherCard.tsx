@@ -270,12 +270,22 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   useEffect(() => {
     const fetchWeather = async () => {
-      // Try SMHI first
+      // Try YR.no first (most accurate for Nordics)
       try {
-        const lat = 59.34;
-        const lon = 17.95;
+        const yrData = await fetchFromYrNo();
+        setWeather(yrData);
+        saveWeatherCache(yrData);
+        console.log("Weather loaded from YR.no");
+        setLoading(false);
+        return;
+      } catch (yrError) {
+        console.warn("YR.no failed, trying SMHI:", yrError);
+      }
+
+      // Fallback 1: SMHI
+      try {
         const response = await fetch(
-          `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/geotype/point/lon/${lon}/lat/${lat}/data.json`
+          `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/geotype/point/lon/${LON}/lat/${LAT}/data.json`
         );
         const data = await response.json();
         
@@ -353,17 +363,16 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
         saveWeatherCache(weatherData);
         console.log("Weather loaded from SMHI");
       } catch (smhiError) {
-        console.warn("SMHI failed, trying Open-Meteo fallback:", smhiError);
+        console.warn("SMHI failed, trying Open-Meteo:", smhiError);
         
-        // Fallback: Open-Meteo
+        // Fallback 2: Open-Meteo
         try {
           const fallbackData = await fetchFromOpenMeteo();
           setWeather(fallbackData);
           saveWeatherCache(fallbackData);
           console.log("Weather loaded from Open-Meteo (fallback)");
         } catch (fallbackError) {
-          console.error("Both SMHI and Open-Meteo failed:", fallbackError);
-          // Keep cached data if available (already in state from init)
+          console.error("All weather sources failed:", fallbackError);
         }
       } finally {
         setLoading(false);
