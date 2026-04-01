@@ -115,14 +115,8 @@ const WeekendGreeting = () => {
       setIsEaster(easter);
 
       if (easter) {
-        // On Skärtorsdagen (April 2), show from 14:00 like a normal Friday
-        const day = now.getDate();
-        if (day === 2) {
-          setShowMessage(hour >= 14);
-        } else {
-          // April 3-6: always show
-          setShowMessage(true);
-        }
+        // Easter: show greeting text from 14:00
+        setShowMessage(hour >= 14);
         return;
       }
 
