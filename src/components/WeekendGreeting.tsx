@@ -115,10 +115,18 @@ const WeekendGreeting = () => {
       return;
     }
 
-    const checkWeekendTime = () => {
+    const checkVisibility = () => {
       const now = new Date();
       const dayOfWeek = now.getDay();
       const hour = now.getHours();
+
+      // Easter break overrides normal weekend logic
+      const easter = isEasterBreak();
+      setIsEaster(easter);
+      if (easter) {
+        setShowMessage(true);
+        return;
+      }
 
       let shouldShow = false;
       if (dayOfWeek === 5 && hour >= 14) shouldShow = true;
@@ -128,8 +136,8 @@ const WeekendGreeting = () => {
       setShowMessage(shouldShow);
     };
 
-    checkWeekendTime();
-    const checkInterval = setInterval(checkWeekendTime, 10 * 60 * 1000);
+    checkVisibility();
+    const checkInterval = setInterval(checkVisibility, 10 * 60 * 1000);
 
     // Byt ikoner var 8:e sekund
     const iconInterval = setInterval(() => shuffleIcons(currentSeason), 8000);
