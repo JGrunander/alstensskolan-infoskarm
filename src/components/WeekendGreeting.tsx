@@ -48,15 +48,7 @@ const seasonTextShadows: Record<Season, string> = {
   autumn: "drop-shadow-[0_2px_12px_rgba(251,146,60,0.6)]",
 };
 
-// TEST MODE - visa alltid tills manuellt avstängd
-// TEMPORARY PREVIEW: force greeting visible — revert by 2026-04-01T13:10
-const TEST_MODE = true;
-
-// Check if it's Easter day (April 2, 2026 only)
-// TEMPORARY PREVIEW: force Easter — revert by 2026-04-01T13:10
-const isEasterBreak = (): boolean => {
-  return true;
-};
+import { isEasterDay } from "@/lib/easter";
 
 // Easter-specific gradients
 const easterGradients = [
