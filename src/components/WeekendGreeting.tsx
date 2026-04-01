@@ -103,13 +103,12 @@ const WeekendGreeting = () => {
       const dayOfWeek = now.getDay();
       const hour = now.getHours();
 
-      // Easter break: text shows from 14:00 on April 2 (like normal weekend rules)
-      const easter = isEasterBreak();
+      const easter = isEasterDay();
       setIsEaster(easter);
 
       if (easter) {
-        // Easter: show greeting text from 14:00
-        setShowMessage(hour >= 14);
+        // Easter: show greeting all day from 01:00
+        setShowMessage(true);
         return;
       }
 
