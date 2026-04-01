@@ -48,15 +48,7 @@ const seasonTextShadows: Record<Season, string> = {
   autumn: "drop-shadow-[0_2px_12px_rgba(251,146,60,0.6)]",
 };
 
-// TEST MODE - visa alltid tills manuellt avstängd
-// TEMPORARY PREVIEW: force greeting visible — revert by 2026-04-01T13:10
-const TEST_MODE = true;
-
-// Check if it's Easter day (April 2, 2026 only)
-// TEMPORARY PREVIEW: force Easter — revert by 2026-04-01T13:10
-const isEasterBreak = (): boolean => {
-  return true;
-};
+import { isEasterDay } from "@/lib/easter";
 
 // Easter-specific gradients
 const easterGradients = [
@@ -67,13 +59,13 @@ const easterGradients = [
 ];
 
 const WeekendGreeting = () => {
-  const [showMessage, setShowMessage] = useState(TEST_MODE);
+  const [showMessage, setShowMessage] = useState(isEasterDay());
   const [season, setSeason] = useState<Season>("winter");
   const [gradientIndex, setGradientIndex] = useState(0);
   const [leftIconIndices, setLeftIconIndices] = useState<number[]>([0, 1]);
   const [rightIconIndices, setRightIconIndices] = useState<number[]>([2, 3]);
   const [textAnimClass, setTextAnimClass] = useState("animate-bounce-slow");
-  const [isEaster, setIsEaster] = useState(isEasterBreak());
+  const [isEaster, setIsEaster] = useState(isEasterDay());
 
   // Shuffle icons helper - now uses indices
   const shuffleIcons = (currentSeason: Season) => {
@@ -104,22 +96,19 @@ const WeekendGreeting = () => {
     setSeason(currentSeason);
     shuffleIcons(currentSeason);
 
-    if (TEST_MODE) {
-      return;
-    }
+    // No test mode - run normal scheduling
 
     const checkVisibility = () => {
       const now = new Date();
       const dayOfWeek = now.getDay();
       const hour = now.getHours();
 
-      // Easter break: text shows from 14:00 on April 2 (like normal weekend rules)
-      const easter = isEasterBreak();
+      const easter = isEasterDay();
       setIsEaster(easter);
 
       if (easter) {
-        // Easter: show greeting text from 14:00
-        setShowMessage(hour >= 14);
+        // Easter: show greeting all day from 01:00
+        setShowMessage(true);
         return;
       }
 
