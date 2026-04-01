@@ -56,7 +56,7 @@ const MealSchedule = () => {
         .order("date", { ascending: true });
 
       if (mealsError) throw mealsError;
-      setMeals(mealsData || []);
+      setMeals(applyTemporaryMealOverrides(mealsData || []));
     } catch (error) {
       console.error("Error fetching meals:", error);
       toast({
