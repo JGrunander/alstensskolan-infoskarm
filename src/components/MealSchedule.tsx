@@ -149,11 +149,13 @@ const MealSchedule = () => {
 
   const { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals } = getOrganizedMeals();
 
+  const easter = isEasterDay();
+
   return (
-    <div className="p-6 2xl:p-8 bg-card w-full border-t border-border relative z-20">
+    <div className={`p-6 2xl:p-8 w-full border-t relative z-20 ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
       <div className="flex items-center gap-4 mb-4 relative" style={{ marginTop: '-6mm' }}>
-        <div className="p-3 rounded-2xl bg-primary/15 shadow-sm">
-          <UtensilsCrossed className="w-10 h-10 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={2.5} />
+        <div className={`p-3 rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
+          <UtensilsCrossed className={`w-10 h-10 2xl:w-12 2xl:h-12 ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
         <div>
           <h2 className="text-[2rem] 2xl:text-[2.5rem] font-extrabold text-foreground tracking-tight whitespace-nowrap">Veckans Matsedel</h2>
