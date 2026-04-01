@@ -7,6 +7,7 @@ import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 import FullscreenSlideshow from "@/components/FullscreenSlideshow";
+import { isEasterDay } from "@/lib/easter";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
@@ -47,6 +48,7 @@ const Index = () => {
   const [isPaused, setIsPaused] = useState(getScheduleMode() === 'paused');
   const [cursorVisible, setCursorVisible] = useState(true);
   const [pageZoom, setPageZoom] = useState(getPageZoom());
+  const [easter, setEaster] = useState(isEasterDay());
   const cursorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   
   const goToNextView = useCallback(() => {
@@ -130,6 +132,7 @@ const Index = () => {
       const newMode = getScheduleMode();
       setScheduleMode(newMode);
       if (newMode === 'paused') setIsPaused(true);
+      setEaster(isEasterDay());
     };
     const interval = setInterval(checkSchedule, 60000);
     return () => clearInterval(interval);
@@ -214,7 +217,7 @@ const Index = () => {
 
   return (
     <div 
-      className={`min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative transition-opacity duration-[1500ms] ease-in-out border-[3px] border-foreground/15 overflow-hidden ${isTransitioningIn ? 'animate-fade-in' : ''}`} 
+      className={`min-h-screen ${easter ? 'bg-gradient-to-br from-yellow-50 via-pink-50 to-purple-50' : 'bg-gradient-to-br from-background via-background to-primary/5'} relative transition-opacity duration-[1500ms] ease-in-out border-[3px] ${easter ? 'border-yellow-300/40' : 'border-foreground/15'} overflow-hidden ${isTransitioningIn ? 'animate-fade-in' : ''}`} 
       style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
     >
       <ControlButtons />
