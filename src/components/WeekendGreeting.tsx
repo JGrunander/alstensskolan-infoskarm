@@ -162,7 +162,7 @@ const WeekendGreeting = () => {
   const easterEmoji = isEaster ? " 🐣" : "";
   const letters = (text + easterEmoji).split("");
 
-  const easterEggs = [easterEgg1, easterEgg2, easterEgg3];
+  
 
   return (
     <div className="relative mb-2 text-left -ml-2 overflow-visible" style={{ marginTop: '12mm' }}>
