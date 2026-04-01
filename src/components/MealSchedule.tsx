@@ -4,6 +4,7 @@ import { UtensilsCrossed, Snowflake } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { applyTemporaryMealOverrides } from "@/lib/mealOverrides";
+import { isEasterDay } from "@/lib/easter";
 
 interface Meal {
   id: string;
@@ -148,14 +149,16 @@ const MealSchedule = () => {
 
   const { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals } = getOrganizedMeals();
 
+  const easter = isEasterDay();
+
   return (
-    <div className="p-6 2xl:p-8 bg-card w-full border-t border-border relative z-20">
+    <div className={`p-6 2xl:p-8 w-full border-t relative z-20 ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
       <div className="flex items-center gap-4 mb-4 relative" style={{ marginTop: '-6mm' }}>
-        <div className="p-3 rounded-2xl bg-primary/15 shadow-sm">
-          <UtensilsCrossed className="w-10 h-10 2xl:w-12 2xl:h-12 text-foreground" strokeWidth={2.5} />
+        <div className={`p-3 rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
+          <UtensilsCrossed className={`w-10 h-10 2xl:w-12 2xl:h-12 ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
         <div>
-          <h2 className="text-[2rem] 2xl:text-[2.5rem] font-extrabold text-foreground tracking-tight whitespace-nowrap">Veckans Matsedel</h2>
+          <h2 className={`text-[2rem] 2xl:text-[2.5rem] font-extrabold tracking-tight whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
           <p className="text-foreground/90 text-lg 2xl:text-xl font-medium" style={{ marginTop: '-3mm', marginLeft: '1mm' }}>Måndagar till Fredagar</p>
         </div>
         {getWeekNumber(new Date()) === 9 && (
@@ -213,12 +216,12 @@ const MealSchedule = () => {
         <div className="space-y-1.5">
           {/* Today's meal - prominent */}
           {todayMeal && (
-            <div className="p-4 2xl:p-5 rounded-xl border-2 bg-primary/10 border-primary shadow-md" style={{ marginTop: '-3mm' }}>
+            <div className={`p-4 2xl:p-5 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-sm font-semibold uppercase text-primary">
+                <span className={`text-sm font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
                 </span>
-                <span className="px-3 py-1 text-xs font-bold bg-primary text-primary-foreground rounded-full">
+                <span className={`px-3 py-1 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
                   IDAG
                 </span>
               </div>
