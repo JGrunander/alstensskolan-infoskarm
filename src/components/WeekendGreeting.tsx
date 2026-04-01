@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
 import SeasonSpriteIcon, { getSeasonIconCount } from "@/components/SeasonSpriteIcon";
-import easterEgg1 from "@/assets/easter-egg-1.png";
-import easterEgg2 from "@/assets/easter-egg-2.png";
-import easterEgg3 from "@/assets/easter-egg-3.png";
 
 type Season = "winter" | "spring" | "summer" | "autumn";
 
