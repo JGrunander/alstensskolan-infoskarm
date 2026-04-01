@@ -7,6 +7,7 @@ import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 import FullscreenSlideshow from "@/components/FullscreenSlideshow";
+import { isEasterDay } from "@/lib/easter";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
