@@ -159,7 +159,8 @@ const WeekendGreeting = () => {
 
   // Animerade bokstäver
   const text = isEaster ? "Trevligt Påsklov!" : "Trevlig helg!";
-  const letters = text.split("");
+  const easterEmoji = isEaster ? " 🐣" : "";
+  const letters = (text + easterEmoji).split("");
 
   return (
     <div className="relative mb-2 text-left -ml-2 overflow-visible" style={{ marginTop: '12mm' }}>
