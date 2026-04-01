@@ -51,9 +51,9 @@ const seasonTextShadows: Record<Season, string> = {
 const TEST_MODE = true;
 
 // Check if it's Easter day (April 2, 2026 only)
+// TEMPORARY PREVIEW: force Easter — revert by 2026-04-01T13:10
 const isEasterBreak = (): boolean => {
-  const now = new Date();
-  return now.getFullYear() === 2026 && now.getMonth() === 3 && now.getDate() === 2 && now.getHours() >= 1;
+  return true;
 };
 
 // Easter-specific gradients
