@@ -49,6 +49,30 @@ const seasonTextShadows: Record<Season, string> = {
 // TEST MODE - visa alltid tills manuellt avstängd
 const TEST_MODE = false;
 
+// Check if it's Easter break (April 2, 2026 from 01:00 through the day)
+const isEasterBreak = (): boolean => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth(); // 0-indexed, April = 3
+  const day = now.getDate();
+  const hour = now.getHours();
+  
+  // April 2, 2026 from 01:00 through April 6 (Annandag Påsk)
+  if (year === 2026 && month === 3) {
+    if (day === 2 && hour >= 1) return true;
+    if (day >= 3 && day <= 6) return true;
+  }
+  return false;
+};
+
+// Easter-specific gradients
+const easterGradients = [
+  "from-yellow-300 via-pink-300 to-purple-400",
+  "from-green-300 via-yellow-300 to-pink-400",
+  "from-purple-300 via-pink-300 to-yellow-300",
+  "from-amber-300 via-rose-400 to-violet-400",
+];
+
 const WeekendGreeting = () => {
   const [showMessage, setShowMessage] = useState(TEST_MODE);
   const [season, setSeason] = useState<Season>("winter");
@@ -56,6 +80,7 @@ const WeekendGreeting = () => {
   const [leftIconIndices, setLeftIconIndices] = useState<number[]>([0, 1]);
   const [rightIconIndices, setRightIconIndices] = useState<number[]>([2, 3]);
   const [textAnimClass, setTextAnimClass] = useState("animate-bounce-slow");
+  const [isEaster, setIsEaster] = useState(isEasterBreak());
 
   // Shuffle icons helper - now uses indices
   const shuffleIcons = (currentSeason: Season) => {
@@ -90,10 +115,18 @@ const WeekendGreeting = () => {
       return;
     }
 
-    const checkWeekendTime = () => {
+    const checkVisibility = () => {
       const now = new Date();
       const dayOfWeek = now.getDay();
       const hour = now.getHours();
+
+      // Easter break overrides normal weekend logic
+      const easter = isEasterBreak();
+      setIsEaster(easter);
+      if (easter) {
+        setShowMessage(true);
+        return;
+      }
 
       let shouldShow = false;
       if (dayOfWeek === 5 && hour >= 14) shouldShow = true;
@@ -103,8 +136,8 @@ const WeekendGreeting = () => {
       setShowMessage(shouldShow);
     };
 
-    checkWeekendTime();
-    const checkInterval = setInterval(checkWeekendTime, 10 * 60 * 1000);
+    checkVisibility();
+    const checkInterval = setInterval(checkVisibility, 10 * 60 * 1000);
 
     // Byt ikoner var 8:e sekund
     const iconInterval = setInterval(() => shuffleIcons(currentSeason), 8000);
@@ -125,11 +158,14 @@ const WeekendGreeting = () => {
 
   if (!showMessage) return null;
 
-  const gradient = seasonGradients[season][gradientIndex];
-  const textShadow = seasonTextShadows[season];
+  const activeGradients = isEaster ? easterGradients : seasonGradients[season];
+  const gradient = activeGradients[gradientIndex % activeGradients.length];
+  const textShadow = isEaster 
+    ? "drop-shadow-[0_2px_12px_rgba(250,204,21,0.7)]" 
+    : seasonTextShadows[season];
 
   // Animerade bokstäver
-  const text = "Trevlig helg!";
+  const text = isEaster ? "Trevligt Påsklov!" : "Trevlig helg!";
   const letters = text.split("");
 
   return (
