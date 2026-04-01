@@ -96,9 +96,7 @@ const WeekendGreeting = () => {
     setSeason(currentSeason);
     shuffleIcons(currentSeason);
 
-    if (TEST_MODE) {
-      return;
-    }
+    // No test mode - run normal scheduling
 
     const checkVisibility = () => {
       const now = new Date();
