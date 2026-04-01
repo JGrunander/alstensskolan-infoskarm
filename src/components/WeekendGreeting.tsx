@@ -47,7 +47,8 @@ const seasonTextShadows: Record<Season, string> = {
 };
 
 // TEST MODE - visa alltid tills manuellt avstängd
-const TEST_MODE = false;
+// TEMPORARY PREVIEW: force greeting visible — revert by 2026-04-01T13:10
+const TEST_MODE = true;
 
 // Check if it's Easter day (April 2, 2026 only)
 const isEasterBreak = (): boolean => {
