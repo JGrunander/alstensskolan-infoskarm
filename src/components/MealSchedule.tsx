@@ -216,12 +216,12 @@ const MealSchedule = () => {
         <div className="space-y-1.5">
           {/* Today's meal - prominent */}
           {todayMeal && (
-            <div className="p-4 2xl:p-5 rounded-xl border-2 bg-primary/10 border-primary shadow-md" style={{ marginTop: '-3mm' }}>
+            <div className={`p-4 2xl:p-5 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-sm font-semibold uppercase text-primary">
+                <span className={`text-sm font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
                 </span>
-                <span className="px-3 py-1 text-xs font-bold bg-primary text-primary-foreground rounded-full">
+                <span className={`px-3 py-1 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
                   IDAG
                 </span>
               </div>
