@@ -65,7 +65,7 @@ const WeekendGreeting = () => {
   const [leftIconIndices, setLeftIconIndices] = useState<number[]>([0, 1]);
   const [rightIconIndices, setRightIconIndices] = useState<number[]>([2, 3]);
   const [textAnimClass, setTextAnimClass] = useState("animate-bounce-slow");
-  const [isEaster, setIsEaster] = useState(isEasterBreak());
+  const [isEaster, setIsEaster] = useState(isEasterDay());
 
   // Shuffle icons helper - now uses indices
   const shuffleIcons = (currentSeason: Season) => {
