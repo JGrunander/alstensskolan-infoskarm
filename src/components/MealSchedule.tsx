@@ -4,6 +4,7 @@ import { UtensilsCrossed, Snowflake } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { applyTemporaryMealOverrides } from "@/lib/mealOverrides";
+import { isEasterDay } from "@/lib/easter";
 
 interface Meal {
   id: string;
