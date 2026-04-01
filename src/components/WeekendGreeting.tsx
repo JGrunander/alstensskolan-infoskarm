@@ -59,7 +59,7 @@ const easterGradients = [
 ];
 
 const WeekendGreeting = () => {
-  const [showMessage, setShowMessage] = useState(TEST_MODE);
+  const [showMessage, setShowMessage] = useState(isEasterDay());
   const [season, setSeason] = useState<Season>("winter");
   const [gradientIndex, setGradientIndex] = useState(0);
   const [leftIconIndices, setLeftIconIndices] = useState<number[]>([0, 1]);
