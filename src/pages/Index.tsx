@@ -132,6 +132,7 @@ const Index = () => {
       const newMode = getScheduleMode();
       setScheduleMode(newMode);
       if (newMode === 'paused') setIsPaused(true);
+      setEaster(isEasterDay());
     };
     const interval = setInterval(checkSchedule, 60000);
     return () => clearInterval(interval);
