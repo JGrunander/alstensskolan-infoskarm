@@ -96,7 +96,9 @@ const MealSchedule = () => {
   };
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+    // Parse as local date to avoid timezone offset issues
+    const [year, month, day] = dateString.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
     return date.toLocaleDateString("sv-SE", {
       weekday: "long",
       month: "short",
