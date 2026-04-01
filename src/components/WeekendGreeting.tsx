@@ -161,8 +161,7 @@ const WeekendGreeting = () => {
 
   // Animerade bokstäver
   const text = isEaster ? "Trevligt Påsklov!" : "Trevlig helg!";
-  const easterEmoji = isEaster ? " 🐣" : "";
-  const letters = (text + easterEmoji).split("");
+  const letters = text.split("");
 
   const easterEggs = [easterEgg1, easterEgg2, easterEgg3];
 
