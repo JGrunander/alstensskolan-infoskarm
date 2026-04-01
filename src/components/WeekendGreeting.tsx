@@ -158,11 +158,14 @@ const WeekendGreeting = () => {
 
   if (!showMessage) return null;
 
-  const gradient = seasonGradients[season][gradientIndex];
-  const textShadow = seasonTextShadows[season];
+  const activeGradients = isEaster ? easterGradients : seasonGradients[season];
+  const gradient = activeGradients[gradientIndex % activeGradients.length];
+  const textShadow = isEaster 
+    ? "drop-shadow-[0_2px_12px_rgba(250,204,21,0.7)]" 
+    : seasonTextShadows[season];
 
   // Animerade bokstäver
-  const text = "Trevlig helg!";
+  const text = isEaster ? "Trevligt Påsklov!" : "Trevlig helg!";
   const letters = text.split("");
 
   return (
