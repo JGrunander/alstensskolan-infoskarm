@@ -49,6 +49,30 @@ const seasonTextShadows: Record<Season, string> = {
 // TEST MODE - visa alltid tills manuellt avstängd
 const TEST_MODE = false;
 
+// Check if it's Easter break (April 2, 2026 from 01:00 through the day)
+const isEasterBreak = (): boolean => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth(); // 0-indexed, April = 3
+  const day = now.getDate();
+  const hour = now.getHours();
+  
+  // April 2, 2026 from 01:00 through April 6 (Annandag Påsk)
+  if (year === 2026 && month === 3) {
+    if (day === 2 && hour >= 1) return true;
+    if (day >= 3 && day <= 6) return true;
+  }
+  return false;
+};
+
+// Easter-specific gradients
+const easterGradients = [
+  "from-yellow-300 via-pink-300 to-purple-400",
+  "from-green-300 via-yellow-300 to-pink-400",
+  "from-purple-300 via-pink-300 to-yellow-300",
+  "from-amber-300 via-rose-400 to-violet-400",
+];
+
 const WeekendGreeting = () => {
   const [showMessage, setShowMessage] = useState(TEST_MODE);
   const [season, setSeason] = useState<Season>("winter");
@@ -56,6 +80,7 @@ const WeekendGreeting = () => {
   const [leftIconIndices, setLeftIconIndices] = useState<number[]>([0, 1]);
   const [rightIconIndices, setRightIconIndices] = useState<number[]>([2, 3]);
   const [textAnimClass, setTextAnimClass] = useState("animate-bounce-slow");
+  const [isEaster, setIsEaster] = useState(isEasterBreak());
 
   // Shuffle icons helper - now uses indices
   const shuffleIcons = (currentSeason: Season) => {
