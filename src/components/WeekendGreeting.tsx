@@ -170,8 +170,8 @@ const WeekendGreeting = () => {
       <div className="flex items-center gap-0 text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl overflow-visible">
         {/* Vänster påskägg */}
         {isEaster && (
-          <div className="flex -gap-1 items-center -mr-1">
-            <img src={easterEggs[0]} alt="Påskägg" className="w-16 h-20 md:w-20 md:h-24 lg:w-24 lg:h-28 animate-bounce-slow -mr-1" style={{ animationDelay: '0.2s' }} />
+          <div className="flex items-center -mr-3">
+            <img src={easterEggs[0]} alt="Påskägg" className="w-16 h-20 md:w-20 md:h-24 lg:w-24 lg:h-28 animate-bounce-slow -mr-3" style={{ animationDelay: '0.2s' }} />
             <img src={easterEggs[1]} alt="Påskägg" className="w-14 h-18 md:w-18 md:h-22 lg:w-20 lg:h-24 animate-wiggle" style={{ animationDelay: '0.5s' }} />
           </div>
         )}
