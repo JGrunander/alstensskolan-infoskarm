@@ -49,20 +49,10 @@ const seasonTextShadows: Record<Season, string> = {
 // TEST MODE - visa alltid tills manuellt avstängd
 const TEST_MODE = false;
 
-// Check if it's Easter break (April 2, 2026 from 01:00 through the day)
+// Check if it's Easter day (April 2, 2026 only)
 const isEasterBreak = (): boolean => {
   const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth(); // 0-indexed, April = 3
-  const day = now.getDate();
-  const hour = now.getHours();
-  
-  // April 2, 2026 from 01:00 through April 6 (Annandag Påsk)
-  if (year === 2026 && month === 3) {
-    if (day === 2 && hour >= 1) return true;
-    if (day >= 3 && day <= 6) return true;
-  }
-  return false;
+  return now.getFullYear() === 2026 && now.getMonth() === 3 && now.getDate() === 2 && now.getHours() >= 1;
 };
 
 // Easter-specific gradients
