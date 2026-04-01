@@ -48,6 +48,7 @@ const Index = () => {
   const [isPaused, setIsPaused] = useState(getScheduleMode() === 'paused');
   const [cursorVisible, setCursorVisible] = useState(true);
   const [pageZoom, setPageZoom] = useState(getPageZoom());
+  const [easter, setEaster] = useState(isEasterDay());
   const cursorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   
   const goToNextView = useCallback(() => {
