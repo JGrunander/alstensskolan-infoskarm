@@ -216,22 +216,24 @@ const InfoCardsGrid = () => {
           const fDay = checkDate.getDate();
           const checkDateStart = new Date(fYear, fMonth - 1, fDay);
           
-          // Official days from API — show whole week (before and after)
-          const response = await fetch(
-            `https://sholiday.faboul.se/dagar/v2.1/${fYear}/${fMonth}/${fDay}`
-          );
-          const data = await response.json();
-          
-          if (data.dagar && data.dagar[0]) {
-            const dayInfo: CalendarData = data.dagar[0];
-            const special = dayInfo.helgdag || dayInfo.flaggdag || dayInfo.klpidag;
-            if (special && special.trim() !== "") {
-              upcoming.push({
-                name: special,
-                weekday: dayInfo.veckodag,
-                date: `${fDay}/${fMonth}`,
-                isThemeDay: false,
-              });
+          // Official days from API — only show today and future (hide past)
+          if (checkDateStart.getTime() >= todayStart.getTime()) {
+            const response = await fetch(
+              `https://sholiday.faboul.se/dagar/v2.1/${fYear}/${fMonth}/${fDay}`
+            );
+            const data = await response.json();
+            
+            if (data.dagar && data.dagar[0]) {
+              const dayInfo: CalendarData = data.dagar[0];
+              const special = dayInfo.helgdag || dayInfo.flaggdag || dayInfo.klpidag;
+              if (special && special.trim() !== "") {
+                upcoming.push({
+                  name: special,
+                  weekday: dayInfo.veckodag,
+                  date: `${fDay}/${fMonth}`,
+                  isThemeDay: false,
+                });
+              }
             }
           }
 
