@@ -250,6 +250,9 @@ const MealSchedule = () => {
               <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
                 {tomorrowMeal.meal_name}
               </h3>
+              {tomorrowMeal.description && (
+                <p className="text-sm text-muted-foreground mt-1">{tomorrowMeal.description}</p>
+              )}
             </div>
           )}
 
@@ -262,6 +265,9 @@ const MealSchedule = () => {
               <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
                 {meal.meal_name}
               </h3>
+              {meal.description && (
+                <p className="text-sm text-muted-foreground mt-1">{meal.description}</p>
+              )}
             </div>
           ))}
 
