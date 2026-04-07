@@ -5,21 +5,20 @@ export interface MealOverrideItem {
   description: string | null;
 }
 
-const SWAP_DATE_A = "2026-04-01";
-const SWAP_DATE_B = "2026-04-02";
+// Påsklovsveckan 2026 - egen matsedel
+const WEEK_OVERRIDES: Record<string, { meal_name: string; description: string | null }> = {
+  "2026-04-06": { meal_name: "Annandag påsk – Fritids stängt", description: null },
+  "2026-04-07": { meal_name: "Kökets fried rice", description: "Mellanmål: Pannkakor med vispgrädde" },
+  "2026-04-08": { meal_name: "Vegetarisk schnitzel med ugnsrostad potatis", description: "Mellanmål: Korv med bröd" },
+  "2026-04-09": { meal_name: "Tacos som serveras utomhus", description: "Mellanmål: Varma mackor" },
+  "2026-04-10": { meal_name: "Pizza", description: "Mellanmål: Våfflor" },
+};
 
 export const applyTemporaryMealOverrides = <T extends MealOverrideItem>(meals: T[]): T[] => {
-  const mealA = meals.find((meal) => meal.date === SWAP_DATE_A);
-  const mealB = meals.find((meal) => meal.date === SWAP_DATE_B);
-
-  if (!mealA || !mealB) return meals;
-
   return meals.map((meal) => {
-    if (meal.date === SWAP_DATE_A) {
-      return { ...meal, meal_name: mealB.meal_name, description: mealB.description };
-    }
-    if (meal.date === SWAP_DATE_B) {
-      return { ...meal, meal_name: mealA.meal_name, description: mealA.description };
+    const override = WEEK_OVERRIDES[meal.date];
+    if (override) {
+      return { ...meal, meal_name: override.meal_name, description: override.description };
     }
     return meal;
   });
