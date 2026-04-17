@@ -216,28 +216,25 @@ const MealSchedule = () => {
       ) : (
         /* Other days: Show today first, tomorrow, then others */
         <div className="space-y-1.5">
-          {/* Today's meal - prominent (extra large when no future meals left) */}
-          {todayMeal && (() => {
-            const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
-            return (
-              <div className={`${noUpcoming ? 'p-6 2xl:p-8' : 'p-4 2xl:p-5'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className={`text-sm font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
-                    {formatDate(todayMeal.date)}
-                  </span>
-                  <span className={`px-3 py-1 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
-                    IDAG
-                  </span>
-                </div>
-                <h3 className={`${noUpcoming ? 'text-[3.5rem] 2xl:text-[4.5rem]' : 'text-[2.5rem] 2xl:text-[3rem]'} font-bold text-foreground leading-tight`}>
-                  {todayMeal.meal_name}
-                </h3>
-                {todayMeal.description && (
-                  <p className={`${noUpcoming ? 'text-2xl 2xl:text-3xl mt-3' : 'text-xl 2xl:text-2xl mt-2'} font-semibold text-foreground/80`}>{todayMeal.description}</p>
-                )}
+          {/* Today's meal - prominent */}
+          {todayMeal && (
+            <div className={`p-4 2xl:p-5 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
+              <div className="flex items-center gap-2 mb-1">
+                <span className={`text-sm font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
+                  {formatDate(todayMeal.date)}
+                </span>
+                <span className={`px-3 py-1 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
+                  IDAG
+                </span>
               </div>
-            );
-          })()}
+              <h3 className="text-[2.5rem] 2xl:text-[3rem] font-bold text-foreground leading-tight">
+                {todayMeal.meal_name}
+              </h3>
+              {todayMeal.description && (
+                <p className="text-xl 2xl:text-2xl mt-2 font-semibold text-foreground/80">{todayMeal.description}</p>
+              )}
+            </div>
+          )}
 
           {/* Tomorrow's meal */}
           {tomorrowMeal && (
@@ -275,23 +272,26 @@ const MealSchedule = () => {
           ))}
 
           {/* Past days - single row, sorted newest first (Friday, Thursday, etc.) */}
-          {pastMeals.length > 0 && (
-            <div className="flex gap-2">
-              {pastMeals.map((meal) => (
-                <div
-                  key={meal.id}
-                  className="flex-1 p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
-                >
-                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
-                    {formatDate(meal.date).split(' ')[0]}
-                  </span>
-                  <p className="text-sm font-medium text-foreground line-clamp-2">
-                    {meal.meal_name}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
+          {pastMeals.length > 0 && (() => {
+            const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
+            return (
+              <div className="flex gap-2">
+                {pastMeals.map((meal) => (
+                  <div
+                    key={meal.id}
+                    className={`flex-1 ${noUpcoming ? 'p-4 2xl:p-5' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50`}
+                  >
+                    <span className={`${noUpcoming ? 'text-base 2xl:text-lg mb-1.5' : 'text-xs mb-0.5'} font-semibold uppercase text-muted-foreground block`}>
+                      {formatDate(meal.date).split(' ')[0]}
+                    </span>
+                    <p className={`${noUpcoming ? 'text-xl 2xl:text-2xl' : 'text-sm'} font-medium text-foreground line-clamp-3`}>
+                      {meal.meal_name}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
         </div>
       )}
 
