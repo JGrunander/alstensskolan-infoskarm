@@ -70,12 +70,14 @@ const Index = () => {
         setDisplayMode('slideshow');
       } else if (scheduleMode === 'tuesday-slideshow') {
         setDisplayMode('tuesday-image');
+      } else if (scheduleMode === 'rastaktiviteter') {
+        setDisplayMode('rastaktiviteter');
       }
     } else if (displayMode === 'slideshow') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
-    } else if (displayMode === 'tuesday-image') {
+    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -101,6 +103,8 @@ const Index = () => {
   const MAIN_DISPLAY_DURATION = 30000;
   const TUESDAY_IMAGE_DURATION = 20000;
   const IMAGE_DURATION = 20000;
+  const RAST_MAIN_DURATION = 18000;
+  const RAST_IMAGE_DURATION = 12000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
@@ -113,13 +117,16 @@ const Index = () => {
     if (isPaused) return;
 
     if (displayMode === 'main') {
+      const duration = scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION : MAIN_DISPLAY_DURATION;
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
           setDisplayMode('slideshow');
         } else if (scheduleMode === 'tuesday-slideshow') {
           setDisplayMode('tuesday-image');
+        } else if (scheduleMode === 'rastaktiviteter') {
+          setDisplayMode('rastaktiviteter');
         }
-      }, MAIN_DISPLAY_DURATION);
+      }, duration);
       return () => clearTimeout(timer);
     }
 
@@ -129,6 +136,15 @@ const Index = () => {
         setDisplayMode('main');
         setTimeout(() => setIsTransitioningIn(false), 1500);
       }, TUESDAY_IMAGE_DURATION);
+      return () => clearTimeout(timer);
+    }
+
+    if (displayMode === 'rastaktiviteter') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, RAST_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
