@@ -272,23 +272,26 @@ const MealSchedule = () => {
           ))}
 
           {/* Past days - single row, sorted newest first (Friday, Thursday, etc.) */}
-          {pastMeals.length > 0 && (
-            <div className="flex gap-2">
-              {pastMeals.map((meal) => (
-                <div
-                  key={meal.id}
-                  className="flex-1 p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
-                >
-                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
-                    {formatDate(meal.date).split(' ')[0]}
-                  </span>
-                  <p className="text-sm font-medium text-foreground line-clamp-2">
-                    {meal.meal_name}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
+          {pastMeals.length > 0 && (() => {
+            const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
+            return (
+              <div className="flex gap-2">
+                {pastMeals.map((meal) => (
+                  <div
+                    key={meal.id}
+                    className={`flex-1 ${noUpcoming ? 'p-4 2xl:p-5' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50`}
+                  >
+                    <span className={`${noUpcoming ? 'text-base 2xl:text-lg mb-1.5' : 'text-xs mb-0.5'} font-semibold uppercase text-muted-foreground block`}>
+                      {formatDate(meal.date).split(' ')[0]}
+                    </span>
+                    <p className={`${noUpcoming ? 'text-xl 2xl:text-2xl' : 'text-sm'} font-medium text-foreground line-clamp-3`}>
+                      {meal.meal_name}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
         </div>
       )}
 
