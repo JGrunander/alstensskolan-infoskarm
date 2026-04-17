@@ -221,6 +221,26 @@ const Index = () => {
     </div>
   );
 
+  if (displayMode === 'rastaktiviteter') {
+    return (
+      <div 
+        className="fixed inset-0 z-50 bg-black overflow-hidden animate-fade-in"
+        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
+      >
+        <ControlButtons />
+        <img
+          src={rastaktiviteter}
+          alt="Rastaktiviteter denna vecka"
+          className="w-full h-full object-cover"
+          style={{ animation: 'fade-in 1500ms ease-in-out' }}
+        />
+        <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', right: 'calc(0.75rem - 3mm)' }}>
+          <Clock slideshow />
+        </div>
+      </div>
+    );
+  }
+
   if (displayMode === 'tuesday-image') {
     return (
       <div 
