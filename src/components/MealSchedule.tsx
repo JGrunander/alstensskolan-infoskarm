@@ -284,7 +284,7 @@ const MealSchedule = () => {
                     <span className={`${noUpcoming ? 'text-sm 2xl:text-base mb-1' : 'text-xs mb-0.5'} font-semibold uppercase text-muted-foreground block`}>
                       {formatDate(meal.date).split(' ')[0]}
                     </span>
-                    <p className={`${noUpcoming ? 'text-base 2xl:text-lg' : 'text-sm'} font-medium text-foreground line-clamp-2`}>
+                    <p className={`${noUpcoming ? 'text-base 2xl:text-lg line-clamp-3' : 'text-sm line-clamp-2'} font-medium text-foreground`}>
                       {meal.meal_name}
                     </p>
                   </div>
