@@ -279,12 +279,12 @@ const MealSchedule = () => {
                 {pastMeals.map((meal) => (
                   <div
                     key={meal.id}
-                    className={`flex-1 ${noUpcoming ? 'p-4 2xl:p-5' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50`}
+                    className={`flex-1 ${noUpcoming ? 'p-3 2xl:p-4' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50`}
                   >
-                    <span className={`${noUpcoming ? 'text-base 2xl:text-lg mb-1.5' : 'text-xs mb-0.5'} font-semibold uppercase text-muted-foreground block`}>
+                    <span className={`${noUpcoming ? 'text-sm 2xl:text-base mb-1' : 'text-xs mb-0.5'} font-semibold uppercase text-muted-foreground block`}>
                       {formatDate(meal.date).split(' ')[0]}
                     </span>
-                    <p className={`${noUpcoming ? 'text-xl 2xl:text-2xl' : 'text-sm'} font-medium text-foreground line-clamp-3`}>
+                    <p className={`${noUpcoming ? 'text-base 2xl:text-lg' : 'text-sm'} font-medium text-foreground line-clamp-2`}>
                       {meal.meal_name}
                     </p>
                   </div>
