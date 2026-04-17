@@ -282,7 +282,7 @@ const Index = () => {
     >
       <ControlButtons />
       
-      <div className="w-full" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
+      <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <div className="relative overflow-hidden shadow-lg">
           <img
             src={schoolImage}
@@ -319,7 +319,9 @@ const Index = () => {
           </div>
         </div>
         <InfoCardsGrid />
-        <MealSchedule />
+        <div className="flex-1 flex flex-col [&>div]:flex-1">
+          <MealSchedule />
+        </div>
       </div>
     </div>
   );
