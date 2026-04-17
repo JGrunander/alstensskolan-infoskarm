@@ -12,6 +12,7 @@ import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import gladiatorerna from "@/assets/gladiatorerna.png";
+import rastaktiviteter from "@/assets/rastaktiviteter.png";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
@@ -31,14 +32,26 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'paused';
+
+// Rastaktiviteter slideshow runs Monday 07:00 → Wednesday 10:00
+const isRastaktiviteterWindow = (): boolean => {
+  const now = new Date();
+  const day = now.getDay(); // 0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed
+  const hour = now.getHours();
+  if (day === 1 && hour >= 7) return true; // Monday from 07:00
+  if (day === 2) return true; // Tuesday all day
+  if (day === 3 && hour < 10) return true; // Wednesday before 10:00
+  return false;
+};
 
 const getScheduleMode = (): ScheduleMode => {
+  if (isRastaktiviteterWindow()) return 'rastaktiviteter';
   // Paused until manually re-enabled
   return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
