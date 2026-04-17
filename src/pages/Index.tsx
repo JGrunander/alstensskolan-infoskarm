@@ -159,7 +159,18 @@ const Index = () => {
   useEffect(() => {
     const checkSchedule = () => {
       const newMode = getScheduleMode();
-      setScheduleMode(newMode);
+      setScheduleMode(prev => {
+        // Auto-resume when entering rastaktiviteter window from paused
+        if (prev === 'paused' && newMode === 'rastaktiviteter') {
+          setIsPaused(false);
+        }
+        // Auto-pause when leaving rastaktiviteter window
+        if (prev === 'rastaktiviteter' && newMode === 'paused') {
+          setIsPaused(true);
+          setDisplayMode('main');
+        }
+        return newMode;
+      });
       if (newMode === 'paused') setIsPaused(true);
       setEaster(isEasterDay());
     };
