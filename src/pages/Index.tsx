@@ -12,6 +12,7 @@ import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import gladiatorerna from "@/assets/gladiatorerna.png";
+import rastaktiviteter from "@/assets/rastaktiviteter.png";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
@@ -31,14 +32,26 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'paused';
+
+// Rastaktiviteter slideshow runs Monday 07:00 → Wednesday 10:00
+const isRastaktiviteterWindow = (): boolean => {
+  const now = new Date();
+  const day = now.getDay(); // 0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed
+  const hour = now.getHours();
+  if (day === 1 && hour >= 7) return true; // Monday from 07:00
+  if (day === 2) return true; // Tuesday all day
+  if (day === 3 && hour < 10) return true; // Wednesday before 10:00
+  return false;
+};
 
 const getScheduleMode = (): ScheduleMode => {
+  if (isRastaktiviteterWindow()) return 'rastaktiviteter';
   // Paused until manually re-enabled
   return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
@@ -57,12 +70,14 @@ const Index = () => {
         setDisplayMode('slideshow');
       } else if (scheduleMode === 'tuesday-slideshow') {
         setDisplayMode('tuesday-image');
+      } else if (scheduleMode === 'rastaktiviteter') {
+        setDisplayMode('rastaktiviteter');
       }
     } else if (displayMode === 'slideshow') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
-    } else if (displayMode === 'tuesday-image') {
+    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -88,6 +103,8 @@ const Index = () => {
   const MAIN_DISPLAY_DURATION = 30000;
   const TUESDAY_IMAGE_DURATION = 20000;
   const IMAGE_DURATION = 20000;
+  const RAST_MAIN_DURATION = 18000;
+  const RAST_IMAGE_DURATION = 12000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
@@ -100,13 +117,16 @@ const Index = () => {
     if (isPaused) return;
 
     if (displayMode === 'main') {
+      const duration = scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION : MAIN_DISPLAY_DURATION;
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
           setDisplayMode('slideshow');
         } else if (scheduleMode === 'tuesday-slideshow') {
           setDisplayMode('tuesday-image');
+        } else if (scheduleMode === 'rastaktiviteter') {
+          setDisplayMode('rastaktiviteter');
         }
-      }, MAIN_DISPLAY_DURATION);
+      }, duration);
       return () => clearTimeout(timer);
     }
 
@@ -116,6 +136,15 @@ const Index = () => {
         setDisplayMode('main');
         setTimeout(() => setIsTransitioningIn(false), 1500);
       }, TUESDAY_IMAGE_DURATION);
+      return () => clearTimeout(timer);
+    }
+
+    if (displayMode === 'rastaktiviteter') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, RAST_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
@@ -130,7 +159,18 @@ const Index = () => {
   useEffect(() => {
     const checkSchedule = () => {
       const newMode = getScheduleMode();
-      setScheduleMode(newMode);
+      setScheduleMode(prev => {
+        // Auto-resume when entering rastaktiviteter window from paused
+        if (prev === 'paused' && newMode === 'rastaktiviteter') {
+          setIsPaused(false);
+        }
+        // Auto-pause when leaving rastaktiviteter window
+        if (prev === 'rastaktiviteter' && newMode === 'paused') {
+          setIsPaused(true);
+          setDisplayMode('main');
+        }
+        return newMode;
+      });
       if (newMode === 'paused') setIsPaused(true);
       setEaster(isEasterDay());
     };
@@ -180,6 +220,26 @@ const Index = () => {
         </button>
     </div>
   );
+
+  if (displayMode === 'rastaktiviteter') {
+    return (
+      <div 
+        className="fixed inset-0 z-50 bg-black overflow-hidden animate-fade-in"
+        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
+      >
+        <ControlButtons />
+        <img
+          src={rastaktiviteter}
+          alt="Rastaktiviteter denna vecka"
+          className="w-full h-full object-cover"
+          style={{ animation: 'fade-in 1500ms ease-in-out' }}
+        />
+        <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', right: 'calc(0.75rem - 3mm)' }}>
+          <Clock slideshow />
+        </div>
+      </div>
+    );
+  }
 
   if (displayMode === 'tuesday-image') {
     return (
