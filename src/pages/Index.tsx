@@ -103,8 +103,8 @@ const Index = () => {
   const MAIN_DISPLAY_DURATION = 30000;
   const TUESDAY_IMAGE_DURATION = 20000;
   const IMAGE_DURATION = 20000;
-  const RAST_MAIN_DURATION = 18000;
-  const RAST_IMAGE_DURATION = 12000;
+  const RAST_MAIN_DURATION = 20000;
+  const RAST_IMAGE_DURATION = 15000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
