@@ -231,9 +231,9 @@ const Index = () => {
         <img
           src={rastaktiviteter}
           alt="Rastaktiviteter denna vecka"
-          className="w-full h-full object-contain"
-          style={{ animation: 'fade-in 1500ms ease-in-out', backgroundColor: '#a8d8f0' }}
+          className="w-full h-full object-cover"
         />
+
         <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', left: 'calc(0.75rem - 3mm)' }}>
           <Clock slideshow />
         </div>
