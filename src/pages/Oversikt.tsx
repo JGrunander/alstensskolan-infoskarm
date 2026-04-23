@@ -36,8 +36,9 @@ const Oversikt = () => {
       </header>
 
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr] h-[calc(100vh-7rem)]">
-        {/* Huvudskärm – original-URL utan ?tv-parameter */}
-        <ScreenFrame label="Huvudskärm (originaladress)" src="/" big />
+        {/* Huvudskärm – ?tv=main tvingar dashboarden i iframen så vi inte
+            får en rekursiv översikt-i-översikt. */}
+        <ScreenFrame label="Huvudskärm (originaladress)" src="/?tv=main" big />
 
         {/* Tre mindre miniatyrer */}
         <div className="grid grid-rows-3 gap-4 min-h-0">
