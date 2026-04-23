@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Översiktsvy: visar huvudadressen stor till vänster och TV 1/2/3 som
 // mindre miniatyrer till höger. Använder iframes mot samma origin med
