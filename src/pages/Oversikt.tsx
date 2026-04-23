@@ -85,20 +85,28 @@ const ScreenFrame = ({
 const ScaledIframe = ({ src }: { src: string }) => {
   // Renderar iframen i 1920×1080 och skalar ner med transform så att hela
   // TV-layouten ryms i containern oavsett storlek.
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [scale, setScale] = useState(1);
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const containerRef = (node: HTMLDivElement | null) => {
+
+  useEffect(() => {
+    const node = containerRef.current;
     if (!node) return;
     const update = () => {
       const rect = node.getBoundingClientRect();
       const s = Math.min(rect.width / 1920, rect.height / 1080);
-      setScale(s);
-      setSize({ w: rect.width, h: rect.height });
+      setScale((prev) => (Math.abs(prev - s) > 0.001 ? s : prev));
+      setSize((prev) =>
+        prev.w !== rect.width || prev.h !== rect.height
+          ? { w: rect.width, h: rect.height }
+          : prev,
+      );
     };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(node);
-  };
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <div ref={containerRef} className="absolute inset-0">
@@ -111,7 +119,6 @@ const ScaledIframe = ({ src }: { src: string }) => {
           height: 1080,
           transform: `scale(${scale})`,
           transformOrigin: "top left",
-          // Centrera horisontellt om iframen är smalare än containern efter skalning
           marginLeft: Math.max(0, (size.w - 1920 * scale) / 2),
           marginTop: Math.max(0, (size.h - 1080 * scale) / 2),
         }}
