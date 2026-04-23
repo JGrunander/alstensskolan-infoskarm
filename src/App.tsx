@@ -8,8 +8,19 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import IconGallery from "./pages/IconGallery";
 import Oversikt from "./pages/Oversikt";
+import { isEditorMode } from "./lib/editorMode";
 
 const queryClient = new QueryClient();
+
+// I Lovables redigeringsläge (preview-iframe) visas översikten direkt på "/"
+// så man kan överblicka alla skärmar. Riktiga TV-skärmar (top-fönster eller
+// med ?tv=1/2/3) får alltid den vanliga dashboarden.
+const RootRoute = () => {
+  const params = new URLSearchParams(window.location.search);
+  const hasTvParam = params.has("tv");
+  if (isEditorMode() && !hasTvParam) return <Oversikt />;
+  return <Index />;
+};
 
 const useCursorAutoHide = (delayMs = 2000) => {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -56,7 +67,7 @@ const AppContent = () => {
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<RootRoute />} />
           <Route path="/ikoner" element={<IconGallery />} />
           <Route path="/oversikt" element={<Oversikt />} />
           <Route path="*" element={<NotFound />} />
