@@ -56,7 +56,7 @@ const AppContent = () => {
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<RootRoute />} />
           <Route path="/ikoner" element={<IconGallery />} />
           <Route path="/oversikt" element={<Oversikt />} />
           <Route path="*" element={<NotFound />} />
