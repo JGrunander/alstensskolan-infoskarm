@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import IconGallery from "./pages/IconGallery";
+import Oversikt from "./pages/Oversikt";
 
 const queryClient = new QueryClient();
 
@@ -57,6 +58,7 @@ const AppContent = () => {
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/ikoner" element={<IconGallery />} />
+          <Route path="/oversikt" element={<Oversikt />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
