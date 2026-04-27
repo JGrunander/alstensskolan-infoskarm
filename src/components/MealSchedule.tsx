@@ -154,7 +154,7 @@ const MealSchedule = () => {
   const easter = isEasterDay();
 
   return (
-    <div className={`p-6 2xl:p-8 w-full border-t relative z-20 ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
+    <div className={`px-6 2xl:px-8 pt-6 2xl:pt-8 pb-2 2xl:pb-2 w-full border-t relative z-20 ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
       <div className="flex items-center gap-4 mb-4 relative" style={{ marginTop: '-6mm' }}>
         <div className={`p-3 rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
           <UtensilsCrossed className={`w-10 h-10 2xl:w-12 2xl:h-12 ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
@@ -215,43 +215,43 @@ const MealSchedule = () => {
         </div>
       ) : (
         /* Other days: Show today first, tomorrow, then others */
-        <div className="space-y-1.5">
+        <div className="space-y-2 pb-0">
           {/* Today's meal - prominent */}
           {todayMeal && (
-            <div className={`p-4 2xl:p-5 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
-              <div className="flex items-center gap-2 mb-1">
-                <span className={`text-sm font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
+            <div className={`p-5 2xl:p-7 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
+              <div className="flex items-center gap-2 mb-2">
+                <span className={`text-base 2xl:text-lg font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
                 </span>
-                <span className={`px-3 py-1 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
+                <span className={`px-3 py-1 text-sm font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
                   IDAG
                 </span>
               </div>
-              <h3 className="text-[2.5rem] 2xl:text-[3rem] font-bold text-foreground leading-tight">
+              <h3 className="text-[3.5rem] 2xl:text-[4.25rem] font-bold text-foreground leading-tight">
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
-                <p className="text-xl 2xl:text-2xl mt-2 font-semibold text-foreground/80">{todayMeal.description}</p>
+                <p className="text-2xl 2xl:text-3xl mt-2 font-semibold text-foreground/80">{todayMeal.description}</p>
               )}
             </div>
           )}
 
-          {/* Tomorrow's meal */}
+          {/* Tomorrow's meal - more prominent */}
           {tomorrowMeal && (
-            <div className="p-3 2xl:p-4 rounded-lg border bg-muted/30 border-border">
-              <div className="flex items-center gap-2 mb-1" style={{ marginTop: '-1mm' }}>
-                <span className="text-xs font-semibold uppercase text-muted-foreground">
+            <div className="p-4 2xl:p-5 rounded-xl border-2 bg-muted/40 border-border">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="text-sm 2xl:text-base font-semibold uppercase text-muted-foreground">
                   {formatDate(tomorrowMeal.date)}
                 </span>
-                <span className="px-2 py-0.5 text-xs font-medium bg-muted text-muted-foreground rounded-full">
+                <span className="px-3 py-1 text-sm font-bold bg-muted-foreground/20 text-foreground rounded-full">
                   IMORGON
                 </span>
               </div>
-              <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
+              <h3 className="text-[2.25rem] 2xl:text-[2.75rem] font-bold text-foreground leading-tight">
                 {tomorrowMeal.meal_name}
               </h3>
               {tomorrowMeal.description && (
-                <p className="text-sm text-muted-foreground mt-1">{tomorrowMeal.description}</p>
+                <p className="text-lg 2xl:text-xl text-muted-foreground mt-1">{tomorrowMeal.description}</p>
               )}
             </div>
           )}
