@@ -240,28 +240,43 @@ const Index = () => {
     return () => clearInterval(interval);
   }, [pageZoom]);
 
-  const ControlButtons = () => (
-    <div className="fixed bottom-4 left-4 z-[60] flex gap-2">
+  const ControlButtons = () => {
+    // På huvudskärmen blir paus-knappen tydligt synlig när vi är pausade,
+    // så det är uppenbart att skärmen är "stoppad" och redo att ändras.
+    // Skip-knappen är fortsatt diskret (visas vid hover).
+    const pausedAndVisible = isPaused && isMain;
+    return (
+      <div className="fixed bottom-4 left-4 z-[60] flex gap-2 items-center">
         <button
           onClick={() => setIsPaused(prev => !prev)}
-          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 opacity-0 hover:opacity-100 focus:opacity-100 active:opacity-100 ${
-            isPaused 
-              ? 'bg-red-600 hover:bg-red-700 text-white' 
-              : 'bg-black/30 hover:bg-black/70 text-white/50 hover:text-white'
+          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:opacity-100 focus:opacity-100 active:opacity-100 ${
+            pausedAndVisible
+              ? 'opacity-100 bg-red-600 hover:bg-red-700 text-white shadow-lg ring-4 ring-red-300/50 animate-pulse'
+              : isPaused
+                ? 'opacity-0 bg-red-600 hover:bg-red-700 text-white'
+                : 'opacity-0 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white'
           }`}
-          title={isPaused ? "Starta bildspel" : "Pausa bildspel"}
+          title={isPaused ? "Starta bildspel igen" : "Pausa huvudskärmen för att ändra"}
         >
           {isPaused ? <Play className="w-6 h-6" /> : <Pause className="w-6 h-6" />}
         </button>
+        {pausedAndVisible && (
+          <span className="px-3 py-1.5 rounded-md bg-red-600 text-white text-sm font-semibold shadow-lg select-none">
+            Pausad – redo att ändra
+          </span>
+        )}
         <button
           onClick={goToNextView}
-          className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 opacity-0 hover:opacity-100 focus:opacity-100 active:opacity-100 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white"
+          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:opacity-100 focus:opacity-100 active:opacity-100 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white ${
+            pausedAndVisible ? 'opacity-100' : 'opacity-0'
+          }`}
           title="Nästa vy"
         >
           <SkipForward className="w-6 h-6" />
         </button>
-    </div>
-  );
+      </div>
+    );
+  };
 
   if (displayMode === 'rastaktiviteter') {
     return (
