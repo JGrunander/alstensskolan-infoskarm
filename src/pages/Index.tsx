@@ -2,6 +2,39 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { Pause, Play, SkipForward } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
+import { getTvId } from "@/lib/tvId";
+
+// Endast huvudskärmen (utan ?tv=1/2/3) ska kunna pausas manuellt och
+// minnas det mellan sidladdningar. TV 1/2/3 fortsätter alltid sitt
+// schemalagda flöde oberoende.
+const isMainScreen = (): boolean => {
+  if (typeof window === "undefined") return false;
+  const params = new URLSearchParams(window.location.search);
+  return !params.has("tv");
+};
+
+const PAUSE_STORAGE_KEY = "main-screen-paused";
+
+const readStoredPause = (): boolean => {
+  if (typeof window === "undefined") return false;
+  if (!isMainScreen()) return false;
+  try {
+    return window.localStorage.getItem(PAUSE_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+const writeStoredPause = (paused: boolean) => {
+  if (typeof window === "undefined") return;
+  if (!isMainScreen()) return;
+  try {
+    if (paused) window.localStorage.setItem(PAUSE_STORAGE_KEY, "1");
+    else window.localStorage.removeItem(PAUSE_STORAGE_KEY);
+  } catch {
+    /* ignore quota / private mode */
+  }
+};
 
 import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
@@ -58,7 +91,16 @@ const Index = () => {
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
-  const [isPaused, setIsPaused] = useState(getScheduleMode() === 'paused');
+  const [isPaused, setIsPaused] = useState(
+    readStoredPause() || getScheduleMode() === 'paused'
+  );
+  const isMain = isMainScreen();
+
+  // Spara paus-läget i localStorage så huvudskärmen minns det efter omladdning
+  // (sker endast på huvudskärmen – TV 1/2/3 påverkas inte).
+  useEffect(() => {
+    if (isMain) writeStoredPause(isPaused);
+  }, [isPaused, isMain]);
   const [cursorVisible, setCursorVisible] = useState(true);
   const [pageZoom, setPageZoom] = useState(getPageZoom());
   const [easter, setEaster] = useState(isEasterDay());
@@ -198,28 +240,43 @@ const Index = () => {
     return () => clearInterval(interval);
   }, [pageZoom]);
 
-  const ControlButtons = () => (
-    <div className="fixed bottom-4 left-4 z-[60] flex gap-2">
+  const ControlButtons = () => {
+    // På huvudskärmen blir paus-knappen tydligt synlig när vi är pausade,
+    // så det är uppenbart att skärmen är "stoppad" och redo att ändras.
+    // Skip-knappen är fortsatt diskret (visas vid hover).
+    const pausedAndVisible = isPaused && isMain;
+    return (
+      <div className="fixed bottom-4 left-4 z-[60] flex gap-2 items-center">
         <button
           onClick={() => setIsPaused(prev => !prev)}
-          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 opacity-0 hover:opacity-100 focus:opacity-100 active:opacity-100 ${
-            isPaused 
-              ? 'bg-red-600 hover:bg-red-700 text-white' 
-              : 'bg-black/30 hover:bg-black/70 text-white/50 hover:text-white'
+          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:opacity-100 focus:opacity-100 active:opacity-100 ${
+            pausedAndVisible
+              ? 'opacity-100 bg-red-600 hover:bg-red-700 text-white shadow-lg ring-4 ring-red-300/50 animate-pulse'
+              : isPaused
+                ? 'opacity-0 bg-red-600 hover:bg-red-700 text-white'
+                : 'opacity-0 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white'
           }`}
-          title={isPaused ? "Starta bildspel" : "Pausa bildspel"}
+          title={isPaused ? "Starta bildspel igen" : "Pausa huvudskärmen för att ändra"}
         >
           {isPaused ? <Play className="w-6 h-6" /> : <Pause className="w-6 h-6" />}
         </button>
+        {pausedAndVisible && (
+          <span className="px-3 py-1.5 rounded-md bg-red-600 text-white text-sm font-semibold shadow-lg select-none">
+            Pausad – redo att ändra
+          </span>
+        )}
         <button
           onClick={goToNextView}
-          className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 opacity-0 hover:opacity-100 focus:opacity-100 active:opacity-100 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white"
+          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:opacity-100 focus:opacity-100 active:opacity-100 bg-black/30 hover:bg-black/70 text-white/50 hover:text-white ${
+            pausedAndVisible ? 'opacity-100' : 'opacity-0'
+          }`}
           title="Nästa vy"
         >
           <SkipForward className="w-6 h-6" />
         </button>
-    </div>
-  );
+      </div>
+    );
+  };
 
   if (displayMode === 'rastaktiviteter') {
     return (
