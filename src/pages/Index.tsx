@@ -2,6 +2,39 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { Pause, Play, SkipForward } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
+import { getTvId } from "@/lib/tvId";
+
+// Endast huvudskärmen (utan ?tv=1/2/3) ska kunna pausas manuellt och
+// minnas det mellan sidladdningar. TV 1/2/3 fortsätter alltid sitt
+// schemalagda flöde oberoende.
+const isMainScreen = (): boolean => {
+  if (typeof window === "undefined") return false;
+  const params = new URLSearchParams(window.location.search);
+  return !params.has("tv");
+};
+
+const PAUSE_STORAGE_KEY = "main-screen-paused";
+
+const readStoredPause = (): boolean => {
+  if (typeof window === "undefined") return false;
+  if (!isMainScreen()) return false;
+  try {
+    return window.localStorage.getItem(PAUSE_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+const writeStoredPause = (paused: boolean) => {
+  if (typeof window === "undefined") return;
+  if (!isMainScreen()) return;
+  try {
+    if (paused) window.localStorage.setItem(PAUSE_STORAGE_KEY, "1");
+    else window.localStorage.removeItem(PAUSE_STORAGE_KEY);
+  } catch {
+    /* ignore quota / private mode */
+  }
+};
 
 import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
