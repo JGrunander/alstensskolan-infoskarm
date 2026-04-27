@@ -91,7 +91,16 @@ const Index = () => {
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
-  const [isPaused, setIsPaused] = useState(getScheduleMode() === 'paused');
+  const [isPaused, setIsPaused] = useState(
+    readStoredPause() || getScheduleMode() === 'paused'
+  );
+  const isMain = isMainScreen();
+
+  // Spara paus-läget i localStorage så huvudskärmen minns det efter omladdning
+  // (sker endast på huvudskärmen – TV 1/2/3 påverkas inte).
+  useEffect(() => {
+    if (isMain) writeStoredPause(isPaused);
+  }, [isPaused, isMain]);
   const [cursorVisible, setCursorVisible] = useState(true);
   const [pageZoom, setPageZoom] = useState(getPageZoom());
   const [easter, setEaster] = useState(isEasterDay());
