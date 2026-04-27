@@ -154,7 +154,7 @@ const MealSchedule = () => {
   const easter = isEasterDay();
 
   return (
-    <div className={`px-6 2xl:px-8 pt-6 2xl:pt-8 pb-2 2xl:pb-2 w-full border-t relative z-20 ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
+    <div className={`px-6 2xl:px-8 pt-6 2xl:pt-8 pb-2 2xl:pb-2 w-full h-full border-t relative z-20 flex flex-col ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
       <div className="flex items-center gap-4 mb-4 relative" style={{ marginTop: '-6mm' }}>
         <div className={`p-3 rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
           <UtensilsCrossed className={`w-10 h-10 2xl:w-12 2xl:h-12 ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
@@ -215,7 +215,7 @@ const MealSchedule = () => {
         </div>
       ) : (
         /* Other days: Show today first, tomorrow, then others */
-        <div className="space-y-2 pb-0">
+        <div className="space-y-2 pb-0 mt-auto">
           {/* Today's meal - prominent */}
           {todayMeal && (
             <div className={`p-5 2xl:p-7 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
