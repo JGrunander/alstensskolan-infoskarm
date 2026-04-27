@@ -205,11 +205,11 @@ const MealSchedule = () => {
                       IDAG
                     </span>
                   </div>
-                  <h3 className="text-[2.45rem] 2xl:text-[2.975rem] font-bold text-foreground leading-tight">
+                  <h3 className="text-[1.85rem] 2xl:text-[2.25rem] font-bold text-foreground leading-tight">
                     {meal.meal_name}
                   </h3>
                   {meal.description && (
-                    <p className="text-2xl 2xl:text-3xl mt-2 font-semibold text-foreground/80">{meal.description}</p>
+                    <p className="text-lg 2xl:text-xl mt-1.5 font-semibold text-foreground/80">{meal.description}</p>
                   )}
                 </div>
               );
@@ -258,11 +258,11 @@ const MealSchedule = () => {
                   IDAG
                 </span>
               </div>
-              <h3 className="text-[2.45rem] 2xl:text-[2.975rem] font-bold text-foreground leading-tight">
+              <h3 className="text-[1.85rem] 2xl:text-[2.25rem] font-bold text-foreground leading-tight">
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
-                <p className="text-2xl 2xl:text-3xl mt-2 font-semibold text-foreground/80">{todayMeal.description}</p>
+                <p className="text-lg 2xl:text-xl mt-1.5 font-semibold text-foreground/80">{todayMeal.description}</p>
               )}
             </div>
           )}
