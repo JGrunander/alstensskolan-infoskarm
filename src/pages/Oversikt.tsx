@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
+import Index from "@/pages/Index";
 
 // Översiktsvy: visar huvudadressen stor till vänster och TV 1/2/3 som
 // mindre miniatyrer till höger. Använder iframes mot samma origin med
@@ -82,24 +83,28 @@ const Oversikt = () => {
         </div>
       </header>
 
-      <div
-        className={`grid gap-4 h-[calc(100vh-7rem)] ${
-          mainExpanded ? "grid-cols-1" : "lg:grid-cols-[2fr_1fr]"
-        }`}
-      >
-        {/* Huvudskärm – ?tv=main tvingar dashboarden i iframen så vi inte
-            får en rekursiv översikt-i-översikt. */}
-        <ScreenFrame label="Huvudskärm (originaladress)" src="/?tv=main" big />
+      {mainExpanded ? (
+        // Förstorat läge: rendera dashboarden DIREKT (inte i iframe) så
+        // Visual Edits kan nå elementen och redigera dem live.
+        <div className="rounded-lg border border-border overflow-hidden shadow-sm bg-black h-[calc(100vh-7rem)]">
+          <div className="w-full h-full overflow-auto">
+            <Index />
+          </div>
+        </div>
+      ) : (
+        <div className="grid gap-4 h-[calc(100vh-7rem)] lg:grid-cols-[2fr_1fr]">
+          {/* Huvudskärm – ?tv=main tvingar dashboarden i iframen så vi inte
+              får en rekursiv översikt-i-översikt. */}
+          <ScreenFrame label="Huvudskärm (originaladress)" src="/?tv=main" big />
 
-        {/* Tre mindre miniatyrer – döljs i förstorat läge */}
-        {!mainExpanded && (
+          {/* Tre mindre miniatyrer */}
           <div className="grid grid-rows-3 gap-4 min-h-0">
             {screens.map((s) => (
               <ScreenFrame key={s.id} label={s.label} src={s.src} />
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };
