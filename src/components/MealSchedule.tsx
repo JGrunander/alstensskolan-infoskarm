@@ -249,7 +249,7 @@ const MealSchedule = () => {
         <div className="space-y-2 pb-0 mt-auto">
           {/* Today's meal - prominent */}
           {todayMeal && (
-            <div className={`py-5 2xl:py-7 px-2 2xl:px-3 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
+            <div className={`py-6 2xl:py-8 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
               <div className="flex items-center gap-2 mb-2">
                 <span className={`text-base 2xl:text-lg font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
@@ -258,36 +258,36 @@ const MealSchedule = () => {
                   IDAG
                 </span>
               </div>
-              <h3 className="text-[1.85rem] 2xl:text-[2.25rem] font-bold text-foreground leading-tight">
+              <h3 className="text-[2.6rem] 2xl:text-[3.25rem] font-bold text-foreground leading-tight">
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
-                <p className="text-lg 2xl:text-xl mt-1.5 font-semibold text-foreground/80">{todayMeal.description}</p>
+                <p className="text-xl 2xl:text-2xl mt-2 font-semibold text-foreground/80">{todayMeal.description}</p>
               )}
             </div>
           )}
 
-          {/* Tomorrow's meal - more prominent */}
+          {/* Tomorrow's meal - same compact size as future days */}
           {tomorrowMeal && (
-            <div className="py-4 2xl:py-5 px-2 2xl:px-3 rounded-xl border-2 bg-muted/40 border-border">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-sm 2xl:text-base font-semibold uppercase text-muted-foreground">
+            <div className="py-3 2xl:py-4 px-2 2xl:px-3 rounded-lg border bg-muted/40 border-border">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-xs 2xl:text-sm font-semibold uppercase text-muted-foreground">
                   {formatDate(tomorrowMeal.date)}
                 </span>
-                <span className="px-3 py-1 text-sm font-bold bg-muted-foreground/20 text-foreground rounded-full">
+                <span className="px-2 py-0.5 text-xs font-bold bg-muted-foreground/20 text-foreground rounded-full">
                   IMORGON
                 </span>
               </div>
-              <h3 className="text-[2.25rem] 2xl:text-[2.75rem] font-bold text-foreground leading-tight">
+              <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
                 {tomorrowMeal.meal_name}
               </h3>
               {tomorrowMeal.description && (
-                <p className="text-lg 2xl:text-xl text-muted-foreground mt-1">{tomorrowMeal.description}</p>
+                <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{tomorrowMeal.description}</p>
               )}
             </div>
           )}
 
-          {/* Future meals - same style as tomorrow */}
+          {/* Future meals - same compact style */}
           {futureMeals.map((meal) => (
             <div key={meal.id} className="py-3 2xl:py-4 px-2 2xl:px-3 rounded-lg border bg-muted/30 border-border">
               <span className="text-xs font-semibold uppercase text-muted-foreground block mb-1">
@@ -297,7 +297,7 @@ const MealSchedule = () => {
                 {meal.meal_name}
               </h3>
               {meal.description && (
-                <p className="text-sm text-muted-foreground mt-1">{meal.description}</p>
+                <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{meal.description}</p>
               )}
             </div>
           ))}
