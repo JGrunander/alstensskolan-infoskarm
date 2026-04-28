@@ -278,7 +278,7 @@ const InfoCardsGrid = () => {
   const shouldShowAptCard = isAptWeek && (showApt || !hasSpecialDaysData);
 
   return (
-    <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
+    <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20 items-start`}>
       <WeatherCard compact={showSpecialCard} />
       <DateDisplay compact={showSpecialCard} />
       {showSpecialCard && (
