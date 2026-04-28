@@ -340,15 +340,6 @@ const Index = () => {
       style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
     >
       <ControlButtons />
-      {showEditorOverviewButton && (
-        <a
-          href="/oversikt"
-          className="fixed top-4 right-4 z-[70] inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-bold text-primary-foreground shadow-lg hover:bg-primary/90"
-        >
-          <MonitorCog className="h-4 w-4" />
-          Öppna översikt / redigera
-        </a>
-      )}
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <div className="relative overflow-hidden shadow-lg">
