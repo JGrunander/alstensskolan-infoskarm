@@ -155,7 +155,7 @@ const MealSchedule = () => {
 
   return (
     <div className={`px-6 2xl:px-8 pt-6 2xl:pt-8 pb-2 2xl:pb-2 w-full h-full border-t relative z-20 flex flex-col ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
-      <div className="flex items-center gap-4 mb-2 relative" style={{ marginTop: '-6mm' }}>
+      <div className="flex items-center gap-4 mb-1 relative" style={{ marginTop: '-6mm' }}>
         <div className={`p-3 rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
           <UtensilsCrossed className={`w-10 h-10 2xl:w-12 2xl:h-12 ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
