@@ -78,9 +78,6 @@ const Oversikt = () => {
             Läge: {mainExpanded ? "Förstorad huvudskärm" : "Delad vy"}
           </span>
         </div>
-        <div className="text-sm text-muted-foreground tabular-nums">
-          {now.toLocaleTimeString("sv-SE")}
-        </div>
       </header>
 
       {mainExpanded ? (
