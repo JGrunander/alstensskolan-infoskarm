@@ -324,9 +324,9 @@ const InfoCardsGrid = () => {
                   return <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />;
                 })()}
                 <div className="flex flex-col gap-2" style={{ fontFamily: "'Caveat', cursive" }}>
-                  <p className="text-5xl 2xl:text-6xl font-bold text-foreground">Visste du?</p>
+                  <p className="text-[2.55rem] 2xl:text-[3.18rem] font-bold text-foreground">Visste du?</p>
                   {displayDays.map((upcoming, index) => (
-                    <p key={index} className="text-4xl 2xl:text-5xl text-foreground font-semibold leading-relaxed">
+                    <p key={index} className="text-[1.91rem] 2xl:text-[2.55rem] text-foreground font-semibold leading-relaxed">
                       {getWeekdayPrefix(upcoming.date, upcoming.weekday, upcoming.isThemeDay)} – {upcoming.name}
                     </p>
                   ))}
