@@ -32,7 +32,7 @@ const Oversikt = () => {
         <div className="flex items-center gap-3 flex-wrap">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-              Översikt – alla skärmar
+              Översikt – Alla skärmar
             </h1>
             <p className="text-sm text-muted-foreground">
               Live-förhandsvisning av huvudskärmen samt TV 1, 2 och 3.
