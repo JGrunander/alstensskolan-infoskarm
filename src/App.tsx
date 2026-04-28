@@ -8,6 +8,20 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import IconGallery from "./pages/IconGallery";
 import Oversikt from "./pages/Oversikt";
+import { isEditorMode } from "./lib/editorMode";
+
+// I Lovables redigeringsläge vill vi att översiktsvyn (huvudskärm + TV1/2/3)
+// är standard på "/", så att man enkelt kan jobba med Visual Edits.
+// På riktiga TV-skärmar/published-domänen visas alltid Index direkt.
+// Vi tittar även på ?tv= så att iframes inuti Oversikt fortfarande får Index.
+const RootRoute = () => {
+  if (typeof window !== "undefined") {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("tv")) return <Index />;
+    if (isEditorMode()) return <Oversikt />;
+  }
+  return <Index />;
+};
 
 const queryClient = new QueryClient();
 
@@ -56,7 +70,7 @@ const AppContent = () => {
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<RootRoute />} />
           <Route path="/ikoner" element={<IconGallery />} />
           <Route path="/oversikt" element={<Oversikt />} />
           <Route path="*" element={<NotFound />} />
