@@ -323,7 +323,7 @@ const InfoCardsGrid = () => {
                   }
                   return <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />;
                 })()}
-                <div className="flex flex-col gap-0.5 -translate-y-[3mm]" style={{ fontFamily: "'Caveat', cursive" }}>
+                <div className="flex flex-col gap-0.5 -translate-y-[5mm]" style={{ fontFamily: "'Caveat', cursive" }}>
                   <p className="text-[2.42rem] 2xl:text-[3.02rem] font-bold text-foreground leading-tight">Visste du?</p>
                   {displayDays.map((upcoming, index) => (
                     <p key={index} className="text-[1.81rem] 2xl:text-[2.42rem] text-foreground font-semibold leading-tight">
