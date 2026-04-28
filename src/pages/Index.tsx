@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { Pause, Play, SkipForward } from "lucide-react";
+import { Pause, Play, SkipForward, MonitorCog } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import { getTvId } from "@/lib/tvId";
@@ -41,6 +41,7 @@ import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 import FullscreenSlideshow from "@/components/FullscreenSlideshow";
 import { isEasterDay } from "@/lib/easter";
+import { isEditorMode } from "@/lib/editorMode";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
@@ -105,6 +106,7 @@ const Index = () => {
   const [pageZoom, setPageZoom] = useState(getPageZoom());
   const [easter, setEaster] = useState(isEasterDay());
   const cursorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showEditorOverviewButton = isEditorMode() && isMain;
   
   const goToNextView = useCallback(() => {
     if (displayMode === 'main') {
@@ -338,6 +340,15 @@ const Index = () => {
       style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
     >
       <ControlButtons />
+      {showEditorOverviewButton && (
+        <a
+          href="/oversikt"
+          className="fixed top-4 right-4 z-[70] inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-bold text-primary-foreground shadow-lg hover:bg-primary/90"
+        >
+          <MonitorCog className="h-4 w-4" />
+          Öppna översikt / redigera
+        </a>
+      )}
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <div className="relative overflow-hidden shadow-lg">
