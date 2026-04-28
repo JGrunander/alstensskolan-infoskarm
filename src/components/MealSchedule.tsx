@@ -249,7 +249,7 @@ const MealSchedule = () => {
         <div className="space-y-2 pb-0 mt-auto">
           {/* Today's meal - prominent */}
           {todayMeal && (
-            <div className={`p-5 2xl:p-7 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
+            <div className={`py-5 2xl:py-7 px-2 2xl:px-3 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-3mm' }}>
               <div className="flex items-center gap-2 mb-2">
                 <span className={`text-base 2xl:text-lg font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
@@ -269,7 +269,7 @@ const MealSchedule = () => {
 
           {/* Tomorrow's meal - more prominent */}
           {tomorrowMeal && (
-            <div className="p-4 2xl:p-5 rounded-xl border-2 bg-muted/40 border-border">
+            <div className="py-4 2xl:py-5 px-2 2xl:px-3 rounded-xl border-2 bg-muted/40 border-border">
               <div className="flex items-center gap-2 mb-1.5">
                 <span className="text-sm 2xl:text-base font-semibold uppercase text-muted-foreground">
                   {formatDate(tomorrowMeal.date)}
@@ -289,7 +289,7 @@ const MealSchedule = () => {
 
           {/* Future meals - same style as tomorrow */}
           {futureMeals.map((meal) => (
-            <div key={meal.id} className="p-3 2xl:p-4 rounded-lg border bg-muted/30 border-border">
+            <div key={meal.id} className="py-3 2xl:py-4 px-2 2xl:px-3 rounded-lg border bg-muted/30 border-border">
               <span className="text-xs font-semibold uppercase text-muted-foreground block mb-1">
                 {formatDate(meal.date)}
               </span>
