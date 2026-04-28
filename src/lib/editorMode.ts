@@ -6,9 +6,13 @@
 export const isEditorMode = (): boolean => {
   if (typeof window === "undefined") return false;
   try {
+    const host = window.location.hostname;
+    const isLovablePreviewHost = host.startsWith("id-preview--") || host.includes("lovableproject");
+    if (isLovablePreviewHost) return true;
+
     const inIframe = window.self !== window.top;
     if (!inIframe) return false;
-    const host = window.location.hostname;
+
     return (
       host.endsWith(".lovable.app") ||
       host.endsWith(".lovableproject.com") ||
