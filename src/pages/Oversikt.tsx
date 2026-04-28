@@ -38,6 +38,8 @@ const Oversikt = () => {
               Live-förhandsvisning av huvudskärmen samt TV 1, 2 och 3.
             </p>
           </div>
+        </div>
+        <div className="flex items-center gap-3 flex-wrap ml-auto">
           <button
             onClick={toggleExpanded}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border ${
