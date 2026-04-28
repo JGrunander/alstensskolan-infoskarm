@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Maximize, Minimize } from "lucide-react";
 
 // Översiktsvy: visar huvudadressen stor till vänster och TV 1/2/3 som
 // mindre miniatyrer till höger. Använder iframes mot samma origin med
@@ -13,22 +14,78 @@ const screens = [
 
 const Oversikt = () => {
   const [now, setNow] = useState(new Date());
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (e) {
+      console.error("Fullscreen toggle failed", e);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
-      <header className="mb-4 flex items-end justify-between">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-            Översikt – alla skärmar
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Live-förhandsvisning av huvudskärmen samt TV 1, 2 och 3.
-          </p>
+      <header className="mb-4 flex items-end justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+              Översikt – alla skärmar
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              Live-förhandsvisning av huvudskärmen samt TV 1, 2 och 3.
+            </p>
+          </div>
+          <button
+            onClick={toggleFullscreen}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border ${
+              isFullscreen
+                ? "bg-red-600 hover:bg-red-700 text-white border-red-700"
+                : "bg-primary hover:bg-primary/90 text-primary-foreground border-primary"
+            }`}
+            title={isFullscreen ? "Avsluta helskärm" : "Visa i helskärm"}
+          >
+            {isFullscreen ? (
+              <>
+                <Minimize className="w-4 h-4" />
+                Avsluta helskärm
+              </>
+            ) : (
+              <>
+                <Maximize className="w-4 h-4" />
+                Helskärm
+              </>
+            )}
+          </button>
+          <span
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold ${
+              isFullscreen
+                ? "bg-red-100 text-red-700 border border-red-300"
+                : "bg-muted text-muted-foreground border border-border"
+            }`}
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                isFullscreen ? "bg-red-600 animate-pulse" : "bg-muted-foreground/50"
+              }`}
+            />
+            Läge: {isFullscreen ? "Helskärm" : "Fönster"}
+          </span>
         </div>
         <div className="text-sm text-muted-foreground tabular-nums">
           {now.toLocaleTimeString("sv-SE")}
