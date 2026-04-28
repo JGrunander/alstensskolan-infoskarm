@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Maximize, Minimize } from "lucide-react";
+import { Maximize2, Minimize2 } from "lucide-react";
 
 // Översiktsvy: visar huvudadressen stor till vänster och TV 1/2/3 som
 // mindre miniatyrer till höger. Använder iframes mot samma origin med
@@ -14,35 +14,21 @@ const screens = [
 
 const Oversikt = () => {
   const [now, setNow] = useState(new Date());
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  // Expanderat läge: huvudskärmen tar över hela Översikt-sidan (TV-miniatyrer
+  // göms). Endast lokalt i denna webbläsare/flik.
+  const [mainExpanded, setMainExpanded] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const onChange = () => setIsFullscreen(!!document.fullscreenElement);
-    document.addEventListener("fullscreenchange", onChange);
-    return () => document.removeEventListener("fullscreenchange", onChange);
-  }, []);
-
-  const toggleFullscreen = async () => {
-    try {
-      if (!document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch (e) {
-      console.error("Fullscreen toggle failed", e);
-    }
-  };
+  const toggleExpanded = () => setMainExpanded((v) => !v);
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
       <header className="mb-4 flex items-end justify-between gap-4">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 flex-wrap">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-foreground">
               Översikt – alla skärmar
@@ -52,39 +38,43 @@ const Oversikt = () => {
             </p>
           </div>
           <button
-            onClick={toggleFullscreen}
+            onClick={toggleExpanded}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border ${
-              isFullscreen
+              mainExpanded
                 ? "bg-red-600 hover:bg-red-700 text-white border-red-700"
                 : "bg-primary hover:bg-primary/90 text-primary-foreground border-primary"
             }`}
-            title={isFullscreen ? "Avsluta helskärm" : "Visa i helskärm"}
+            title={
+              mainExpanded
+                ? "Återgå till delad vy med TV 1/2/3"
+                : "Förstora huvudskärmen till hela ytan"
+            }
           >
-            {isFullscreen ? (
+            {mainExpanded ? (
               <>
-                <Minimize className="w-4 h-4" />
-                Avsluta helskärm
+                <Minimize2 className="w-4 h-4" />
+                Visa delad vy
               </>
             ) : (
               <>
-                <Maximize className="w-4 h-4" />
-                Helskärm
+                <Maximize2 className="w-4 h-4" />
+                Förstora huvudskärm
               </>
             )}
           </button>
           <span
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold ${
-              isFullscreen
+              mainExpanded
                 ? "bg-red-100 text-red-700 border border-red-300"
                 : "bg-muted text-muted-foreground border border-border"
             }`}
           >
             <span
               className={`w-2 h-2 rounded-full ${
-                isFullscreen ? "bg-red-600 animate-pulse" : "bg-muted-foreground/50"
+                mainExpanded ? "bg-red-600 animate-pulse" : "bg-muted-foreground/50"
               }`}
             />
-            Läge: {isFullscreen ? "Helskärm" : "Fönster"}
+            Läge: {mainExpanded ? "Förstorad huvudskärm" : "Delad vy"}
           </span>
         </div>
         <div className="text-sm text-muted-foreground tabular-nums">
@@ -92,17 +82,23 @@ const Oversikt = () => {
         </div>
       </header>
 
-      <div className="grid gap-4 lg:grid-cols-[2fr_1fr] h-[calc(100vh-7rem)]">
+      <div
+        className={`grid gap-4 h-[calc(100vh-7rem)] ${
+          mainExpanded ? "grid-cols-1" : "lg:grid-cols-[2fr_1fr]"
+        }`}
+      >
         {/* Huvudskärm – ?tv=main tvingar dashboarden i iframen så vi inte
             får en rekursiv översikt-i-översikt. */}
         <ScreenFrame label="Huvudskärm (originaladress)" src="/?tv=main" big />
 
-        {/* Tre mindre miniatyrer */}
-        <div className="grid grid-rows-3 gap-4 min-h-0">
-          {screens.map((s) => (
-            <ScreenFrame key={s.id} label={s.label} src={s.src} />
-          ))}
-        </div>
+        {/* Tre mindre miniatyrer – döljs i förstorat läge */}
+        {!mainExpanded && (
+          <div className="grid grid-rows-3 gap-4 min-h-0">
+            {screens.map((s) => (
+              <ScreenFrame key={s.id} label={s.label} src={s.src} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
