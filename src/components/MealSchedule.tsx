@@ -249,20 +249,20 @@ const MealSchedule = () => {
         <div className="space-y-2 pb-0 mt-auto">
           {/* Today's meal - prominent */}
           {todayMeal && (
-            <div className={`py-6 2xl:py-8 px-0.5 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-5mm' }}>
-              <div className="flex items-center gap-2 mb-2">
+            <div className={`py-2 2xl:py-3 px-2 2xl:px-3 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-5mm' }}>
+              <div className="flex items-center gap-2 mb-1">
                 <span className={`text-base 2xl:text-lg font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
                 </span>
-                <span className={`px-3 py-1 text-sm font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
+                <span className={`px-3 py-0.5 text-sm font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
                   IDAG
                 </span>
               </div>
-              <h3 className="text-[2.6rem] 2xl:text-[3.25rem] font-bold text-foreground leading-tight">
+              <h3 className="text-[2rem] 2xl:text-[2.5rem] font-bold text-foreground leading-[1.05] line-clamp-2">
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
-                <p className="text-xl 2xl:text-2xl mt-2 font-semibold text-foreground/80">{todayMeal.description}</p>
+                <p className="text-base 2xl:text-lg mt-1 font-semibold text-foreground/80 leading-snug line-clamp-2">{todayMeal.description}</p>
               )}
             </div>
           )}
