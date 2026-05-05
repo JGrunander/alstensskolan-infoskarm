@@ -48,7 +48,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {formatDateShort(today)}
               </p>
               <div className="flex items-center justify-center gap-1 w-full">
-                <p className="text-[3rem] 2xl:text-[4.2rem] font-bold whitespace-nowrap" style={{ fontFamily: "'Playfair Display', 'Georgia', serif", fontStyle: 'italic', fontWeight: 900, letterSpacing: '-0.02em', backgroundImage: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 60%, hsl(var(--accent)) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', textShadow: '0 2px 4px rgba(0,0,0,0.08)' }}>
+                <p className="text-[4rem] 2xl:text-[5.4rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '2px 3px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1 }}>
                   {formatYear(today)}
                 </p>
                 {(() => {
@@ -70,7 +70,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {formatDateShort(today)}
               </p>
               <div className="flex items-center justify-center gap-3 w-full" style={{ marginTop: '-2mm' }}>
-                <p className="text-[3.4rem] 2xl:text-[4.8rem]" style={{ fontFamily: "'Playfair Display', 'Georgia', serif", fontStyle: 'italic', fontWeight: 900, letterSpacing: '-0.02em', backgroundImage: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 60%, hsl(var(--accent)) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', textShadow: '0 2px 6px rgba(0,0,0,0.08)', padding: '0 0.25rem' }}>
+                <p className="text-[4.6rem] 2xl:text-[6.2rem] inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '3px 4px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1, padding: '0 0.5rem' }}>
                   {formatYear(today)}
                 </p>
                 {(() => {
