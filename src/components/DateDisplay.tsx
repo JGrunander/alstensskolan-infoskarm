@@ -57,7 +57,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     <div className="relative flex items-center justify-center" style={{ width: '230px', marginTop: '-8mm', marginBottom: '-10px' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[235px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}66)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '22px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 700, letterSpacing: '2px', WebkitTextStroke: `1.2px ${icon.strokeColor}`, paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '36px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                        <span style={{ fontSize: '22px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 700, letterSpacing: '2px', WebkitTextStroke: `2.5px ${icon.strokeColor}`, paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '36px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
@@ -79,7 +79,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     <div className="relative flex items-center justify-center" style={{ width: '270px', marginTop: '-12mm', marginBottom: '-15px' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[275px] h-auto" style={{ filter: `drop-shadow(0 4px 12px ${icon.shadowColor}66)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '30px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 700, letterSpacing: '2px', WebkitTextStroke: `1.2px ${icon.strokeColor}`, paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '44px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                        <span style={{ fontSize: '30px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 700, letterSpacing: '2px', WebkitTextStroke: `2.5px ${icon.strokeColor}`, paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '44px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
