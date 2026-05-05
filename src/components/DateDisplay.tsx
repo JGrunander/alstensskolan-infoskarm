@@ -1,37 +1,9 @@
 import { Card } from "@/components/ui/card";
-import mapleLeaf from "@/assets/maple-leaf.webp";
+import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 
 interface DateDisplayProps {
   compact?: boolean;
 }
-
-// Season-based cloud theme
-const getSeasonCloudTheme = (month: number) => {
-  // Winter (Dec-Feb): frosty grey-blue bare leaf
-  if (month >= 11 || month <= 1) return {
-    strokeEnd: "#4a8ab8",
-    textFill: "#ffffff", symbol: "❄️",
-    leafFilter: "saturate(0.15) brightness(1.1) hue-rotate(180deg)",
-  };
-  // Spring (Mar-May): fresh bright green
-  if (month >= 2 && month <= 4) return {
-    strokeEnd: "#3a8a30",
-    textFill: "#ffffff", symbol: "🌱",
-    leafFilter: "hue-rotate(80deg) saturate(1.4) brightness(1.15)",
-  };
-  // Summer (Jun-Aug): deep rich green
-  if (month >= 5 && month <= 7) return {
-    strokeEnd: "#2b7d24",
-    textFill: "#ffffff", symbol: "🍃",
-    leafFilter: "hue-rotate(90deg) saturate(1.2) brightness(0.95)",
-  };
-  // Autumn (Sep-Nov): natural red/orange (original image)
-  return {
-    strokeEnd: "#801808",
-    textFill: "#ffffff", symbol: "🍁",
-    leafFilter: "saturate(1.35) brightness(1.05) contrast(1.1)",
-  };
-};
 
 const DateDisplay = ({ compact = false }: DateDisplayProps) => {
   const today = new Date();
