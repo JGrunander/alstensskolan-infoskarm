@@ -47,10 +47,13 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                <p className="text-[2.8rem] 2xl:text-[3.8rem] font-bold text-foreground capitalize whitespace-nowrap">
                 {formatDateShort(today)}
               </p>
-              <div className="flex items-center justify-center gap-1 w-full">
-                <p className="text-[4rem] 2xl:text-[5.4rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '2px 3px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1 }}>
-                  {formatYear(today)}
-                </p>
+              <div className="grid grid-cols-2 items-center w-full gap-2">
+                <div className="flex justify-end pr-2">
+                  <p className="text-[4rem] 2xl:text-[5.4rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '2px 3px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1 }}>
+                    {formatYear(today)}
+                  </p>
+                </div>
+                <div className="flex justify-start">
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
@@ -62,6 +65,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     </div>
                   );
                 })()}
+                </div>
               </div>
             </>
           ) : (
@@ -69,10 +73,13 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-2mm' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="flex items-center justify-center gap-3 w-full" style={{ marginTop: '-2mm' }}>
-                <p className="text-[4.6rem] 2xl:text-[6.2rem] inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '3px 4px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1, padding: '0 0.5rem' }}>
-                  {formatYear(today)}
-                </p>
+              <div className="grid grid-cols-2 items-center w-full gap-3" style={{ marginTop: '-2mm' }}>
+                <div className="flex justify-end pr-3">
+                  <p className="text-[4.6rem] 2xl:text-[6.2rem] inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '3px 4px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1 }}>
+                    {formatYear(today)}
+                  </p>
+                </div>
+                <div className="flex justify-start">
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
@@ -84,6 +91,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     </div>
                   );
                 })()}
+                </div>
               </div>
               {/* PARKIS UTMANINGEN - disabled until re-enabled */}
             </div>
