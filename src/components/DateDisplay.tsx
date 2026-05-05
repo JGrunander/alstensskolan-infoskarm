@@ -48,7 +48,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {formatDateShort(today)}
               </p>
               <div className="flex items-center justify-center gap-1 w-full">
-                <p className="text-[2.8rem] 2xl:text-[3.8rem] font-bold text-foreground" style={{ fontFamily: "'Georgia', serif", fontStyle: 'italic' }}>
+                <p className="text-[3rem] 2xl:text-[4.2rem] font-bold whitespace-nowrap" style={{ fontFamily: "'Playfair Display', 'Georgia', serif", fontStyle: 'italic', fontWeight: 900, letterSpacing: '-0.02em', backgroundImage: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 60%, hsl(var(--accent)) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', textShadow: '0 2px 4px rgba(0,0,0,0.08)' }}>
                   {formatYear(today)}
                 </p>
                 {(() => {
