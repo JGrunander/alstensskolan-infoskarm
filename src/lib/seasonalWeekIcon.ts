@@ -98,9 +98,9 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
     return {
       src: springImg,
       textColor: "#ffffff",
-      strokeColor: "rgba(180,40,90,0.6)",
+      strokeColor: "#b91c5c",
       shadowColor: "#ec4899",
-      textOffsetMm: -4,
+      textOffsetMm: -6,
     };
   }
   // Summer (Jun-Aug fallback)
