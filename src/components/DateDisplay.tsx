@@ -73,9 +73,9 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-2mm' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="grid grid-cols-2 items-center w-full gap-3" style={{ marginTop: '-2mm' }}>
-                <div className="flex justify-end pr-3">
-                  <p className="text-[4.4rem] 2xl:text-[6rem] inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1 }}>
+              <div className="grid grid-cols-2 items-center w-full gap-0" style={{ marginTop: '-2mm' }}>
+                <div className="flex justify-end pr-0">
+                  <p className="text-[4.4rem] 2xl:text-[6rem] inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1, transform: 'translateY(6px)' }}>
                     {formatYear(today)}
                   </p>
                 </div>
@@ -83,7 +83,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '270px', marginTop: '-12mm', marginBottom: '-15px', background: `radial-gradient(circle, ${icon.shadowColor}cc 0%, ${icon.shadowColor}66 55%, transparent 75%)`, borderRadius: '50%' }}>
+                    <div className="relative flex items-center justify-center" style={{ width: '270px', marginTop: '-8mm', marginBottom: '-10px', marginLeft: '-6mm', background: `radial-gradient(circle, ${icon.shadowColor}cc 0%, ${icon.shadowColor}66 55%, transparent 75%)`, borderRadius: '50%' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[275px] h-auto" style={{ filter: `drop-shadow(0 4px 12px ${icon.shadowColor}aa)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
                         <span style={{ fontSize: '30px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `5px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 8px rgba(0,0,0,0.55), 0 0 16px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '44px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
