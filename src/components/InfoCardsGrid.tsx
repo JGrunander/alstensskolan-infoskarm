@@ -3,10 +3,11 @@ import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
-import { Star, AlertTriangle } from "lucide-react";
+import { Star, AlertTriangle, CalendarDays } from "lucide-react";
 import semlaIcon from "@/assets/icons/semla.png";
 import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
 import aptAlertIcon from "@/assets/icons/apt-alert.png";
+import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 
 interface CalendarData {
   datum: string;
@@ -165,8 +166,12 @@ const InfoCardsGrid = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [weekKey, setWeekKey] = useState<string>(getSchoolWeekStart().toISOString());
   const [showApt, setShowApt] = useState(true); // Start with APT card visible
+  const [showWeeklyEvents, setShowWeeklyEvents] = useState(false); // Mon: alternate with Visste du
 
   const { isAptWeek, aptDate } = isFirstThursdayWeek();
+  const weeklyEvents = getThisWeekEvents();
+  const isMon = isMonday();
+  const hasWeeklyEvents = isMon && weeklyEvents.length > 0;
 
   // Alternate between APT and Visste du every 10 minutes
   useEffect(() => {
@@ -176,6 +181,15 @@ const InfoCardsGrid = () => {
     }, 10 * 60 * 1000);
     return () => clearInterval(interval);
   }, [isAptWeek]);
+
+  // On Mondays, alternate between "Denna vecka!" and "Visste du?" every 10 min
+  useEffect(() => {
+    if (!hasWeeklyEvents) return;
+    const interval = setInterval(() => {
+      setShowWeeklyEvents(prev => !prev);
+    }, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [hasWeeklyEvents]);
 
   // Check for week reset at 23:59 Sunday (Swedish time)
   useEffect(() => {
@@ -271,11 +285,12 @@ const InfoCardsGrid = () => {
   const displayDays = DEMO_MODE ? demoData : upcomingDays;
 
   const hasSpecialDaysData = displayDays.length > 0;
-  const showSpecialCard = hasSpecialDaysData || isAptWeek;
+  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents;
   const gridCols = showSpecialCard ? "md:grid-cols-4" : "md:grid-cols-3";
 
-  // Determine what to show in the special card slot
-  const shouldShowAptCard = isAptWeek && (showApt || !hasSpecialDaysData);
+  // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
+  const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents));
+  const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || !hasSpecialDaysData);
 
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
@@ -310,6 +325,23 @@ const InfoCardsGrid = () => {
                   <p className="text-xl 2xl:text-2xl text-white font-semibold mt-1 italic">
                     APT för personalen
                   </p>
+                </div>
+              </div>
+            </Card>
+          ) : shouldShowWeeklyCard ? (
+            <Card className="p-6 2xl:p-10 bg-gradient-to-br from-primary/15 to-primary/5 border-primary/30">
+              <div className="flex items-start gap-3 2xl:gap-5">
+                <CalendarDays className="w-10 h-10 2xl:w-16 2xl:h-16 text-primary flex-shrink-0" />
+                <div className="flex flex-col gap-0.5 -translate-y-[7mm]" style={{ fontFamily: "'Caveat', cursive" }}>
+                  <p className="text-[2.42rem] 2xl:text-[3.02rem] font-bold text-foreground leading-tight">Denna vecka!</p>
+                  {weeklyEvents.map((ev, index) => {
+                    const [, , d] = ev.date.split("-");
+                    return (
+                      <p key={index} className="text-[1.81rem] 2xl:text-[2.42rem] text-foreground font-semibold leading-tight">
+                        {ev.weekday} {parseInt(d, 10)} – {ev.name}
+                      </p>
+                    );
+                  })}
                 </div>
               </div>
             </Card>
