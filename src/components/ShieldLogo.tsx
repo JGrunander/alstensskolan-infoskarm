@@ -14,7 +14,22 @@ type Props = {
    * If true, inverts the image colors (black becomes white, white becomes black).
    */
   invert?: boolean;
+  /**
+   * If set, replaces all remaining opaque pixels with this color (preserving alpha).
+   * Accepts any CSS-like "r,g,b" or hex string "#rrggbb".
+   */
+  fillColor?: string;
 };
+
+function parseColor(c: string): [number, number, number] {
+  if (c.startsWith("#")) {
+    const hex = c.slice(1);
+    const full = hex.length === 3 ? hex.split("").map((x) => x + x).join("") : hex;
+    return [parseInt(full.slice(0, 2), 16), parseInt(full.slice(2, 4), 16), parseInt(full.slice(4, 6), 16)];
+  }
+  const [r, g, b] = c.split(",").map((n) => parseInt(n.trim(), 10));
+  return [r, g, b];
+}
 
 function isNearWhite(r: number, g: number, b: number, threshold: number) {
   return r >= threshold && g >= threshold && b >= threshold;
