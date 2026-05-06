@@ -205,7 +205,7 @@ const MealSchedule = () => {
                       IDAG
                     </span>
                   </div>
-                  <h3 className="text-[1.85rem] 2xl:text-[2.25rem] font-bold text-foreground leading-tight">
+                  <h3 className="text-[1.94rem] 2xl:text-[2.36rem] font-bold text-foreground leading-tight">
                     {meal.meal_name}
                   </h3>
                   {meal.description && (
