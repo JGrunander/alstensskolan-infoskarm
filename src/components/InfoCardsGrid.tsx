@@ -166,8 +166,12 @@ const InfoCardsGrid = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [weekKey, setWeekKey] = useState<string>(getSchoolWeekStart().toISOString());
   const [showApt, setShowApt] = useState(true); // Start with APT card visible
+  const [showWeeklyEvents, setShowWeeklyEvents] = useState(false); // Mon: alternate with Visste du
 
   const { isAptWeek, aptDate } = isFirstThursdayWeek();
+  const weeklyEvents = getThisWeekEvents();
+  const isMon = isMonday();
+  const hasWeeklyEvents = isMon && weeklyEvents.length > 0;
 
   // Alternate between APT and Visste du every 10 minutes
   useEffect(() => {
@@ -177,6 +181,15 @@ const InfoCardsGrid = () => {
     }, 10 * 60 * 1000);
     return () => clearInterval(interval);
   }, [isAptWeek]);
+
+  // On Mondays, alternate between "Denna vecka!" and "Visste du?" every 10 min
+  useEffect(() => {
+    if (!hasWeeklyEvents) return;
+    const interval = setInterval(() => {
+      setShowWeeklyEvents(prev => !prev);
+    }, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [hasWeeklyEvents]);
 
   // Check for week reset at 23:59 Sunday (Swedish time)
   useEffect(() => {
