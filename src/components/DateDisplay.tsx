@@ -49,7 +49,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </p>
               <div className="grid grid-cols-2 items-center w-full gap-2">
                 <div className="flex justify-end pr-2">
-                  <p className="text-[4rem] 2xl:text-[5.4rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '2px 3px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1 }}>
+                  <p className="text-[3.4rem] 2xl:text-[4.6rem] whitespace-nowrap inline-block" style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 500, color: 'hsl(var(--primary))', letterSpacing: '0.05em', lineHeight: 1 }}>
                     {formatYear(today)}
                   </p>
                 </div>
