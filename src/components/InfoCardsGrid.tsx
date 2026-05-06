@@ -285,11 +285,12 @@ const InfoCardsGrid = () => {
   const displayDays = DEMO_MODE ? demoData : upcomingDays;
 
   const hasSpecialDaysData = displayDays.length > 0;
-  const showSpecialCard = hasSpecialDaysData || isAptWeek;
+  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents;
   const gridCols = showSpecialCard ? "md:grid-cols-4" : "md:grid-cols-3";
 
-  // Determine what to show in the special card slot
-  const shouldShowAptCard = isAptWeek && (showApt || !hasSpecialDaysData);
+  // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
+  const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents));
+  const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || !hasSpecialDaysData);
 
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
