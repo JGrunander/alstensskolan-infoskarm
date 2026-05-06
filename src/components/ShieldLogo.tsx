@@ -142,6 +142,18 @@ export default function ShieldLogo({
         if (y < height - 1) push(x, y + 1);
       }
 
+      // Recolor remaining opaque pixels to a flat fill, preserving alpha.
+      if (fillColor) {
+        const [fr, fg, fb] = parseColor(fillColor);
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] > 0) {
+            data[i] = fr;
+            data[i + 1] = fg;
+            data[i + 2] = fb;
+          }
+        }
+      }
+
       ctx.putImageData(imageData, 0, 0);
       canvas.toBlob((blob) => {
         if (cancelled || !blob) return;
