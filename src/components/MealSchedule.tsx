@@ -20,6 +20,9 @@ const MealSchedule = () => {
 
   useEffect(() => {
     fetchMeals();
+    // Refresh every 30 minutes so kiosks pick up newly published menus
+    const interval = setInterval(fetchMeals, 30 * 60 * 1000);
+    return () => clearInterval(interval);
   }, []);
 
   const fetchMeals = async () => {
