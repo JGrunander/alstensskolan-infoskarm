@@ -372,7 +372,7 @@ const Index = () => {
                   alt="Stockholms stads vapen"
                   className="h-[4.5rem] md:h-[5.5rem] 2xl:h-[6.5rem] w-auto flex-shrink-0"
                   invert
-                  fillColor="#F5C518"
+                  fillColor="#FFFFFF"
                 />
               </div>
             </div>
