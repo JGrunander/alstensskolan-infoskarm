@@ -57,6 +57,8 @@ export default function ShieldLogo({
   whiteThreshold = 240,
   invert = false,
   fillColor,
+  interiorFillColor,
+  interiorThreshold = 200,
 }: Props) {
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
 
