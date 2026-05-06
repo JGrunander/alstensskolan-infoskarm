@@ -1,9 +1,37 @@
 import { Card } from "@/components/ui/card";
-import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
+import mapleLeaf from "@/assets/maple-leaf.webp";
 
 interface DateDisplayProps {
   compact?: boolean;
 }
+
+// Season-based cloud theme
+const getSeasonCloudTheme = (month: number) => {
+  // Winter (Dec-Feb): frosty grey-blue bare leaf
+  if (month >= 11 || month <= 1) return {
+    strokeEnd: "#4a8ab8",
+    textFill: "#ffffff", symbol: "❄️",
+    leafFilter: "saturate(0.15) brightness(1.1) hue-rotate(180deg)",
+  };
+  // Spring (Mar-May): fresh bright green
+  if (month >= 2 && month <= 4) return {
+    strokeEnd: "#3a8a30",
+    textFill: "#ffffff", symbol: "🌱",
+    leafFilter: "hue-rotate(80deg) saturate(1.4) brightness(1.15)",
+  };
+  // Summer (Jun-Aug): deep rich green
+  if (month >= 5 && month <= 7) return {
+    strokeEnd: "#2b7d24",
+    textFill: "#ffffff", symbol: "🍃",
+    leafFilter: "hue-rotate(90deg) saturate(1.2) brightness(0.95)",
+  };
+  // Autumn (Sep-Nov): natural red/orange (original image)
+  return {
+    strokeEnd: "#801808",
+    textFill: "#ffffff", symbol: "🍁",
+    leafFilter: "saturate(1.35) brightness(1.05) contrast(1.1)",
+  };
+};
 
 const DateDisplay = ({ compact = false }: DateDisplayProps) => {
   const today = new Date();
@@ -44,28 +72,24 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
         <div className="flex flex-col gap-1.5 items-center text-center">
           {compact ? (
             <>
-               <p className="text-[2.8rem] 2xl:text-[3.8rem] font-bold text-foreground capitalize whitespace-nowrap">
+              <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground capitalize whitespace-nowrap">
                 {formatDateShort(today)}
               </p>
-              <div className="grid grid-cols-2 items-center w-full gap-2">
-                <div className="flex justify-end pr-2">
-                  <p className="text-[4rem] 2xl:text-[5.4rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '2px 3px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1 }}>
-                    {formatYear(today)}
-                  </p>
-                </div>
-                <div className="flex justify-start">
+              <div className="flex items-center justify-center gap-2 w-full">
+                <p className="text-[2.3rem] 2xl:text-[3.2rem] font-bold text-foreground">
+                  {formatYear(today)}
+                </p>
                 {(() => {
-                  const icon = getSeasonalWeekIcon(today);
+                  const theme = getSeasonCloudTheme(today.getMonth());
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '230px', marginTop: '-8mm', marginBottom: '-10px' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[235px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}66)` }} />
-                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '22px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `4px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 6px rgba(0,0,0,0.55), 0 0 14px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '36px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                    <div className="relative flex items-center justify-center" style={{ width: '170px', marginBottom: '-15px' }}>
+                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[220px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span style={{ fontSize: '20px', lineHeight: 1.1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '3px', textShadow: '0 2px 6px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6), 0 0 24px rgba(0,0,0,0.3)', WebkitTextStroke: '1.5px rgba(0,0,0,0.5)', paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '24px', letterSpacing: '2px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
                 })()}
-                </div>
               </div>
             </>
           ) : (
@@ -73,27 +97,22 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-2mm' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="grid grid-cols-2 items-center w-full gap-3" style={{ marginTop: '-2mm' }}>
-                <div className="flex justify-end pr-3">
-                  <p className="text-[4.6rem] 2xl:text-[6.2rem] inline-block" style={{ fontFamily: "'Caveat', cursive", fontWeight: 700, color: 'hsl(var(--primary))', transform: 'rotate(-3deg)', textShadow: '3px 4px 0 hsl(var(--secondary) / 0.35)', lineHeight: 1 }}>
-                    {formatYear(today)}
-                  </p>
-                </div>
-                <div className="flex justify-start">
+              <div className="flex items-center justify-center gap-3 w-full" style={{ marginTop: '-2mm' }}>
+                <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold italic text-foreground bg-secondary/15 px-3 py-0 rounded-lg" style={{ fontFamily: "'Georgia', serif" }}>
+                  {formatYear(today)}
+                </p>
                 {(() => {
-                  const icon = getSeasonalWeekIcon(today);
+                  const theme = getSeasonCloudTheme(today.getMonth());
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '270px', marginTop: '-12mm', marginBottom: '-15px', background: `radial-gradient(circle, ${icon.shadowColor}cc 0%, ${icon.shadowColor}66 55%, transparent 75%)`, borderRadius: '50%' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[275px] h-auto" style={{ filter: `drop-shadow(0 4px 12px ${icon.shadowColor}aa)` }} />
-                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '30px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `5px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 8px rgba(0,0,0,0.55), 0 0 16px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '44px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                    <div className="relative flex items-center justify-center" style={{ width: '260px', marginTop: '-8mm', marginBottom: '-15px' }}>
+                      <img src={mapleLeaf} alt="Lönnlöv" className="w-full 2xl:w-[310px] h-auto" style={{ filter: `${theme.leafFilter} drop-shadow(0 3px 8px ${theme.strokeEnd}55)` }} />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: '7mm' }}>
+                        <span style={{ fontSize: '32px', lineHeight: 1.1, color: '#ffffff', fontFamily: "'Nunito', sans-serif", fontWeight: 900, letterSpacing: '2px', textShadow: '0 2px 6px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6), 0 0 24px rgba(0,0,0,0.3)', WebkitTextStroke: '1px rgba(0,0,0,0.5)', paintOrder: 'stroke fill', display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '40px', letterSpacing: '2px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
                 })()}
-                </div>
               </div>
-              {/* PARKIS UTMANINGEN - disabled until re-enabled */}
             </div>
           )}
 

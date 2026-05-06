@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import SeasonSpriteIcon, { getSeasonIconCount } from "@/components/SeasonSpriteIcon";
-import easterEgg1 from "@/assets/easter-egg-1.png";
-import easterEgg2 from "@/assets/easter-egg-2.png";
-import easterEgg3 from "@/assets/easter-egg-3.png";
+
 type Season = "winter" | "spring" | "summer" | "autumn";
 
 // Bestäm årstid baserat på månad
@@ -48,24 +46,16 @@ const seasonTextShadows: Record<Season, string> = {
   autumn: "drop-shadow-[0_2px_12px_rgba(251,146,60,0.6)]",
 };
 
-import { isEasterDay } from "@/lib/easter";
-
-// Easter-specific gradients
-const easterGradients = [
-  "from-yellow-300 via-pink-300 to-purple-400",
-  "from-green-300 via-yellow-300 to-pink-400",
-  "from-purple-300 via-pink-300 to-yellow-300",
-  "from-amber-300 via-rose-400 to-violet-400",
-];
+// TEST MODE - visa alltid tills manuellt avstängd
+const TEST_MODE = false;
 
 const WeekendGreeting = () => {
-  const [showMessage, setShowMessage] = useState(isEasterDay());
+  const [showMessage, setShowMessage] = useState(TEST_MODE);
   const [season, setSeason] = useState<Season>("winter");
   const [gradientIndex, setGradientIndex] = useState(0);
   const [leftIconIndices, setLeftIconIndices] = useState<number[]>([0, 1]);
   const [rightIconIndices, setRightIconIndices] = useState<number[]>([2, 3]);
   const [textAnimClass, setTextAnimClass] = useState("animate-bounce-slow");
-  const [isEaster, setIsEaster] = useState(isEasterDay());
 
   // Shuffle icons helper - now uses indices
   const shuffleIcons = (currentSeason: Season) => {
@@ -96,21 +86,14 @@ const WeekendGreeting = () => {
     setSeason(currentSeason);
     shuffleIcons(currentSeason);
 
-    // No test mode - run normal scheduling
+    if (TEST_MODE) {
+      return;
+    }
 
-    const checkVisibility = () => {
+    const checkWeekendTime = () => {
       const now = new Date();
       const dayOfWeek = now.getDay();
       const hour = now.getHours();
-
-      const easter = isEasterDay();
-      setIsEaster(easter);
-
-      if (easter) {
-        // Easter: show greeting all day from 01:00
-        setShowMessage(true);
-        return;
-      }
 
       let shouldShow = false;
       if (dayOfWeek === 5 && hour >= 14) shouldShow = true;
@@ -120,8 +103,8 @@ const WeekendGreeting = () => {
       setShowMessage(shouldShow);
     };
 
-    checkVisibility();
-    const checkInterval = setInterval(checkVisibility, 10 * 60 * 1000);
+    checkWeekendTime();
+    const checkInterval = setInterval(checkWeekendTime, 10 * 60 * 1000);
 
     // Byt ikoner var 8:e sekund
     const iconInterval = setInterval(() => shuffleIcons(currentSeason), 8000);
@@ -142,28 +125,18 @@ const WeekendGreeting = () => {
 
   if (!showMessage) return null;
 
-  const activeGradients = isEaster ? easterGradients : seasonGradients[season];
-  const gradient = activeGradients[gradientIndex % activeGradients.length];
-  const textShadow = isEaster 
-    ? "drop-shadow-[0_2px_12px_rgba(250,204,21,0.7)]" 
-    : seasonTextShadows[season];
+  const gradient = seasonGradients[season][gradientIndex];
+  const textShadow = seasonTextShadows[season];
 
   // Animerade bokstäver
-  const text = isEaster ? "Trevligt Påsklov!" : "Trevlig helg!";
+  const text = "Trevlig helg!";
   const letters = text.split("");
-
-  const easterEggs = [easterEgg1, easterEgg2, easterEgg3];
 
   return (
     <div className="relative mb-2 text-left -ml-2 overflow-visible" style={{ marginTop: '12mm' }}>
-      <div className="flex items-center gap-0 text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl overflow-visible">
-        {/* Vänster påskägg */}
-        {isEaster && (
-          <div className="flex items-center -mr-3">
-            <img src={easterEggs[0]} alt="Påskägg" className="w-16 h-20 md:w-20 md:h-24 lg:w-24 lg:h-28 animate-bounce-slow -mr-3" style={{ animationDelay: '0.2s' }} />
-            <img src={easterEggs[1]} alt="Påskägg" className="w-14 h-18 md:w-18 md:h-22 lg:w-20 lg:h-24 animate-wiggle" style={{ animationDelay: '0.5s' }} />
-          </div>
-        )}
+      <div className="flex items-center gap-5 text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl overflow-visible">
+        {/* Vänster ikoner - döljs tills vårtemat är klart */}
+
         {/* Animerad text med individuella bokstäver */}
         <span className="flex">
           {letters.map((letter, i) => (
@@ -174,7 +147,11 @@ const WeekendGreeting = () => {
                 uppercase
                 tracking-wider
                 leading-[1.1]
-                ${isEaster ? 'text-yellow-400 drop-shadow-[0_2px_12px_rgba(250,204,21,0.7)]' : `text-transparent bg-clip-text bg-gradient-to-r ${gradient} ${textShadow}`}
+                text-transparent 
+                bg-clip-text 
+                bg-gradient-to-r 
+                ${gradient}
+                ${textShadow}
                 transition-all duration-500
               `}
               style={{
@@ -192,13 +169,7 @@ const WeekendGreeting = () => {
           ))}
         </span>
 
-        {/* Höger påskägg */}
-        {isEaster && (
-          <div className="flex items-center -ml-3">
-            <img src={easterEggs[2]} alt="Påskägg" className="w-14 h-18 md:w-18 md:h-22 lg:w-20 lg:h-24 animate-shimmer" style={{ animationDelay: '0.3s' }} />
-            <img src={easterEggs[0]} alt="Påskägg" className="w-16 h-20 md:w-20 md:h-24 lg:w-24 lg:h-28 animate-bounce-slow -ml-3" style={{ animationDelay: '0.7s' }} />
-          </div>
-        )}
+        {/* Höger ikoner - döljs tills vårtemat är klart */}
       </div>
     </div>
   );

@@ -14,22 +14,7 @@ type Props = {
    * If true, inverts the image colors (black becomes white, white becomes black).
    */
   invert?: boolean;
-  /**
-   * If set, replaces all remaining opaque pixels with this color (preserving alpha).
-   * Accepts any CSS-like "r,g,b" or hex string "#rrggbb".
-   */
-  fillColor?: string;
 };
-
-function parseColor(c: string): [number, number, number] {
-  if (c.startsWith("#")) {
-    const hex = c.slice(1);
-    const full = hex.length === 3 ? hex.split("").map((x) => x + x).join("") : hex;
-    return [parseInt(full.slice(0, 2), 16), parseInt(full.slice(2, 4), 16), parseInt(full.slice(4, 6), 16)];
-  }
-  const [r, g, b] = c.split(",").map((n) => parseInt(n.trim(), 10));
-  return [r, g, b];
-}
 
 function isNearWhite(r: number, g: number, b: number, threshold: number) {
   return r >= threshold && g >= threshold && b >= threshold;
@@ -47,7 +32,6 @@ export default function ShieldLogo({
   className,
   whiteThreshold = 240,
   invert = false,
-  fillColor,
 }: Props) {
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
 
@@ -142,18 +126,6 @@ export default function ShieldLogo({
         if (y < height - 1) push(x, y + 1);
       }
 
-      // Recolor remaining opaque pixels to a flat fill, preserving alpha.
-      if (fillColor) {
-        const [fr, fg, fb] = parseColor(fillColor);
-        for (let i = 0; i < data.length; i += 4) {
-          if (data[i + 3] > 0) {
-            data[i] = fr;
-            data[i + 1] = fg;
-            data[i + 2] = fb;
-          }
-        }
-      }
-
       ctx.putImageData(imageData, 0, 0);
       canvas.toBlob((blob) => {
         if (cancelled || !blob) return;
@@ -172,7 +144,7 @@ export default function ShieldLogo({
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [src, threshold, invert, fillColor]);
+  }, [src, threshold, invert]);
 
   return (
     <img
