@@ -56,14 +56,32 @@ export const WEEKLY_EVENTS: WeeklyEvent[] = [
   { date: "2026-06-11", weekday: "Torsdag", name: "Läsårets sista dag – Skolavslutning Västerledskyrkan" },
 ];
 
-// Returnera händelser för aktuell skolvecka (mån–fre) från och med dagens datum.
-export const getThisWeekEvents = (): WeeklyEvent[] => {
+// Veckor som godkänts för visning av "Denna vecka!"-kortet.
+// Format: måndagens datum YYYY-MM-DD. Lägg till EFTER bekräftelse i chatten.
+// Tomt = inget kort visas. Inga händelser visas automatiskt.
+export const APPROVED_WEEKS: string[] = [
+  // "2026-02-02",
+];
+
+const formatYMD = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const getMondayOfThisWeek = (): Date => {
   const now = new Date();
-  const day = now.getDay(); // 0 sön, 1 mån
-  const diffToMonday = day === 0 ? -6 : 1 - day;
-  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+  const day = now.getDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+};
+
+// Returnera veckans händelser endast om veckan är godkänd.
+export const getThisWeekEvents = (): WeeklyEvent[] => {
+  const monday = getMondayOfThisWeek();
+  const mondayKey = formatYMD(monday);
+  if (!APPROVED_WEEKS.includes(mondayKey)) return [];
+
   const friday = new Date(monday);
   friday.setDate(monday.getDate() + 4);
+  const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
   return WEEKLY_EVENTS.filter(ev => {
