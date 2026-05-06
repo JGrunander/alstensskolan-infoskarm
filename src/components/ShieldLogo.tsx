@@ -172,7 +172,7 @@ export default function ShieldLogo({
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [src, threshold, invert]);
+  }, [src, threshold, invert, fillColor]);
 
   return (
     <img
