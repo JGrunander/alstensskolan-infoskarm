@@ -19,6 +19,15 @@ type Props = {
    * Accepts any CSS-like "r,g,b" or hex string "#rrggbb".
    */
   fillColor?: string;
+  /**
+   * If set, recolors only the INTERIOR background (near-white pixels not connected
+   * to the image edges) — i.e., the shield's filled area, leaving outline/figure intact.
+   */
+  interiorFillColor?: string;
+  /**
+   * Threshold for what counts as "near-white" for interior fill. Default 200.
+   */
+  interiorThreshold?: number;
 };
 
 function parseColor(c: string): [number, number, number] {
