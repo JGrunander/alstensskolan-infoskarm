@@ -153,15 +153,20 @@ export default function ShieldLogo({
         if (y < height - 1) push(x, y + 1);
       }
 
-      // Recolor only the interior background (near-white opaque pixels left after
-      // the edge flood-fill) — i.e., the inside of the shield, leaving outline
-      // and figure intact.
+      // Recolor the interior background. After `invert`, the originally-white
+      // background becomes near-black; otherwise it's near-white. We pick the
+      // matching pixels here, leaving the outline/figure intact.
       if (interiorFillColor) {
         const [ir, ig, ib] = parseColor(interiorFillColor);
         const it = Math.max(0, Math.min(255, Math.round(interiorThreshold)));
         for (let i = 0; i < data.length; i += 4) {
           const a = data[i + 3];
-          if (a > 0 && isNearWhite(data[i], data[i + 1], data[i + 2], it)) {
+          if (a === 0) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const matches = invert
+            ? r <= 255 - it && g <= 255 - it && b <= 255 - it // near-black
+            : isNearWhite(r, g, b, it);
+          if (matches) {
             data[i] = ir;
             data[i + 1] = ig;
             data[i + 2] = ib;
