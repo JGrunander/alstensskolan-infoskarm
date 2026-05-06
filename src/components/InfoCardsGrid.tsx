@@ -3,10 +3,11 @@ import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
-import { Star, AlertTriangle } from "lucide-react";
+import { Star, AlertTriangle, CalendarDays } from "lucide-react";
 import semlaIcon from "@/assets/icons/semla.png";
 import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
 import aptAlertIcon from "@/assets/icons/apt-alert.png";
+import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 
 interface CalendarData {
   datum: string;
