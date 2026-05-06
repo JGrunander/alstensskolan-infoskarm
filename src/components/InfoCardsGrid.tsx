@@ -328,6 +328,23 @@ const InfoCardsGrid = () => {
                 </div>
               </div>
             </Card>
+          ) : shouldShowWeeklyCard ? (
+            <Card className="p-6 2xl:p-10 bg-gradient-to-br from-primary/15 to-primary/5 border-primary/30">
+              <div className="flex items-start gap-3 2xl:gap-5">
+                <CalendarDays className="w-10 h-10 2xl:w-16 2xl:h-16 text-primary flex-shrink-0" />
+                <div className="flex flex-col gap-0.5 -translate-y-[7mm]" style={{ fontFamily: "'Caveat', cursive" }}>
+                  <p className="text-[2.42rem] 2xl:text-[3.02rem] font-bold text-foreground leading-tight">Denna vecka!</p>
+                  {weeklyEvents.map((ev, index) => {
+                    const [, , d] = ev.date.split("-");
+                    return (
+                      <p key={index} className="text-[1.81rem] 2xl:text-[2.42rem] text-foreground font-semibold leading-tight">
+                        {ev.weekday} {parseInt(d, 10)} – {ev.name}
+                      </p>
+                    );
+                  })}
+                </div>
+              </div>
+            </Card>
           ) : hasSpecialDaysData ? (
             <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
               <div className="flex items-start gap-3 2xl:gap-5">
