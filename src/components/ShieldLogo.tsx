@@ -19,6 +19,15 @@ type Props = {
    * Accepts any CSS-like "r,g,b" or hex string "#rrggbb".
    */
   fillColor?: string;
+  /**
+   * If set, recolors only the INTERIOR background (near-white pixels not connected
+   * to the image edges) — i.e., the shield's filled area, leaving outline/figure intact.
+   */
+  interiorFillColor?: string;
+  /**
+   * Threshold for what counts as "near-white" for interior fill. Default 200.
+   */
+  interiorThreshold?: number;
 };
 
 function parseColor(c: string): [number, number, number] {
@@ -48,6 +57,8 @@ export default function ShieldLogo({
   whiteThreshold = 240,
   invert = false,
   fillColor,
+  interiorFillColor,
+  interiorThreshold = 200,
 }: Props) {
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
 
@@ -142,6 +153,22 @@ export default function ShieldLogo({
         if (y < height - 1) push(x, y + 1);
       }
 
+      // Recolor only the interior background (near-white opaque pixels left after
+      // the edge flood-fill) — i.e., the inside of the shield, leaving outline
+      // and figure intact.
+      if (interiorFillColor) {
+        const [ir, ig, ib] = parseColor(interiorFillColor);
+        const it = Math.max(0, Math.min(255, Math.round(interiorThreshold)));
+        for (let i = 0; i < data.length; i += 4) {
+          const a = data[i + 3];
+          if (a > 0 && isNearWhite(data[i], data[i + 1], data[i + 2], it)) {
+            data[i] = ir;
+            data[i + 1] = ig;
+            data[i + 2] = ib;
+          }
+        }
+      }
+
       // Recolor remaining opaque pixels to a flat fill, preserving alpha.
       if (fillColor) {
         const [fr, fg, fb] = parseColor(fillColor);
@@ -172,7 +199,7 @@ export default function ShieldLogo({
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [src, threshold, invert, fillColor]);
+  }, [src, threshold, invert, fillColor, interiorFillColor, interiorThreshold]);
 
   return (
     <img
