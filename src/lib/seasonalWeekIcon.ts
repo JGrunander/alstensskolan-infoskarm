@@ -1,0 +1,134 @@
+import springImg from "@/assets/week-spring.png";
+import summerImg from "@/assets/week-summer.png";
+import autumnImg from "@/assets/week-autumn.png";
+import winterImg from "@/assets/week-winter.png";
+import easterImg from "@/assets/week-easter.png";
+import halloweenImg from "@/assets/week-halloween.png";
+import adventImg from "@/assets/week-advent.png";
+import summerBreakImg from "@/assets/week-summerbreak.png";
+
+export interface SeasonalWeekIcon {
+  src: string;
+  textColor: string;
+  strokeColor: string;
+  shadowColor: string;
+  /** Vertical offset (mm) to align text with the visual center of the icon */
+  textOffsetMm: number;
+}
+
+// Anonymous Gregorian Easter algorithm
+const getEasterSunday = (year: number): Date => {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month, day);
+};
+
+const daysBetween = (a: Date, b: Date): number => {
+  const ms = b.getTime() - a.getTime();
+  return Math.round(ms / (1000 * 60 * 60 * 24));
+};
+
+export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon => {
+  const month = date.getMonth(); // 0-11
+  const day = date.getDate();
+
+  // --- Special overrides (highest priority) ---
+
+  // Easter week: from Palm Sunday (-7) through Easter Monday (+1)
+  const easter = getEasterSunday(date.getFullYear());
+  const diffToEaster = daysBetween(easter, date);
+  if (diffToEaster >= -7 && diffToEaster <= 1) {
+    return {
+      src: easterImg,
+      textColor: "#7a3a00",
+      strokeColor: "rgba(255,255,255,0.6)",
+      shadowColor: "#f4c542",
+      textOffsetMm: 0,
+    };
+  }
+
+  // Halloween week: Oct 25-31
+  if (month === 9 && day >= 25) {
+    return {
+      src: halloweenImg,
+      textColor: "#ffffff",
+      strokeColor: "rgba(0,0,0,0.6)",
+      shadowColor: "#c2410c",
+      textOffsetMm: 2,
+    };
+  }
+
+  // Advent / December: pepparkaka
+  if (month === 11) {
+    return {
+      src: adventImg,
+      textColor: "#7a3a00",
+      strokeColor: "rgba(255,255,255,0.7)",
+      shadowColor: "#d97706",
+      textOffsetMm: 0,
+    };
+  }
+
+  // Summer break: Jun 10 – Aug 20
+  if ((month === 5 && day >= 10) || month === 6 || (month === 7 && day <= 20)) {
+    return {
+      src: summerBreakImg,
+      textColor: "#ffffff",
+      strokeColor: "rgba(0,0,0,0.5)",
+      shadowColor: "#dc2626",
+      textOffsetMm: 0,
+    };
+  }
+
+  // --- Default seasons ---
+  // Spring (Mar-May)
+  if (month >= 2 && month <= 4) {
+    return {
+      src: springImg,
+      textColor: "#ffffff",
+      strokeColor: "#b91c5c",
+      shadowColor: "#ec4899",
+      textOffsetMm: -6,
+    };
+  }
+  // Summer (Jun-Aug fallback)
+  if (month >= 5 && month <= 7) {
+    return {
+      src: summerImg,
+      textColor: "#7a3a00",
+      strokeColor: "rgba(255,255,255,0.5)",
+      shadowColor: "#f59e0b",
+      textOffsetMm: 0,
+    };
+  }
+  // Autumn (Sep-Nov)
+  if (month >= 8 && month <= 10) {
+    return {
+      src: autumnImg,
+      textColor: "#ffffff",
+      strokeColor: "rgba(0,0,0,0.5)",
+      shadowColor: "#ea580c",
+      textOffsetMm: 0,
+    };
+  }
+  // Winter (Dec-Feb) — Dec already handled above as advent
+  return {
+    src: winterImg,
+    textColor: "#1e3a8a",
+    strokeColor: "rgba(255,255,255,0.7)",
+    shadowColor: "#7dd3fc",
+    textOffsetMm: 0,
+  };
+};
