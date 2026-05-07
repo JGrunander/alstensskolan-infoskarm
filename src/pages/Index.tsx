@@ -283,6 +283,8 @@ const Index = () => {
 
   if (displayMode === 'rastaktiviteter') {
     return (
+      <>
+      <Tv3FridayOverlay />
       <div 
         className="fixed inset-0 z-50 bg-black overflow-hidden animate-fade-in"
         style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
@@ -298,6 +300,7 @@ const Index = () => {
           <Clock slideshow />
         </div>
       </div>
+      </>
     );
   }
 
