@@ -40,6 +40,7 @@ import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 import FullscreenSlideshow from "@/components/FullscreenSlideshow";
+import Tv3FridayOverlay from "@/components/Tv3FridayOverlay";
 
 import { isEasterDay } from "@/lib/easter";
 import { isEditorMode } from "@/lib/editorMode";
@@ -341,6 +342,7 @@ const Index = () => {
       style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
     >
       <ControlButtons />
+      <Tv3FridayOverlay />
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <div className="relative overflow-hidden shadow-lg">
