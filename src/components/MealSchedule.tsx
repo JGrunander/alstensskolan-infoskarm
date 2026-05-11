@@ -203,17 +203,17 @@ const MealSchedule = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-4 gap-2">
-            {[...(tomorrowMeal ? [tomorrowMeal] : []), ...futureMeals].map((meal) => (
-              <div key={meal.id} className="min-h-[5.25rem] 2xl:min-h-[5.75rem] py-2 px-3 rounded-lg border bg-muted/30 border-border">
-                <span className="text-xs 2xl:text-sm font-semibold uppercase text-muted-foreground block mb-0.5">
+          <div className="grid grid-cols-2 gap-2">
+            {[...(tomorrowMeal ? [tomorrowMeal] : []), ...futureMeals].slice(0, 2).map((meal) => (
+              <div key={meal.id} className="min-h-[5.5rem] 2xl:min-h-[6rem] py-2.5 px-3.5 rounded-lg border bg-muted/30 border-border">
+                <span className="text-sm 2xl:text-base font-semibold uppercase text-muted-foreground block mb-0.5">
                   {formatDate(meal.date)}
                 </span>
-                <h3 className="text-sm 2xl:text-base font-semibold text-foreground leading-snug line-clamp-2">
+                <h3 className="text-base 2xl:text-lg font-semibold text-foreground leading-snug line-clamp-2">
                   {meal.meal_name}
                 </h3>
                 {meal.description && (
-                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{meal.description}</p>
+                  <p className="text-xs 2xl:text-sm text-muted-foreground mt-0.5 line-clamp-1">{meal.description}</p>
                 )}
               </div>
             ))}
