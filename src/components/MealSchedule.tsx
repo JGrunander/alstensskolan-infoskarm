@@ -158,7 +158,7 @@ const MealSchedule = () => {
 
   return (
     <div className={`px-6 2xl:px-8 pt-6 2xl:pt-8 pb-2 2xl:pb-2 w-full h-full border-t relative z-20 flex flex-col overflow-hidden ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
-      <div className="flex items-center gap-4 mb-6 2xl:mb-8 relative" style={{ marginTop: '-6mm' }}>
+      <div className="flex items-center gap-4 relative" style={{ marginTop: '-6mm' }}>
         <div className={`p-3 rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
           <UtensilsCrossed className={`w-10 h-10 2xl:w-12 2xl:h-12 ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
@@ -183,7 +183,7 @@ const MealSchedule = () => {
         </div>
       ) : isMonday() ? (
         /* Monday: Today first, the rest of the week in one compact row so every day fits on TV */
-        <div className="space-y-2 mt-auto">
+        <div className="space-y-2" style={{ marginTop: '2mm' }}>
           {todayMeal && (
             <div className={`py-2 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
               <div className="flex items-center gap-2 mb-1">
