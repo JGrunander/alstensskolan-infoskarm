@@ -183,14 +183,14 @@ const MealSchedule = () => {
         </div>
       ) : isMonday() ? (
         /* Monday: Today big, rest of the week smaller below */
-        <div className="space-y-2" style={{ marginTop: '2mm' }}>
+        <div className="flex flex-col gap-3 flex-1 pb-2" style={{ marginTop: '2mm' }}>
           {todayMeal && (
-            <div className={`py-2 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
+            <div className={`py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
               <div className="flex items-center gap-2 mb-1">
-                <span className={`text-sm 2xl:text-base font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
+                <span className={`text-lg 2xl:text-xl font-bold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
                 </span>
-                <span className={`px-2.5 py-0.5 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
+                <span className={`px-3 py-0.5 text-sm font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
                   IDAG
                 </span>
               </div>
@@ -203,13 +203,13 @@ const MealSchedule = () => {
             </div>
           )}
 
-          <div className="space-y-1.5">
+          <div className="flex flex-col gap-2 flex-1">
             {[...(tomorrowMeal ? [tomorrowMeal] : []), ...futureMeals].map((meal) => (
-              <div key={meal.id} className="py-1.5 2xl:py-2 px-3 rounded-lg border bg-muted/30 border-border">
-                <span className="text-xs 2xl:text-sm font-semibold uppercase text-muted-foreground block">
+              <div key={meal.id} className="flex-1 py-2.5 2xl:py-3 px-3.5 rounded-lg border bg-muted/30 border-border flex flex-col justify-center">
+                <span className="text-base 2xl:text-lg font-semibold uppercase text-muted-foreground block">
                   {formatDate(meal.date)}
                 </span>
-                <h3 className="text-base 2xl:text-lg font-semibold text-foreground leading-snug line-clamp-1">
+                <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground leading-snug line-clamp-1">
                   {meal.meal_name}
                 </h3>
               </div>
