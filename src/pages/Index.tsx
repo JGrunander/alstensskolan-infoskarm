@@ -82,8 +82,7 @@ const isRastaktiviteterWindow = (): boolean => {
 };
 
 const getScheduleMode = (): ScheduleMode => {
-  if (isRastaktiviteterWindow()) return 'rastaktiviteter';
-  // Paused until manually re-enabled
+  // Rastaktiviteter slideshow paused — awaiting new activity image
   return 'paused';
 };
 
