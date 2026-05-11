@@ -49,6 +49,7 @@ import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import gladiatorerna from "@/assets/gladiatorerna.png";
 import rastaktiviteter from "@/assets/rastaktiviteter.png";
+import fritidshemmensDag from "@/assets/fritidshemmens-dag.png";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
@@ -68,7 +69,7 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'paused';
 
 // Rastaktiviteter slideshow runs Monday 07:00 → Wednesday 10:00
 const isRastaktiviteterWindow = (): boolean => {
@@ -81,12 +82,19 @@ const isRastaktiviteterWindow = (): boolean => {
   return false;
 };
 
+// Fritidshemmens dag — Tisdag 12 maj 2026
+const isFritidshemmensDagWindow = (): boolean => {
+  const now = new Date();
+  return now.getFullYear() === 2026 && now.getMonth() === 4 && now.getDate() === 12;
+};
+
 const getScheduleMode = (): ScheduleMode => {
+  if (isFritidshemmensDagWindow()) return 'fritidshemmens-dag';
   // Rastaktiviteter slideshow paused — awaiting new activity image
   return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
@@ -117,12 +125,14 @@ const Index = () => {
         setDisplayMode('tuesday-image');
       } else if (scheduleMode === 'rastaktiviteter') {
         setDisplayMode('rastaktiviteter');
+      } else if (scheduleMode === 'fritidshemmens-dag') {
+        setDisplayMode('fritidshemmens-dag');
       }
     } else if (displayMode === 'slideshow') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
-    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter') {
+    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -150,6 +160,8 @@ const Index = () => {
   const IMAGE_DURATION = 20000;
   const RAST_MAIN_DURATION = 20000;
   const RAST_IMAGE_DURATION = 15000;
+  const FRITIDSHEM_MAIN_DURATION = 20000;
+  const FRITIDSHEM_IMAGE_DURATION = 15000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
@@ -162,7 +174,10 @@ const Index = () => {
     if (isPaused) return;
 
     if (displayMode === 'main') {
-      const duration = scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION : MAIN_DISPLAY_DURATION;
+      const duration =
+        scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION :
+        scheduleMode === 'fritidshemmens-dag' ? FRITIDSHEM_MAIN_DURATION :
+        MAIN_DISPLAY_DURATION;
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
           setDisplayMode('slideshow');
@@ -170,6 +185,8 @@ const Index = () => {
           setDisplayMode('tuesday-image');
         } else if (scheduleMode === 'rastaktiviteter') {
           setDisplayMode('rastaktiviteter');
+        } else if (scheduleMode === 'fritidshemmens-dag') {
+          setDisplayMode('fritidshemmens-dag');
         }
       }, duration);
       return () => clearTimeout(timer);
@@ -190,6 +207,15 @@ const Index = () => {
         setDisplayMode('main');
         setTimeout(() => setIsTransitioningIn(false), 1500);
       }, RAST_IMAGE_DURATION);
+      return () => clearTimeout(timer);
+    }
+
+    if (displayMode === 'fritidshemmens-dag') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, FRITIDSHEM_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
@@ -314,6 +340,25 @@ const Index = () => {
           className="w-full h-full object-cover"
         />
         <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', right: 'calc(0.75rem - 3mm)' }}>
+          <Clock slideshow />
+        </div>
+      </div>
+    );
+  }
+
+  if (displayMode === 'fritidshemmens-dag') {
+    return (
+      <div
+        className="fixed inset-0 z-50 bg-black overflow-hidden"
+        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
+      >
+        <ControlButtons />
+        <img
+          src={fritidshemmensDag}
+          alt="Fritidshemmens dag - Tisdag 12 maj"
+          className="w-full h-full object-contain"
+        />
+        <div className="absolute z-10" style={{ top: 'calc(0.75rem - 3mm)', left: 'calc(0.75rem - 3mm)' }}>
           <Clock slideshow />
         </div>
       </div>
