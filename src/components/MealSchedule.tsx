@@ -183,7 +183,7 @@ const MealSchedule = () => {
         </div>
       ) : isMonday() ? (
         /* Monday: Today first, the rest of the week in one compact row so every day fits on TV */
-        <div className="space-y-2 mt-auto">
+        <div className="space-y-2" style={{ marginTop: '2mm' }}>
           {todayMeal && (
             <div className={`py-2 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
               <div className="flex items-center gap-2 mb-1">
