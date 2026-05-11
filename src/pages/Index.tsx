@@ -82,11 +82,12 @@ const isRastaktiviteterWindow = (): boolean => {
   return false;
 };
 
-// Fritidshemmens dag — Måndag 11 maj (preview) + Tisdag 12 maj 2026
+// Fritidshemmens dag — från nu fram till tisdag 12 maj 2026 kl 17:00
 const isFritidshemmensDagWindow = (): boolean => {
   const now = new Date();
-  if (now.getFullYear() !== 2026 || now.getMonth() !== 4) return false;
-  return now.getDate() === 11 || now.getDate() === 12;
+  const start = new Date(2026, 4, 11, 0, 0, 0);
+  const end = new Date(2026, 4, 12, 17, 0, 0);
+  return now >= start && now < end;
 };
 
 const getScheduleMode = (): ScheduleMode => {
