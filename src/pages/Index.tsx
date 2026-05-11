@@ -160,6 +160,8 @@ const Index = () => {
   const IMAGE_DURATION = 20000;
   const RAST_MAIN_DURATION = 20000;
   const RAST_IMAGE_DURATION = 15000;
+  const FRITIDSHEM_MAIN_DURATION = 20000;
+  const FRITIDSHEM_IMAGE_DURATION = 15000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
@@ -172,7 +174,10 @@ const Index = () => {
     if (isPaused) return;
 
     if (displayMode === 'main') {
-      const duration = scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION : MAIN_DISPLAY_DURATION;
+      const duration =
+        scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION :
+        scheduleMode === 'fritidshemmens-dag' ? FRITIDSHEM_MAIN_DURATION :
+        MAIN_DISPLAY_DURATION;
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
           setDisplayMode('slideshow');
@@ -180,6 +185,8 @@ const Index = () => {
           setDisplayMode('tuesday-image');
         } else if (scheduleMode === 'rastaktiviteter') {
           setDisplayMode('rastaktiviteter');
+        } else if (scheduleMode === 'fritidshemmens-dag') {
+          setDisplayMode('fritidshemmens-dag');
         }
       }, duration);
       return () => clearTimeout(timer);
@@ -200,6 +207,15 @@ const Index = () => {
         setDisplayMode('main');
         setTimeout(() => setIsTransitioningIn(false), 1500);
       }, RAST_IMAGE_DURATION);
+      return () => clearTimeout(timer);
+    }
+
+    if (displayMode === 'fritidshemmens-dag') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, FRITIDSHEM_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
