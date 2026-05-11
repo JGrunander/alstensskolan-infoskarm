@@ -198,21 +198,21 @@ const MealSchedule = () => {
               return (
                 <div
                   key={meal.id}
-                  className={`p-5 2xl:p-7 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}
+                  className={`py-2 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}
                 >
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className={`text-base 2xl:text-lg font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className={`text-sm 2xl:text-base font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                       {formatDate(meal.date)}
                     </span>
-                    <span className={`px-3 py-1 text-sm font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
+                    <span className={`px-2.5 py-0.5 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
                       IDAG
                     </span>
                   </div>
-                  <h3 className="text-[1.94rem] 2xl:text-[2.36rem] font-bold text-foreground leading-tight">
+                  <h3 className="text-[1.5rem] 2xl:text-[1.85rem] font-bold text-foreground leading-[1.15] line-clamp-2">
                     {meal.meal_name}
                   </h3>
                   {meal.description && (
-                    <p className="text-lg 2xl:text-xl mt-1.5 font-semibold text-foreground/80">{meal.description}</p>
+                    <p className="text-sm 2xl:text-base mt-0.5 font-semibold text-foreground/80 line-clamp-1">{meal.description}</p>
                   )}
                 </div>
               );
@@ -233,15 +233,15 @@ const MealSchedule = () => {
 
             // Future days (Tue-Fri when viewed on Monday)
             return (
-              <div key={meal.id} className="p-3 2xl:p-4 rounded-lg border bg-muted/30 border-border">
-                <span className="text-sm 2xl:text-base font-semibold uppercase text-muted-foreground block mb-1">
+              <div key={meal.id} className="py-2 2xl:py-2.5 px-3 2xl:px-4 rounded-lg border bg-muted/30 border-border">
+                <span className="text-xs 2xl:text-sm font-semibold uppercase text-muted-foreground block mb-0.5">
                   {formatDate(meal.date)}
                 </span>
-                <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
+                <h3 className="text-base 2xl:text-lg font-semibold text-foreground leading-snug line-clamp-1">
                   {meal.meal_name}
                 </h3>
                 {meal.description && (
-                  <p className="text-sm 2xl:text-base text-muted-foreground mt-1">{meal.description}</p>
+                  <p className="text-xs 2xl:text-sm text-muted-foreground mt-0.5 line-clamp-1">{meal.description}</p>
                 )}
               </div>
             );
