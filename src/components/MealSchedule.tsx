@@ -215,6 +215,21 @@ const MealSchedule = () => {
               </div>
             ))}
           </div>
+
+          {pastMeals.length > 0 && (
+            <div className="flex gap-1.5">
+              {pastMeals.map((meal) => (
+                <div key={meal.id} className="flex-1 py-1 px-2 rounded-md border bg-muted/20 border-border/50">
+                  <span className="text-[0.65rem] 2xl:text-xs font-semibold uppercase text-muted-foreground block leading-tight">
+                    {formatDate(meal.date).split(' ')[0]}
+                  </span>
+                  <p className="text-xs 2xl:text-sm font-medium text-foreground line-clamp-2 leading-tight">
+                    {meal.meal_name}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
         /* Other days: Show today first, tomorrow, then others */
