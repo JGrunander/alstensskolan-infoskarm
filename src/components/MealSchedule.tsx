@@ -182,70 +182,42 @@ const MealSchedule = () => {
           <p className="text-muted-foreground text-sm">Ingen matsedel denna vecka</p>
         </div>
       ) : isMonday() ? (
-        /* Monday: Show full week's menu - today prominent, future medium, past small */
+        /* Monday: Today first, the rest of the week in one compact row so every day fits on TV */
         <div className="space-y-2 mt-auto">
-          {meals.map((meal) => {
-            const today = isToday(meal.date);
-            const past = (() => {
-              const t = new Date();
-              t.setHours(0, 0, 0, 0);
-              const md = new Date(meal.date);
-              md.setHours(0, 0, 0, 0);
-              return md < t;
-            })();
+          {todayMeal && (
+            <div className={`py-2 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
+              <div className="flex items-center gap-2 mb-1">
+                <span className={`text-sm 2xl:text-base font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
+                  {formatDate(todayMeal.date)}
+                </span>
+                <span className={`px-2.5 py-0.5 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
+                  IDAG
+                </span>
+              </div>
+              <h3 className="text-[1.5rem] 2xl:text-[1.85rem] font-bold text-foreground leading-[1.15] line-clamp-2">
+                {todayMeal.meal_name}
+              </h3>
+              {todayMeal.description && (
+                <p className="text-sm 2xl:text-base mt-0.5 font-semibold text-foreground/80 line-clamp-1">{todayMeal.description}</p>
+              )}
+            </div>
+          )}
 
-            if (today) {
-              return (
-                <div
-                  key={meal.id}
-                  className={`py-2 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className={`text-sm 2xl:text-base font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
-                      {formatDate(meal.date)}
-                    </span>
-                    <span className={`px-2.5 py-0.5 text-xs font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
-                      IDAG
-                    </span>
-                  </div>
-                  <h3 className="text-[1.5rem] 2xl:text-[1.85rem] font-bold text-foreground leading-[1.15] line-clamp-2">
-                    {meal.meal_name}
-                  </h3>
-                  {meal.description && (
-                    <p className="text-sm 2xl:text-base mt-0.5 font-semibold text-foreground/80 line-clamp-1">{meal.description}</p>
-                  )}
-                </div>
-              );
-            }
-
-            if (past) {
-              return (
-                <div key={meal.id} className="p-2 2xl:p-2.5 rounded-lg border bg-muted/20 border-border/50">
-                  <span className="text-xs font-semibold uppercase text-muted-foreground block mb-0.5">
-                    {formatDate(meal.date)}
-                  </span>
-                  <p className="text-sm 2xl:text-base font-medium text-foreground/70 line-clamp-2">
-                    {meal.meal_name}
-                  </p>
-                </div>
-              );
-            }
-
-            // Future days (Tue-Fri when viewed on Monday)
-            return (
-              <div key={meal.id} className="py-2 2xl:py-2.5 px-3 2xl:px-4 rounded-lg border bg-muted/30 border-border">
+          <div className="grid grid-cols-4 gap-2">
+            {[...futureMeals, ...pastMeals].map((meal) => (
+              <div key={meal.id} className="min-h-[5.25rem] 2xl:min-h-[5.75rem] py-2 px-3 rounded-lg border bg-muted/30 border-border">
                 <span className="text-xs 2xl:text-sm font-semibold uppercase text-muted-foreground block mb-0.5">
                   {formatDate(meal.date)}
                 </span>
-                <h3 className="text-base 2xl:text-lg font-semibold text-foreground leading-snug line-clamp-1">
+                <h3 className="text-sm 2xl:text-base font-semibold text-foreground leading-snug line-clamp-2">
                   {meal.meal_name}
                 </h3>
                 {meal.description && (
-                  <p className="text-xs 2xl:text-sm text-muted-foreground mt-0.5 line-clamp-1">{meal.description}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{meal.description}</p>
                 )}
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       ) : (
         /* Other days: Show today first, tomorrow, then others */
