@@ -182,7 +182,7 @@ const MealSchedule = () => {
           <p className="text-muted-foreground text-sm">Ingen matsedel denna vecka</p>
         </div>
       ) : isMonday() ? (
-        /* Monday: Today first, the rest of the week in one compact row so every day fits on TV */
+        /* Monday: Today big, rest of the week smaller below */
         <div className="space-y-2" style={{ marginTop: '2mm' }}>
           {todayMeal && (
             <div className={`py-2 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
@@ -203,18 +203,15 @@ const MealSchedule = () => {
             </div>
           )}
 
-          <div className="space-y-2">
-            {[...(tomorrowMeal ? [tomorrowMeal] : []), ...futureMeals].slice(0, 2).map((meal) => (
-              <div key={meal.id} className="py-2 2xl:py-2.5 px-3.5 rounded-lg border bg-muted/30 border-border">
-                <span className="text-sm 2xl:text-base font-semibold uppercase text-muted-foreground block mb-0.5">
+          <div className="space-y-1.5">
+            {[...(tomorrowMeal ? [tomorrowMeal] : []), ...futureMeals].map((meal) => (
+              <div key={meal.id} className="py-1.5 2xl:py-2 px-3 rounded-lg border bg-muted/30 border-border">
+                <span className="text-xs 2xl:text-sm font-semibold uppercase text-muted-foreground block">
                   {formatDate(meal.date)}
                 </span>
-                <h3 className="text-lg 2xl:text-xl font-semibold text-foreground leading-snug line-clamp-2">
+                <h3 className="text-base 2xl:text-lg font-semibold text-foreground leading-snug line-clamp-1">
                   {meal.meal_name}
                 </h3>
-                {meal.description && (
-                  <p className="text-xs 2xl:text-sm text-muted-foreground mt-0.5 line-clamp-1">{meal.description}</p>
-                )}
               </div>
             ))}
           </div>
