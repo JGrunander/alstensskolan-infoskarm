@@ -363,6 +363,7 @@ const Index = () => {
         </div>
       </div>
     );
+  }
 
   if (displayMode === 'slideshow') {
     return (
