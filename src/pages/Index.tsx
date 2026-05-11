@@ -49,6 +49,7 @@ import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import gladiatorerna from "@/assets/gladiatorerna.png";
 import rastaktiviteter from "@/assets/rastaktiviteter.png";
+import fritidshemmensDag from "@/assets/fritidshemmens-dag.png";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
