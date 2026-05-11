@@ -69,7 +69,7 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'paused';
 
 // Rastaktiviteter slideshow runs Monday 07:00 → Wednesday 10:00
 const isRastaktiviteterWindow = (): boolean => {
@@ -82,12 +82,19 @@ const isRastaktiviteterWindow = (): boolean => {
   return false;
 };
 
+// Fritidshemmens dag — Tisdag 12 maj 2026
+const isFritidshemmensDagWindow = (): boolean => {
+  const now = new Date();
+  return now.getFullYear() === 2026 && now.getMonth() === 4 && now.getDate() === 12;
+};
+
 const getScheduleMode = (): ScheduleMode => {
+  if (isFritidshemmensDagWindow()) return 'fritidshemmens-dag';
   // Rastaktiviteter slideshow paused — awaiting new activity image
   return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
