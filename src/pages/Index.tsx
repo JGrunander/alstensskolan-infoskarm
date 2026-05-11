@@ -346,6 +346,24 @@ const Index = () => {
     );
   }
 
+  if (displayMode === 'fritidshemmens-dag') {
+    return (
+      <div
+        className="fixed inset-0 z-50 bg-black overflow-hidden"
+        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
+      >
+        <ControlButtons />
+        <img
+          src={fritidshemmensDag}
+          alt="Fritidshemmens dag - Tisdag 12 maj"
+          className="w-full h-full object-contain"
+        />
+        <div className="absolute z-10" style={{ top: 'calc(0.75rem - 3mm)', left: 'calc(0.75rem - 3mm)' }}>
+          <Clock slideshow />
+        </div>
+      </div>
+    );
+
   if (displayMode === 'slideshow') {
     return (
       <div 
