@@ -125,12 +125,14 @@ const Index = () => {
         setDisplayMode('tuesday-image');
       } else if (scheduleMode === 'rastaktiviteter') {
         setDisplayMode('rastaktiviteter');
+      } else if (scheduleMode === 'fritidshemmens-dag') {
+        setDisplayMode('fritidshemmens-dag');
       }
     } else if (displayMode === 'slideshow') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
-    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter') {
+    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
