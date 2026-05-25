@@ -188,6 +188,8 @@ const InfoCardsGrid = () => {
   const [showApt, setShowApt] = useState(true); // Start with APT card visible
   const [showWeeklyEvents, setShowWeeklyEvents] = useState(false); // Mon: alternate with Visste du
   const [showVikinga, setShowVikinga] = useState(true);
+  // Rotation index for the three special cards during viking week: 0=Visste du, 1=Vikinga, 2=Matchtröjan
+  const [vikingaRotation, setVikingaRotation] = useState(0);
 
   const { isAptWeek, aptDate } = isFirstThursdayWeek();
   const weeklyEvents = getThisWeekEvents();
