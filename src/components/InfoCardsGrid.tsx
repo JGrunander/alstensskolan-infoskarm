@@ -25,11 +25,11 @@ const daysUntil = (y: number, m: number, d: number): number => {
 
 const isVikingaWindow = (): boolean => {
   const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
-  return diff >= 0 && diff <= 2;
+  return diff >= 0 && diff <= 5;
 };
 const isMatchWindow = (): boolean => {
   const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
-  return diff >= 0 && diff <= 2;
+  return diff >= 0 && diff <= 5;
 };
 const getVikingaLabel = (): string => {
   const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
