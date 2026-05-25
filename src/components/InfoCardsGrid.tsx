@@ -11,22 +11,37 @@ import vikingHelmetIcon from "@/assets/icons/viking-kids.png";
 import jerseyKidsIcon from "@/assets/icons/jersey-kids.png";
 import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 
-// Vikingadagen åk 4 — visas hela v22 (25–28 maj 2026)
-const VIKINGA_WEEK = { startYmd: "2026-05-25", endYmd: "2026-05-29" };
-const isVikingaWeek = (): boolean => {
+// Vikingadagen åk 4 (torsdag 28 maj 2026) — visas tis/ons/tors, döljs fredag
+const VIKINGA_DAY = { y: 2026, m: 5, d: 28 };
+// Matchtröjans dag (fredag 29 maj 2026) — visas ons/tors/fre, döljs lördag
+const MATCH_DAY = { y: 2026, m: 5, d: 29 };
+
+const daysUntil = (y: number, m: number, d: number): number => {
   const t = new Date();
-  const todayYmd = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-  return todayYmd >= VIKINGA_WEEK.startYmd && todayYmd <= VIKINGA_WEEK.endYmd;
+  const todayStart = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const target = new Date(y, m - 1, d);
+  return Math.round((target.getTime() - todayStart.getTime()) / 86400000);
+};
+
+const isVikingaWindow = (): boolean => {
+  const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
+  return diff >= 0 && diff <= 2;
+};
+const isMatchWindow = (): boolean => {
+  const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
+  return diff >= 0 && diff <= 2;
 };
 const getVikingaLabel = (): string => {
-  const t = new Date();
-  const target = new Date(2026, 4, 28); // 28 maj 2026 (torsdag)
-  const todayStart = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-  const diff = Math.round((target.getTime() - todayStart.getTime()) / 86400000);
-  if (diff < 0) return "I TORSDAGS";
+  const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
   return "PÅ TORSDAG";
+};
+const getMatchLabel = (): string => {
+  const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
+  if (diff === 0) return "IDAG";
+  if (diff === 1) return "IMORGON";
+  return "PÅ FREDAG";
 };
 
 interface CalendarData {
@@ -195,7 +210,9 @@ const InfoCardsGrid = () => {
   const weeklyEvents = getThisWeekEvents();
   const isMon = isMonday();
   const hasWeeklyEvents = isMon && weeklyEvents.length > 0;
-  const isVikinga = isVikingaWeek();
+  const showVikingaCardBase = isVikingaWindow();
+  const showMatchCardBase = isMatchWindow();
+  const isVikinga = showVikingaCardBase || showMatchCardBase;
 
   // Alternate between APT and Visste du every 10 minutes
   useEffect(() => {
@@ -215,14 +232,20 @@ const InfoCardsGrid = () => {
     return () => clearInterval(interval);
   }, [hasWeeklyEvents]);
 
-  // Rotate between Visste du, Vikinga and Matchtröjan every 15 sec
+  // Build dynamic rotation list (0=Visste du, 1=Vikinga, 2=Matchtröjan)
+  const rotationSlots: number[] = [0];
+  if (showVikingaCardBase) rotationSlots.push(1);
+  if (showMatchCardBase) rotationSlots.push(2);
+
+  // Rotate between active special cards every 15 sec
   useEffect(() => {
-    if (!isVikinga) return;
+    if (rotationSlots.length <= 1) return;
     const interval = setInterval(() => {
-      setVikingaRotation(prev => (prev + 1) % 3);
+      setVikingaRotation(prev => (prev + 1) % rotationSlots.length);
     }, 15 * 1000);
     return () => clearInterval(interval);
-  }, [isVikinga]);
+  }, [rotationSlots.length]);
+  const currentSlot = rotationSlots[vikingaRotation % rotationSlots.length] ?? 0;
 
 
 
@@ -327,9 +350,9 @@ const InfoCardsGrid = () => {
   // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
   const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
   const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
-  // Vikinga rotation cycles: 0 = Visste du, 1 = Vikinga, 2 = Matchtröjan
-  const shouldShowMatchCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && vikingaRotation === 2;
-  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && !shouldShowMatchCard && (vikingaRotation === 1 || !hasSpecialDaysData);
+  // Slot-based rotation: 1 = Vikinga, 2 = Matchtröjan, 0 = Visste du
+  const shouldShowMatchCard = !shouldShowAptCard && !shouldShowWeeklyCard && showMatchCardBase && currentSlot === 2;
+  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && showVikingaCardBase && currentSlot === 1;
 
 
 
@@ -405,10 +428,10 @@ const InfoCardsGrid = () => {
                 <img src={jerseyKidsIcon} alt="Barn i matchtröjor" width={1024} height={1024} loading="lazy" className="w-44 h-44 2xl:w-52 2xl:h-52 flex-shrink-0 object-contain drop-shadow-lg" />
                 <div className="flex flex-col gap-1">
                   <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
-                    Ta på din<br /><span className="underline">matchtröja</span>
+                    Ta på din<br /><span className="underline">{getMatchLabel()}</span>
                   </p>
                   <p className="text-[2.2rem] 2xl:text-[2.7rem] font-black leading-none drop-shadow-md" style={{ color: '#fde68a', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>
-                    Fredag 29 maj
+                    Matchtröja 29 maj
                   </p>
                 </div>
               </div>
