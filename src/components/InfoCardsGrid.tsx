@@ -215,14 +215,16 @@ const InfoCardsGrid = () => {
     return () => clearInterval(interval);
   }, [hasWeeklyEvents]);
 
-  // Alternate Vikingadagen with the other special card every 15 sec
+  // Rotate between Visste du, Vikinga and Matchtröjan every 15 sec
   useEffect(() => {
     if (!isVikinga) return;
     const interval = setInterval(() => {
-      setShowVikinga(prev => !prev);
+      setVikingaRotation(prev => (prev + 1) % 3);
     }, 15 * 1000);
     return () => clearInterval(interval);
   }, [isVikinga]);
+
+
 
 
   // Check for week reset at 23:59 Sunday (Swedish time)
