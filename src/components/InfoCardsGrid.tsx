@@ -186,11 +186,13 @@ const InfoCardsGrid = () => {
   const [weekKey, setWeekKey] = useState<string>(getSchoolWeekStart().toISOString());
   const [showApt, setShowApt] = useState(true); // Start with APT card visible
   const [showWeeklyEvents, setShowWeeklyEvents] = useState(false); // Mon: alternate with Visste du
+  const [showVikinga, setShowVikinga] = useState(true);
 
   const { isAptWeek, aptDate } = isFirstThursdayWeek();
   const weeklyEvents = getThisWeekEvents();
   const isMon = isMonday();
   const hasWeeklyEvents = isMon && weeklyEvents.length > 0;
+  const isVikinga = isVikingaWeek();
 
   // Alternate between APT and Visste du every 10 minutes
   useEffect(() => {
@@ -209,6 +211,16 @@ const InfoCardsGrid = () => {
     }, 10 * 60 * 1000);
     return () => clearInterval(interval);
   }, [hasWeeklyEvents]);
+
+  // Alternate Vikingadagen with the other special card every 10 min
+  useEffect(() => {
+    if (!isVikinga) return;
+    const interval = setInterval(() => {
+      setShowVikinga(prev => !prev);
+    }, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [isVikinga]);
+
 
   // Check for week reset at 23:59 Sunday (Swedish time)
   useEffect(() => {
