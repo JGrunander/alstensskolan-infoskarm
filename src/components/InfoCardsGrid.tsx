@@ -378,6 +378,36 @@ const InfoCardsGrid = () => {
                 </div>
               </div>
             </Card>
+          ) : shouldShowVikingaCard ? (
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #3a2a1a 0%, #5a3a22 45%, #7a4a28 100%)' }}>
+              {/* Decorative runes/circles */}
+              <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #f5d28a 0%, transparent 70%)' }} />
+              <div className="absolute -bottom-8 -left-8 w-36 h-36 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
+
+              {/* Top banner */}
+              <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(0,0,0,0.25)' }}>
+                <span className="text-2xl">⚔️</span>
+                <p className="text-xl 2xl:text-2xl font-black uppercase tracking-[0.2em] text-center leading-tight" style={{ color: '#f5d28a' }}>
+                  Vikingadagen
+                </p>
+                <span className="text-2xl">🛡️</span>
+              </div>
+
+              <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '6px' }}>
+                <img src={vikingHelmetIcon} alt="Vikingahjälm" width={512} height={512} loading="lazy" className="w-28 h-28 2xl:w-32 2xl:h-32 flex-shrink-0 object-contain drop-shadow-lg" />
+                <div className="flex flex-col gap-1">
+                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
+                    Åk 4 blir vikingar<br /><span className="underline">{getVikingaLabel()}</span>
+                  </p>
+                  <p className="text-[2.2rem] 2xl:text-[2.7rem] font-black leading-none drop-shadow-md" style={{ color: '#f5d28a', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>
+                    Heldag 28 maj
+                  </p>
+                  <p className="text-xl 2xl:text-2xl font-semibold mt-1 italic" style={{ color: '#fde8c0' }}>
+                    Hjälmar, sköldar &amp; sagor
+                  </p>
+                </div>
+              </div>
+            </Card>
           ) : hasSpecialDaysData ? (
             <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
               <div className="flex items-start gap-3 2xl:gap-5">
