@@ -210,7 +210,9 @@ const InfoCardsGrid = () => {
   const weeklyEvents = getThisWeekEvents();
   const isMon = isMonday();
   const hasWeeklyEvents = isMon && weeklyEvents.length > 0;
-  const isVikinga = isVikingaWeek();
+  const showVikingaCardBase = isVikingaWindow();
+  const showMatchCardBase = isMatchWindow();
+  const isVikinga = showVikingaCardBase || showMatchCardBase;
 
   // Alternate between APT and Visste du every 10 minutes
   useEffect(() => {
@@ -230,14 +232,20 @@ const InfoCardsGrid = () => {
     return () => clearInterval(interval);
   }, [hasWeeklyEvents]);
 
-  // Rotate between Visste du, Vikinga and Matchtröjan every 15 sec
+  // Build dynamic rotation list (0=Visste du, 1=Vikinga, 2=Matchtröjan)
+  const rotationSlots: number[] = [0];
+  if (showVikingaCardBase) rotationSlots.push(1);
+  if (showMatchCardBase) rotationSlots.push(2);
+
+  // Rotate between active special cards every 15 sec
   useEffect(() => {
-    if (!isVikinga) return;
+    if (rotationSlots.length <= 1) return;
     const interval = setInterval(() => {
-      setVikingaRotation(prev => (prev + 1) % 3);
+      setVikingaRotation(prev => (prev + 1) % rotationSlots.length);
     }, 15 * 1000);
     return () => clearInterval(interval);
-  }, [isVikinga]);
+  }, [rotationSlots.length]);
+  const currentSlot = rotationSlots[vikingaRotation % rotationSlots.length] ?? 0;
 
 
 
