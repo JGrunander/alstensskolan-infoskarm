@@ -403,7 +403,7 @@ const InfoCardsGrid = () => {
                     Heldag 28 maj
                   </p>
                   <p className="text-xl 2xl:text-2xl font-semibold mt-1 italic" style={{ color: '#fde8c0' }}>
-                    Hjälmar, tunikor, sköldar &amp; sagor
+                    Tunikor, sköldar &amp; sagor
                   </p>
                 </div>
               </div>
