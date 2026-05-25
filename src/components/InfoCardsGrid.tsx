@@ -327,8 +327,11 @@ const InfoCardsGrid = () => {
   // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
   const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
   const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
-  // Vikinga rotates with Visste du (or shows solo if no Visste du data)
-  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && (showVikinga || !hasSpecialDaysData);
+  // Vikinga rotation cycles: 0 = Visste du, 1 = Vikinga, 2 = Matchtröjan
+  const shouldShowMatchCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && vikingaRotation === 2;
+  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && !shouldShowMatchCard && (vikingaRotation === 1 || !hasSpecialDaysData);
+
+
 
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
