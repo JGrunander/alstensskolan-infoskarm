@@ -11,22 +11,37 @@ import vikingHelmetIcon from "@/assets/icons/viking-kids.png";
 import jerseyKidsIcon from "@/assets/icons/jersey-kids.png";
 import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 
-// Vikingadagen åk 4 — visas hela v22 (25–28 maj 2026)
-const VIKINGA_WEEK = { startYmd: "2026-05-25", endYmd: "2026-05-29" };
-const isVikingaWeek = (): boolean => {
+// Vikingadagen åk 4 (torsdag 28 maj 2026) — visas tis/ons/tors, döljs fredag
+const VIKINGA_DAY = { y: 2026, m: 5, d: 28 };
+// Matchtröjans dag (fredag 29 maj 2026) — visas ons/tors/fre, döljs lördag
+const MATCH_DAY = { y: 2026, m: 5, d: 29 };
+
+const daysUntil = (y: number, m: number, d: number): number => {
   const t = new Date();
-  const todayYmd = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-  return todayYmd >= VIKINGA_WEEK.startYmd && todayYmd <= VIKINGA_WEEK.endYmd;
+  const todayStart = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const target = new Date(y, m - 1, d);
+  return Math.round((target.getTime() - todayStart.getTime()) / 86400000);
+};
+
+const isVikingaWindow = (): boolean => {
+  const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
+  return diff >= 0 && diff <= 2;
+};
+const isMatchWindow = (): boolean => {
+  const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
+  return diff >= 0 && diff <= 2;
 };
 const getVikingaLabel = (): string => {
-  const t = new Date();
-  const target = new Date(2026, 4, 28); // 28 maj 2026 (torsdag)
-  const todayStart = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-  const diff = Math.round((target.getTime() - todayStart.getTime()) / 86400000);
-  if (diff < 0) return "I TORSDAGS";
+  const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
   return "PÅ TORSDAG";
+};
+const getMatchLabel = (): string => {
+  const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
+  if (diff === 0) return "IDAG";
+  if (diff === 1) return "IMORGON";
+  return "PÅ FREDAG";
 };
 
 interface CalendarData {
