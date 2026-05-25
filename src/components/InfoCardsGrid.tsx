@@ -7,7 +7,26 @@ import { Star, AlertTriangle, CalendarDays } from "lucide-react";
 import semlaIcon from "@/assets/icons/semla.png";
 import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
 import aptAlertIcon from "@/assets/icons/apt-alert.png";
+import vikingHelmetIcon from "@/assets/icons/viking-helmet.png";
 import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
+
+// Vikingadagen åk 4 — visas hela v22 (25–28 maj 2026)
+const VIKINGA_WEEK = { startYmd: "2026-05-25", endYmd: "2026-05-29" };
+const isVikingaWeek = (): boolean => {
+  const t = new Date();
+  const todayYmd = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  return todayYmd >= VIKINGA_WEEK.startYmd && todayYmd <= VIKINGA_WEEK.endYmd;
+};
+const getVikingaLabel = (): string => {
+  const t = new Date();
+  const target = new Date(2026, 4, 28); // 28 maj 2026 (torsdag)
+  const todayStart = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const diff = Math.round((target.getTime() - todayStart.getTime()) / 86400000);
+  if (diff < 0) return "I TORSDAGS";
+  if (diff === 0) return "IDAG";
+  if (diff === 1) return "IMORGON";
+  return "PÅ TORSDAG";
+};
 
 interface CalendarData {
   datum: string;
@@ -167,11 +186,13 @@ const InfoCardsGrid = () => {
   const [weekKey, setWeekKey] = useState<string>(getSchoolWeekStart().toISOString());
   const [showApt, setShowApt] = useState(true); // Start with APT card visible
   const [showWeeklyEvents, setShowWeeklyEvents] = useState(false); // Mon: alternate with Visste du
+  const [showVikinga, setShowVikinga] = useState(true);
 
   const { isAptWeek, aptDate } = isFirstThursdayWeek();
   const weeklyEvents = getThisWeekEvents();
   const isMon = isMonday();
   const hasWeeklyEvents = isMon && weeklyEvents.length > 0;
+  const isVikinga = isVikingaWeek();
 
   // Alternate between APT and Visste du every 10 minutes
   useEffect(() => {
@@ -190,6 +211,16 @@ const InfoCardsGrid = () => {
     }, 10 * 60 * 1000);
     return () => clearInterval(interval);
   }, [hasWeeklyEvents]);
+
+  // Alternate Vikingadagen with the other special card every 10 min
+  useEffect(() => {
+    if (!isVikinga) return;
+    const interval = setInterval(() => {
+      setShowVikinga(prev => !prev);
+    }, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [isVikinga]);
+
 
   // Check for week reset at 23:59 Sunday (Swedish time)
   useEffect(() => {
@@ -285,12 +316,14 @@ const InfoCardsGrid = () => {
   const displayDays = DEMO_MODE ? demoData : upcomingDays;
 
   const hasSpecialDaysData = displayDays.length > 0;
-  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents;
+  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga;
   const gridCols = showSpecialCard ? "md:grid-cols-4" : "md:grid-cols-3";
 
   // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
-  const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents));
-  const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || !hasSpecialDaysData);
+  const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
+  const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
+  // Vikinga rotates with Visste du (or shows solo if no Visste du data)
+  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && (showVikinga || !hasSpecialDaysData);
 
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
@@ -342,6 +375,36 @@ const InfoCardsGrid = () => {
                       </p>
                     );
                   })}
+                </div>
+              </div>
+            </Card>
+          ) : shouldShowVikingaCard ? (
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #3a2a1a 0%, #5a3a22 45%, #7a4a28 100%)' }}>
+              {/* Decorative runes/circles */}
+              <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #f5d28a 0%, transparent 70%)' }} />
+              <div className="absolute -bottom-8 -left-8 w-36 h-36 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
+
+              {/* Top banner */}
+              <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(0,0,0,0.25)' }}>
+                <span className="text-2xl">⚔️</span>
+                <p className="text-xl 2xl:text-2xl font-black uppercase tracking-[0.2em] text-center leading-tight" style={{ color: '#f5d28a' }}>
+                  Vikingadagen
+                </p>
+                <span className="text-2xl">🛡️</span>
+              </div>
+
+              <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '6px' }}>
+                <img src={vikingHelmetIcon} alt="Vikingahjälm" width={512} height={512} loading="lazy" className="w-28 h-28 2xl:w-32 2xl:h-32 flex-shrink-0 object-contain drop-shadow-lg" />
+                <div className="flex flex-col gap-1">
+                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
+                    Åk 4 blir vikingar<br /><span className="underline">{getVikingaLabel()}</span>
+                  </p>
+                  <p className="text-[2.2rem] 2xl:text-[2.7rem] font-black leading-none drop-shadow-md" style={{ color: '#f5d28a', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>
+                    Heldag 28 maj
+                  </p>
+                  <p className="text-xl 2xl:text-2xl font-semibold mt-1 italic" style={{ color: '#fde8c0' }}>
+                    Hjälmar, sköldar &amp; sagor
+                  </p>
                 </div>
               </div>
             </Card>
