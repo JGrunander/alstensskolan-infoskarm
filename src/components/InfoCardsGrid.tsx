@@ -7,7 +7,26 @@ import { Star, AlertTriangle, CalendarDays } from "lucide-react";
 import semlaIcon from "@/assets/icons/semla.png";
 import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
 import aptAlertIcon from "@/assets/icons/apt-alert.png";
+import vikingHelmetIcon from "@/assets/icons/viking-helmet.png";
 import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
+
+// Vikingadagen åk 4 — visas hela v22 (25–28 maj 2026)
+const VIKINGA_WEEK = { startYmd: "2026-05-25", endYmd: "2026-05-29" };
+const isVikingaWeek = (): boolean => {
+  const t = new Date();
+  const todayYmd = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  return todayYmd >= VIKINGA_WEEK.startYmd && todayYmd <= VIKINGA_WEEK.endYmd;
+};
+const getVikingaLabel = (): string => {
+  const t = new Date();
+  const target = new Date(2026, 4, 28); // 28 maj 2026 (torsdag)
+  const todayStart = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const diff = Math.round((target.getTime() - todayStart.getTime()) / 86400000);
+  if (diff < 0) return "I TORSDAGS";
+  if (diff === 0) return "IDAG";
+  if (diff === 1) return "IMORGON";
+  return "PÅ TORSDAG";
+};
 
 interface CalendarData {
   datum: string;
