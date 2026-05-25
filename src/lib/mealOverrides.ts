@@ -6,9 +6,7 @@ export interface MealOverrideItem {
 }
 
 // Tillfälliga matsedelsöverskrifter
-const WEEK_OVERRIDES: Record<string, { meal_name: string; description: string | null }> = {
-  "2026-05-15": { meal_name: "Lammgryta och ris", description: null },
-};
+const WEEK_OVERRIDES: Record<string, { meal_name: string; description: string | null }> = {};
 
 export const applyTemporaryMealOverrides = <T extends MealOverrideItem>(meals: T[]): T[] => {
   return meals.map((meal) => {
