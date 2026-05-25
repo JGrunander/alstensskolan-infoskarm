@@ -8,6 +8,7 @@ import semlaIcon from "@/assets/icons/semla.png";
 import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
 import aptAlertIcon from "@/assets/icons/apt-alert.png";
 import vikingHelmetIcon from "@/assets/icons/viking-kids.png";
+import jerseyKidsIcon from "@/assets/icons/jersey-kids.png";
 import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 
 // Vikingadagen åk 4 — visas hela v22 (25–28 maj 2026)
@@ -187,6 +188,8 @@ const InfoCardsGrid = () => {
   const [showApt, setShowApt] = useState(true); // Start with APT card visible
   const [showWeeklyEvents, setShowWeeklyEvents] = useState(false); // Mon: alternate with Visste du
   const [showVikinga, setShowVikinga] = useState(true);
+  // Rotation index for the three special cards during viking week: 0=Visste du, 1=Vikinga, 2=Matchtröjan
+  const [vikingaRotation, setVikingaRotation] = useState(0);
 
   const { isAptWeek, aptDate } = isFirstThursdayWeek();
   const weeklyEvents = getThisWeekEvents();
@@ -212,14 +215,16 @@ const InfoCardsGrid = () => {
     return () => clearInterval(interval);
   }, [hasWeeklyEvents]);
 
-  // Alternate Vikingadagen with the other special card every 15 sec
+  // Rotate between Visste du, Vikinga and Matchtröjan every 15 sec
   useEffect(() => {
     if (!isVikinga) return;
     const interval = setInterval(() => {
-      setShowVikinga(prev => !prev);
+      setVikingaRotation(prev => (prev + 1) % 3);
     }, 15 * 1000);
     return () => clearInterval(interval);
   }, [isVikinga]);
+
+
 
 
   // Check for week reset at 23:59 Sunday (Swedish time)
@@ -322,8 +327,11 @@ const InfoCardsGrid = () => {
   // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
   const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
   const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
-  // Vikinga rotates with Visste du (or shows solo if no Visste du data)
-  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && (showVikinga || !hasSpecialDaysData);
+  // Vikinga rotation cycles: 0 = Visste du, 1 = Vikinga, 2 = Matchtröjan
+  const shouldShowMatchCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && vikingaRotation === 2;
+  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && isVikinga && !shouldShowMatchCard && (vikingaRotation === 1 || !hasSpecialDaysData);
+
+
 
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
@@ -375,6 +383,36 @@ const InfoCardsGrid = () => {
                       </p>
                     );
                   })}
+                </div>
+              </div>
+            </Card>
+          ) : shouldShowMatchCard ? (
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #0e7490 0%, #0891b2 45%, #06b6d4 100%)' }}>
+              {/* Decorative circles */}
+              <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #fde68a 0%, transparent 70%)' }} />
+              <div className="absolute -bottom-8 -left-8 w-36 h-36 rounded-full opacity-15" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
+
+              {/* Top banner */}
+              <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(0,0,0,0.2)' }}>
+                <span className="text-2xl">⚽</span>
+                <p className="text-xl 2xl:text-2xl font-black uppercase tracking-[0.2em] text-center leading-tight" style={{ color: '#fde68a' }}>
+                  Matchtröjans dag
+                </p>
+                <span className="text-2xl">🏆</span>
+              </div>
+
+              <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '6px' }}>
+                <img src={jerseyKidsIcon} alt="Barn i matchtröjor" width={1024} height={1024} loading="lazy" className="w-44 h-44 2xl:w-52 2xl:h-52 flex-shrink-0 object-contain drop-shadow-lg" />
+                <div className="flex flex-col gap-1">
+                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
+                    Ta på din<br /><span className="underline">favorittröja!</span>
+                  </p>
+                  <p className="text-[2.2rem] 2xl:text-[2.7rem] font-black leading-none drop-shadow-md" style={{ color: '#fde68a', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>
+                    Heja ditt lag
+                  </p>
+                  <p className="text-xl 2xl:text-2xl font-semibold mt-1 italic" style={{ color: '#e0f7fa' }}>
+                    Fotboll, hockey &amp; mer
+                  </p>
                 </div>
               </div>
             </Card>
