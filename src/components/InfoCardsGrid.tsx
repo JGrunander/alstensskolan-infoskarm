@@ -394,7 +394,7 @@ const InfoCardsGrid = () => {
               </div>
 
               <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '6px' }}>
-                <img src={vikingHelmetIcon} alt="Vikingahjälm" width={512} height={512} loading="lazy" className="w-28 h-28 2xl:w-32 2xl:h-32 flex-shrink-0 object-contain drop-shadow-lg" />
+                <img src={vikingHelmetIcon} alt="Vikingabarn" width={1024} height={1024} loading="lazy" className="w-28 h-28 2xl:w-32 2xl:h-32 flex-shrink-0 object-contain drop-shadow-lg" />
                 <div className="flex flex-col gap-1">
                   <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
                     Åk 4 blir vikingar<br /><span className="underline">{getVikingaLabel()}</span>
