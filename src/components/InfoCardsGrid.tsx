@@ -386,6 +386,36 @@ const InfoCardsGrid = () => {
                 </div>
               </div>
             </Card>
+          ) : shouldShowMatchCard ? (
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #0e7490 0%, #0891b2 45%, #06b6d4 100%)' }}>
+              {/* Decorative circles */}
+              <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #fde68a 0%, transparent 70%)' }} />
+              <div className="absolute -bottom-8 -left-8 w-36 h-36 rounded-full opacity-15" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
+
+              {/* Top banner */}
+              <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(0,0,0,0.2)' }}>
+                <span className="text-2xl">⚽</span>
+                <p className="text-xl 2xl:text-2xl font-black uppercase tracking-[0.2em] text-center leading-tight" style={{ color: '#fde68a' }}>
+                  Matchtröjans dag
+                </p>
+                <span className="text-2xl">🏆</span>
+              </div>
+
+              <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '6px' }}>
+                <img src={jerseyKidsIcon} alt="Barn i matchtröjor" width={1024} height={1024} loading="lazy" className="w-44 h-44 2xl:w-52 2xl:h-52 flex-shrink-0 object-contain drop-shadow-lg" />
+                <div className="flex flex-col gap-1">
+                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
+                    Ta på din<br /><span className="underline">favorittröja!</span>
+                  </p>
+                  <p className="text-[2.2rem] 2xl:text-[2.7rem] font-black leading-none drop-shadow-md" style={{ color: '#fde68a', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>
+                    Heja ditt lag
+                  </p>
+                  <p className="text-xl 2xl:text-2xl font-semibold mt-1 italic" style={{ color: '#e0f7fa' }}>
+                    Fotboll, hockey &amp; mer
+                  </p>
+                </div>
+              </div>
+            </Card>
           ) : shouldShowVikingaCard ? (
             <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #3a2a1a 0%, #5a3a22 45%, #7a4a28 100%)' }}>
               {/* Decorative runes/circles */}
