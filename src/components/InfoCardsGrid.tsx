@@ -212,12 +212,12 @@ const InfoCardsGrid = () => {
     return () => clearInterval(interval);
   }, [hasWeeklyEvents]);
 
-  // Alternate Vikingadagen with the other special card every 10 min
+  // Alternate Vikingadagen with the other special card every 15 sec
   useEffect(() => {
     if (!isVikinga) return;
     const interval = setInterval(() => {
       setShowVikinga(prev => !prev);
-    }, 10 * 60 * 1000);
+    }, 15 * 1000);
     return () => clearInterval(interval);
   }, [isVikinga]);
 
