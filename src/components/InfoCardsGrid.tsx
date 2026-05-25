@@ -7,7 +7,7 @@ import { Star, AlertTriangle, CalendarDays } from "lucide-react";
 import semlaIcon from "@/assets/icons/semla.png";
 import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
 import aptAlertIcon from "@/assets/icons/apt-alert.png";
-import vikingHelmetIcon from "@/assets/icons/viking-helmet.png";
+import vikingHelmetIcon from "@/assets/icons/viking-kids.png";
 import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 
 // Vikingadagen åk 4 — visas hela v22 (25–28 maj 2026)
