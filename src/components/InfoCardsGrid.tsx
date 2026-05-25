@@ -428,10 +428,10 @@ const InfoCardsGrid = () => {
                 <img src={jerseyKidsIcon} alt="Barn i matchtröjor" width={1024} height={1024} loading="lazy" className="w-44 h-44 2xl:w-52 2xl:h-52 flex-shrink-0 object-contain drop-shadow-lg" />
                 <div className="flex flex-col gap-1">
                   <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
-                    Ta på din<br /><span className="underline">matchtröja</span>
+                    Ta på din<br /><span className="underline">{getMatchLabel()}</span>
                   </p>
                   <p className="text-[2.2rem] 2xl:text-[2.7rem] font-black leading-none drop-shadow-md" style={{ color: '#fde68a', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>
-                    Fredag 29 maj
+                    Matchtröja 29 maj
                   </p>
                 </div>
               </div>
