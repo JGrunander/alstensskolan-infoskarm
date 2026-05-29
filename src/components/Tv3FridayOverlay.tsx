@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getTvId } from "@/lib/tvId";
-import marockoImg from "@/assets/veckans-land-marocko.png";
+import australienImg from "@/assets/veckans-land-australien.png";
 
 // Visas endast på TV3 mellan fredag 13:00 och lördag 08:00.
 // Växlar: bild i 15s, dold (huvudvyn syns) i 20s, mjuk crossfade.
