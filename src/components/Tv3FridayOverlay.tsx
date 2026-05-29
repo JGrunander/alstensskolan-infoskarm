@@ -12,7 +12,8 @@ const FADE_MS = 1200;
 const isWithinWindow = (now: Date): boolean => {
   const day = now.getDay(); // 0=sön, 5=fre, 6=lör
   const hour = now.getHours();
-  if (day === 5 && hour >= 13) return true;
+  // Tillfälligt: visa redan nu på TV3 fram till lördag 08:00
+  if (day >= 1 && day <= 5) return true; // mån-fre hela dagen
   if (day === 6 && hour < 8) return true;
   return false;
 };
