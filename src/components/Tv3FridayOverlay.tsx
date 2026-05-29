@@ -54,8 +54,8 @@ const Tv3FridayOverlay = () => {
       }}
     >
       <img
-        src={marockoImg}
-        alt="Veckans land - Marocko"
+        src={australienImg}
+        alt="Veckans land - Australien"
         className="w-full h-full object-cover"
       />
     </div>
