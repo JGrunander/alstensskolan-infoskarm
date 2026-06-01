@@ -388,7 +388,6 @@ const Index = () => {
       style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
     >
       <ControlButtons />
-      <Tv3FridayOverlay />
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <div className="relative overflow-hidden shadow-lg">
