@@ -6,6 +6,7 @@ import easterImg from "@/assets/week-easter.png";
 import halloweenImg from "@/assets/week-halloween.png";
 import adventImg from "@/assets/week-advent.png";
 import summerBreakImg from "@/assets/week-summerbreak.png";
+import juneFlowerImg from "@/assets/week-june-flower.png";
 
 export interface SeasonalWeekIcon {
   src: string;
