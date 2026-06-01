@@ -57,10 +57,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '230px', marginTop: '-8mm', marginBottom: '-10px' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[235px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}66)` }} />
+                    <div className="relative flex items-center justify-center" style={{ width: '260px', marginTop: '-8mm', marginBottom: '-10px' }}>
+                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[265px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '22px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `4px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 6px rgba(0,0,0,0.55), 0 0 14px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '36px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                        <span style={{ fontSize: '22px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `6px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 18px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '36px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
@@ -83,10 +83,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '270px', marginTop: '-8mm', marginBottom: '-10px', marginLeft: '-6mm' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[275px] h-auto" style={{ filter: `drop-shadow(0 4px 12px ${icon.shadowColor}aa)` }} />
+                    <div className="relative flex items-center justify-center" style={{ width: '300px', marginTop: '-8mm', marginBottom: '-10px', marginLeft: '-6mm' }}>
+                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[310px] h-auto" style={{ filter: `drop-shadow(0 4px 14px ${icon.shadowColor}99)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '30px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `5px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 8px rgba(0,0,0,0.55), 0 0 16px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '44px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                        <span style={{ fontSize: '30px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `7px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 10px rgba(0,0,0,0.65), 0 0 22px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '44px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
