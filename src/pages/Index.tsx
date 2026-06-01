@@ -40,6 +40,7 @@ import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 import FullscreenSlideshow from "@/components/FullscreenSlideshow";
+import BirkaOverlay from "@/components/BirkaOverlay";
 
 
 import { isEasterDay } from "@/lib/easter";
