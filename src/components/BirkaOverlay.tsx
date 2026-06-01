@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import birkaAsset from "@/assets/birka-vikingadagen.png.asset.json";
-import alstensdagAsset from "@/assets/alstensdag-onsdag.png.asset.json";
+import alstensdagAsset from "@/assets/alstensdag-onsdag-v2.png.asset.json";
 
 // Overlay: visa bild i 15 sekunder, dölj i 20 sekunder (visa huvudskärmen).
 // Från måndag 1 juni 2026 14:00 till torsdag 4 juni 2026 08:00 visas Ålstensdag-bilden istället.
