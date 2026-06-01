@@ -82,6 +82,17 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
     };
   }
 
+  // Early June (before summer break) — daisy/prästkrage in bloom
+  if (month === 5 && day < 10) {
+    return {
+      src: juneFlowerImg,
+      textColor: "#1f5132",
+      strokeColor: "rgba(255,255,255,0.85)",
+      shadowColor: "#86efac",
+      textOffsetMm: -2,
+    };
+  }
+
   // Summer break: Jun 10 – Aug 20
   if ((month === 5 && day >= 10) || month === 6 || (month === 7 && day <= 20)) {
     return {
