@@ -6,6 +6,7 @@ import easterImg from "@/assets/week-easter.png";
 import halloweenImg from "@/assets/week-halloween.png";
 import adventImg from "@/assets/week-advent.png";
 import summerBreakImg from "@/assets/week-summerbreak.png";
+import juneFlowerImg from "@/assets/week-june-flower.png";
 
 export interface SeasonalWeekIcon {
   src: string;
@@ -78,6 +79,17 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
       strokeColor: "rgba(255,255,255,0.7)",
       shadowColor: "#d97706",
       textOffsetMm: 0,
+    };
+  }
+
+  // Early June (before summer break) — daisy/prästkrage in bloom
+  if (month === 5 && day < 10) {
+    return {
+      src: juneFlowerImg,
+      textColor: "#1f5132",
+      strokeColor: "rgba(255,255,255,0.85)",
+      shadowColor: "#86efac",
+      textOffsetMm: -2,
     };
   }
 
