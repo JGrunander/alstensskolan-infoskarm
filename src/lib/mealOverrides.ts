@@ -7,27 +7,27 @@ export interface MealOverrideItem {
 
 type Override = { meal_name: string; description: string | null } | null;
 
-// Tillfälliga matsedelsöverskrifter v.22 2026
+// Tillfälliga matsedelsöverskrifter v.23 2026
 const WEEK_OVERRIDES: Record<string, Override> = {
-  "2026-05-25": {
-    meal_name: "Potatisbullar med lingonsylt och keso",
-    description: "Blodpudding med stekt bacon, potatis och lingonsylt",
-  },
-  "2026-05-26": {
-    meal_name: "Fruktig afrikansk kikärtsgryta med jasminris",
+  "2026-06-01": {
+    meal_name: "Sprödbakad fisk, potatis, kall sås",
     description: null,
   },
-  "2026-05-27": {
-    meal_name: "Broccoligratäng med ostsås och tofu",
-    description: "Fiskgratäng med vitvinsås och potatis",
-  },
-  "2026-05-28": {
-    meal_name: "Minestronesoppa med pasta, skivad bröd och ost",
+  "2026-06-02": {
+    meal_name: "Pasta vegonese, riven ost",
     description: null,
   },
-  "2026-05-29": {
-    meal_name: "Vårrulle med sweet chilisås",
-    description: "Köttfärsrullar med gräddsås och rostad potatis",
+  "2026-06-03": {
+    meal_name: "Kycklinggryta, ris",
+    description: null,
+  },
+  "2026-06-04": {
+    meal_name: "Tomatsoppa med makaroner, ostsmörgås",
+    description: null,
+  },
+  "2026-06-05": {
+    meal_name: "Köttbullar, potatismos",
+    description: null,
   },
 };
 
