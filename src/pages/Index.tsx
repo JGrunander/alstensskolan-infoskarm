@@ -72,28 +72,8 @@ const getPageZoom = (): string => {
 
 type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'paused';
 
-// Rastaktiviteter slideshow runs Monday 07:00 → Wednesday 10:00
-const isRastaktiviteterWindow = (): boolean => {
-  const now = new Date();
-  const day = now.getDay(); // 0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed
-  const hour = now.getHours();
-  if (day === 1 && hour >= 7) return true; // Monday from 07:00
-  if (day === 2) return true; // Tuesday all day
-  if (day === 3 && hour < 10) return true; // Wednesday before 10:00
-  return false;
-};
-
-// Fritidshemmens dag — från nu fram till tisdag 12 maj 2026 kl 17:00
-const isFritidshemmensDagWindow = (): boolean => {
-  const now = new Date();
-  const start = new Date(2026, 4, 11, 0, 0, 0);
-  const end = new Date(2026, 4, 12, 17, 0, 0);
-  return now >= start && now < end;
-};
-
 const getScheduleMode = (): ScheduleMode => {
-  if (isFritidshemmensDagWindow()) return 'fritidshemmens-dag';
-  // Rastaktiviteter slideshow paused — awaiting new activity image
+  // Bildspel och specialvyer är avaktiverade tills vidare — bara infoskärmen visas
   return 'paused';
 };
 
