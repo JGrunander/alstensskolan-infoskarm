@@ -284,86 +284,12 @@ const Index = () => {
     );
   };
 
-  if (displayMode === 'rastaktiviteter') {
-    return (
-      <div 
-        className="fixed inset-0 z-50 bg-black overflow-hidden animate-fade-in"
-        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
-      >
-        <ControlButtons />
-        <img
-          src={rastaktiviteter}
-          alt="Rastaktiviteter denna vecka"
-          className="w-full h-full object-cover"
-        />
-
-        <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', left: 'calc(0.75rem - 3mm)' }}>
-          <Clock slideshow />
-        </div>
-      </div>
-    );
-  }
-
-  if (displayMode === 'tuesday-image') {
-    return (
-      <div 
-        className="fixed inset-0 z-50 bg-black overflow-hidden"
-        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
-      >
-        <ControlButtons />
-        <img
-          src={gladiatorerna}
-          alt="Gladiatorerna - Hälsningar från sportlovet"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute z-10" style={{ bottom: 'calc(0.75rem - 3mm)', right: 'calc(0.75rem - 3mm)' }}>
-          <Clock slideshow />
-        </div>
-      </div>
-    );
-  }
-
-  if (displayMode === 'fritidshemmens-dag') {
-    return (
-      <div
-        className="fixed inset-0 z-50 bg-black overflow-hidden"
-        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
-      >
-        <ControlButtons />
-        <img
-          src={fritidshemmensDag}
-          alt="Fritidshemmens dag - Tisdag 12 maj"
-          className="w-full h-full object-contain"
-        />
-        <div className="absolute z-10" style={{ top: 'calc(0.75rem - 3mm)', left: 'calc(0.75rem - 3mm)' }}>
-          <Clock slideshow />
-        </div>
-      </div>
-    );
-  }
-
-  if (displayMode === 'slideshow') {
-    return (
-      <div 
-        className="fixed inset-0" 
-        style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
-      >
-        <ControlButtons />
-        <FullscreenSlideshow 
-          onComplete={handleSlideshowComplete}
-          imageDuration={IMAGE_DURATION}
-        />
-      </div>
-    );
-  }
-
   return (
     <div 
       className={`min-h-screen ${easter ? 'bg-gradient-to-br from-yellow-50 via-pink-50 to-purple-50' : 'bg-gradient-to-br from-background via-background to-primary/5'} relative transition-opacity duration-[1500ms] ease-in-out border-[3px] ${easter ? 'border-yellow-300/40' : 'border-foreground/15'} overflow-hidden ${isTransitioningIn ? 'animate-fade-in' : ''}`} 
       style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
     >
       <ControlButtons />
-      <BirkaOverlay />
 
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
