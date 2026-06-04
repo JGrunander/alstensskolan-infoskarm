@@ -39,18 +39,12 @@ const writeStoredPause = (paused: boolean) => {
 import WeekendGreeting from "@/components/WeekendGreeting";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
-import FullscreenSlideshow from "@/components/FullscreenSlideshow";
-import BirkaOverlay from "@/components/BirkaOverlay";
-
 
 import { isEasterDay } from "@/lib/easter";
 import { isEditorMode } from "@/lib/editorMode";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
-import gladiatorerna from "@/assets/gladiatorerna.png";
-import rastaktiviteter from "@/assets/rastaktiviteter.png";
-import fritidshemmensDag from "@/assets/fritidshemmens-dag.png";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
