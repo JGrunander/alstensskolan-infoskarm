@@ -31,5 +31,28 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Watchdog: ladda om sidan om appen inte renderat något efter 20 sek
+      // (skyddar TV-skärmar från att fastna på vit/blank sida).
+      (function () {
+        var WATCHDOG_MS = 20000;
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (!root || root.children.length === 0) {
+            console.warn('[watchdog] tom #root efter 20s – laddar om');
+            location.reload();
+          }
+        }, WATCHDOG_MS);
+
+        // Periodisk hälsokoll var 5:e minut – om #root är tomt → reload
+        setInterval(function () {
+          var root = document.getElementById('root');
+          if (!root || root.children.length === 0) {
+            console.warn('[watchdog] #root tomt vid hälsokoll – laddar om');
+            location.reload();
+          }
+        }, 5 * 60 * 1000);
+      })();
+    </script>
   </body>
 </html>
