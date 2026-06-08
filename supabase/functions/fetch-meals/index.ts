@@ -72,7 +72,24 @@ Deno.serve(async (req) => {
       });
     }
 
-    console.log(`Fetching meals for week ${week}, year ${year}`);
+    const weekNum = parseInt(week, 10);
+    const yearNum = parseInt(year, 10);
+
+    if (!Number.isInteger(weekNum) || weekNum < 1 || weekNum > 53) {
+      return new Response(JSON.stringify({ error: "Week must be an integer between 1 and 53" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (!Number.isInteger(yearNum) || yearNum < 2000 || yearNum > 2100) {
+      return new Response(JSON.stringify({ error: "Year must be an integer between 2000 and 2100" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    console.log(`Fetching meals for week ${weekNum}, year ${yearNum}`);
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -83,9 +100,8 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Fetch from API with client-token
-    const apiUrl = `https://skolmaten.se/api/4/menu/school/${SCHOOL_UUID}?year=${year}&week=${week}`;
-    console.log("Fetching from API:", apiUrl);
+    const apiUrl = `https://skolmaten.se/api/4/menu/school/${SCHOOL_UUID}?year=${yearNum}&week=${weekNum}`;
+    console.log("Fetching from external meal API");
 
     const apiResponse = await fetch(apiUrl, {
       headers: { "client-token": CLIENT_TOKEN },
@@ -101,7 +117,7 @@ Deno.serve(async (req) => {
     }
 
     const apiData: ApiResponse = await apiResponse.json();
-    console.log("API response received:", JSON.stringify(apiData, null, 2));
+    console.log("API response received");
 
     const meals = parseApiData(apiData);
     console.log(`Successfully parsed ${meals.length} meals from API`);
@@ -121,8 +137,7 @@ Deno.serve(async (req) => {
     );
   } catch (error) {
     console.error("Error in fetch-meals function:", error);
-    const errorMessage = error instanceof Error ? error.message : "Unknown error";
-    return new Response(JSON.stringify({ error: errorMessage }), {
+    return new Response(JSON.stringify({ error: "Unable to fetch meal schedule" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
@@ -166,7 +181,7 @@ function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: st
     }
   }
 
-  console.log("Parsed meals:", JSON.stringify(meals, null, 2));
+  console.log(`Parsed ${meals.length} meals`);
   return meals;
 }
 
