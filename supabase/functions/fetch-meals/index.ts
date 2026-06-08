@@ -181,7 +181,7 @@ function parseApiData(apiData: ApiResponse): Array<{ date: string; meal_name: st
     }
   }
 
-  console.log("Parsed meals:", JSON.stringify(meals, null, 2));
+  console.log(`Parsed ${meals.length} meals`);
   return meals;
 }
 
