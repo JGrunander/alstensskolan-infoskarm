@@ -32,26 +32,40 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
-      // Watchdog: ladda om sidan om appen inte renderat något efter 20 sek
-      // (skyddar TV-skärmar från att fastna på vit/blank sida).
+      // Watchdog: skyddar TV-skärmar från att fastna på vit sida eller
+      // serverfel ("Internal Server Error", "502 Bad Gateway" osv).
       (function () {
-        var WATCHDOG_MS = 20000;
-        setTimeout(function () {
-          var root = document.getElementById('root');
-          if (!root || root.children.length === 0) {
-            console.warn('[watchdog] tom #root efter 20s – laddar om');
-            location.reload();
-          }
-        }, WATCHDOG_MS);
+        var ERROR_PATTERNS = /Internal Server Error|Bad Gateway|Service Unavailable|Gateway Timeout|Application Error|Not Found/i;
 
-        // Periodisk hälsokoll var 5:e minut – om #root är tomt → reload
-        setInterval(function () {
+        function bodyLooksBroken() {
           var root = document.getElementById('root');
-          if (!root || root.children.length === 0) {
-            console.warn('[watchdog] #root tomt vid hälsokoll – laddar om');
+          if (!root || root.children.length === 0) return true;
+          // Vissa felsidor renderas utanför #root, direkt i body
+          var bodyText = (document.body && document.body.innerText) || '';
+          if (bodyText.length < 200 && ERROR_PATTERNS.test(bodyText)) return true;
+          return false;
+        }
+
+        // Snabb-koll: om HTML:en redan innehåller en felsida vid laddning,
+        // vänta lite och ladda om (servern kan ha återhämtat sig).
+        function quickCheck(delay) {
+          setTimeout(function () {
+            if (bodyLooksBroken()) {
+              console.warn('[watchdog] felsida upptäckt – laddar om');
+              location.reload();
+            }
+          }, delay);
+        }
+        quickCheck(3000);   // serverfel syns direkt
+        quickCheck(20000);  // app som inte renderat
+
+        // Periodisk hälsokoll var 2:a minut
+        setInterval(function () {
+          if (bodyLooksBroken()) {
+            console.warn('[watchdog] hälsokoll misslyckades – laddar om');
             location.reload();
           }
-        }, 5 * 60 * 1000);
+        }, 2 * 60 * 1000);
       })();
     </script>
   </body>
