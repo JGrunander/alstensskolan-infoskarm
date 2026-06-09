@@ -9,6 +9,7 @@ import kanelbulleIcon from "@/assets/icons/kanelbulle.png";
 import aptAlertIcon from "@/assets/icons/apt-alert.png";
 import vikingHelmetIcon from "@/assets/icons/viking-kids.png";
 import jerseyKidsIcon from "@/assets/icons/jersey-kids.png";
+import skolavslutningImg from "@/assets/skolavslutning-torsdag.png.asset.json";
 import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 
 // Vikingadagen åk 4 (torsdag 28 maj 2026) — visas tis/ons/tors, döljs fredag
@@ -377,37 +378,13 @@ const InfoCardsGrid = () => {
       <DateDisplay compact={showSpecialCard} />
       {showSpecialCard && (
         <>
-           {shouldShowSkolavslutningCard ? (
-            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #fde68a 0%, #fbbf24 35%, #f59e0b 70%, #84cc16 100%)' }}>
-              {/* Decorative sun + circles */}
-              <div className="absolute -top-12 -right-12 w-52 h-52 rounded-full opacity-40" style={{ background: 'radial-gradient(circle, #fef9c3 0%, transparent 70%)' }} />
-              <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
-
-              {/* Top banner */}
-              <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(255,255,255,0.35)' }}>
-                <span className="text-2xl">🎓</span>
-                <p className="text-xl 2xl:text-2xl font-black uppercase tracking-[0.2em] text-center leading-tight" style={{ color: '#7c2d12' }}>
-                  Skolavslutning
-                </p>
-                <span className="text-2xl">🌻</span>
-              </div>
-
-              <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '6px' }}>
-                <div className="flex-shrink-0 flex items-center justify-center w-44 h-44 2xl:w-52 2xl:h-52 drop-shadow-lg">
-                  <span className="text-[7.5rem] 2xl:text-[9rem] leading-none">☀️</span>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
-                    Sista skoldagen<br /><span className="underline">{getSkolavslutningLabel()}</span>
-                  </p>
-                  <p className="text-[2.2rem] 2xl:text-[2.7rem] font-black leading-none drop-shadow-md" style={{ color: '#7c2d12', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>
-                    Västerledskyrkan
-                  </p>
-                  <p className="text-xl 2xl:text-2xl font-semibold mt-1 italic" style={{ color: '#fff7ed' }}>
-                    Sommarlov, vi kommer! 🌸
-                  </p>
-                </div>
-              </div>
+            {shouldShowSkolavslutningCard ? (
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl">
+              <img
+                src={skolavslutningImg.url}
+                alt="Skolavslutning torsdag - Vi önskar alla elever ett härligt sommarlov"
+                className="w-full h-full object-cover block"
+              />
             </Card>
           ) : shouldShowAptCard && aptDate ? (
             <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%)' }}>
