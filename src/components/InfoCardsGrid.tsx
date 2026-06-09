@@ -15,6 +15,8 @@ import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 const VIKINGA_DAY = { y: 2026, m: 5, d: 28 };
 // Matchtröjans dag (fredag 29 maj 2026) — visas ons/tors/fre, döljs lördag
 const MATCH_DAY = { y: 2026, m: 5, d: 29 };
+// Skolavslutning (torsdag 11 juni 2026) — visas hela sista skolveckan, döljs fredag
+const SKOLAVSLUTNING_DAY = { y: 2026, m: 6, d: 11 };
 
 const daysUntil = (y: number, m: number, d: number): number => {
   const t = new Date();
@@ -31,6 +33,10 @@ const isMatchWindow = (): boolean => {
   const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
   return diff >= 0 && diff <= 5;
 };
+const isSkolavslutningWindow = (): boolean => {
+  const diff = daysUntil(SKOLAVSLUTNING_DAY.y, SKOLAVSLUTNING_DAY.m, SKOLAVSLUTNING_DAY.d);
+  return diff >= 0 && diff <= 7;
+};
 const getVikingaLabel = (): string => {
   const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
   if (diff === 0) return "IDAG";
@@ -42,6 +48,12 @@ const getMatchLabel = (): string => {
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
   return "PÅ FREDAG";
+};
+const getSkolavslutningLabel = (): string => {
+  const diff = daysUntil(SKOLAVSLUTNING_DAY.y, SKOLAVSLUTNING_DAY.m, SKOLAVSLUTNING_DAY.d);
+  if (diff === 0) return "IDAG";
+  if (diff === 1) return "IMORGON";
+  return "PÅ TORSDAG";
 };
 
 interface CalendarData {
@@ -343,16 +355,19 @@ const InfoCardsGrid = () => {
   ] : [];
   const displayDays = DEMO_MODE ? demoData : upcomingDays;
 
+  const showSkolavslutningBase = isSkolavslutningWindow();
   const hasSpecialDaysData = displayDays.length > 0;
-  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga;
+  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
   const gridCols = showSpecialCard ? "md:grid-cols-4" : "md:grid-cols-3";
 
+  // Skolavslutning tar över hela slot:en under sista skolveckan
+  const shouldShowSkolavslutningCard = showSkolavslutningBase;
   // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
-  const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
-  const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
+  const shouldShowAptCard = !shouldShowSkolavslutningCard && isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
+  const shouldShowWeeklyCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
   // Slot-based rotation: 1 = Vikinga, 2 = Matchtröjan, 0 = Visste du
-  const shouldShowMatchCard = !shouldShowAptCard && !shouldShowWeeklyCard && showMatchCardBase && currentSlot === 2;
-  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && showVikingaCardBase && currentSlot === 1;
+  const shouldShowMatchCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showMatchCardBase && currentSlot === 2;
+  const shouldShowVikingaCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showVikingaCardBase && currentSlot === 1;
 
 
 
@@ -362,7 +377,39 @@ const InfoCardsGrid = () => {
       <DateDisplay compact={showSpecialCard} />
       {showSpecialCard && (
         <>
-           {shouldShowAptCard && aptDate ? (
+           {shouldShowSkolavslutningCard ? (
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #fde68a 0%, #fbbf24 35%, #f59e0b 70%, #84cc16 100%)' }}>
+              {/* Decorative sun + circles */}
+              <div className="absolute -top-12 -right-12 w-52 h-52 rounded-full opacity-40" style={{ background: 'radial-gradient(circle, #fef9c3 0%, transparent 70%)' }} />
+              <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
+
+              {/* Top banner */}
+              <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(255,255,255,0.35)' }}>
+                <span className="text-2xl">🎓</span>
+                <p className="text-xl 2xl:text-2xl font-black uppercase tracking-[0.2em] text-center leading-tight" style={{ color: '#7c2d12' }}>
+                  Skolavslutning
+                </p>
+                <span className="text-2xl">🌻</span>
+              </div>
+
+              <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex items-center gap-4 2xl:gap-5" style={{ paddingTop: '6px' }}>
+                <div className="flex-shrink-0 flex items-center justify-center w-44 h-44 2xl:w-52 2xl:h-52 drop-shadow-lg">
+                  <span className="text-[7.5rem] 2xl:text-[9rem] leading-none">☀️</span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md">
+                    Sista skoldagen<br /><span className="underline">{getSkolavslutningLabel()}</span>
+                  </p>
+                  <p className="text-[2.2rem] 2xl:text-[2.7rem] font-black leading-none drop-shadow-md" style={{ color: '#7c2d12', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>
+                    Västerledskyrkan
+                  </p>
+                  <p className="text-xl 2xl:text-2xl font-semibold mt-1 italic" style={{ color: '#fff7ed' }}>
+                    Sommarlov, vi kommer! 🌸
+                  </p>
+                </div>
+              </div>
+            </Card>
+          ) : shouldShowAptCard && aptDate ? (
             <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%)' }}>
               {/* Decorative circles */}
               <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #fbbf24 0%, transparent 70%)' }} />
