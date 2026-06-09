@@ -36,7 +36,10 @@ const isMatchWindow = (): boolean => {
 };
 const isSkolavslutningWindow = (): boolean => {
   const diff = daysUntil(SKOLAVSLUTNING_DAY.y, SKOLAVSLUTNING_DAY.m, SKOLAVSLUTNING_DAY.d);
-  return diff >= 0 && diff <= 7;
+  if (diff < 0 || diff > 7) return false;
+  // Från torsdag 05:00 tar bildspels-overlayen över — dölj kortet då.
+  if (diff === 0 && new Date().getHours() >= 5) return false;
+  return true;
 };
 const getVikingaLabel = (): string => {
   const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);

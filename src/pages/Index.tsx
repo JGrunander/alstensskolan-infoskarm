@@ -37,6 +37,7 @@ const writeStoredPause = (paused: boolean) => {
 };
 
 import WeekendGreeting from "@/components/WeekendGreeting";
+import SkolavslutningOverlay from "@/components/SkolavslutningOverlay";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 
@@ -290,6 +291,7 @@ const Index = () => {
       style={{ cursor: cursorVisible ? 'auto' : 'none', zoom: pageZoom }}
     >
       <ControlButtons />
+      <SkolavslutningOverlay />
 
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
