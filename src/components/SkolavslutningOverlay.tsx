@@ -4,7 +4,7 @@ import skolavslutningImg from "@/assets/skolavslutning-torsdag.png.asset.json";
 // Skolavslutning torsdag 11 juni 2026 — bildspel som startar 05:00
 // Bilden visas 20s, infoskärmen visas 20s, växlar hela torsdagen.
 const SKOLAVSLUTNING_DAY = { y: 2026, m: 6, d: 11 };
-const START_HOUR = 5;
+const START_HOUR = 4;
 const IMAGE_MS = 20_000;
 const HIDDEN_MS = 20_000;
 const FADE_MS = 1800;
