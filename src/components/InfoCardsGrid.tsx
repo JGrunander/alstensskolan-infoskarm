@@ -15,6 +15,8 @@ import { getThisWeekEvents, isMonday, WeeklyEvent } from "@/lib/weeklyEvents";
 const VIKINGA_DAY = { y: 2026, m: 5, d: 28 };
 // Matchtröjans dag (fredag 29 maj 2026) — visas ons/tors/fre, döljs lördag
 const MATCH_DAY = { y: 2026, m: 5, d: 29 };
+// Skolavslutning (torsdag 11 juni 2026) — visas hela sista skolveckan, döljs fredag
+const SKOLAVSLUTNING_DAY = { y: 2026, m: 6, d: 11 };
 
 const daysUntil = (y: number, m: number, d: number): number => {
   const t = new Date();
@@ -31,6 +33,10 @@ const isMatchWindow = (): boolean => {
   const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
   return diff >= 0 && diff <= 5;
 };
+const isSkolavslutningWindow = (): boolean => {
+  const diff = daysUntil(SKOLAVSLUTNING_DAY.y, SKOLAVSLUTNING_DAY.m, SKOLAVSLUTNING_DAY.d);
+  return diff >= 0 && diff <= 7;
+};
 const getVikingaLabel = (): string => {
   const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
   if (diff === 0) return "IDAG";
@@ -42,6 +48,12 @@ const getMatchLabel = (): string => {
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
   return "PÅ FREDAG";
+};
+const getSkolavslutningLabel = (): string => {
+  const diff = daysUntil(SKOLAVSLUTNING_DAY.y, SKOLAVSLUTNING_DAY.m, SKOLAVSLUTNING_DAY.d);
+  if (diff === 0) return "IDAG";
+  if (diff === 1) return "IMORGON";
+  return "PÅ TORSDAG";
 };
 
 interface CalendarData {
