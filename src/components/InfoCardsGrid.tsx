@@ -355,16 +355,19 @@ const InfoCardsGrid = () => {
   ] : [];
   const displayDays = DEMO_MODE ? demoData : upcomingDays;
 
+  const showSkolavslutningBase = isSkolavslutningWindow();
   const hasSpecialDaysData = displayDays.length > 0;
-  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga;
+  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
   const gridCols = showSpecialCard ? "md:grid-cols-4" : "md:grid-cols-3";
 
+  // Skolavslutning tar över hela slot:en under sista skolveckan
+  const shouldShowSkolavslutningCard = showSkolavslutningBase;
   // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
-  const shouldShowAptCard = isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
-  const shouldShowWeeklyCard = !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
+  const shouldShowAptCard = !shouldShowSkolavslutningCard && isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
+  const shouldShowWeeklyCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
   // Slot-based rotation: 1 = Vikinga, 2 = Matchtröjan, 0 = Visste du
-  const shouldShowMatchCard = !shouldShowAptCard && !shouldShowWeeklyCard && showMatchCardBase && currentSlot === 2;
-  const shouldShowVikingaCard = !shouldShowAptCard && !shouldShowWeeklyCard && showVikingaCardBase && currentSlot === 1;
+  const shouldShowMatchCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showMatchCardBase && currentSlot === 2;
+  const shouldShowVikingaCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showVikingaCardBase && currentSlot === 1;
 
 
 
