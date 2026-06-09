@@ -382,11 +382,11 @@ const InfoCardsGrid = () => {
       {showSpecialCard && (
         <>
             {shouldShowSkolavslutningCard ? (
-            <Card className="p-0 border-0 overflow-hidden relative shadow-xl">
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl flex items-center justify-center" style={{ background: 'linear-gradient(145deg, #fde68a 0%, #fbbf24 100%)' }}>
               <img
                 src={skolavslutningImg.url}
                 alt="Skolavslutning torsdag - Vi önskar alla elever ett härligt sommarlov"
-                className="w-full h-full object-cover block"
+                className="w-full h-full object-contain block"
               />
             </Card>
           ) : shouldShowAptCard && aptDate ? (
