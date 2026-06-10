@@ -93,14 +93,14 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
     };
   }
 
-  // Summer break: Jun 10 – Aug 20
+  // Summer break: Jun 10 – Aug 20 — using the June flower
   if ((month === 5 && day >= 10) || month === 6 || (month === 7 && day <= 20)) {
     return {
-      src: summerBreakImg,
+      src: juneFlowerImg,
       textColor: "#ffffff",
-      strokeColor: "rgba(0,0,0,0.5)",
-      shadowColor: "#dc2626",
-      textOffsetMm: 0,
+      strokeColor: "#1f5132",
+      shadowColor: "#86efac",
+      textOffsetMm: -2,
     };
   }
 
