@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import skolavslutningImg from "@/assets/skolavslutning-torsdag.png.asset.json";
+import skolavslutningImg from "@/assets/skolavslutning-torsdag-v2.png.asset.json";
 
 // Skolavslutning torsdag 11 juni 2026 — bildspel som startar 04:00.
 // Växlar enkelt mellan infoskärm (20s) och sommarlovsbilden (20s) med mjuk crossfade.
