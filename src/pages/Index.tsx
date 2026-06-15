@@ -135,13 +135,14 @@ const Index = () => {
     };
   }, []);
 
-  const MAIN_DISPLAY_DURATION = 30000;
+  const MAIN_DISPLAY_DURATION = 20000;
   const TUESDAY_IMAGE_DURATION = 20000;
   const IMAGE_DURATION = 20000;
   const RAST_MAIN_DURATION = 20000;
   const RAST_IMAGE_DURATION = 15000;
   const FRITIDSHEM_MAIN_DURATION = 20000;
   const FRITIDSHEM_IMAGE_DURATION = 15000;
+  const SOMMARLOVSFRITIDS_IMAGE_DURATION = 20000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
