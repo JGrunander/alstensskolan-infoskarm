@@ -46,6 +46,7 @@ import { isEditorMode } from "@/lib/editorMode";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
+import sommarlovsfritidsImage from "@/assets/sommarlovsfritids-2026.png.asset.json";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
