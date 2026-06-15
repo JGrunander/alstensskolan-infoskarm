@@ -72,7 +72,7 @@ const getScheduleMode = (): ScheduleMode => {
   return 'sommarlovsfritids';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'sommarlovsfritids';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
