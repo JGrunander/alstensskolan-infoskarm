@@ -158,6 +158,7 @@ const Index = () => {
       const duration =
         scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION :
         scheduleMode === 'fritidshemmens-dag' ? FRITIDSHEM_MAIN_DURATION :
+        scheduleMode === 'sommarlovsfritids' ? MAIN_DISPLAY_DURATION :
         MAIN_DISPLAY_DURATION;
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
@@ -168,6 +169,8 @@ const Index = () => {
           setDisplayMode('rastaktiviteter');
         } else if (scheduleMode === 'fritidshemmens-dag') {
           setDisplayMode('fritidshemmens-dag');
+        } else if (scheduleMode === 'sommarlovsfritids') {
+          setDisplayMode('sommarlovsfritids');
         }
       }, duration);
       return () => clearTimeout(timer);
@@ -197,6 +200,15 @@ const Index = () => {
         setDisplayMode('main');
         setTimeout(() => setIsTransitioningIn(false), 1500);
       }, FRITIDSHEM_IMAGE_DURATION);
+      return () => clearTimeout(timer);
+    }
+
+    if (displayMode === 'sommarlovsfritids') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, SOMMARLOVSFRITIDS_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
