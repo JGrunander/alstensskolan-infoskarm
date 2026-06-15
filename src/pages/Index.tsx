@@ -105,12 +105,14 @@ const Index = () => {
         setDisplayMode('rastaktiviteter');
       } else if (scheduleMode === 'fritidshemmens-dag') {
         setDisplayMode('fritidshemmens-dag');
+      } else if (scheduleMode === 'sommarlovsfritids') {
+        setDisplayMode('sommarlovsfritids');
       }
     } else if (displayMode === 'slideshow') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
-    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag') {
+    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag' || displayMode === 'sommarlovsfritids') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
