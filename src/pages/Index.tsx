@@ -351,6 +351,17 @@ const Index = () => {
           <MealSchedule />
         </div>
       </div>
+
+      {/* Sommarlovsfritids fullscreen image overlay */}
+      {displayMode === 'sommarlovsfritids' && (
+        <div className="fixed inset-0 z-50 bg-black transition-opacity duration-[1500ms] ease-in-out animate-fade-in">
+          <img
+            src={sommarlovsfritidsImage.url}
+            alt="Sommarlovsfritids 2026"
+            className="w-full h-full object-contain"
+          />
+        </div>
+      )}
     </div>
   );
 };
