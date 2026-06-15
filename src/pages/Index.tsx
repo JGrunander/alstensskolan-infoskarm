@@ -66,11 +66,10 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'sommarlovsfritids' | 'paused';
 
 const getScheduleMode = (): ScheduleMode => {
-  // Bildspel och specialvyer är avaktiverade tills vidare — bara infoskärmen visas
-  return 'paused';
+  return 'sommarlovsfritids';
 };
 
 type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag';
