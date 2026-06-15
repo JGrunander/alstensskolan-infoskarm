@@ -46,6 +46,7 @@ import { isEditorMode } from "@/lib/editorMode";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
+import sommarlovsfritidsImage from "@/assets/sommarlovsfritids-2026.png.asset.json";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
@@ -65,14 +66,13 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'sommarlovsfritids' | 'paused';
 
 const getScheduleMode = (): ScheduleMode => {
-  // Bildspel och specialvyer är avaktiverade tills vidare — bara infoskärmen visas
-  return 'paused';
+  return 'sommarlovsfritids';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'sommarlovsfritids';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
@@ -105,12 +105,14 @@ const Index = () => {
         setDisplayMode('rastaktiviteter');
       } else if (scheduleMode === 'fritidshemmens-dag') {
         setDisplayMode('fritidshemmens-dag');
+      } else if (scheduleMode === 'sommarlovsfritids') {
+        setDisplayMode('sommarlovsfritids');
       }
     } else if (displayMode === 'slideshow') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
-    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag') {
+    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag' || displayMode === 'sommarlovsfritids') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -133,13 +135,14 @@ const Index = () => {
     };
   }, []);
 
-  const MAIN_DISPLAY_DURATION = 30000;
+  const MAIN_DISPLAY_DURATION = 20000;
   const TUESDAY_IMAGE_DURATION = 20000;
   const IMAGE_DURATION = 20000;
   const RAST_MAIN_DURATION = 20000;
   const RAST_IMAGE_DURATION = 15000;
   const FRITIDSHEM_MAIN_DURATION = 20000;
   const FRITIDSHEM_IMAGE_DURATION = 15000;
+  const SOMMARLOVSFRITIDS_IMAGE_DURATION = 20000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
@@ -155,6 +158,7 @@ const Index = () => {
       const duration =
         scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION :
         scheduleMode === 'fritidshemmens-dag' ? FRITIDSHEM_MAIN_DURATION :
+        scheduleMode === 'sommarlovsfritids' ? MAIN_DISPLAY_DURATION :
         MAIN_DISPLAY_DURATION;
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
@@ -165,6 +169,8 @@ const Index = () => {
           setDisplayMode('rastaktiviteter');
         } else if (scheduleMode === 'fritidshemmens-dag') {
           setDisplayMode('fritidshemmens-dag');
+        } else if (scheduleMode === 'sommarlovsfritids') {
+          setDisplayMode('sommarlovsfritids');
         }
       }, duration);
       return () => clearTimeout(timer);
@@ -194,6 +200,15 @@ const Index = () => {
         setDisplayMode('main');
         setTimeout(() => setIsTransitioningIn(false), 1500);
       }, FRITIDSHEM_IMAGE_DURATION);
+      return () => clearTimeout(timer);
+    }
+
+    if (displayMode === 'sommarlovsfritids') {
+      const timer = setTimeout(() => {
+        setIsTransitioningIn(true);
+        setDisplayMode('main');
+        setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, SOMMARLOVSFRITIDS_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
@@ -336,6 +351,17 @@ const Index = () => {
           <MealSchedule />
         </div>
       </div>
+
+      {/* Sommarlovsfritids fullscreen image overlay */}
+      {displayMode === 'sommarlovsfritids' && (
+        <div className="fixed inset-0 z-50 bg-black transition-opacity duration-[1500ms] ease-in-out animate-fade-in">
+          <img
+            src={sommarlovsfritidsImage.url}
+            alt="Sommarlovsfritids 2026"
+            className="w-full h-full object-contain"
+          />
+        </div>
+      )}
     </div>
   );
 };
