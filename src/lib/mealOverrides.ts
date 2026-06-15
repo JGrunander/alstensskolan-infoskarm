@@ -14,7 +14,7 @@ const WEEK_OVERRIDES: Record<string, Override> = {
     description: null,
   },
   "2026-06-16": {
-    meal_name: "Köttbullar och Makaroner",
+    meal_name: "Köttbullar & makaroner",
     description: null,
   },
 };
