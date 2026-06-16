@@ -236,23 +236,23 @@ const MealSchedule = () => {
         (() => {
           const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
           return (
-        <div className="space-y-2 pb-0 mt-auto">
-          {/* Today's meal - prominent (extra large when no upcoming meals) */}
+        <div className="space-y-2 pb-0">
+          {/* Today's meal - same size as normal weeks, but higher up */}
           {todayMeal && (
-            <div className={`${noUpcoming ? 'py-5 2xl:py-7 px-3 2xl:px-4' : 'py-2 2xl:py-3 px-2 2xl:px-3'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '2mm' }}>
+            <div className={`${noUpcoming ? 'py-3 2xl:py-4 px-2 2xl:px-3' : 'py-2 2xl:py-3 px-2 2xl:px-3'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '2mm' }}>
               <div className="flex items-center gap-2 mb-1">
-                <span className={`${noUpcoming ? 'text-xl 2xl:text-2xl' : 'text-base 2xl:text-lg'} font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
+                <span className={`${noUpcoming ? 'text-base 2xl:text-lg' : 'text-base 2xl:text-lg'} font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
                 </span>
-                <span className={`${noUpcoming ? 'px-4 py-1 text-base' : 'px-3 py-0.5 text-sm'} font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
+                <span className={`${noUpcoming ? 'px-3 py-0.5 text-sm' : 'px-3 py-0.5 text-sm'} font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
                   IDAG
                 </span>
               </div>
-              <h3 className={`${noUpcoming ? 'text-[2.75rem] 2xl:text-[3.5rem]' : 'text-[1.85rem] 2xl:text-[2.3rem]'} font-bold text-foreground leading-[1.1] line-clamp-2 break-words`}>
+              <h3 className={`${noUpcoming ? 'text-[1.85rem] 2xl:text-[2.3rem]' : 'text-[1.85rem] 2xl:text-[2.3rem]'} font-bold text-foreground leading-[1.1] line-clamp-2 break-words`}>
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
-                <p className={`${noUpcoming ? 'text-xl 2xl:text-2xl mt-2' : 'text-base 2xl:text-lg mt-1'} font-semibold text-foreground/80 leading-snug line-clamp-2`}>{todayMeal.description}</p>
+                <p className={`${noUpcoming ? 'text-base 2xl:text-lg mt-1' : 'text-base 2xl:text-lg mt-1'} font-semibold text-foreground/80 leading-snug line-clamp-2`}>{todayMeal.description}</p>
               )}
             </div>
           )}
