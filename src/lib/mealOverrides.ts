@@ -21,6 +21,10 @@ const WEEK_OVERRIDES: Record<string, Override> = {
     meal_name: "Korvgryta med mos",
     description: null,
   },
+  "2026-06-18": {
+    meal_name: "Spagetti & köttfärssås",
+    description: null,
+  },
 };
 
 export const applyTemporaryMealOverrides = <T extends MealOverrideItem>(meals: T[]): T[] => {
