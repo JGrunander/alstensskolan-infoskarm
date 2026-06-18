@@ -99,9 +99,9 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
     return {
       src: midsummerImg,
       textColor: "#ffffff",
-      strokeColor: "#1f5132",
-      shadowColor: "#86efac",
-      textOffsetMm: -2,
+      strokeColor: "rgba(0,0,0,0.75)",
+      shadowColor: "#4ade80",
+      textOffsetMm: 22,
     };
   }
 
