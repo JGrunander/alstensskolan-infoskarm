@@ -7,6 +7,7 @@ import halloweenImg from "@/assets/week-halloween.png";
 import adventImg from "@/assets/week-advent.png";
 import summerBreakImg from "@/assets/week-summerbreak.png";
 import juneFlowerImg from "@/assets/week-june-flower.png";
+import midsummerImg from "@/assets/week-midsummer.png";
 
 export interface SeasonalWeekIcon {
   src: string;
@@ -86,6 +87,17 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
   if (month === 5 && day < 10) {
     return {
       src: juneFlowerImg,
+      textColor: "#ffffff",
+      strokeColor: "#1f5132",
+      shadowColor: "#86efac",
+      textOffsetMm: -2,
+    };
+  }
+
+  // Midsummer week: Jun 17-25 (around Midsummer Eve & Midsummer Day)
+  if (month === 5 && day >= 17) {
+    return {
+      src: midsummerImg,
       textColor: "#ffffff",
       strokeColor: "#1f5132",
       shadowColor: "#86efac",
