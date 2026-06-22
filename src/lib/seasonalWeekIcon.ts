@@ -94,16 +94,7 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
     };
   }
 
-  // Midsummer week: Jun 17-25 (around Midsummer Eve & Midsummer Day)
-  if (month === 5 && day >= 17) {
-    return {
-      src: midsummerImg,
-      textColor: "#ffffff",
-      strokeColor: "rgba(0,0,0,0.75)",
-      shadowColor: "#4ade80",
-      textOffsetMm: 22,
-    };
-  }
+  // Midsummer is over — fall through to summer flower
 
   // Summer break: Jun 10 – Aug 20 — using the June flower
   if ((month === 5 && day >= 10) || month === 6 || (month === 7 && day <= 20)) {
