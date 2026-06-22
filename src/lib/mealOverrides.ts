@@ -9,7 +9,7 @@ type Override = { meal_name: string; description: string | null } | null;
 
 // Tillfälliga matsedelsöverskrifter
 const WEEK_OVERRIDES: Record<string, Override> = {
-  "2026-06-19": {
+  "2026-06-22": {
     meal_name: "Hamburgertallrik",
     description: null,
   },
