@@ -181,6 +181,11 @@ const getSchoolWeekStart = (): Date => {
 // Check if current school week contains the first Thursday of the month
 // Only show APT card up to and including the APT day (not after)
 const isFirstThursdayWeek = (): { isAptWeek: boolean; aptDate: Date | null } => {
+  // Pausat över sommaren – återupptas första veckan i september 2026 (APT torsdag 3 sep).
+  const resumeDate = new Date(2026, 7, 31); // 31 aug 2026 (måndag, första skolveckan i sep)
+  if (new Date().getTime() < resumeDate.getTime()) {
+    return { isAptWeek: false, aptDate: null };
+  }
   const monday = getSchoolWeekStart();
   const today = new Date();
   const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
