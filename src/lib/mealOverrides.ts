@@ -9,10 +9,11 @@ type Override = { meal_name: string; description: string | null } | null;
 
 // Tillfälliga matsedelsöverskrifter
 const WEEK_OVERRIDES: Record<string, Override> = {
-  "2026-06-22": {
-    meal_name: "Hamburgertallrik",
-    description: null,
-  },
+  "2026-06-29": { meal_name: "Hooman överraskar", description: null },
+  "2026-06-30": { meal_name: "Hooman överraskar", description: null },
+  "2026-07-01": { meal_name: "Hooman överraskar", description: null },
+  "2026-07-02": { meal_name: "Hooman överraskar", description: null },
+  "2026-07-03": { meal_name: "Hooman överraskar", description: null },
 };
 
 export const applyTemporaryMealOverrides = <T extends MealOverrideItem>(meals: T[]): T[] => {
