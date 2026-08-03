@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "skolmeny-uppdaterare",
+      "version": "0.1.0",
+      "title": "Skolmeny Uppdaterare"
+    },
+    "tools": [
+      {
+        "name": "get_display_status",
+        "title": "Status för infoskärmen",
+        "description": "Get the current status of Ålstensskolan's information display: local date, ISO week number, and whether today's lunch is published.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_lunch_for_date",
+        "title": "Hämta lunch för ett datum",
+        "description": "Get the published school lunch for Ålstensskolan on a single date (YYYY-MM-DD).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "Date in YYYY-MM-DD format, e.g. 2026-08-03."
+            }
+          },
+          "required": [
+            "date"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_lunch_menu",
+        "title": "Lista matsedeln",
+        "description": "List the published school lunch menu for Ålstensskolan between two dates (YYYY-MM-DD), sorted by date.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "description": "Start date, YYYY-MM-DD (inclusive)."
+            },
+            "to": {
+              "type": "string",
+              "description": "End date, YYYY-MM-DD (inclusive)."
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
