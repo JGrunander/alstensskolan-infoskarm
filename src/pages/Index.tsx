@@ -46,7 +46,7 @@ import { isEditorMode } from "@/lib/editorMode";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
-import sommarlovsfritidsImage from "@/assets/sommarlovsfritids-2026.png.asset.json";
+import valkommenTillbakaImage from "@/assets/valkommen-tillbaka.png.asset.json";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
@@ -66,13 +66,17 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'sommarlovsfritids' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused';
 
 const getScheduleMode = (): ScheduleMode => {
-  return 'sommarlovsfritids';
+  const now = new Date();
+  // Måndag 17 augusti 2026 kl 07:00 startar välkommen-tillbaka-bilden
+  const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
+  if (now >= start) return 'valkommen-tillbaka';
+  return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'sommarlovsfritids';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
