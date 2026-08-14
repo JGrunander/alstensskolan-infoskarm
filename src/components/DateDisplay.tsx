@@ -49,7 +49,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </p>
               <div className="grid grid-cols-2 items-center w-full gap-2">
                 <div className="flex justify-end pr-2">
-                  <p className="text-[3.2rem] 2xl:text-[4.4rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1 }}>
+                  <p className="text-[3.6rem] 2xl:text-[5rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1 }}>
                     {formatYear(today)}
                   </p>
                 </div>
@@ -57,10 +57,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '220px', marginTop: '-7mm', marginBottom: '-10px' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[230px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
+                    <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '-6mm', marginBottom: '-8px' }}>
+                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[210px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '19px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `5px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 18px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '32px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                        <span style={{ fontSize: '18px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `4px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 18px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '28px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
@@ -73,9 +73,9 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="text-[3.2rem] 2xl:text-[4.5rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '-2mm' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="grid grid-cols-2 items-center w-full gap-0" style={{ marginTop: '-2mm' }}>
-                <div className="flex justify-end pr-0">
-                  <p className="text-[3.8rem] 2xl:text-[5.2rem] inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1, transform: 'translateY(6px)' }}>
+              <div className="grid grid-cols-2 items-center w-full gap-0" style={{ marginTop: '-1mm' }}>
+                <div className="flex justify-end pr-1">
+                  <p className="text-[4.6rem] 2xl:text-[6.2rem] inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1, transform: 'translateY(4px)' }}>
                     {formatYear(today)}
                   </p>
                 </div>
@@ -83,10 +83,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '260px', marginTop: '-7mm', marginBottom: '-10px', marginLeft: '-6mm' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[270px] h-auto" style={{ filter: `drop-shadow(0 4px 14px ${icon.shadowColor}99)` }} />
+                    <div className="relative flex items-center justify-center" style={{ width: '230px', marginTop: '-5mm', marginBottom: '-6px', marginLeft: '-4mm' }}>
+                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[240px] h-auto" style={{ filter: `drop-shadow(0 4px 14px ${icon.shadowColor}99)` }} />
                       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '26px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `6px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 10px rgba(0,0,0,0.65), 0 0 22px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '38px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                        <span style={{ fontSize: '24px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `5px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 10px rgba(0,0,0,0.65), 0 0 22px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '34px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
                       </div>
                     </div>
                   );
