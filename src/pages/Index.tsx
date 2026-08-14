@@ -70,9 +70,10 @@ type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fri
 
 const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
-  // Måndag 17 augusti 2026 kl 07:00 startar välkommen-tillbaka-bilden
+  // Måndag 17 augusti 2026 kl 07:00–20:00 visas välkommen-tillbaka-bilden
   const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
-  if (now >= start) return 'valkommen-tillbaka';
+  const end = new Date(2026, 7, 17, 20, 0, 0);
+  if (now >= start && now < end) return 'valkommen-tillbaka';
   return 'paused';
 };
 
