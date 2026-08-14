@@ -146,7 +146,7 @@ const Index = () => {
   const RAST_IMAGE_DURATION = 15000;
   const FRITIDSHEM_MAIN_DURATION = 20000;
   const FRITIDSHEM_IMAGE_DURATION = 15000;
-  const SOMMARLOVSFRITIDS_IMAGE_DURATION = 20000;
+  const VALKOMMEN_TILLBAKA_IMAGE_DURATION = 20000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
@@ -212,7 +212,7 @@ const Index = () => {
         setIsTransitioningIn(true);
         setDisplayMode('main');
         setTimeout(() => setIsTransitioningIn(false), 1500);
-      }, SOMMARLOVSFRITIDS_IMAGE_DURATION);
+      }, VALKOMMEN_TILLBAKA_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
@@ -361,7 +361,7 @@ const Index = () => {
         <div className="fixed inset-0 z-50 bg-black transition-opacity duration-[1500ms] ease-in-out animate-fade-in">
           <img
             src={valkommen-tillbakaImage.url}
-            alt="Välkommen tillbaka 2026"
+            alt="Välkommen tillbaka till skolan"
             className="w-full h-full object-contain"
           />
         </div>
