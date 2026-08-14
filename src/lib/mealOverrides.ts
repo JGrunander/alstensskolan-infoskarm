@@ -32,6 +32,8 @@ export const applyTemporaryMealOverrides = <T extends MealOverrideItem>(meals: T
       if (override === null) continue;
       result.push({ ...meal, meal_name: override.meal_name, description: override.description });
     } else {
+      // Automatiskt hämtad matsedel visas inte förrän skolköket godkänt den
+      if (!AUTO_MENU_APPROVED && meal.date >= AUTO_MENU_START_DATE) continue;
       result.push(meal);
     }
   }
