@@ -109,14 +109,14 @@ const Index = () => {
         setDisplayMode('rastaktiviteter');
       } else if (scheduleMode === 'fritidshemmens-dag') {
         setDisplayMode('fritidshemmens-dag');
-      } else if (scheduleMode === 'sommarlovsfritids') {
-        setDisplayMode('sommarlovsfritids');
+      } else if (scheduleMode === 'valkommen-tillbaka') {
+        setDisplayMode('valkommen-tillbaka');
       }
     } else if (displayMode === 'slideshow') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
-    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag' || displayMode === 'sommarlovsfritids') {
+    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag' || displayMode === 'valkommen-tillbaka') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -162,7 +162,7 @@ const Index = () => {
       const duration =
         scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION :
         scheduleMode === 'fritidshemmens-dag' ? FRITIDSHEM_MAIN_DURATION :
-        scheduleMode === 'sommarlovsfritids' ? MAIN_DISPLAY_DURATION :
+        scheduleMode === 'valkommen-tillbaka' ? MAIN_DISPLAY_DURATION :
         MAIN_DISPLAY_DURATION;
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
@@ -173,8 +173,8 @@ const Index = () => {
           setDisplayMode('rastaktiviteter');
         } else if (scheduleMode === 'fritidshemmens-dag') {
           setDisplayMode('fritidshemmens-dag');
-        } else if (scheduleMode === 'sommarlovsfritids') {
-          setDisplayMode('sommarlovsfritids');
+        } else if (scheduleMode === 'valkommen-tillbaka') {
+          setDisplayMode('valkommen-tillbaka');
         }
       }, duration);
       return () => clearTimeout(timer);
@@ -207,7 +207,7 @@ const Index = () => {
       return () => clearTimeout(timer);
     }
 
-    if (displayMode === 'sommarlovsfritids') {
+    if (displayMode === 'valkommen-tillbaka') {
       const timer = setTimeout(() => {
         setIsTransitioningIn(true);
         setDisplayMode('main');
@@ -356,12 +356,12 @@ const Index = () => {
         </div>
       </div>
 
-      {/* Sommarlovsfritids fullscreen image overlay */}
-      {displayMode === 'sommarlovsfritids' && (
+      {/* Välkommen tillbaka fullscreen image overlay */}
+      {displayMode === 'valkommen-tillbaka' && (
         <div className="fixed inset-0 z-50 bg-black transition-opacity duration-[1500ms] ease-in-out animate-fade-in">
           <img
-            src={sommarlovsfritidsImage.url}
-            alt="Sommarlovsfritids 2026"
+            src={valkommen-tillbakaImage.url}
+            alt="Välkommen tillbaka 2026"
             className="w-full h-full object-contain"
           />
         </div>
