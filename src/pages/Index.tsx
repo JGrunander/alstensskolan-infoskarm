@@ -46,7 +46,7 @@ import { isEditorMode } from "@/lib/editorMode";
 import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
-import sommarlovsfritidsImage from "@/assets/sommarlovsfritids-2026.png.asset.json";
+import valkommenTillbakaImage from "@/assets/valkommen-tillbaka.png.asset.json";
 
 // Get clock position based on day and whether it's a new school week
 const getClockPosition = (): string => {
@@ -66,13 +66,17 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'sommarlovsfritids' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused';
 
 const getScheduleMode = (): ScheduleMode => {
-  return 'sommarlovsfritids';
+  const now = new Date();
+  // Måndag 17 augusti 2026 kl 07:00 startar välkommen-tillbaka-bilden
+  const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
+  if (now >= start) return 'valkommen-tillbaka';
+  return 'paused';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'sommarlovsfritids';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
@@ -105,14 +109,14 @@ const Index = () => {
         setDisplayMode('rastaktiviteter');
       } else if (scheduleMode === 'fritidshemmens-dag') {
         setDisplayMode('fritidshemmens-dag');
-      } else if (scheduleMode === 'sommarlovsfritids') {
-        setDisplayMode('sommarlovsfritids');
+      } else if (scheduleMode === 'valkommen-tillbaka') {
+        setDisplayMode('valkommen-tillbaka');
       }
     } else if (displayMode === 'slideshow') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
-    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag' || displayMode === 'sommarlovsfritids') {
+    } else if (displayMode === 'tuesday-image' || displayMode === 'rastaktiviteter' || displayMode === 'fritidshemmens-dag' || displayMode === 'valkommen-tillbaka') {
       setIsTransitioningIn(true);
       setDisplayMode('main');
       setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -142,7 +146,7 @@ const Index = () => {
   const RAST_IMAGE_DURATION = 15000;
   const FRITIDSHEM_MAIN_DURATION = 20000;
   const FRITIDSHEM_IMAGE_DURATION = 15000;
-  const SOMMARLOVSFRITIDS_IMAGE_DURATION = 20000;
+  const VALKOMMEN_TILLBAKA_IMAGE_DURATION = 20000;
 
   const handleSlideshowComplete = useCallback(() => {
     setIsTransitioningIn(true);
@@ -158,7 +162,7 @@ const Index = () => {
       const duration =
         scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION :
         scheduleMode === 'fritidshemmens-dag' ? FRITIDSHEM_MAIN_DURATION :
-        scheduleMode === 'sommarlovsfritids' ? MAIN_DISPLAY_DURATION :
+        scheduleMode === 'valkommen-tillbaka' ? MAIN_DISPLAY_DURATION :
         MAIN_DISPLAY_DURATION;
       const timer = setTimeout(() => {
         if (scheduleMode === 'slideshow') {
@@ -169,8 +173,8 @@ const Index = () => {
           setDisplayMode('rastaktiviteter');
         } else if (scheduleMode === 'fritidshemmens-dag') {
           setDisplayMode('fritidshemmens-dag');
-        } else if (scheduleMode === 'sommarlovsfritids') {
-          setDisplayMode('sommarlovsfritids');
+        } else if (scheduleMode === 'valkommen-tillbaka') {
+          setDisplayMode('valkommen-tillbaka');
         }
       }, duration);
       return () => clearTimeout(timer);
@@ -203,12 +207,12 @@ const Index = () => {
       return () => clearTimeout(timer);
     }
 
-    if (displayMode === 'sommarlovsfritids') {
+    if (displayMode === 'valkommen-tillbaka') {
       const timer = setTimeout(() => {
         setIsTransitioningIn(true);
         setDisplayMode('main');
         setTimeout(() => setIsTransitioningIn(false), 1500);
-      }, SOMMARLOVSFRITIDS_IMAGE_DURATION);
+      }, VALKOMMEN_TILLBAKA_IMAGE_DURATION);
       return () => clearTimeout(timer);
     }
   }, [displayMode, isPaused, scheduleMode]);
@@ -352,12 +356,12 @@ const Index = () => {
         </div>
       </div>
 
-      {/* Sommarlovsfritids fullscreen image overlay */}
-      {displayMode === 'sommarlovsfritids' && (
+      {/* Välkommen tillbaka fullscreen image overlay */}
+      {displayMode === 'valkommen-tillbaka' && (
         <div className="fixed inset-0 z-50 bg-black transition-opacity duration-[1500ms] ease-in-out animate-fade-in">
           <img
-            src={sommarlovsfritidsImage.url}
-            alt="Sommarlovsfritids 2026"
+            src={valkommenTillbakaImage.url}
+            alt="Välkommen tillbaka till skolan"
             className="w-full h-full object-contain"
           />
         </div>
