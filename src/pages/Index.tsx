@@ -360,7 +360,7 @@ const Index = () => {
       {displayMode === 'valkommen-tillbaka' && (
         <div className="fixed inset-0 z-50 bg-black transition-opacity duration-[1500ms] ease-in-out animate-fade-in">
           <img
-            src={valkommen-tillbakaImage.url}
+            src={valkommenTillbakaImage.url}
             alt="Välkommen tillbaka till skolan"
             className="w-full h-full object-contain"
           />
