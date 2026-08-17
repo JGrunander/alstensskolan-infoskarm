@@ -14,13 +14,7 @@ const AUTO_MENU_APPROVED = true;
 const AUTO_MENU_START_DATE = "2026-08-17";
 
 // Tillfälliga matsedelsöverskrifter
-const WEEK_OVERRIDES: Record<string, Override> = {
-  "2026-08-10": { meal_name: "Hooman överraskar", description: null },
-  "2026-08-11": { meal_name: "Hooman överraskar", description: null },
-  "2026-08-12": { meal_name: "Hooman överraskar", description: null },
-  "2026-08-13": { meal_name: "Hooman överraskar", description: null },
-  "2026-08-14": { meal_name: "Hooman överraskar", description: null },
-};
+const WEEK_OVERRIDES: Record<string, Override> = {};
 
 export const applyTemporaryMealOverrides = <T extends MealOverrideItem>(meals: T[]): T[] => {
   const dates = new Set(meals.map((m) => m.date));
