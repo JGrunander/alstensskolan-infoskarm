@@ -122,8 +122,8 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
   if (month >= 5 && month <= 7) {
     return {
       src: summerImg,
-      textColor: "#7a3a00",
-      strokeColor: "rgba(255,255,255,0.5)",
+      textColor: "#ffffff",
+      strokeColor: "rgba(180, 83, 9, 0.85)",
       shadowColor: "#f59e0b",
       textOffsetMm: 0,
     };
