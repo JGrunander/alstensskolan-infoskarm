@@ -28,17 +28,19 @@ const VeckansDjurOverlay = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[70] pointer-events-none bg-black transition-opacity ease-in-out"
+      className="fixed inset-0 z-[70] pointer-events-none bg-black flex items-center justify-center transition-opacity ease-in-out"
       style={{
         opacity: visible ? 1 : 0,
         transitionDuration: `${FADE_MS}ms`,
       }}
     >
-      <img
-        src={veckansDjurAsset.url}
-        alt="Vi har nu börjat med veckans Djur/Insekt!"
-        className="absolute inset-0 w-full h-full object-contain"
-      />
+      <div className="relative w-full max-h-screen aspect-video">
+        <img
+          src={veckansDjurAsset.url}
+          alt="Vi har nu börjat med veckans Djur/Insekt!"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </div>
     </div>
   );
 };
