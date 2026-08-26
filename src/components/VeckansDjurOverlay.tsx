@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import veckansDjurAsset from "@/assets/veckans-djur.png.asset.json";
+import veckansDjurAsset from "@/assets/veckans-djur-v2.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 // Visas ENDAST på TV 3: bilden "Veckans Djur/Insekt" visas i 20 sekunder,
