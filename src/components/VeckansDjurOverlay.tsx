@@ -27,15 +27,17 @@ const VeckansDjurOverlay = () => {
   if (getTvId() !== 3) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] pointer-events-none bg-black">
+    <div
+      className="fixed inset-0 z-[70] pointer-events-none bg-black transition-opacity ease-in-out"
+      style={{
+        opacity: visible ? 1 : 0,
+        transitionDuration: `${FADE_MS}ms`,
+      }}
+    >
       <img
         src={veckansDjurAsset.url}
         alt="Vi har nu börjat med veckans Djur/Insekt!"
         className="absolute inset-0 w-full h-full object-contain"
-        style={{
-          opacity: visible ? 1 : 0,
-          transition: `opacity ${FADE_MS}ms ease-in-out`,
-        }}
       />
     </div>
   );
