@@ -39,6 +39,7 @@ const writeStoredPause = (paused: boolean) => {
 import WeekendGreeting from "@/components/WeekendGreeting";
 import SkolavslutningOverlay from "@/components/SkolavslutningOverlay";
 import VeckansDjurOverlay from "@/components/VeckansDjurOverlay";
+import OpenSceneOverlay from "@/components/OpenSceneOverlay";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 
