@@ -290,7 +290,11 @@ const Index = () => {
         }
         return newMode;
       });
-      if (newMode === 'paused') setIsPaused(true);
+      if (newMode === 'paused') {
+        setIsPaused(true);
+        setDisplayMode('main');
+      }
+      if (newMode === 'djur-only') setIsPaused(false);
       setEaster(isEasterDay());
     };
     const interval = setInterval(checkSchedule, 60000);
