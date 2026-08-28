@@ -197,8 +197,10 @@ const Index = () => {
   useEffect(() => {
     if (isPaused) return;
 
-    if (scheduleMode === 'open-scene') {
-      const { next, duration } = getOpenSceneRotation(displayMode, getTvId());
+    if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only') {
+      const { next, duration } = scheduleMode === 'djur-only'
+        ? getDjurOnlyRotation(displayMode)
+        : getOpenSceneRotation(displayMode, getTvId());
       const timer = setTimeout(() => {
         if (next === 'main') setIsTransitioningIn(true);
         setDisplayMode(next);
