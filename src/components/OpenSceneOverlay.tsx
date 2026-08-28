@@ -1,0 +1,30 @@
+import oppenScenAsset from "@/assets/oppen-scen.png.asset.json";
+
+interface OpenSceneOverlayProps {
+  visible: boolean;
+}
+
+// Fullscreen overlay for the "Öppen Scen" poster.
+// Rendered on all TV screens; visibility is controlled by the dashboard
+// rotation timer in Index.tsx.
+const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
+  return (
+    <div
+      className="fixed inset-0 z-[70] pointer-events-none bg-black flex items-center justify-center transition-opacity ease-in-out"
+      style={{
+        opacity: visible ? 1 : 0,
+        transitionDuration: "1200ms",
+      }}
+    >
+      <div className="relative w-full max-h-screen aspect-video">
+        <img
+          src={oppenScenAsset.url}
+          alt="Skolan har öppen scen"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  );
+};
+
+export default OpenSceneOverlay;
