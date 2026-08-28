@@ -343,7 +343,8 @@ const Index = () => {
     >
       <ControlButtons />
       <SkolavslutningOverlay />
-      <VeckansDjurOverlay />
+      <VeckansDjurOverlay visible={displayMode === 'djur'} />
+      <OpenSceneOverlay visible={displayMode === 'open-scene'} />
 
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
