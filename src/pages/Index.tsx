@@ -68,7 +68,7 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene';
 
 const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
@@ -76,10 +76,23 @@ const getScheduleMode = (): ScheduleMode => {
   const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
   const end = new Date(2026, 7, 17, 20, 0, 0);
   if (now >= start && now < end) return 'valkommen-tillbaka';
-  return 'paused';
+  return 'open-scene';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka';
+// Rotation for the "Öppen Scen" image:
+// TV 3: dashboard 25s → djur-bild 20s → öppen-scen-bild 20s
+// TV 1 & 2: dashboard 25s → öppen-scen-bild 20s
+const getOpenSceneRotation = (current: DisplayMode, tvId: TvId): { next: DisplayMode; duration: number } => {
+  if (current === 'main') {
+    if (tvId === 3) return { next: 'djur', duration: 25000 };
+    return { next: 'open-scene', duration: 25000 };
+  }
+  if (current === 'djur') return { next: 'open-scene', duration: 20000 };
+  if (current === 'open-scene') return { next: 'main', duration: 20000 };
+  return { next: 'main', duration: 25000 };
+};
+
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
