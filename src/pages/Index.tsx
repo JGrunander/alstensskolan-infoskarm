@@ -114,6 +114,14 @@ const Index = () => {
   const showEditorOverviewButton = isEditorMode() && isMain;
   
   const goToNextView = useCallback(() => {
+    if (scheduleMode === 'open-scene') {
+      const { next } = getOpenSceneRotation(displayMode, getTvId());
+      if (next === 'main') setIsTransitioningIn(true);
+      setDisplayMode(next);
+      if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
+      return;
+    }
+
     if (displayMode === 'main') {
       if (scheduleMode === 'slideshow') {
         setDisplayMode('slideshow');
