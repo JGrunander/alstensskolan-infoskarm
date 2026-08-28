@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { Pause, Play, SkipForward, MonitorCog } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
-import { getTvId } from "@/lib/tvId";
+import { getTvId, type TvId } from "@/lib/tvId";
 
 // Endast huvudskärmen (utan ?tv=1/2/3) ska kunna pausas manuellt och
 // minnas det mellan sidladdningar. TV 1/2/3 fortsätter alltid sitt
