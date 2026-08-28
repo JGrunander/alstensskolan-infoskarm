@@ -99,9 +99,7 @@ const Index = () => {
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
-  const [isPaused, setIsPaused] = useState(
-    readStoredPause() || getScheduleMode() === 'paused'
-  );
+  const [isPaused, setIsPaused] = useState(readStoredPause());
   const isMain = isMainScreen();
 
   // Spara paus-läget i localStorage så huvudskärmen minns det efter omladdning
