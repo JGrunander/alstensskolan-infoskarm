@@ -68,7 +68,10 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene' | 'djur-only';
+
+// Öppen Scen-bilden tas bort måndag 31 augusti 2026 kl 06:00.
+const OPEN_SCENE_END = new Date(2026, 7, 31, 6, 0, 0);
 
 const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
@@ -76,6 +79,10 @@ const getScheduleMode = (): ScheduleMode => {
   const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
   const end = new Date(2026, 7, 17, 20, 0, 0);
   if (now >= start && now < end) return 'valkommen-tillbaka';
+  if (now >= OPEN_SCENE_END) {
+    // Efter måndag 06:00: TV 3 kör infoskärm + djurbild, TV 1 & 2 bara infoskärm.
+    return getTvId() === 3 ? 'djur-only' : 'paused';
+  }
   return 'open-scene';
 };
 
@@ -91,6 +98,14 @@ const getOpenSceneRotation = (current: DisplayMode, tvId: TvId): { next: Display
   if (current === 'open-scene') return { next: 'main', duration: 20000 };
   return { next: 'main', duration: 25000 };
 };
+
+// Rotation efter att Öppen Scen tagits bort (endast TV 3):
+// dashboard 25s → djur-bild 20s
+const getDjurOnlyRotation = (current: DisplayMode): { next: DisplayMode; duration: number } => {
+  if (current === 'djur') return { next: 'main', duration: 20000 };
+  return { next: 'djur', duration: 25000 };
+};
+
 
 type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene';
 
