@@ -180,6 +180,16 @@ const Index = () => {
   useEffect(() => {
     if (isPaused) return;
 
+    if (scheduleMode === 'open-scene') {
+      const { next, duration } = getOpenSceneRotation(displayMode, getTvId());
+      const timer = setTimeout(() => {
+        if (next === 'main') setIsTransitioningIn(true);
+        setDisplayMode(next);
+        if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, duration);
+      return () => clearTimeout(timer);
+    }
+
     if (displayMode === 'main') {
       const duration =
         scheduleMode === 'rastaktiviteter' ? RAST_MAIN_DURATION :
