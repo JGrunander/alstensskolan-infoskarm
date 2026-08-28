@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { Pause, Play, SkipForward, MonitorCog } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
-import { getTvId } from "@/lib/tvId";
+import { getTvId, type TvId } from "@/lib/tvId";
 
 // Endast huvudskärmen (utan ?tv=1/2/3) ska kunna pausas manuellt och
 // minnas det mellan sidladdningar. TV 1/2/3 fortsätter alltid sitt
@@ -39,6 +39,7 @@ const writeStoredPause = (paused: boolean) => {
 import WeekendGreeting from "@/components/WeekendGreeting";
 import SkolavslutningOverlay from "@/components/SkolavslutningOverlay";
 import VeckansDjurOverlay from "@/components/VeckansDjurOverlay";
+import OpenSceneOverlay from "@/components/OpenSceneOverlay";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 
@@ -67,7 +68,7 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene';
 
 const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
@@ -75,19 +76,30 @@ const getScheduleMode = (): ScheduleMode => {
   const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
   const end = new Date(2026, 7, 17, 20, 0, 0);
   if (now >= start && now < end) return 'valkommen-tillbaka';
-  return 'paused';
+  return 'open-scene';
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka';
+// Rotation for the "Öppen Scen" image:
+// TV 3: dashboard 25s → djur-bild 20s → öppen-scen-bild 20s
+// TV 1 & 2: dashboard 25s → öppen-scen-bild 20s
+const getOpenSceneRotation = (current: DisplayMode, tvId: TvId): { next: DisplayMode; duration: number } => {
+  if (current === 'main') {
+    if (tvId === 3) return { next: 'djur', duration: 25000 };
+    return { next: 'open-scene', duration: 25000 };
+  }
+  if (current === 'djur') return { next: 'open-scene', duration: 20000 };
+  if (current === 'open-scene') return { next: 'main', duration: 20000 };
+  return { next: 'main', duration: 25000 };
+};
+
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
-  const [isPaused, setIsPaused] = useState(
-    readStoredPause() || getScheduleMode() === 'paused'
-  );
+  const [isPaused, setIsPaused] = useState(readStoredPause());
   const isMain = isMainScreen();
 
   // Spara paus-läget i localStorage så huvudskärmen minns det efter omladdning
@@ -102,6 +114,14 @@ const Index = () => {
   const showEditorOverviewButton = isEditorMode() && isMain;
   
   const goToNextView = useCallback(() => {
+    if (scheduleMode === 'open-scene') {
+      const { next } = getOpenSceneRotation(displayMode, getTvId());
+      if (next === 'main') setIsTransitioningIn(true);
+      setDisplayMode(next);
+      if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
+      return;
+    }
+
     if (displayMode === 'main') {
       if (scheduleMode === 'slideshow') {
         setDisplayMode('slideshow');
@@ -159,6 +179,16 @@ const Index = () => {
   // Timer to switch between display modes
   useEffect(() => {
     if (isPaused) return;
+
+    if (scheduleMode === 'open-scene') {
+      const { next, duration } = getOpenSceneRotation(displayMode, getTvId());
+      const timer = setTimeout(() => {
+        if (next === 'main') setIsTransitioningIn(true);
+        setDisplayMode(next);
+        if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, duration);
+      return () => clearTimeout(timer);
+    }
 
     if (displayMode === 'main') {
       const duration =
@@ -313,7 +343,8 @@ const Index = () => {
     >
       <ControlButtons />
       <SkolavslutningOverlay />
-      <VeckansDjurOverlay />
+      <VeckansDjurOverlay visible={displayMode === 'djur'} />
+      <OpenSceneOverlay visible={displayMode === 'open-scene'} />
 
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
