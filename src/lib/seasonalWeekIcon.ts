@@ -107,6 +107,17 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
     };
   }
 
+  // Late August — rosa dahlia
+  if (month === 7 && day >= 21) {
+    return {
+      src: dahliaImg,
+      textColor: "#ffffff",
+      strokeColor: "#9d174d",
+      shadowColor: "#f472b6",
+      textOffsetMm: 0,
+    };
+  }
+
   // --- Default seasons ---
   // Spring (Mar-May)
   if (month >= 2 && month <= 4) {
