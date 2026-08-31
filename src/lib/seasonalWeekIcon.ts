@@ -8,6 +8,7 @@ import adventImg from "@/assets/week-advent.png";
 import summerBreakImg from "@/assets/week-summerbreak.png";
 import juneFlowerImg from "@/assets/week-june-flower.png";
 import midsummerImg from "@/assets/week-midsummer.png";
+import dahliaImg from "@/assets/week-dahlia.png";
 
 export interface SeasonalWeekIcon {
   src: string;
@@ -104,6 +105,17 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
       strokeColor: "#1f5132",
       shadowColor: "#86efac",
       textOffsetMm: -2,
+    };
+  }
+
+  // Late August — rosa dahlia
+  if (month === 7 && day >= 21) {
+    return {
+      src: dahliaImg,
+      textColor: "#ffffff",
+      strokeColor: "#9d174d",
+      shadowColor: "#f472b6",
+      textOffsetMm: 0,
     };
   }
 
