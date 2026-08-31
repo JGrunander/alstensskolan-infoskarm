@@ -41,10 +41,10 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
   return (
     <div className="flex flex-col items-center">
       <Card className="px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden h-full flex items-start justify-center w-full">
-        <div className="flex flex-col gap-1.5 items-center text-center">
+        <div className="flex w-full min-w-0 flex-col gap-1.5 items-center text-center">
           {compact ? (
             <>
-               <p className="text-[2.8rem] 2xl:text-[3.8rem] font-bold text-foreground capitalize whitespace-nowrap">
+               <p className="max-w-full whitespace-nowrap text-[2rem] font-bold capitalize text-foreground 2xl:text-[2.5rem]">
                 {formatDateShort(today)}
               </p>
               <div className="grid grid-cols-2 items-center w-full gap-2">
@@ -69,8 +69,8 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </div>
             </>
           ) : (
-            <div className="flex flex-col items-center gap-0">
-              <p className="text-[2.4rem] 2xl:text-[3rem] font-bold text-foreground capitalize whitespace-nowrap" style={{ marginTop: '0' }}>
+            <div className="flex w-full min-w-0 flex-col items-center gap-0">
+              <p className="max-w-full whitespace-nowrap text-[2.1rem] font-bold capitalize text-foreground 2xl:text-[2.6rem]" style={{ marginTop: '0' }}>
                 {formatDateShort(today)}
               </p>
               <div className="grid grid-cols-2 items-center w-full gap-0" style={{ marginTop: '-1mm' }}>
