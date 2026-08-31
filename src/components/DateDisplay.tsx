@@ -44,7 +44,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
         <div className="flex w-full min-w-0 flex-col gap-1.5 items-center text-center">
           {compact ? (
             <>
-               <p className="max-w-full whitespace-nowrap text-[2rem] font-bold capitalize text-foreground 2xl:text-[2.5rem]">
+               <p className="max-w-full whitespace-nowrap text-[1.5rem] font-bold capitalize text-foreground 2xl:text-[1.9rem]">
                 {formatDateShort(today)}
               </p>
               <div className="grid grid-cols-2 items-center w-full gap-2">
