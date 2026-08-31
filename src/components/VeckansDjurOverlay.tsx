@@ -1,4 +1,4 @@
-import veckansDjurAsset from "@/assets/veckans-djur-v2.png.asset.json";
+import veckansDjurAsset from "@/assets/veckans-djur-v3.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 interface VeckansDjurOverlayProps {
