@@ -139,13 +139,25 @@ const Oversikt = () => {
       </header>
 
 
-      <div className="grid gap-4 h-[calc(100vh-7rem)] grid-cols-2">
-        {/* Endast de två andra skärmarna visas – huvudskärmen styrs med pilarna ovan. */}
-        {screens
-          .filter((_, i) => i + 1 !== mainTv)
-          .map((s) => (
-            <ScreenFrame key={s.id} label={s.label} src={s.src} />
-          ))}
+      <div className="grid gap-4 h-[calc(100vh-7rem)] lg:grid-cols-[2fr_1fr]">
+        {/* Huvudskärm – vald TV */}
+        <div className="flex flex-col min-h-0">
+          <ScreenFrame
+            key={screens[mainTv - 1].id}
+            label={screens[mainTv - 1].label}
+            src={screens[mainTv - 1].src}
+            big
+          />
+        </div>
+
+        {/* Övriga skärmar som miniatyrer */}
+        <div className="grid grid-rows-2 gap-4 min-h-0">
+          {screens
+            .filter((_, i) => i + 1 !== mainTv)
+            .map((s) => (
+              <ScreenFrame key={s.id} label={s.label} src={s.src} />
+            ))}
+        </div>
       </div>
 
 
