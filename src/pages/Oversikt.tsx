@@ -26,6 +26,27 @@ const Oversikt = () => {
 
   const toggleExpanded = () => setMainExpanded((v) => !v);
 
+  // Helskärmsläge: dashboarden renderas direkt (inte i iframe) i 1920×1080
+  // och skalas för att fylla hela fönstret. Visual Edits kan därför fortsatt
+  // nå bilder och text för live-redigering.
+  if (mainExpanded) {
+    return (
+      <div className="fixed inset-0 z-40 bg-black">
+        <ScaledContent>
+          <Index />
+        </ScaledContent>
+        <button
+          onClick={toggleExpanded}
+          className="fixed top-3 right-3 z-50 inline-flex items-center gap-2 px-3 py-2 rounded-md text-xs font-semibold bg-black/60 text-white border border-white/30 hover:bg-black/80 transition-colors"
+          title="Återgå till delad vy med TV 1/2/3"
+        >
+          <Minimize2 className="w-4 h-4" />
+          Visa delad vy
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
       <header className="mb-4 flex items-end justify-between gap-4">
@@ -42,68 +63,21 @@ const Oversikt = () => {
         <div className="flex items-center gap-3 flex-wrap ml-auto">
           <button
             onClick={toggleExpanded}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border ${
-              mainExpanded
-                ? "bg-red-600 hover:bg-red-700 text-white border-red-700"
-                : "bg-primary hover:bg-primary/90 text-primary-foreground border-primary"
-            }`}
-            title={
-              mainExpanded
-                ? "Återgå till delad vy med TV 1/2/3"
-                : "Förstora huvudskärmen till hela ytan"
-            }
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border bg-primary hover:bg-primary/90 text-primary-foreground border-primary"
+            title="Visa huvudskärmen i helskärm"
           >
-            {mainExpanded ? (
-              <>
-                <Minimize2 className="w-4 h-4" />
-                Visa delad vy
-              </>
-            ) : (
-              <>
-                <Maximize2 className="w-4 h-4" />
-                Förstora huvudskärm
-              </>
-            )}
+            <Maximize2 className="w-4 h-4" />
+            Helskärm
           </button>
-          <span
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold ${
-              mainExpanded
-                ? "bg-red-100 text-red-700 border border-red-300"
-                : "bg-muted text-muted-foreground border border-border"
-            }`}
-          >
-            <span
-              className={`w-2 h-2 rounded-full ${
-                mainExpanded ? "bg-red-600 animate-pulse" : "bg-muted-foreground/50"
-              }`}
-            />
-            Läge: {mainExpanded ? "Förstorad huvudskärm" : "Delad vy"}
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-muted text-muted-foreground border border-border">
+            <span className="w-2 h-2 rounded-full bg-muted-foreground/50" />
+            Läge: Delad vy
           </span>
         </div>
       </header>
 
-      {mainExpanded ? (
-        // Förstorat läge: rendera dashboarden DIREKT (inte i iframe) så
-        // Visual Edits kan nå elementen och redigera dem live.
-        <div className="rounded-lg border border-border overflow-hidden shadow-sm bg-black h-[calc(100vh-7rem)]">
-          <div className="w-full h-full overflow-auto">
-            <Index />
-          </div>
-        </div>
-      ) : (
-        <div className="grid gap-4 h-[calc(100vh-7rem)] lg:grid-cols-[2fr_1fr]">
-          {/* Huvudskärm – ?tv=main tvingar dashboarden i iframen så vi inte
-              får en rekursiv översikt-i-översikt. */}
-          <ScreenFrame label="Huvudskärm (originaladress)" src="/?tv=main" big />
+      {(
 
-          {/* Tre mindre miniatyrer */}
-          <div className="grid grid-rows-3 gap-4 min-h-0">
-            {screens.map((s) => (
-              <ScreenFrame key={s.id} label={s.label} src={s.src} />
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 };
