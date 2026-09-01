@@ -15,37 +15,52 @@ const screens = [
 
 const Oversikt = () => {
   const [now, setNow] = useState(new Date());
-  // Expanderat läge: huvudskärmen tar över hela Översikt-sidan (TV-miniatyrer
-  // göms). Endast lokalt i denna webbläsare/flik.
-  const [mainExpanded, setMainExpanded] = useState(false);
+  // Expanderat läge: vald TV tar över hela Översikt-sidan (miniatyrerna göms).
+  const [expandedTv, setExpandedTv] = useState<1 | 2 | 3 | null>(null);
+  const [askTv, setAskTv] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(interval);
   }, []);
 
-  const toggleExpanded = () => setMainExpanded((v) => !v);
+  // Index läser ?tv= från URL:en, så vi sätter parametern innan vi renderar.
+  const openFullscreen = (tv: 1 | 2 | 3) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tv", String(tv));
+    window.history.replaceState({}, "", url.toString());
+    setAskTv(false);
+    setExpandedTv(tv);
+  };
+
+  const closeFullscreen = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tv");
+    window.history.replaceState({}, "", url.toString());
+    setExpandedTv(null);
+  };
 
   // Helskärmsläge: dashboarden renderas direkt (inte i iframe) i 1920×1080
   // och skalas för att fylla hela fönstret. Visual Edits kan därför fortsatt
   // nå bilder och text för live-redigering.
-  if (mainExpanded) {
+  if (expandedTv) {
     return (
       <div className="fixed inset-0 z-40 bg-black">
         <ScaledContent>
-          <Index />
+          <Index key={`tv-${expandedTv}`} />
         </ScaledContent>
         <button
-          onClick={toggleExpanded}
+          onClick={closeFullscreen}
           className="fixed top-3 right-3 z-50 inline-flex items-center gap-2 px-3 py-2 rounded-md text-xs font-semibold bg-black/60 text-white border border-white/30 hover:bg-black/80 transition-colors"
           title="Återgå till delad vy med TV 1/2/3"
         >
           <Minimize2 className="w-4 h-4" />
-          Visa delad vy
+          Visa delad vy (TV {expandedTv})
         </button>
       </div>
     );
   }
+
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
@@ -61,20 +76,39 @@ const Oversikt = () => {
           </div>
         </div>
         <div className="flex items-center gap-3 flex-wrap ml-auto">
-          <button
-            onClick={toggleExpanded}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border bg-primary hover:bg-primary/90 text-primary-foreground border-primary"
-            title="Visa huvudskärmen i helskärm"
-          >
-            <Maximize2 className="w-4 h-4" />
-            Helskärm
-          </button>
+          <div className="relative">
+            <button
+              onClick={() => setAskTv((v) => !v)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border bg-primary hover:bg-primary/90 text-primary-foreground border-primary"
+              title="Visa en TV i helskärm"
+            >
+              <Maximize2 className="w-4 h-4" />
+              Helskärm
+            </button>
+            {askTv && (
+              <div className="absolute right-0 mt-2 z-50 w-52 rounded-md border border-border bg-popover shadow-lg p-2">
+                <p className="px-2 py-1 text-xs font-semibold text-muted-foreground">
+                  Vilken skärm vill du visa?
+                </p>
+                {screens.map((s, i) => (
+                  <button
+                    key={s.id}
+                    onClick={() => openFullscreen((i + 1) as 1 | 2 | 3)}
+                    className="w-full text-left px-2 py-2 rounded text-sm font-medium text-foreground hover:bg-muted transition-colors"
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-muted text-muted-foreground border border-border">
             <span className="w-2 h-2 rounded-full bg-muted-foreground/50" />
             Läge: Delad vy
           </span>
         </div>
       </header>
+
 
       <div className="grid gap-4 h-[calc(100vh-7rem)] lg:grid-cols-[2fr_1fr]">
         {/* Huvudskärm – ?tv=main tvingar dashboarden i iframen så vi inte
