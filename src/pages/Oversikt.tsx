@@ -113,43 +113,13 @@ const Oversikt = () => {
       </header>
 
 
-      <div className="grid gap-4 h-[calc(100vh-7rem)] lg:grid-cols-[2fr_1fr]">
-        {/* Huvudskärm – vald TV (går att byta med knapparna) */}
-        <div className="flex flex-col min-h-0 gap-2">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-muted-foreground">Huvudbild:</span>
-            {screens.map((s, i) => (
-              <button
-                key={s.id}
-                onClick={() => setMainTv((i + 1) as 1 | 2 | 3)}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
-                  mainTv === i + 1
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-muted text-muted-foreground border-border hover:bg-muted/70"
-                }`}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-          <div className="flex-1 min-h-0">
-            <ScreenFrame
-              key={screens[mainTv - 1].id}
-              label={screens[mainTv - 1].label}
-              src={screens[mainTv - 1].src}
-              big
-            />
-          </div>
-        </div>
-
-        {/* Övriga skärmar som miniatyrer */}
-        <div className="grid grid-rows-2 gap-4 min-h-0">
-          {screens
-            .filter((_, i) => i + 1 !== mainTv)
-            .map((s) => (
-              <ScreenFrame key={s.id} label={s.label} src={s.src} />
-            ))}
-        </div>
+      <div className="grid gap-4 h-[calc(100vh-7rem)] grid-cols-2">
+        {/* Endast de två andra skärmarna visas – huvudskärmen styrs med pilarna ovan. */}
+        {screens
+          .filter((_, i) => i + 1 !== mainTv)
+          .map((s) => (
+            <ScreenFrame key={s.id} label={s.label} src={s.src} />
+          ))}
       </div>
 
 
