@@ -39,8 +39,6 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   );
 };
 
-    </div>
-  );
-};
+
 
 export default VeckansDjurOverlay;
