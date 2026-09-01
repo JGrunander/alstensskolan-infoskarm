@@ -6,10 +6,22 @@ interface VeckansDjurOverlayProps {
   visible: boolean;
 }
 
-// Från måndag 7 september 2026 kl. 07:00 byts djurbilden mot fotbollsbilden.
-// Bilden tas bort igen måndag 7 september 2026 kl. 23:00.
-const SWITCH_AT = new Date(2026, 8, 7, 7, 0, 0);
-const END_AT = new Date(2026, 8, 7, 23, 0, 0);
+// Fotbollsbilden visas måndagarna 7, 14, 21 och 28 september 2026,
+// varje dag mellan kl. 07:00 och 23:00.
+const FOTBOLL_MONDAYS = [
+  { date: 7, start: 7, end: 23 },
+  { date: 14, start: 7, end: 23 },
+  { date: 21, start: 7, end: 23 },
+  { date: 28, start: 7, end: 23 },
+];
+
+const isFotbollMonday = (now: Date) => {
+  return FOTBOLL_MONDAYS.some(({ date, start, end }) => {
+    const startAt = new Date(2026, 8, date, start, 0, 0);
+    const endAt = new Date(2026, 8, date, end, 0, 0);
+    return now >= startAt && now < endAt;
+  });
+};
 
 // Visas ENDAST på TV 3. Bilden fyller skärmen i 16:9-format och tonas in/ut
 // beroende på visible-prop från rotationen i Index.tsx.
