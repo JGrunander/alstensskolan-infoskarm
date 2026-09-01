@@ -141,37 +141,13 @@ const Oversikt = () => {
 
       <div className="grid gap-4 h-[calc(100vh-7rem)] lg:grid-cols-[2fr_1fr]">
         {/* Huvudskärm – vald TV */}
-        <div className="flex flex-col min-h-0 gap-2">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-muted-foreground">Huvudskärm:</span>
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => cycleMainTv(-1)}
-                className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
-                aria-label="Föregående huvudskärm"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <span className="inline-flex items-center justify-center min-w-[3.5rem] px-2 h-7 rounded-md border border-border bg-card text-sm font-semibold text-foreground">
-                {screens[mainTv - 1].label}
-              </span>
-              <button
-                onClick={() => cycleMainTv(1)}
-                className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
-                aria-label="Nästa huvudskärm"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-          <div className="flex-1 min-h-0">
-            <ScreenFrame
-              key={screens[mainTv - 1].id}
-              label={screens[mainTv - 1].label}
-              src={screens[mainTv - 1].src}
-              big
-            />
-          </div>
+        <div className="flex flex-col min-h-0">
+          <ScreenFrame
+            key={screens[mainTv - 1].id}
+            label={screens[mainTv - 1].label}
+            src={screens[mainTv - 1].src}
+            big
+          />
         </div>
 
         {/* Övriga skärmar som miniatyrer */}
