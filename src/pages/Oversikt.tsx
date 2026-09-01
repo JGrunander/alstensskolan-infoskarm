@@ -76,7 +76,19 @@ const Oversikt = () => {
         </div>
       </header>
 
-      {(
+      <div className="grid gap-4 h-[calc(100vh-7rem)] lg:grid-cols-[2fr_1fr]">
+        {/* Huvudskärm – ?tv=main tvingar dashboarden i iframen så vi inte
+            får en rekursiv översikt-i-översikt. */}
+        <ScreenFrame label="Huvudskärm (originaladress)" src="/?tv=main" big />
+
+        {/* Tre mindre miniatyrer */}
+        <div className="grid grid-rows-3 gap-4 min-h-0">
+          {screens.map((s) => (
+            <ScreenFrame key={s.id} label={s.label} src={s.src} />
+          ))}
+        </div>
+      </div>
+
 
     </div>
   );
