@@ -9,6 +9,7 @@ import summerBreakImg from "@/assets/week-summerbreak.png";
 import juneFlowerImg from "@/assets/week-june-flower.png";
 import midsummerImg from "@/assets/week-midsummer.png";
 import dahliaImg from "@/assets/week-dahlia.png";
+import dahliaV2Img from "@/assets/week-dahlia-v2.png.asset.json";
 
 export interface SeasonalWeekIcon {
   src: string;
