@@ -15,37 +15,52 @@ const screens = [
 
 const Oversikt = () => {
   const [now, setNow] = useState(new Date());
-  // Expanderat läge: huvudskärmen tar över hela Översikt-sidan (TV-miniatyrer
-  // göms). Endast lokalt i denna webbläsare/flik.
-  const [mainExpanded, setMainExpanded] = useState(false);
+  // Expanderat läge: vald TV tar över hela Översikt-sidan (miniatyrerna göms).
+  const [expandedTv, setExpandedTv] = useState<1 | 2 | 3 | null>(null);
+  const [askTv, setAskTv] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(interval);
   }, []);
 
-  const toggleExpanded = () => setMainExpanded((v) => !v);
+  // Index läser ?tv= från URL:en, så vi sätter parametern innan vi renderar.
+  const openFullscreen = (tv: 1 | 2 | 3) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tv", String(tv));
+    window.history.replaceState({}, "", url.toString());
+    setAskTv(false);
+    setExpandedTv(tv);
+  };
+
+  const closeFullscreen = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tv");
+    window.history.replaceState({}, "", url.toString());
+    setExpandedTv(null);
+  };
 
   // Helskärmsläge: dashboarden renderas direkt (inte i iframe) i 1920×1080
   // och skalas för att fylla hela fönstret. Visual Edits kan därför fortsatt
   // nå bilder och text för live-redigering.
-  if (mainExpanded) {
+  if (expandedTv) {
     return (
       <div className="fixed inset-0 z-40 bg-black">
         <ScaledContent>
-          <Index />
+          <Index key={`tv-${expandedTv}`} />
         </ScaledContent>
         <button
-          onClick={toggleExpanded}
+          onClick={closeFullscreen}
           className="fixed top-3 right-3 z-50 inline-flex items-center gap-2 px-3 py-2 rounded-md text-xs font-semibold bg-black/60 text-white border border-white/30 hover:bg-black/80 transition-colors"
           title="Återgå till delad vy med TV 1/2/3"
         >
           <Minimize2 className="w-4 h-4" />
-          Visa delad vy
+          Visa delad vy (TV {expandedTv})
         </button>
       </div>
     );
   }
+
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
