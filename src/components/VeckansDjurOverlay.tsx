@@ -29,7 +29,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
   const now = new Date();
-  const showFotboll = now >= SWITCH_AT && now < END_AT;
+  const showFotboll = isFotbollMonday(now);
   const image = showFotboll ? mandagarFotbollAsset : veckansDjurAsset;
   const alt = showFotboll
     ? "Måndagar ute till 15:20 – fotboll"
