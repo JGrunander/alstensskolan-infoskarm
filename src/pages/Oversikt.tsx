@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Maximize2, Minimize2 } from "lucide-react";
+import { Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
 import Index from "@/pages/Index";
 
 // Översiktsvy: visar huvudadressen stor till vänster och TV 1/2/3 som
