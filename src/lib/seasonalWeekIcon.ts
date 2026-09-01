@@ -109,10 +109,10 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
     };
   }
 
-  // Late August — rosa dahlia
-  if (month === 7 && day >= 21) {
+  // Late August through September — rosa dahlia
+  if ((month === 7 && day >= 21) || month === 8) {
     return {
-      src: dahliaImg,
+      src: dahliaV2Img,
       textColor: "#ffffff",
       strokeColor: "#9d174d",
       shadowColor: "#f472b6",
