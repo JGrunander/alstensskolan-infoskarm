@@ -65,17 +65,43 @@ const Oversikt = () => {
   }
 
 
+  const cycleMainTv = (dir: -1 | 1) => {
+    setMainTv((prev) => {
+      const next = ((prev + dir - 1 + 3) % 3) + 1;
+      return next as 1 | 2 | 3;
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
       <header className="mb-4 flex items-end justify-between gap-4">
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-4 flex-wrap">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-foreground">
               Översikt – Alla skärmar
             </h1>
             <p className="text-sm text-muted-foreground">
-              Live-förhandsvisning av huvudskärmen samt TV 1, 2 och 3.
+              Huvudskärm: {screens[mainTv - 1].label}. De två övriga skärmarna visas nedan.
             </p>
+          </div>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => cycleMainTv(-1)}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
+              aria-label="Föregående huvudskärm"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <span className="inline-flex items-center justify-center min-w-[4rem] px-3 h-9 rounded-md border border-border bg-card text-sm font-semibold text-foreground">
+              {screens[mainTv - 1].label}
+            </span>
+            <button
+              onClick={() => cycleMainTv(1)}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
+              aria-label="Nästa huvudskärm"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
         <div className="flex items-center gap-3 flex-wrap ml-auto">
