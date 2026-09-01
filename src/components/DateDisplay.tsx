@@ -44,7 +44,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
         <div className="flex w-full min-w-0 flex-col gap-1.5 items-center text-center">
           {compact ? (
             <>
-               <p className="max-w-full whitespace-nowrap text-[1.5rem] font-bold capitalize text-foreground 2xl:text-[1.9rem]">
+               <p className="max-w-full whitespace-nowrap text-[1.65rem] font-bold capitalize text-foreground 2xl:text-[2.1rem]">
                 {formatDateShort(today)}
               </p>
               <div className="grid grid-cols-2 items-center w-full gap-2">
@@ -70,7 +70,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             </>
           ) : (
             <div className="flex w-full min-w-0 flex-col items-center gap-0">
-              <p className="max-w-full whitespace-nowrap text-[2.1rem] font-bold capitalize text-foreground 2xl:text-[2.6rem]" style={{ marginTop: '0' }}>
+              <p className="max-w-full whitespace-nowrap text-[2.31rem] font-bold capitalize text-foreground 2xl:text-[2.86rem]" style={{ marginTop: '0' }}>
                 {formatDateShort(today)}
               </p>
               <div className="grid grid-cols-2 items-center w-full gap-0" style={{ marginTop: '-1mm' }}>
