@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Maximize2, Minimize2 } from "lucide-react";
 import Index from "@/pages/Index";
 
 // Översiktsvy: visar huvudadressen stor till vänster och TV 1/2/3 som
@@ -18,9 +18,6 @@ const Oversikt = () => {
   // Expanderat läge: vald TV tar över hela Översikt-sidan (miniatyrerna göms).
   const [expandedTv, setExpandedTv] = useState<1 | 2 | 3 | null>(null);
   const [askTv, setAskTv] = useState(false);
-  // Vilken TV som visas stor som huvudbild i den delade vyn.
-  const [mainTv, setMainTv] = useState<1 | 2 | 3>(1);
-
 
   useEffect(() => {
     const interval = setInterval(() => setNow(new Date()), 1000);
@@ -65,43 +62,17 @@ const Oversikt = () => {
   }
 
 
-  const cycleMainTv = (dir: -1 | 1) => {
-    setMainTv((prev) => {
-      const next = ((prev + dir - 1 + 3) % 3) + 1;
-      return next as 1 | 2 | 3;
-    });
-  };
-
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
       <header className="mb-4 flex items-end justify-between gap-4">
-        <div className="flex items-center gap-4 flex-wrap">
+        <div className="flex items-center gap-3 flex-wrap">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-foreground">
               Översikt – Alla skärmar
             </h1>
             <p className="text-sm text-muted-foreground">
-              Huvudskärm: {screens[mainTv - 1].label}. De två övriga skärmarna visas nedan.
+              Live-förhandsvisning av huvudskärmen samt TV 1, 2 och 3.
             </p>
-          </div>
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => cycleMainTv(-1)}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
-              aria-label="Föregående huvudskärm"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <span className="inline-flex items-center justify-center min-w-[4rem] px-3 h-9 rounded-md border border-border bg-card text-sm font-semibold text-foreground">
-              {screens[mainTv - 1].label}
-            </span>
-            <button
-              onClick={() => cycleMainTv(1)}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
-              aria-label="Nästa huvudskärm"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
           </div>
         </div>
         <div className="flex items-center gap-3 flex-wrap ml-auto">
@@ -140,26 +111,17 @@ const Oversikt = () => {
 
 
       <div className="grid gap-4 h-[calc(100vh-7rem)] lg:grid-cols-[2fr_1fr]">
-        {/* Huvudskärm – vald TV */}
-        <div className="flex flex-col min-h-0">
-          <ScreenFrame
-            key={screens[mainTv - 1].id}
-            label={screens[mainTv - 1].label}
-            src={screens[mainTv - 1].src}
-            big
-          />
-        </div>
+        {/* Huvudskärm – ?tv=main tvingar dashboarden i iframen så vi inte
+            får en rekursiv översikt-i-översikt. */}
+        <ScreenFrame label="Huvudskärm (originaladress)" src="/?tv=main" big />
 
-        {/* Övriga skärmar som miniatyrer */}
-        <div className="grid grid-rows-2 gap-4 min-h-0">
-          {screens
-            .filter((_, i) => i + 1 !== mainTv)
-            .map((s) => (
-              <ScreenFrame key={s.id} label={s.label} src={s.src} />
-            ))}
+        {/* Tre mindre miniatyrer */}
+        <div className="grid grid-rows-3 gap-4 min-h-0">
+          {screens.map((s) => (
+            <ScreenFrame key={s.id} label={s.label} src={s.src} />
+          ))}
         </div>
       </div>
-
 
 
     </div>
