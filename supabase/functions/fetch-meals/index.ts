@@ -103,17 +103,37 @@ Deno.serve(async (req) => {
     const apiUrl = `https://skolmaten.se/api/4/menu/school/${SCHOOL_UUID}?year=${yearNum}&week=${weekNum}`;
     console.log("Fetching from external meal API");
 
-    const apiResponse = await fetch(apiUrl, {
-      headers: { "client-token": CLIENT_TOKEN },
-    });
+    let apiResponse: Response | null = null;
+    let lastError: unknown = null;
 
-    if (apiResponse.status === 401 || apiResponse.status === 403) {
-      console.error("Token expired! Update CLIENT_TOKEN");
-      throw new Error("Authentication failed - token may be expired");
+    // Retry a couple of times — the upstream API is occasionally flaky
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        apiResponse = await fetch(apiUrl, {
+          headers: { "client-token": CLIENT_TOKEN },
+        });
+        if (apiResponse.status === 401 || apiResponse.status === 403) {
+          console.error("Token expired! Update CLIENT_TOKEN");
+          lastError = new Error("Authentication failed - token may be expired");
+          break;
+        }
+        if (apiResponse.ok) break;
+        lastError = new Error(`API request failed with status: ${apiResponse.status}`);
+        apiResponse = null;
+      } catch (e) {
+        lastError = e;
+        apiResponse = null;
+      }
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 400 * attempt));
     }
 
-    if (!apiResponse.ok) {
-      throw new Error(`API request failed with status: ${apiResponse.status}`);
+    if (!apiResponse || !apiResponse.ok) {
+      // Non-fatal: keep whatever is already stored in the database
+      console.warn("Upstream meal API unavailable:", String(lastError));
+      return new Response(
+        JSON.stringify({ success: false, meals: [], message: "Upstream meal API unavailable" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
     }
 
     const apiData: ApiResponse = await apiResponse.json();
@@ -125,7 +145,10 @@ Deno.serve(async (req) => {
     if (meals.length > 0) {
       await storeMeals(supabase, meals);
       console.log("Meals stored successfully");
+    } else {
+      console.log("No published menu for this week — keeping existing data");
     }
+
 
     return new Response(
       JSON.stringify({
