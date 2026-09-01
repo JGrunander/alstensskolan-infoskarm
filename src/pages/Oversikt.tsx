@@ -18,6 +18,9 @@ const Oversikt = () => {
   // Expanderat läge: vald TV tar över hela Översikt-sidan (miniatyrerna göms).
   const [expandedTv, setExpandedTv] = useState<1 | 2 | 3 | null>(null);
   const [askTv, setAskTv] = useState(false);
+  // Vilken TV som visas stor som huvudbild i den delade vyn.
+  const [mainTv, setMainTv] = useState<1 | 2 | 3>(1);
+
 
   useEffect(() => {
     const interval = setInterval(() => setNow(new Date()), 1000);
