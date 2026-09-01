@@ -7,14 +7,17 @@ interface VeckansDjurOverlayProps {
 }
 
 // Från måndag 7 september 2026 kl. 07:00 byts djurbilden mot fotbollsbilden.
+// Bilden tas bort igen måndag 7 september 2026 kl. 23:00.
 const SWITCH_AT = new Date(2026, 8, 7, 7, 0, 0);
+const END_AT = new Date(2026, 8, 7, 23, 0, 0);
 
 // Visas ENDAST på TV 3. Bilden fyller skärmen i 16:9-format och tonas in/ut
 // beroende på visible-prop från rotationen i Index.tsx.
 const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
-  const showFotboll = new Date() >= SWITCH_AT;
+  const now = new Date();
+  const showFotboll = now >= SWITCH_AT && now < END_AT;
   const image = showFotboll ? mandagarFotbollAsset : veckansDjurAsset;
   const alt = showFotboll
     ? "Måndagar ute till 15:20 – fotboll"
