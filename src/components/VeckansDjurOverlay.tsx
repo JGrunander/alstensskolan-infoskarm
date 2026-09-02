@@ -3,9 +3,11 @@ import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
 import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
 import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
 import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
+import veckansDjur from "@/assets/veckans-djur-v3.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 // Fritids-veckoplaneringen startar måndag 7 september 2026 kl 06:00.
+// Tills dess fortsätter djurbilden att visas på TV 3.
 const FRITIDS_WEEK_START = new Date(2026, 8, 7, 6, 0, 0);
 
 interface VeckansDjurOverlayProps {
