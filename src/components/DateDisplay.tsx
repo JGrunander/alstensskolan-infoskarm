@@ -119,7 +119,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '-6mm', marginBottom: '-8px' }}>
+                    <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '0mm', marginBottom: '-8px' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[180px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
                       {!icon.hasBakedWeekLabel && (
                       <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
@@ -147,7 +147,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '145px', marginTop: '3mm', marginBottom: '-4px', marginLeft: '-3mm' }}>
+                    <div className="relative flex items-center justify-center" style={{ width: '145px', marginTop: '9mm', marginBottom: '-4px', marginLeft: '-3mm' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[153px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}99)` }} />
                       {!icon.hasBakedWeekLabel && (
                       <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
