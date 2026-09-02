@@ -16,8 +16,8 @@ const screens = [
 
 const Oversikt = () => {
   const [now, setNow] = useState(new Date());
-  // Expanderat läge: vald TV tar över hela Översikt-sidan (miniatyrerna göms).
-  const [expandedTv, setExpandedTv] = useState<1 | 2 | 3 | null>(null);
+  // Expanderat läge: vald skärm tar över hela Översikt-sidan (miniatyrerna göms).
+  const [expandedTv, setExpandedTv] = useState<1 | 2 | 3 | "main" | null>(null);
   const [askTv, setAskTv] = useState(false);
 
   useEffect(() => {
@@ -26,9 +26,14 @@ const Oversikt = () => {
   }, []);
 
   // Index läser ?tv= från URL:en, så vi sätter parametern innan vi renderar.
-  const openFullscreen = (tv: 1 | 2 | 3) => {
+  // Huvudskärmen ska visas utan ?tv-parameter så den får sitt ordinarie läge.
+  const openFullscreen = (tv: 1 | 2 | 3 | "main") => {
     const url = new URL(window.location.href);
-    url.searchParams.set("tv", String(tv));
+    if (tv === "main") {
+      url.searchParams.delete("tv");
+    } else {
+      url.searchParams.set("tv", String(tv));
+    }
     window.history.replaceState({}, "", url.toString());
     setAskTv(false);
     setExpandedTv(tv);
