@@ -410,7 +410,6 @@ const InfoCardsGrid = () => {
               </div>
 
               <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex flex-col items-center gap-3 2xl:gap-4" style={{ paddingTop: '0mm' }}>
-                <img src={aptAlertIcon} alt="Viktigt meddelande" className="w-24 h-24 2xl:w-28 2xl:h-28 object-contain drop-shadow-lg" />
                 <div className="flex flex-col gap-1 items-center">
                   <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md text-center">
                     Tidig stängning
