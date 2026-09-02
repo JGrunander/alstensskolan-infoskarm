@@ -1,5 +1,67 @@
 import { Card } from "@/components/ui/card";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
+import { useId } from "react";
+
+interface CurvedWeekLabelProps {
+  week: number;
+  compact?: boolean;
+  textColor: string;
+  strokeColor: string;
+}
+
+const CurvedWeekLabel = ({ week, compact = false, textColor, strokeColor }: CurvedWeekLabelProps) => {
+  const id = useId();
+  const topArcId = `${id}-top`;
+  const bottomArcId = `${id}-bottom`;
+  const wordSize = compact ? 18 : 17;
+  const numSize = compact ? 28 : 25;
+  const letterSpacing = compact ? 2 : 1.5;
+
+  return (
+    <svg viewBox="0 0 200 200" className="w-full h-full" style={{ overflow: 'visible' }}>
+      <defs>
+        <path id={topArcId} d="M 20,100 A 80,80 0 0 0 180,100" fill="none" />
+        <path id={bottomArcId} d="M 20,100 A 80,80 0 0 1 180,100" fill="none" />
+      </defs>
+      <text
+        fill={textColor}
+        stroke={strokeColor}
+        strokeWidth="4"
+        paintOrder="stroke fill"
+        style={{
+          fontFamily: "'Fredoka', 'Nunito', sans-serif",
+          fontWeight: 800,
+          fontSize: wordSize,
+          letterSpacing: `${letterSpacing}px`,
+          lineHeight: 1.1,
+          textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 16px ${strokeColor}`,
+        }}
+      >
+        <textPath href={`#${topArcId}`} startOffset="50%" textAnchor="middle">
+          VECKA
+        </textPath>
+      </text>
+      <text
+        fill={textColor}
+        stroke={strokeColor}
+        strokeWidth="4"
+        paintOrder="stroke fill"
+        style={{
+          fontFamily: "'Fredoka', 'Nunito', sans-serif",
+          fontWeight: 800,
+          fontSize: numSize,
+          letterSpacing: '1px',
+          lineHeight: 1.1,
+          textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 16px ${strokeColor}`,
+        }}
+      >
+        <textPath href={`#${bottomArcId}`} startOffset="50%" textAnchor="middle">
+          {week}
+        </textPath>
+      </text>
+    </svg>
+  );
+};
 
 interface DateDisplayProps {
   compact?: boolean;
@@ -59,8 +121,8 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '-6mm', marginBottom: '-8px' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[210px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
-                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '18px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '2px', WebkitTextStroke: `4px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 18px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '28px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                      <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
+                        <CurvedWeekLabel week={getWeekNumber(today)} compact textColor={icon.textColor} strokeColor={icon.strokeColor} />
                       </div>
                     </div>
                   );
@@ -85,8 +147,8 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '-3mm', marginBottom: '-4px', marginLeft: '-3mm' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[180px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}99)` }} />
-                      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
-                        <span style={{ fontSize: '17px', lineHeight: 1.1, color: icon.textColor, fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 800, letterSpacing: '1.5px', WebkitTextStroke: `4px ${icon.strokeColor}`, paintOrder: 'stroke fill', textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 16px ${icon.strokeColor}`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><span>VECKA</span><span style={{ fontSize: '25px', letterSpacing: '1px' }}>{getWeekNumber(today)}</span></span>
+                      <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
+                        <CurvedWeekLabel week={getWeekNumber(today)} textColor={icon.textColor} strokeColor={icon.strokeColor} />
                       </div>
                     </div>
                   );
