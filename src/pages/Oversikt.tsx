@@ -8,6 +8,7 @@ import Index from "@/pages/Index";
 // Sidan är endast avsedd för intern översikt och länkas inte från övriga vyer.
 
 const screens = [
+  { id: "main", label: "Huvudskärm", src: "/?tv=main" },
   { id: "tv1", label: "TV 1", src: "/?tv=1" },
   { id: "tv2", label: "TV 2", src: "/?tv=2" },
   { id: "tv3", label: "TV 3", src: "/?tv=3" },
