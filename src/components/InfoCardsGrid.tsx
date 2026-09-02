@@ -421,7 +421,7 @@ const InfoCardsGrid = () => {
                   <p className="text-[2.5rem] 2xl:text-[3rem] font-black leading-none drop-shadow-md text-center" style={{ color: '#fde68a' }}>
                     KL. 15:15
                   </p>
-                  <p className="text-xl 2xl:text-2xl text-white font-semibold mt-1 italic">
+                  <p className="text-xl 2xl:text-2xl text-white font-semibold mt-1 italic text-center">
                     APT för personalen
                   </p>
                 </div>
