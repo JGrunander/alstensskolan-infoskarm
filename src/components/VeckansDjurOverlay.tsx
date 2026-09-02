@@ -40,9 +40,11 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
   const now = new Date();
-  if (now < FRITIDS_WEEK_START) return null;
 
-  const { image, alt } = getDayImage(now);
+  const { image, alt } =
+    now < FRITIDS_WEEK_START
+      ? { image: veckansDjur, alt: "Veckans djur" }
+      : getDayImage(now);
 
   return (
     <div
