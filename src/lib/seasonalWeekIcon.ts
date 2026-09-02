@@ -124,7 +124,7 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
   // Vecka 36 2026 — dahlia med färdigtryckt "VECKA 36"
   if (date.getFullYear() === 2026 && getIsoWeek(date) === 36) {
     return {
-      src: dahliaV4Img.url,
+      src: dahliaV7Img,
       textColor: "#ffffff",
       strokeColor: "#9d174d",
       shadowColor: "#f472b6",
