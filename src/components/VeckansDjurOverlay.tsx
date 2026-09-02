@@ -1,26 +1,32 @@
-import veckansDjurAsset from "@/assets/veckans-djur-v3.png.asset.json";
-import mandagarFotbollAsset from "@/assets/mandagar-fotboll.png.asset.json";
+import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
+import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
+import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
+import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
+import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 interface VeckansDjurOverlayProps {
   visible: boolean;
 }
 
-// Fotbollsbilden visas måndagarna 7, 14, 21 och 28 september 2026,
-// varje dag mellan kl. 07:00 och 23:00.
-const FOTBOLL_MONDAYS = [
-  { date: 7, start: 7, end: 23 },
-  { date: 14, start: 7, end: 23 },
-  { date: 21, start: 7, end: 23 },
-  { date: 28, start: 7, end: 23 },
-];
+const DAY_IMAGES = {
+  1: { image: fritidsMandag, alt: "Fritids veckoplanering – måndag" },
+  2: { image: fritidsTisdag, alt: "Fritids veckoplanering – tisdag" },
+  3: { image: fritidsOnsdag, alt: "Fritids veckoplanering – onsdag" },
+  4: { image: fritidsTorsdag, alt: "Fritids veckoplanering – torsdag" },
+  5: { image: fritidsFredag, alt: "Fritids veckoplanering – fredag" },
+} as const;
 
-const isFotbollMonday = (now: Date) => {
-  return FOTBOLL_MONDAYS.some(({ date, start, end }) => {
-    const startAt = new Date(2026, 8, date, start, 0, 0);
-    const endAt = new Date(2026, 8, date, end, 0, 0);
-    return now >= startAt && now < endAt;
-  });
+// Väljer rätt dagsbild. Bytet sker kl. 06:00 varje morgon, dvs. före 06:00
+// på måndag visas fortfarande fredagsbilden. Helger visar måndagsbilden.
+const getDayImage = (now: Date) => {
+  const day = now.getDay();
+  const beforeSwitch = now.getHours() < 6;
+
+  if (day === 0 || day === 6) return DAY_IMAGES[1];
+  if (day === 1 && beforeSwitch) return DAY_IMAGES[5];
+  if (beforeSwitch) return DAY_IMAGES[(day - 1) as 1 | 2 | 3 | 4];
+  return DAY_IMAGES[day as 1 | 2 | 3 | 4 | 5];
 };
 
 // Visas ENDAST på TV 3. Bilden fyller skärmen i 16:9-format och tonas in/ut
@@ -28,12 +34,7 @@ const isFotbollMonday = (now: Date) => {
 const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
-  const now = new Date();
-  const showFotboll = isFotbollMonday(now);
-  const image = showFotboll ? mandagarFotbollAsset : veckansDjurAsset;
-  const alt = showFotboll
-    ? "Måndagar ute till 15:20 – fotboll"
-    : "Vi har nu börjat med veckans Djur/Insekt!";
+  const { image, alt } = getDayImage(new Date());
 
   return (
     <div
@@ -53,7 +54,5 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
     </div>
   );
 };
-
-
 
 export default VeckansDjurOverlay;
