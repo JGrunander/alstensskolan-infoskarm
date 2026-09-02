@@ -37,7 +37,10 @@ const getDayImage = (now: Date) => {
 const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
-  const { image, alt } = getDayImage(new Date());
+  const now = new Date();
+  if (now < FRITIDS_WEEK_START) return null;
+
+  const { image, alt } = getDayImage(now);
 
   return (
     <div
