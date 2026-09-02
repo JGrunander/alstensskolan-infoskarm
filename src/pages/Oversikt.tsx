@@ -58,7 +58,7 @@ const Oversikt = () => {
         <button
           onClick={closeFullscreen}
           className="fixed top-3 right-3 z-50 inline-flex items-center gap-2 px-3 py-2 rounded-md text-xs font-semibold bg-black/60 text-white border border-white/30 hover:bg-black/80 transition-colors"
-          title="Återgå till delad vy med TV 1/2/3"
+          title="Återgå till delad vy med huvudskärm och TV 1/2/3"
         >
           <Minimize2 className="w-4 h-4" />
           Visa delad vy ({expandedTv === "main" ? "Huvudskärm" : `TV ${expandedTv}`})
