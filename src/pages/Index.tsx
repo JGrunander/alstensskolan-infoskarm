@@ -83,9 +83,7 @@ const getScheduleMode = (): ScheduleMode => {
   const end = new Date(2026, 7, 17, 20, 0, 0);
   if (now >= start && now < end) return 'valkommen-tillbaka';
   if (now >= OPEN_SCENE_END) {
-    // Före fritidsstarten visas bara infoskärmen på alla TV-apparater.
-    if (now < FRITIDS_WEEK_START) return 'paused';
-    // Efter måndag 06:00: TV 3 kör infoskärm + fritidsbild, TV 1 & 2 bara infoskärm.
+    // TV 3 växlar mellan infoskärm och djur/fritidsbild; TV 1 & 2 visar bara infoskärm.
     return getTvId() === 3 ? 'djur-only' : 'paused';
   }
   return 'open-scene';
