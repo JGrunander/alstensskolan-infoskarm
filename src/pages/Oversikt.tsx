@@ -86,7 +86,7 @@ const Oversikt = () => {
             <button
               onClick={() => setAskTv((v) => !v)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border bg-primary hover:bg-primary/90 text-primary-foreground border-primary"
-              title="Visa en TV i helskärm"
+              title="Visa en skärm i helskärm"
             >
               <Maximize2 className="w-4 h-4" />
               Helskärm
@@ -96,10 +96,12 @@ const Oversikt = () => {
                 <p className="px-2 py-1 text-xs font-semibold text-muted-foreground">
                   Vilken skärm vill du visa?
                 </p>
-                {screens.map((s, i) => (
+                {screens.map((s) => (
                   <button
                     key={s.id}
-                    onClick={() => openFullscreen((i + 1) as 1 | 2 | 3)}
+                    onClick={() =>
+                      openFullscreen(s.id === "main" ? "main" : (parseInt(s.id.replace("tv", ""), 10) as 1 | 2 | 3))
+                    }
                     className="w-full text-left px-2 py-2 rounded text-sm font-medium text-foreground hover:bg-muted transition-colors"
                   >
                     {s.label}
