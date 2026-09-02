@@ -8,6 +8,7 @@ import Index from "@/pages/Index";
 // Sidan är endast avsedd för intern översikt och länkas inte från övriga vyer.
 
 const screens = [
+  { id: "main", label: "Huvudskärm", src: "/?tv=main" },
   { id: "tv1", label: "TV 1", src: "/?tv=1" },
   { id: "tv2", label: "TV 2", src: "/?tv=2" },
   { id: "tv3", label: "TV 3", src: "/?tv=3" },
@@ -15,8 +16,8 @@ const screens = [
 
 const Oversikt = () => {
   const [now, setNow] = useState(new Date());
-  // Expanderat läge: vald TV tar över hela Översikt-sidan (miniatyrerna göms).
-  const [expandedTv, setExpandedTv] = useState<1 | 2 | 3 | null>(null);
+  // Expanderat läge: vald skärm tar över hela Översikt-sidan (miniatyrerna göms).
+  const [expandedTv, setExpandedTv] = useState<1 | 2 | 3 | "main" | null>(null);
   const [askTv, setAskTv] = useState(false);
 
   useEffect(() => {
@@ -25,9 +26,14 @@ const Oversikt = () => {
   }, []);
 
   // Index läser ?tv= från URL:en, så vi sätter parametern innan vi renderar.
-  const openFullscreen = (tv: 1 | 2 | 3) => {
+  // Huvudskärmen ska visas utan ?tv-parameter så den får sitt ordinarie läge.
+  const openFullscreen = (tv: 1 | 2 | 3 | "main") => {
     const url = new URL(window.location.href);
-    url.searchParams.set("tv", String(tv));
+    if (tv === "main") {
+      url.searchParams.delete("tv");
+    } else {
+      url.searchParams.set("tv", String(tv));
+    }
     window.history.replaceState({}, "", url.toString());
     setAskTv(false);
     setExpandedTv(tv);
@@ -52,10 +58,10 @@ const Oversikt = () => {
         <button
           onClick={closeFullscreen}
           className="fixed top-3 right-3 z-50 inline-flex items-center gap-2 px-3 py-2 rounded-md text-xs font-semibold bg-black/60 text-white border border-white/30 hover:bg-black/80 transition-colors"
-          title="Återgå till delad vy med TV 1/2/3"
+          title="Återgå till delad vy med huvudskärm och TV 1/2/3"
         >
           <Minimize2 className="w-4 h-4" />
-          Visa delad vy (TV {expandedTv})
+          Visa delad vy ({expandedTv === "main" ? "Huvudskärm" : `TV ${expandedTv}`})
         </button>
       </div>
     );
@@ -80,7 +86,7 @@ const Oversikt = () => {
             <button
               onClick={() => setAskTv((v) => !v)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm shadow-sm transition-all border bg-primary hover:bg-primary/90 text-primary-foreground border-primary"
-              title="Visa en TV i helskärm"
+              title="Visa en skärm i helskärm"
             >
               <Maximize2 className="w-4 h-4" />
               Helskärm
@@ -90,10 +96,12 @@ const Oversikt = () => {
                 <p className="px-2 py-1 text-xs font-semibold text-muted-foreground">
                   Vilken skärm vill du visa?
                 </p>
-                {screens.map((s, i) => (
+                {screens.map((s) => (
                   <button
                     key={s.id}
-                    onClick={() => openFullscreen((i + 1) as 1 | 2 | 3)}
+                    onClick={() =>
+                      openFullscreen(s.id === "main" ? "main" : (parseInt(s.id.replace("tv", ""), 10) as 1 | 2 | 3))
+                    }
                     className="w-full text-left px-2 py-2 rounded text-sm font-medium text-foreground hover:bg-muted transition-colors"
                   >
                     {s.label}
