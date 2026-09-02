@@ -406,7 +406,7 @@ const InfoCardsGrid = () => {
                 <p className="text-xl 2xl:text-2xl font-black text-white uppercase tracking-[0.15em] text-center leading-tight">
                   Viktigt<br />meddelande
                 </p>
-                <img src={aptAlertIcon} alt="" className="w-[53px] h-[53px] 2xl:w-[63px] 2xl:h-[63px] object-contain drop-shadow-md" />
+                <img src={aptAlertIcon} alt="" className="w-[53px] h-[53px] 2xl:w-[63px] 2xl:h-[63px] object-contain drop-shadow-md rotate-180" />
               </div>
 
               <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex flex-col items-center gap-3 2xl:gap-4" style={{ paddingTop: '0mm' }}>
