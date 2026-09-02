@@ -418,8 +418,8 @@ const InfoCardsGrid = () => {
                   <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md text-center">
                     <span className="underline">{getAptDayLabel(aptDate)}</span>
                   </p>
-                  <p className="text-[2.5rem] 2xl:text-[3rem] font-black leading-none drop-shadow-md" style={{ color: '#fde68a' }}>
-                    kl. 15:15
+                  <p className="text-[2.5rem] 2xl:text-[3rem] font-black leading-none drop-shadow-md text-center" style={{ color: '#fde68a' }}>
+                    KL. 15:15
                   </p>
                   <p className="text-xl 2xl:text-2xl text-white font-semibold mt-1 italic">
                     APT för personalen
