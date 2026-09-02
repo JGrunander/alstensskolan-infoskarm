@@ -402,11 +402,11 @@ const InfoCardsGrid = () => {
               
               {/* Top banner */}
               <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(0,0,0,0.15)' }}>
-                <img src={aptAlertIcon} alt="" className="w-10 h-10 2xl:w-12 2xl:h-12 object-contain drop-shadow-md" />
+                <img src={aptAlertIcon} alt="" className="w-[46px] h-[46px] 2xl:w-[55px] 2xl:h-[55px] object-contain drop-shadow-md" />
                 <p className="text-xl 2xl:text-2xl font-black text-white uppercase tracking-[0.15em] text-center leading-tight">
                   Viktigt<br />meddelande
                 </p>
-                <img src={aptAlertIcon} alt="" className="w-10 h-10 2xl:w-12 2xl:h-12 object-contain drop-shadow-md" />
+                <img src={aptAlertIcon} alt="" className="w-[46px] h-[46px] 2xl:w-[55px] 2xl:h-[55px] object-contain drop-shadow-md" />
               </div>
 
               <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex flex-col items-center gap-3 2xl:gap-4" style={{ paddingTop: '0mm' }}>
