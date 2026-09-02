@@ -109,8 +109,8 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                <p className="max-w-full whitespace-nowrap text-[1.9rem] font-bold capitalize text-foreground 2xl:text-[2.42rem]">
                 {formatDateShort(today)}
               </p>
-              <div className="grid grid-cols-2 items-center w-full gap-2">
-                <div className="flex justify-end pr-2">
+              <div className="flex justify-evenly items-center w-full">
+                <div className="flex justify-center">
                   <p className="text-[3.6rem] 2xl:text-[5rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1 }}>
                     {formatYear(today)}
                   </p>
@@ -119,7 +119,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '0mm', marginBottom: '-8px', marginLeft: '5mm' }}>
+                    <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '0mm', marginBottom: '-8px' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[180px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
                       {!icon.hasBakedWeekLabel && (
                       <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
@@ -137,8 +137,8 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="max-w-full whitespace-nowrap text-[2.66rem] font-bold capitalize text-foreground 2xl:text-[3.29rem]" style={{ marginTop: '0' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="grid grid-cols-2 items-center w-full gap-0" style={{ marginTop: '-1mm' }}>
-                <div className="flex justify-end pr-1">
+              <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-1mm' }}>
+                <div className="flex justify-center">
                   <p className="text-[3.2rem] 2xl:text-[4rem] inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1, transform: 'translateY(2px)' }}>
                     {formatYear(today)}
                   </p>
@@ -147,7 +147,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '145px', marginTop: '9mm', marginBottom: '-4px', marginLeft: '2mm' }}>
+                    <div className="relative flex items-center justify-center" style={{ width: '145px', marginTop: '9mm', marginBottom: '-4px' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[153px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}99)` }} />
                       {!icon.hasBakedWeekLabel && (
                       <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
