@@ -13,15 +13,15 @@ const CurvedWeekLabel = ({ week, compact = false, textColor, strokeColor }: Curv
   const id = useId();
   const topArcId = `${id}-top`;
   const bottomArcId = `${id}-bottom`;
-  const wordSize = compact ? 18 : 17;
-  const numSize = compact ? 28 : 25;
+  const wordSize = compact ? 17 : 16;
+  const numSize = compact ? 26 : 24;
   const letterSpacing = compact ? 2 : 1.5;
 
   return (
     <svg viewBox="0 0 200 200" className="w-full h-full" style={{ overflow: 'visible' }}>
       <defs>
-        <path id={topArcId} d="M 20,100 A 80,80 0 0 1 180,100" fill="none" />
-        <path id={bottomArcId} d="M 20,100 A 80,80 0 0 0 180,100" fill="none" />
+        <path id={topArcId} d="M 45,100 A 55,55 0 0 1 155,100" fill="none" />
+        <path id={bottomArcId} d="M 45,100 A 55,55 0 0 0 155,100" fill="none" />
       </defs>
       <text
         fill={textColor}
