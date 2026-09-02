@@ -61,7 +61,7 @@ const Oversikt = () => {
           title="Återgå till delad vy med TV 1/2/3"
         >
           <Minimize2 className="w-4 h-4" />
-          Visa delad vy (TV {expandedTv})
+          Visa delad vy ({expandedTv === "main" ? "Huvudskärm" : `TV ${expandedTv}`})
         </button>
       </div>
     );
