@@ -11,6 +11,7 @@ import midsummerImg from "@/assets/week-midsummer.png";
 import dahliaImg from "@/assets/week-dahlia.png";
 import dahliaV3Img from "@/assets/week-dahlia-v3.png.asset.json";
 import dahliaV4Img from "@/assets/week-dahlia-v6.png.asset.json";
+import dahliaV7Img from "@/assets/week-dahlia-v7.png";
 
 export interface SeasonalWeekIcon {
   src: string;
@@ -123,7 +124,7 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
   // Vecka 36 2026 — dahlia med färdigtryckt "VECKA 36"
   if (date.getFullYear() === 2026 && getIsoWeek(date) === 36) {
     return {
-      src: dahliaV4Img.url,
+      src: dahliaV7Img,
       textColor: "#ffffff",
       strokeColor: "#9d174d",
       shadowColor: "#f472b6",
