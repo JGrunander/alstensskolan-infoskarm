@@ -10,6 +10,7 @@ import juneFlowerImg from "@/assets/week-june-flower.png";
 import midsummerImg from "@/assets/week-midsummer.png";
 import dahliaImg from "@/assets/week-dahlia.png";
 import dahliaV3Img from "@/assets/week-dahlia-v3.png.asset.json";
+import dahliaV4Img from "@/assets/week-dahlia-v4.png.asset.json";
 
 export interface SeasonalWeekIcon {
   src: string;
@@ -18,6 +19,8 @@ export interface SeasonalWeekIcon {
   shadowColor: string;
   /** Vertical offset (mm) to align text with the visual center of the icon */
   textOffsetMm: number;
+  /** True when "VECKA" + veckonumret redan finns tryckt i bilden */
+  hasBakedWeekLabel?: boolean;
 }
 
 // Anonymous Gregorian Easter algorithm
@@ -42,6 +45,14 @@ const getEasterSunday = (year: number): Date => {
 const daysBetween = (a: Date, b: Date): number => {
   const ms = b.getTime() - a.getTime();
   return Math.round(ms / (1000 * 60 * 60 * 24));
+};
+
+// ISO-veckonummer (måndag som första dag)
+const getIsoWeek = (date: Date): number => {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  d.setDate(d.getDate() + 4 - (d.getDay() || 7));
+  const yearStart = new Date(d.getFullYear(), 0, 1);
+  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
 };
 
 export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon => {
@@ -106,6 +117,18 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
       strokeColor: "#1f5132",
       shadowColor: "#86efac",
       textOffsetMm: -2,
+    };
+  }
+
+  // Vecka 36 2026 — dahlia med färdigtryckt "VECKA 36"
+  if (date.getFullYear() === 2026 && getIsoWeek(date) === 36) {
+    return {
+      src: dahliaV4Img.url,
+      textColor: "#ffffff",
+      strokeColor: "#9d174d",
+      shadowColor: "#f472b6",
+      textOffsetMm: 0,
+      hasBakedWeekLabel: true,
     };
   }
 
