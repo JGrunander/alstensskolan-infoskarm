@@ -123,11 +123,13 @@ const Oversikt = () => {
             får en rekursiv översikt-i-översikt. */}
         <ScreenFrame label="Huvudskärm (originaladress)" src="/?tv=main" big />
 
-        {/* Tre mindre miniatyrer */}
+        {/* Tre mindre miniatyrer (huvudskärmen visas redan stort till vänster) */}
         <div className="grid grid-rows-3 gap-4 min-h-0">
-          {screens.map((s) => (
-            <ScreenFrame key={s.id} label={s.label} src={s.src} />
-          ))}
+          {screens
+            .filter((s) => s.id !== "main")
+            .map((s) => (
+              <ScreenFrame key={s.id} label={s.label} src={s.src} />
+            ))}
         </div>
       </div>
 
