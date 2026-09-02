@@ -125,6 +125,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                       <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
                         <CurvedWeekLabel week={getWeekNumber(today)} compact textColor={icon.textColor} strokeColor={icon.strokeColor} />
                       </div>
+                      )}
                     </div>
                   );
                 })()}
@@ -152,6 +153,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                       <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
                         <CurvedWeekLabel week={getWeekNumber(today)} textColor={icon.textColor} strokeColor={icon.strokeColor} />
                       </div>
+                      )}
                     </div>
                   );
                 })()}
