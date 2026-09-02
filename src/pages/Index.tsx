@@ -73,6 +73,9 @@ type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fri
 // Öppen Scen-bilden tas bort måndag 31 augusti 2026 kl 06:00.
 const OPEN_SCENE_END = new Date(2026, 7, 31, 6, 0, 0);
 
+// Fritids-veckoplaneringen startar måndag 7 september 2026 kl 06:00.
+const FRITIDS_WEEK_START = new Date(2026, 8, 7, 6, 0, 0);
+
 const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
   // Måndag 17 augusti 2026 kl 07:00–20:00 visas välkommen-tillbaka-bilden
@@ -80,7 +83,9 @@ const getScheduleMode = (): ScheduleMode => {
   const end = new Date(2026, 7, 17, 20, 0, 0);
   if (now >= start && now < end) return 'valkommen-tillbaka';
   if (now >= OPEN_SCENE_END) {
-    // Efter måndag 06:00: TV 3 kör infoskärm + djurbild, TV 1 & 2 bara infoskärm.
+    // Före fritidsstarten visas bara infoskärmen på alla TV-apparater.
+    if (now < FRITIDS_WEEK_START) return 'paused';
+    // Efter måndag 06:00: TV 3 kör infoskärm + fritidsbild, TV 1 & 2 bara infoskärm.
     return getTvId() === 3 ? 'djur-only' : 'paused';
   }
   return 'open-scene';
