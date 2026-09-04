@@ -138,9 +138,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </p>
               <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-6mm' }}>
                 <div className="flex justify-center">
-                  <p className="text-[3.2rem] 2xl:text-[4rem] inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1, transform: 'translateY(2px)' }}>
-                    {formatYear(today)}
-                  </p>
+                  <img src={year2026Asset.url} alt="2026" className="h-[3.2rem] 2xl:h-[4rem] w-auto object-contain" />
                 </div>
                 <div className="flex justify-start">
                 {(() => {
