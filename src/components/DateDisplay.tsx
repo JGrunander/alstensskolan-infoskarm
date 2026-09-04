@@ -109,7 +109,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                <p className="max-w-full whitespace-nowrap text-[1.9rem] font-bold capitalize text-foreground 2xl:text-[2.42rem]">
                 {formatDateShort(today)}
               </p>
-              <div className="flex justify-evenly items-center w-full">
+              <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-5mm' }}>
                 <div className="flex justify-center">
                   <p className="text-[3.6rem] 2xl:text-[5rem] whitespace-nowrap inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1 }}>
                     {formatYear(today)}
@@ -137,7 +137,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               <p className="max-w-full whitespace-nowrap text-[2.66rem] font-bold capitalize text-foreground 2xl:text-[3.29rem]" style={{ marginTop: '0' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-1mm' }}>
+              <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-6mm' }}>
                 <div className="flex justify-center">
                   <p className="text-[3.2rem] 2xl:text-[4rem] inline-block" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 700, color: 'hsl(var(--primary))', lineHeight: 1, transform: 'translateY(2px)' }}>
                     {formatYear(today)}
