@@ -108,14 +108,14 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </p>
               <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-5mm' }}>
                 <div className="flex justify-center">
-                  <img src={year2026Asset.url} alt="2026" className="h-[3.6rem] 2xl:h-[5rem] w-auto object-contain" />
+                  <img src={year2026Asset.url} alt="2026" className="h-[4.32rem] 2xl:h-[6rem] w-auto object-contain" />
                 </div>
                 <div className="flex justify-start">
                 {(() => {
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '145px', marginTop: '0mm', marginBottom: '-8px' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[153px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
+                    <div className="relative flex items-center justify-center" style={{ width: '174px', marginTop: '0mm', marginBottom: '-8px' }}>
+                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[184px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
                       {!icon.hasBakedWeekLabel && (
                       <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
                         <CurvedWeekLabel week={getWeekNumber(today)} compact textColor={icon.textColor} strokeColor={icon.strokeColor} />
