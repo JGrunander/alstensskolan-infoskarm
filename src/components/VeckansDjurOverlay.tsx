@@ -3,7 +3,7 @@ import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
 import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
 import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
 import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
-import veckansDjur from "@/assets/veckans-djur-v3.png.asset.json";
+import veckansDjur from "@/assets/veckans-djur-spindel.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 // Fritids-veckoplaneringen startar måndag 7 september 2026 kl 06:00.
@@ -43,7 +43,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
 
   const { image, alt } =
     now < FRITIDS_WEEK_START
-      ? { image: veckansDjur, alt: "Veckans djur" }
+      ? { image: veckansDjur, alt: "Veckans djur – spindel" }
       : getDayImage(now);
 
   return (
