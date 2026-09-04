@@ -43,7 +43,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
 
   const { image, alt } =
     now < FRITIDS_WEEK_START
-      ? { image: veckansDjur, alt: "Veckans djur" }
+      ? { image: veckansDjur, alt: "Veckans djur – spindel" }
       : getDayImage(now);
 
   return (
