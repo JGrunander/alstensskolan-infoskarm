@@ -89,10 +89,6 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
     });
   };
 
-  const formatYear = (date: Date) => {
-    return date.getFullYear().toString();
-  };
-
   const getWeekNumber = (date: Date) => {
     const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
     const dayNum = d.getUTCDay() || 7;
