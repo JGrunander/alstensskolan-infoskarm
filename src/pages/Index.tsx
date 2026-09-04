@@ -70,8 +70,11 @@ const getPageZoom = (): string => {
 
 type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene' | 'djur-only';
 
-// Öppen Scen-bilden tas bort måndag 31 augusti 2026 kl 06:00.
-const OPEN_SCENE_END = new Date(2026, 7, 31, 6, 0, 0);
+// Öppen Scen-bilden visas igen på alla skärmar.
+// Från fredag 11 september 2026 kl 06:00 körs den endast på TV 1 och TV 2.
+const OPEN_SCENE_TV3_END = new Date(2026, 8, 11, 6, 0, 0);
+// Öppen Scen tas bort helt måndag 30 september 2026 kl 06:00.
+const OPEN_SCENE_END = new Date(2026, 8, 30, 6, 0, 0);
 
 // Fritids-veckoplaneringen startar måndag 7 september 2026 kl 06:00.
 const FRITIDS_WEEK_START = new Date(2026, 8, 7, 6, 0, 0);
@@ -82,10 +85,13 @@ const getScheduleMode = (): ScheduleMode => {
   const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
   const end = new Date(2026, 7, 17, 20, 0, 0);
   if (now >= start && now < end) return 'valkommen-tillbaka';
+  const tvId = getTvId();
   if (now >= OPEN_SCENE_END) {
     // TV 3 växlar mellan infoskärm och djur/fritidsbild; TV 1 & 2 visar bara infoskärm.
-    return getTvId() === 3 ? 'djur-only' : 'paused';
+    return tvId === 3 ? 'djur-only' : 'paused';
   }
+  // Efter fredag 11 sep kör TV 3 utan Öppen Scen (endast djur/fritidsbild).
+  if (tvId === 3 && now >= OPEN_SCENE_TV3_END) return 'djur-only';
   return 'open-scene';
 };
 
@@ -101,6 +107,7 @@ const getOpenSceneRotation = (current: DisplayMode, tvId: TvId): { next: Display
   if (current === 'open-scene') return { next: 'main', duration: 20000 };
   return { next: 'main', duration: 25000 };
 };
+
 
 // Rotation efter att Öppen Scen tagits bort (endast TV 3):
 // dashboard 25s → djur-bild 20s
