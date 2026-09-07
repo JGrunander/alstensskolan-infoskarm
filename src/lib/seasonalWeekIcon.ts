@@ -14,6 +14,7 @@ import dahliaV4Img from "@/assets/week-dahlia-v6.png.asset.json";
 import dahliaV7Img from "@/assets/week-dahlia-v7.png";
 import dahliaV8Img from "@/assets/week-dahlia-v8.png.asset.json";
 import dahliaV9Img from "@/assets/week-dahlia-v9.png.asset.json";
+import prastkrageV1Img from "@/assets/week-prastkrage-v1.png.asset.json";
 
 
 export interface SeasonalWeekIcon {
@@ -131,6 +132,18 @@ export const getSeasonalWeekIcon = (date: Date = new Date()): SeasonalWeekIcon =
       textColor: "#ffffff",
       strokeColor: "#9d174d",
       shadowColor: "#f472b6",
+      textOffsetMm: 0,
+      hasBakedWeekLabel: true,
+    };
+  }
+
+  // Vecka 37 2026 — prästkrage med färdigtryckt "VECKA 37"
+  if (date.getFullYear() === 2026 && getIsoWeek(date) === 37) {
+    return {
+      src: prastkrageV1Img.url,
+      textColor: "#1f5132",
+      strokeColor: "rgba(255,255,255,0.85)",
+      shadowColor: "#86efac",
       textOffsetMm: 0,
       hasBakedWeekLabel: true,
     };
