@@ -453,7 +453,7 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
           <img 
             src={sunsetIcon} 
             alt="Solnedgång" 
-            className={`${compact ? 'w-[55px] 2xl:w-[75px]' : 'w-[80px] 2xl:w-[105px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
+            className={`${compact ? 'w-[61px] 2xl:w-[83px]' : 'w-[88px] 2xl:w-[116px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
             onClick={handleSunClick}
           />
           <span className="text-[1.7rem] 2xl:text-[2.5rem] text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap">
