@@ -14,6 +14,7 @@ import dahliaV4Img from "@/assets/week-dahlia-v6.png.asset.json";
 import dahliaV7Img from "@/assets/week-dahlia-v7.png";
 import dahliaV8Img from "@/assets/week-dahlia-v8.png.asset.json";
 import dahliaV9Img from "@/assets/week-dahlia-v9.png.asset.json";
+import prastkrageV1Img from "@/assets/week-prastkrage-v1.png.asset.json";
 
 
 export interface SeasonalWeekIcon {
