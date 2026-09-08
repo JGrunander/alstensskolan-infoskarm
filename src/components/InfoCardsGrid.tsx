@@ -45,7 +45,7 @@ const getVikingaLabel = (): string => {
   const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
-  return "PÅ TORSDAG";
+  return "TORSDAG";
 };
 const getMatchLabel = (): string => {
   const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
@@ -57,7 +57,7 @@ const getSkolavslutningLabel = (): string => {
   const diff = daysUntil(SKOLAVSLUTNING_DAY.y, SKOLAVSLUTNING_DAY.m, SKOLAVSLUTNING_DAY.d);
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
-  return "PÅ TORSDAG";
+  return "TORSDAG";
 };
 
 interface CalendarData {
@@ -79,7 +79,7 @@ const weekdayMapBefore: Record<string, string> = {
   "Måndag": "PÅ MÅNDAG",
   "Tisdag": "PÅ TISDAG",
   "Onsdag": "PÅ ONSDAG",
-  "Torsdag": "PÅ TORSDAG",
+  "Torsdag": "TORSDAG",
   "Fredag": "PÅ FREDAG"
 };
 
