@@ -108,7 +108,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </p>
               <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-5mm' }}>
                 <div className="flex justify-center">
-                  <img src={year2026Asset.url} alt="2026" className="h-[4.97rem] 2xl:h-[6.9rem] w-auto object-contain" />
+                  <img src={year2026Asset.url} alt="2026" className="h-[3.2rem] 2xl:h-[4rem] w-auto object-contain" />
                 </div>
                 <div className="flex justify-start">
                 {(() => {
@@ -134,7 +134,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </p>
               <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-6mm' }}>
                 <div className="flex justify-center">
-                  <img src={year2026Asset.url} alt="2026" className="h-[4.42rem] 2xl:h-[5.52rem] w-auto object-contain" />
+                  <img src={year2026Asset.url} alt="2026" className="h-[3.2rem] 2xl:h-[4rem] w-auto object-contain" />
                 </div>
                 <div className="flex justify-start">
                 {(() => {
