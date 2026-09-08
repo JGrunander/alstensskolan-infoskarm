@@ -57,7 +57,7 @@ const getSkolavslutningLabel = (): string => {
   const diff = daysUntil(SKOLAVSLUTNING_DAY.y, SKOLAVSLUTNING_DAY.m, SKOLAVSLUTNING_DAY.d);
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
-  return "PÅ TORSDAG";
+  return "TORSDAG";
 };
 
 interface CalendarData {
