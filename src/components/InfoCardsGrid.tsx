@@ -79,7 +79,7 @@ const weekdayMapBefore: Record<string, string> = {
   "Måndag": "PÅ MÅNDAG",
   "Tisdag": "PÅ TISDAG",
   "Onsdag": "PÅ ONSDAG",
-  "Torsdag": "PÅ TORSDAG",
+  "Torsdag": "TORSDAG",
   "Fredag": "PÅ FREDAG"
 };
 
