@@ -163,7 +163,7 @@ const MealSchedule = () => {
           <UtensilsCrossed className={`w-10 h-10 2xl:w-12 2xl:h-12 ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
         <div>
-          <h2 className={`text-[2rem] 2xl:text-[2.5rem] font-extrabold tracking-tight whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
+          <h2 className={`text-[2.3rem] 2xl:text-[2.9rem] font-extrabold tracking-tight whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
           <p className="text-foreground/90 text-lg 2xl:text-xl font-medium" style={{ marginTop: '-3mm', marginLeft: '1mm' }}>Måndagar till Fredagar</p>
         </div>
         {getWeekNumber(new Date()) === 9 && (
