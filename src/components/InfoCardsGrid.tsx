@@ -45,7 +45,7 @@ const getVikingaLabel = (): string => {
   const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
-  return "PÅ TORSDAG";
+  return "TORSDAG";
 };
 const getMatchLabel = (): string => {
   const diff = daysUntil(MATCH_DAY.y, MATCH_DAY.m, MATCH_DAY.d);
