@@ -14,8 +14,8 @@ const CurvedWeekLabel = ({ week, compact = false, textColor, strokeColor }: Curv
   const id = useId();
   const topArcId = `${id}-top`;
   const bottomArcId = `${id}-bottom`;
-  const wordSize = compact ? 17 : 16;
-  const numSize = compact ? 26 : 24;
+  const wordSize = compact ? 20 : 19;
+  const numSize = compact ? 30 : 28;
   const letterSpacing = compact ? 2 : 1.5;
 
   return (
