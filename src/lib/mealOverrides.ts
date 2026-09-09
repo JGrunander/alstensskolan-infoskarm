@@ -14,7 +14,13 @@ const AUTO_MENU_APPROVED = true;
 const AUTO_MENU_START_DATE = "2026-08-17";
 
 // Tillfälliga matsedelsöverskrifter
-const WEEK_OVERRIDES: Record<string, Override> = {};
+const WEEK_OVERRIDES: Record<string, Override> = {
+  "2026-09-07": { meal_name: "Hooman överraskar", description: null },
+  "2026-09-08": { meal_name: "Hooman överraskar", description: null },
+  "2026-09-09": { meal_name: "Hooman överraskar", description: null },
+  "2026-09-10": { meal_name: "Hooman överraskar", description: null },
+  "2026-09-11": { meal_name: "Hooman överraskar", description: null },
+};
 
 // Byt plats på dagens och morgondagens maträtt (t.ex. onsdag <-> torsdag)
 const SWAP_TODAY_TOMORROW = true;
