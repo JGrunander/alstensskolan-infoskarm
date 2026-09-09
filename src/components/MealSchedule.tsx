@@ -176,6 +176,16 @@ const MealSchedule = () => {
         {/* PARKIS UTMANINGEN - disabled until re-enabled */}
       </div>
 
+      {/* Parkis återlämnande-info under rubriken */}
+      <div className="mt-1 py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center" style={{ marginLeft: '-20mm' }}>
+        <p className="text-base 2xl:text-lg font-bold text-amber-900 leading-snug">
+          BRA ÅTERLÄMNANDE UNDER SKOLDAGEN<br />OCH FRITIDS GER EN STJÄRNA ⭐
+        </p>
+        <p className="text-sm 2xl:text-base font-semibold text-amber-800 mt-0.5">
+          VID 30 STJÄRNOR HÄNDER NÅGOT SKOJ!
+        </p>
+      </div>
+
       {meals.length === 0 ? (
         <div className="text-center py-6">
           <p className="text-lg font-semibold text-foreground mb-1">🎄 Skolan är stängd</p>
@@ -314,16 +324,6 @@ const MealSchedule = () => {
           );
         })()
       )}
-
-      {/* Parkis återlämnande-info mellan matsedeln och utmaningen */}
-      <div className="mt-0.5 py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center" style={{ marginLeft: '-20mm' }}>
-        <p className="text-base 2xl:text-lg font-bold text-amber-900 leading-snug">
-          BRA ÅTERLÄMNANDE UNDER SKOLDAGEN<br />OCH FRITIDS GER EN STJÄRNA ⭐
-        </p>
-        <p className="text-sm 2xl:text-base font-semibold text-amber-800 mt-0.5">
-          VID 30 STJÄRNOR HÄNDER NÅGOT SKOJ!
-        </p>
-      </div>
 
       {/* UTMANINGEN-ruta */}
       <div className="mt-2 py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 border-amber-400 bg-gradient-to-br from-amber-100 to-orange-100 shadow-md relative overflow-hidden">
