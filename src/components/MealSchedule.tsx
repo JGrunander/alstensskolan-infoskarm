@@ -184,6 +184,9 @@ const MealSchedule = () => {
         <p className="text-sm 2xl:text-base font-semibold text-amber-800 mt-0.5">
           VID 30 STJÄRNOR HÄNDER NÅGOT SKOJ!
         </p>
+        <p className="text-xl 2xl:text-2xl font-extrabold text-amber-950 mt-1">
+          ⭐ 0/30
+        </p>
       </div>
 
       {meals.length === 0 ? (
