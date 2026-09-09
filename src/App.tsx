@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import IconGallery from "./pages/IconGallery";
+import ImageGallery from "./pages/ImageGallery";
 import Oversikt from "./pages/Oversikt";
 import { isEditorMode } from "./lib/editorMode";
 
@@ -72,6 +73,7 @@ const AppContent = () => {
         <Routes>
           <Route path="/" element={<RootRoute />} />
           <Route path="/ikoner" element={<IconGallery />} />
+          <Route path="/bilder" element={<ImageGallery />} />
           <Route path="/oversikt" element={<Oversikt />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
