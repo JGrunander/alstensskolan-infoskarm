@@ -177,7 +177,7 @@ const MealSchedule = () => {
       </div>
 
       {/* Parkis återlämnande-info under rubriken */}
-      <div className="mt-1 py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center" style={{ marginLeft: '-20mm' }}>
+      <div className="mt-1 py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center" style={{ marginLeft: '-35mm' }}>
         <p className="text-base 2xl:text-lg font-bold text-amber-900 leading-snug">
           BRA ÅTERLÄMNANDE UNDER SKOLDAGEN<br />OCH FRITIDS GER EN STJÄRNA ⭐
         </p>
