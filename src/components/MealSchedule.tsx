@@ -316,7 +316,7 @@ const MealSchedule = () => {
       )}
 
       {/* Parkis återlämnande-info mellan matsedeln och utmaningen */}
-      <div className="mt-2 py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center">
+      <div className="mt-2 py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center" style={{ marginLeft: '-20mm' }}>
         <p className="text-base 2xl:text-lg font-bold text-amber-900 leading-snug">
           BRA ÅTERLÄMNANDE UNDER SKOLDAGEN OCH FRITIDS GER EN STJÄRNA ⭐
         </p>
