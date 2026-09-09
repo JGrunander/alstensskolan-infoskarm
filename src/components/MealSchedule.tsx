@@ -334,7 +334,7 @@ const MealSchedule = () => {
           <h3 className="text-lg 2xl:text-xl font-extrabold text-amber-900 uppercase tracking-wide">
             Utmaningen
           </h3>
-          <p className="text-base 2xl:text-lg font-bold text-amber-950 mt-1">
+          <p className="text-xl 2xl:text-2xl font-bold text-amber-950 mt-1">
             LÄMNA TILLBAKA PARKIS LEKSAKER
           </p>
         </div>
