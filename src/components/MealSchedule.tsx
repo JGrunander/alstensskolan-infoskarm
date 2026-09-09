@@ -315,6 +315,27 @@ const MealSchedule = () => {
         })()
       )}
 
+      {/* Parkis återlämnande-info mellan matsedeln och utmaningen */}
+      <div className="mt-2 py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center">
+        <p className="text-base 2xl:text-lg font-bold text-amber-900 leading-snug">
+          BRA ÅTERLÄMNANDE UNDER SKOLDAGEN OCH FRITIDS GER EN STJÄRNA ⭐
+        </p>
+        <p className="text-sm 2xl:text-base font-semibold text-amber-800 mt-0.5">
+          VID 30 STJÄRNOR HÄNDER NÅGOT SKOJ!
+        </p>
+      </div>
+
+      {/* UTMANINGEN-ruta */}
+      <div className="mt-2 py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 border-amber-400 bg-gradient-to-br from-amber-100 to-orange-100 shadow-md relative overflow-hidden">
+        <div className="relative z-10 text-center">
+          <h3 className="text-lg 2xl:text-xl font-extrabold text-amber-900 uppercase tracking-wide">
+            Utmaningen
+          </h3>
+          <p className="text-base 2xl:text-lg font-bold text-amber-950 mt-1">
+            LÄMNA TILLBAKA PARKIS LEKSAKER
+          </p>
+        </div>
+      </div>
     </div>
   );
 };
