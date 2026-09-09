@@ -326,7 +326,7 @@ const MealSchedule = () => {
       )}
 
       {/* UTMANINGEN-ruta */}
-      <div className="mt-2 py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 border-amber-400 bg-gradient-to-br from-amber-100 to-orange-100 shadow-md relative overflow-hidden">
+      <div className="mt-2 py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 border-amber-400 bg-gradient-to-br from-amber-100 to-orange-100 shadow-md relative overflow-hidden" style={{ marginLeft: '-20mm' }}>
         <div className="relative z-10 text-center">
           <h3 className="text-lg 2xl:text-xl font-extrabold text-amber-900 uppercase tracking-wide">
             Utmaningen
