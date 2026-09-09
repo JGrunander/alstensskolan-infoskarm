@@ -27,15 +27,14 @@ const CurvedWeekLabel = ({ week, compact = false, textColor, strokeColor }: Curv
       <text
         fill={textColor}
         stroke={strokeColor}
-        strokeWidth="4"
+        strokeWidth="6"
         paintOrder="stroke fill"
         style={{
           fontFamily: "'Fredoka', 'Nunito', sans-serif",
-          fontWeight: 800,
+          fontWeight: 900,
           fontSize: wordSize,
           letterSpacing: `${letterSpacing}px`,
           lineHeight: 1.1,
-          textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 16px ${strokeColor}`,
         }}
       >
         <textPath href={`#${topArcId}`} startOffset="50%" textAnchor="middle">
@@ -45,15 +44,14 @@ const CurvedWeekLabel = ({ week, compact = false, textColor, strokeColor }: Curv
       <text
         fill={textColor}
         stroke={strokeColor}
-        strokeWidth="4"
+        strokeWidth="6"
         paintOrder="stroke fill"
         style={{
           fontFamily: "'Fredoka', 'Nunito', sans-serif",
-          fontWeight: 800,
+          fontWeight: 900,
           fontSize: numSize,
           letterSpacing: '1px',
           lineHeight: 1.1,
-          textShadow: `0 2px 8px rgba(0,0,0,0.6), 0 0 16px ${strokeColor}`,
         }}
       >
         <textPath href={`#${bottomArcId}`} startOffset="50%" textAnchor="middle">
