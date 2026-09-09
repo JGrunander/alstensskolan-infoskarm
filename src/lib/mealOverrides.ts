@@ -73,5 +73,5 @@ export const applyTemporaryMealOverrides = <T extends MealOverrideItem>(meals: T
     }
   }
 
-  return result;
+  return swapTodayTomorrow(result);
 };
