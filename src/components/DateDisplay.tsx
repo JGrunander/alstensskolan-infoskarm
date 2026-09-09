@@ -115,7 +115,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '0mm', marginBottom: '-8px' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[212px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
                       {!icon.hasBakedWeekLabel && (
-                      <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
+                      <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm - 2}mm` }}>
                         <CurvedWeekLabel week={getWeekNumber(today)} compact textColor={icon.textColor} strokeColor={icon.strokeColor} />
                       </div>
                       )}
@@ -141,7 +141,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '9mm', marginBottom: '-4px' }}>
                       <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[179px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}99)` }} />
                       {!icon.hasBakedWeekLabel && (
-                      <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm}mm` }}>
+                      <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm - 2}mm` }}>
                         <CurvedWeekLabel week={getWeekNumber(today)} textColor={icon.textColor} strokeColor={icon.strokeColor} />
                       </div>
                       )}
