@@ -80,8 +80,9 @@ const getScheduleMode = (): ScheduleMode => {
   const tvId = getTvId();
   const day = now.getDay();
 
-  // Öppen Scen visas på torsdagar (dag 4) och fredagar (dag 5).
-  if (day === 4 || day === 5) return 'open-scene';
+  // Öppen Scen visas endast fredag 07:00 till lördag 01:00.
+  const hour = now.getHours();
+  if ((day === 5 && hour >= 7) || (day === 6 && hour < 1)) return 'open-scene';
 
   // Övriga dagar: TV 3 växlar mellan infoskärm och djur/fritidsbild;
   // TV 1 & 2 visar bara infoskärm.
