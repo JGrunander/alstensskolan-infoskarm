@@ -176,18 +176,22 @@ const MealSchedule = () => {
         {/* PARKIS UTMANINGEN - disabled until re-enabled */}
       </div>
 
-      {/* Parkis återlämnande-info under rubriken */}
-      <div className="py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center" style={{ marginLeft: '-35mm', marginTop: '-3mm' }}>
-        <p className="text-base 2xl:text-lg font-bold text-amber-900 leading-snug">
-          BRA ÅTERLÄMNANDE UNDER SKOLDAGEN OCH FRITIDS GER EN STJÄRNA ⭐.
-        </p>
-        <p className="text-sm 2xl:text-base font-semibold text-amber-800 mt-0.5">
-          VID 30 STJÄRNOR HÄNDER NÅGOT SKOJ!
-        </p>
-        <p className="text-xl 2xl:text-2xl font-extrabold text-amber-950 mt-1">
-          ⭐ 0/30
-        </p>
-      </div>
+      {false && (
+        <>
+          {/* Parkis återlämnande-info under rubriken */}
+          <div className="py-2.5 2xl:py-3 px-3 2xl:px-4 rounded-xl border-2 border-amber-300 bg-amber-50/80 shadow-sm text-center" style={{ marginLeft: '-35mm', marginTop: '-3mm' }}>
+            <p className="text-base 2xl:text-lg font-bold text-amber-900 leading-snug">
+              BRA ÅTERLÄMNANDE UNDER SKOLDAGEN OCH FRITIDS GER EN STJÄRNA ⭐.
+            </p>
+            <p className="text-sm 2xl:text-base font-semibold text-amber-800 mt-0.5">
+              VID 30 STJÄRNOR HÄNDER NÅGOT SKOJ!
+            </p>
+            <p className="text-xl 2xl:text-2xl font-extrabold text-amber-950 mt-1">
+              ⭐ 0/30
+            </p>
+          </div>
+        </>
+      )}
 
       {meals.length === 0 ? (
         <div className="text-center py-6">
@@ -328,17 +332,19 @@ const MealSchedule = () => {
         })()
       )}
 
-      {/* UTMANINGEN-ruta */}
-      <div className="mt-2 py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 border-amber-400 bg-gradient-to-br from-amber-100 to-orange-100 shadow-md relative overflow-hidden" style={{ marginLeft: '-20mm' }}>
-        <div className="relative z-10 text-center">
-          <h3 className="text-lg 2xl:text-xl font-extrabold text-amber-900 uppercase tracking-wide">
-            Utmaningen
-          </h3>
-          <p className="text-[2.3rem] 2xl:text-[2.9rem] font-extrabold text-amber-950 mt-1 leading-tight">
-            LÄMNA TILLBAKA PARKIS LEKSAKER
-          </p>
+      {false && (
+        /* UTMANINGEN-ruta */
+        <div className="mt-2 py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 border-amber-400 bg-gradient-to-br from-amber-100 to-orange-100 shadow-md relative overflow-hidden" style={{ marginLeft: '-20mm' }}>
+          <div className="relative z-10 text-center">
+            <h3 className="text-lg 2xl:text-xl font-extrabold text-amber-900 uppercase tracking-wide">
+              Utmaningen
+            </h3>
+            <p className="text-[2.3rem] 2xl:text-[2.9rem] font-extrabold text-amber-950 mt-1 leading-tight">
+              LÄMNA TILLBAKA PARKIS LEKSAKER
+            </p>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
