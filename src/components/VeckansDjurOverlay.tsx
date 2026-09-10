@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
 import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
 import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
