@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
 import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
 import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
@@ -34,17 +35,50 @@ const getDayImage = (now: Date) => {
   return DAY_IMAGES[day as 1 | 2 | 3 | 4 | 5];
 };
 
+// Digital klocka som visas uppe i vänstra hörnet under fritids-schemat.
+const DigitalClock = () => {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatted = time.toLocaleTimeString("sv-SE", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+
+  return (
+    <div
+      className="absolute top-4 left-4 z-10 px-4 py-2 rounded-lg bg-black/70 border border-white/20"
+      style={{ transform: "translateZ(0)" }}
+    >
+      <p
+        className="text-4xl md:text-5xl 2xl:text-6xl font-bold text-white tabular-nums tracking-wider"
+        style={{
+          fontFamily: '"Segment7", "DS-Digital", "DSEG7 Classic", monospace',
+          textShadow: "0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.3)",
+        }}
+      >
+        {formatted}
+      </p>
+    </div>
+  );
+};
+
 // Visas ENDAST på TV 3. Bilden fyller skärmen i 16:9-format och tonas in/ut
 // beroende på visible-prop från rotationen i Index.tsx.
 const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
   const now = new Date();
+  const showFritidsSchedule = now >= FRITIDS_WEEK_START;
 
-  const { image, alt } =
-    now < FRITIDS_WEEK_START
-      ? { image: veckansDjur, alt: "Veckans djur – spindel" }
-      : getDayImage(now);
+  const { image, alt } = showFritidsSchedule
+    ? getDayImage(now)
+    : { image: veckansDjur, alt: "Veckans djur – spindel" };
 
   return (
     <div
@@ -60,6 +94,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
           alt={alt}
           className="absolute inset-0 w-full h-full object-cover"
         />
+        {showFritidsSchedule && <DigitalClock />}
       </div>
     </div>
   );
