@@ -80,26 +80,22 @@ const getScheduleMode = (): ScheduleMode => {
   const tvId = getTvId();
   const day = now.getDay();
 
-  // Öppen Scen visas endast fredag 07:00 till lördag 01:00.
+  // Öppen Scen visas endast fredag 07:00 till lördag 01:00, och bara på TV 1 & 2.
   const hour = now.getHours();
-  if ((day === 5 && hour >= 7) || (day === 6 && hour < 1)) return 'open-scene';
+  if ((day === 5 && hour >= 7) || (day === 6 && hour < 1)) {
+    return tvId === 3 ? 'djur-only' : 'open-scene';
+  }
 
   // Övriga dagar: TV 3 växlar mellan infoskärm och djur/fritidsbild;
   // TV 1 & 2 visar bara infoskärm.
   return tvId === 3 ? 'djur-only' : 'paused';
 };
 
-// Rotation for the "Öppen Scen" image:
-// TV 3: dashboard 25s → djur-bild 20s → öppen-scen-bild 20s
-// TV 1 & 2: dashboard 25s → öppen-scen-bild 20s
-const getOpenSceneRotation = (current: DisplayMode, tvId: TvId): { next: DisplayMode; duration: number } => {
-  if (current === 'main') {
-    if (tvId === 3) return { next: 'djur', duration: 25000 };
-    return { next: 'open-scene', duration: 25000 };
-  }
-  if (current === 'djur') return { next: 'open-scene', duration: 20000 };
+// Rotation for the "Öppen Scen" image (endast TV 1 & 2):
+// dashboard 25s → öppen-scen-bild 20s
+const getOpenSceneRotation = (current: DisplayMode, _tvId: TvId): { next: DisplayMode; duration: number } => {
   if (current === 'open-scene') return { next: 'main', duration: 20000 };
-  return { next: 'main', duration: 25000 };
+  return { next: 'open-scene', duration: 25000 };
 };
 
 
