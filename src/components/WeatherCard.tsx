@@ -86,12 +86,6 @@ const CenterFxArea = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-const FullCardFxArea = ({ children }: { children: React.ReactNode }) => (
-  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl z-20">
-    {children}
-  </div>
-);
-
 const Sunshine = ({ compact = false }: { compact?: boolean }) => {
   const topOffset = compact ? 'calc(38%)' : 'calc(35%)';
   const leftOffset = '50%';
