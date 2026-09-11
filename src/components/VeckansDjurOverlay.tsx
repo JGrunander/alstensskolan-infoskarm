@@ -1,9 +1,4 @@
-import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
 import DigitalClock from "@/components/DigitalClock";
-import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
-import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
-import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
-import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
 import veckansDjur from "@/assets/veckans-djur-spindel.png.asset.json";
 import veckansDjurMyra from "@/assets/veckans-djur-myra.png.asset.json";
 import { getTvId } from "@/lib/tvId";
