@@ -101,7 +101,86 @@ const Sunshine = ({ compact = false }: { compact?: boolean }) => {
   );
 };
 
+const WeatherFxStyles = () => (
+  <style>{`
+    @keyframes wfx-drift { 0% { transform: translateX(-20%); } 100% { transform: translateX(120%); } }
+    @keyframes wfx-fall { 0% { transform: translateY(-20%); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(120%); opacity: 0; } }
+    @keyframes wfx-snow { 0% { transform: translate(0, -20%); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(12px, 120%); opacity: 0; } }
+  `}</style>
+);
+
+const CloudsBg = ({ dark = false }: { dark?: boolean }) => (
+  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
+    <WeatherFxStyles />
+    {[
+      { top: '12%', scale: 1, dur: 46, delay: 0 },
+      { top: '40%', scale: 1.4, dur: 62, delay: -18 },
+      { top: '68%', scale: 0.85, dur: 54, delay: -35 },
+    ].map((c, i) => (
+      <div
+        key={i}
+        className="absolute"
+        style={{ top: c.top, animation: `wfx-drift ${c.dur}s linear infinite`, animationDelay: `${c.delay}s` }}
+      >
+        <Cloud
+          className={dark ? 'text-slate-500/35' : 'text-slate-400/25'}
+          style={{ width: `${70 * c.scale}px`, height: `${70 * c.scale}px` }}
+          strokeWidth={1.2}
+        />
+      </div>
+    ))}
+  </div>
+);
+
+const PrecipitationBg = ({ snow = false }: { snow?: boolean }) => (
+  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
+    <WeatherFxStyles />
+    <CloudsBg dark />
+    {[...Array(snow ? 26 : 40)].map((_, i) => {
+      const left = (i * 37) % 100;
+      const dur = snow ? 6 + (i % 5) : 1.1 + (i % 4) * 0.25;
+      const delay = -((i * 0.37) % dur);
+      return snow ? (
+        <div
+          key={i}
+          className="absolute rounded-full bg-white/80"
+          style={{
+            left: `${left}%`,
+            width: '5px',
+            height: '5px',
+            animation: `wfx-snow ${dur}s linear infinite`,
+            animationDelay: `${delay}s`,
+          }}
+        />
+      ) : (
+        <div
+          key={i}
+          className="absolute rounded-full bg-sky-400/45"
+          style={{
+            left: `${left}%`,
+            width: '2px',
+            height: '16px',
+            animation: `wfx-fall ${dur}s linear infinite`,
+            animationDelay: `${delay}s`,
+          }}
+        />
+      );
+    })}
+  </div>
+);
+
 const isClearWeather = (code: number): boolean => code <= 2;
+
+type WeatherFx = 'sun' | 'clouds' | 'rain' | 'snow' | 'none';
+
+const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx => {
+  if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return 'snow';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return 'rain';
+  if (code === 3 || code === 45 || code === 48) return 'clouds';
+  if (code === 2) return isAfterSunset ? 'clouds' : 'sun';
+  if (code <= 2) return isAfterSunset ? 'none' : 'sun';
+  return 'clouds';
+};
 
 const WEATHER_CACHE_KEY = 'weather_cache';
 
