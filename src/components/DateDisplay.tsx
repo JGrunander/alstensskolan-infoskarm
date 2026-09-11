@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useId } from "react";
-import year2026Asset from "@/assets/year-2026.png.asset.json";
+import year2025Asset from "@/assets/year-2025.png.asset.json";
 
 interface CurvedWeekLabelProps {
   week: number;
