@@ -477,7 +477,8 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   if (!weather) return null;
 
-  const fx = getWeatherFx(weather.today.weatherCode, isAfterSunset);
+  const effectiveTodayCode = forceRain ? 63 : weather.today.weatherCode;
+  const fx = getWeatherFx(effectiveTodayCode, forceRain ? false : isAfterSunset);
   const showSun = fx === 'sun';
 
   return (
