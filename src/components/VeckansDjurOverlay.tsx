@@ -5,6 +5,7 @@ import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
 import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
 import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
 import veckansDjur from "@/assets/veckans-djur-spindel.png.asset.json";
+import veckansDjurMyra from "@/assets/veckans-djur-myra.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 // Fritids-veckoplaneringen startar måndag 7 september 2026 kl 06:00.
