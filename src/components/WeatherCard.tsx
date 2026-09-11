@@ -297,6 +297,10 @@ const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
 const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
+
+  // Tillfälligt testläge: ?regn i adressen tvingar fram regn-vädret i förhandsvisningen.
+  // Tas bort när testet är klart. Påverkar inte publicerade skärmar utan parametern.
+  const forceRain = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("regn");
   const [isAfterSunset, setIsAfterSunset] = useState(false);
   const [sunsetTime, setSunsetTime] = useState<string | null>(null);
   const [sunriseTime, setSunriseTime] = useState<string | null>(null);
