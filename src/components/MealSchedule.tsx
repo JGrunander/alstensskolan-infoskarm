@@ -200,7 +200,7 @@ const MealSchedule = () => {
         </div>
       ) : isMonday() ? (
         /* Monday: Today big, rest of the week smaller below */
-        <div className="flex flex-col gap-3 flex-1 pb-2" style={{ marginTop: '-1mm' }}>
+        <div className="flex flex-col gap-3 flex-1 pb-2" style={{ marginTop: '2mm' }}>
           {todayMeal && (
             <div className={`py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
               <div className="flex items-center gap-2 mb-1">
@@ -253,10 +253,10 @@ const MealSchedule = () => {
         (() => {
           const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
           return (
-        <div className="space-y-2 pb-0">
-          {/* Today's meal - same size as normal weeks, but higher up */}
+        <div className="space-y-2 pb-0" style={{ marginTop: '2mm' }}>
+          {/* Today's meal - same size as normal weeks */}
           {todayMeal && (
-            <div className={`${noUpcoming ? 'py-3 2xl:py-4 px-2 2xl:px-3' : 'py-2 2xl:py-3 px-2 2xl:px-3'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`} style={{ marginTop: '-2mm' }}>
+            <div className={`${noUpcoming ? 'py-3 2xl:py-4 px-2 2xl:px-3' : 'py-2 2xl:py-3 px-2 2xl:px-3'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
               <div className="flex items-center gap-2 mb-1">
                 <span className={`${noUpcoming ? 'text-base 2xl:text-lg' : 'text-base 2xl:text-lg'} font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
