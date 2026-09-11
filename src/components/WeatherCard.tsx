@@ -75,19 +75,13 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
   return <Cloud className={className} />;
 };
 
-// Sol-effekten stannar kvar i den smala rutan i mitten (där solikonen sitter).
-// Moln, regn, snö och hagel läggs i stället som en subtil bakgrund över hela kortet.
-const SunFxArea = ({ children }: { children: React.ReactNode }) => (
+// Alla vädereffekter (sol, moln, regn, snö, hagel) ligger i samma smala ruta i mitten,
+// där solikonen normalt syns, och täcker inte hela väderkortet.
+const CenterFxArea = ({ children }: { children: React.ReactNode }) => (
   <div
     className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl"
-    style={{ left: '50%', transform: 'translateX(-50%)', width: '150px' }}
+    style={{ left: '50%', transform: 'translateX(-50%)', width: '180px' }}
   >
-    {children}
-  </div>
-);
-
-const FullCardFxArea = ({ children }: { children: React.ReactNode }) => (
-  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
     {children}
   </div>
 );
