@@ -140,7 +140,7 @@ const CloudsBg = ({ dark = false }: { dark?: boolean }) => (
         style={{ top: c.top, animation: `wfx-drift ${c.dur}s linear infinite`, animationDelay: `${c.delay}s` }}
       >
         <Cloud
-          className={dark ? 'text-slate-500/35' : 'text-slate-400/25'}
+          className={dark ? 'text-slate-500/25' : 'text-slate-400/15'}
           style={{ width: `${70 * c.scale}px`, height: `${70 * c.scale}px` }}
           strokeWidth={1.2}
         />
