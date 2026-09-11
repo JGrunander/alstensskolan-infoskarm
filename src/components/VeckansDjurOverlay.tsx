@@ -16,12 +16,14 @@ interface VeckansDjurOverlayProps {
   visible: boolean;
 }
 
+// Veckans planering-bilderna är tillfälligt utbytta mot Veckans Djur-bilden
+// (myran). Originalbilderna finns kvar och kan återaktiveras.
 const DAY_IMAGES = {
-  1: { image: fritidsMandag, alt: "Fritids veckoplanering – måndag" },
-  2: { image: fritidsTisdag, alt: "Fritids veckoplanering – tisdag" },
-  3: { image: fritidsOnsdag, alt: "Fritids veckoplanering – onsdag" },
-  4: { image: fritidsTorsdag, alt: "Fritids veckoplanering – torsdag" },
-  5: { image: fritidsFredag, alt: "Fritids veckoplanering – fredag" },
+  1: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  2: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  3: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  4: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  5: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
 } as const;
 
 // Väljer rätt dagsbild. Bytet sker kl. 06:00 varje morgon, dvs. före 06:00
