@@ -143,13 +143,13 @@ const CloudsBg = ({ dark = false }: { dark?: boolean }) => (
   </div>
 );
 
-const PrecipitationBg = ({ snow = false }: { snow?: boolean }) => (
+const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?: boolean }) => (
   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
     <WeatherFxStyles />
     <CloudsBg dark />
-    {[...Array(snow ? 26 : 40)].map((_, i) => {
+    {[...Array(snow ? 26 : hail ? 24 : 40)].map((_, i) => {
       const left = (i * 37) % 100;
-      const dur = snow ? 6 + (i % 5) : 1.1 + (i % 4) * 0.25;
+      const dur = snow ? 6 + (i % 5) : hail ? 0.9 + (i % 3) * 0.2 : 1.1 + (i % 4) * 0.25;
       const delay = -((i * 0.37) % dur);
       return snow ? (
         <div
@@ -160,6 +160,19 @@ const PrecipitationBg = ({ snow = false }: { snow?: boolean }) => (
             width: '5px',
             height: '5px',
             animation: `wfx-snow ${dur}s linear infinite`,
+            animationDelay: `${delay}s`,
+          }}
+        />
+      ) : hail ? (
+        <div
+          key={i}
+          className="absolute rounded-full bg-white/85"
+          style={{
+            left: `${left}%`,
+            width: '7px',
+            height: '7px',
+            boxShadow: '0 0 4px rgba(148,197,255,0.8)',
+            animation: `wfx-fall ${dur}s linear infinite`,
             animationDelay: `${delay}s`,
           }}
         />
