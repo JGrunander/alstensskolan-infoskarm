@@ -514,11 +514,11 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   return (
     <Card className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      {showSun && <FxArea><Sunshine compact={compact} /></FxArea>}
-      {fx === 'clouds' && <FxArea><CloudsBg /></FxArea>}
-      {fx === 'rain' && <FxArea><PrecipitationBg /></FxArea>}
-      {fx === 'snow' && <FxArea><PrecipitationBg snow /></FxArea>}
-      {fx === 'hail' && <FxArea><PrecipitationBg hail /></FxArea>}
+      {showSun && <SunFxArea><Sunshine compact={compact} /></SunFxArea>}
+      {fx === 'clouds' && <FullCardFxArea><CloudsBg /></FullCardFxArea>}
+      {fx === 'rain' && <FullCardFxArea><PrecipitationBg /></FullCardFxArea>}
+      {fx === 'snow' && <FullCardFxArea><PrecipitationBg snow /></FullCardFxArea>}
+      {fx === 'hail' && <FullCardFxArea><PrecipitationBg hail /></FullCardFxArea>}
       <div className="flex items-start justify-center gap-6 2xl:gap-8 relative z-10" style={{ marginTop: '-1mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
