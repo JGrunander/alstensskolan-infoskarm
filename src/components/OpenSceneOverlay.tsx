@@ -25,7 +25,7 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
           className="absolute inset-0 w-full h-full object-cover"
         />
         {(getTvId() === 1 || getTvId() === 2) && (
-          <DigitalClock size="large" className="top-4 left-4" />
+          <DigitalClock size="large" className="bottom-4 right-4" />
         )}
       </div>
     </div>

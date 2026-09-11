@@ -1,10 +1,6 @@
-import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
 import DigitalClock from "@/components/DigitalClock";
-import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
-import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
-import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
-import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
 import veckansDjur from "@/assets/veckans-djur-spindel.png.asset.json";
+import veckansDjurMyra from "@/assets/veckans-djur-myra.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 // Fritids-veckoplaneringen startar måndag 7 september 2026 kl 06:00.
@@ -15,12 +11,14 @@ interface VeckansDjurOverlayProps {
   visible: boolean;
 }
 
+// Veckans planering-bilderna är tillfälligt utbytta mot Veckans Djur-bilden
+// (myran). Originalbilderna finns kvar och kan återaktiveras.
 const DAY_IMAGES = {
-  1: { image: fritidsMandag, alt: "Fritids veckoplanering – måndag" },
-  2: { image: fritidsTisdag, alt: "Fritids veckoplanering – tisdag" },
-  3: { image: fritidsOnsdag, alt: "Fritids veckoplanering – onsdag" },
-  4: { image: fritidsTorsdag, alt: "Fritids veckoplanering – torsdag" },
-  5: { image: fritidsFredag, alt: "Fritids veckoplanering – fredag" },
+  1: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  2: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  3: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  4: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  5: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
 } as const;
 
 // Väljer rätt dagsbild. Bytet sker kl. 06:00 varje morgon, dvs. före 06:00
@@ -63,7 +61,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
           className="absolute inset-0 w-full h-full object-cover"
         />
         {showFritidsSchedule && (
-          <DigitalClock size="large" className="top-4 left-4" />
+          <DigitalClock size="large" className="bottom-4 right-4" />
         )}
       </div>
     </div>
