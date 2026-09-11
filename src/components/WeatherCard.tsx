@@ -75,6 +75,17 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
   return <Cloud className={className} />;
 };
 
+// Vädereffekterna (sol, moln, regn, snö, hagel) syns ENBART i den smala
+// rutan i mitten där solen brukar synas – inte över hela väderkortet.
+const FxArea = ({ children }: { children: React.ReactNode }) => (
+  <div
+    className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl"
+    style={{ left: '50%', transform: 'translateX(-50%)', width: '150px' }}
+  >
+    {children}
+  </div>
+);
+
 const Sunshine = ({ compact = false }: { compact?: boolean }) => {
   const topOffset = compact ? 'calc(38%)' : 'calc(35%)';
   const leftOffset = '50%';
@@ -132,13 +143,13 @@ const CloudsBg = ({ dark = false }: { dark?: boolean }) => (
   </div>
 );
 
-const PrecipitationBg = ({ snow = false }: { snow?: boolean }) => (
+const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?: boolean }) => (
   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
     <WeatherFxStyles />
     <CloudsBg dark />
-    {[...Array(snow ? 26 : 40)].map((_, i) => {
+    {[...Array(snow ? 26 : hail ? 24 : 40)].map((_, i) => {
       const left = (i * 37) % 100;
-      const dur = snow ? 6 + (i % 5) : 1.1 + (i % 4) * 0.25;
+      const dur = snow ? 6 + (i % 5) : hail ? 0.9 + (i % 3) * 0.2 : 1.1 + (i % 4) * 0.25;
       const delay = -((i * 0.37) % dur);
       return snow ? (
         <div
@@ -149,6 +160,19 @@ const PrecipitationBg = ({ snow = false }: { snow?: boolean }) => (
             width: '5px',
             height: '5px',
             animation: `wfx-snow ${dur}s linear infinite`,
+            animationDelay: `${delay}s`,
+          }}
+        />
+      ) : hail ? (
+        <div
+          key={i}
+          className="absolute rounded-full bg-white/85"
+          style={{
+            left: `${left}%`,
+            width: '7px',
+            height: '7px',
+            boxShadow: '0 0 4px rgba(148,197,255,0.8)',
+            animation: `wfx-fall ${dur}s linear infinite`,
             animationDelay: `${delay}s`,
           }}
         />
@@ -171,10 +195,11 @@ const PrecipitationBg = ({ snow = false }: { snow?: boolean }) => (
 
 const isClearWeather = (code: number): boolean => code <= 2;
 
-type WeatherFx = 'sun' | 'clouds' | 'rain' | 'snow' | 'none';
+type WeatherFx = 'sun' | 'clouds' | 'rain' | 'snow' | 'hail' | 'none';
 
 const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx => {
   if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return 'snow';
+  if (code >= 96 && code <= 99) return 'hail';
   if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return 'rain';
   if (code === 3 || code === 45 || code === 48) return 'clouds';
   if (code === 2) return isAfterSunset ? 'clouds' : 'sun';
@@ -483,10 +508,11 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   return (
     <Card className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      {showSun && <Sunshine compact={compact} />}
-      {fx === 'clouds' && <CloudsBg />}
-      {fx === 'rain' && <PrecipitationBg />}
-      {fx === 'snow' && <PrecipitationBg snow />}
+      {showSun && <FxArea><Sunshine compact={compact} /></FxArea>}
+      {fx === 'clouds' && <FxArea><CloudsBg /></FxArea>}
+      {fx === 'rain' && <FxArea><PrecipitationBg /></FxArea>}
+      {fx === 'snow' && <FxArea><PrecipitationBg snow /></FxArea>}
+      {fx === 'hail' && <FxArea><PrecipitationBg hail /></FxArea>}
       <div className="flex items-start justify-center gap-6 2xl:gap-8 relative z-10" style={{ marginTop: '-1mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
