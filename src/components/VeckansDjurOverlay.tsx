@@ -61,7 +61,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
           className="absolute inset-0 w-full h-full object-cover"
         />
         {showFritidsSchedule && (
-          <DigitalClock size="large" className="top-4 left-4" />
+          <DigitalClock size="large" className="bottom-4 right-4" />
         )}
       </div>
     </div>
