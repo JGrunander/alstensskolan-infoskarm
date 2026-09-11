@@ -195,10 +195,11 @@ const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?
 
 const isClearWeather = (code: number): boolean => code <= 2;
 
-type WeatherFx = 'sun' | 'clouds' | 'rain' | 'snow' | 'none';
+type WeatherFx = 'sun' | 'clouds' | 'rain' | 'snow' | 'hail' | 'none';
 
 const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx => {
   if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return 'snow';
+  if (code >= 96 && code <= 99) return 'hail';
   if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return 'rain';
   if (code === 3 || code === 45 || code === 48) return 'clouds';
   if (code === 2) return isAfterSunset ? 'clouds' : 'sun';
