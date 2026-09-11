@@ -160,7 +160,7 @@ const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?
       return snow ? (
         <div
           key={i}
-          className="absolute rounded-full bg-white/80"
+          className="absolute rounded-full bg-white/55"
           style={{
             left: `${left}%`,
             width: '5px',
@@ -172,12 +172,12 @@ const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?
       ) : hail ? (
         <div
           key={i}
-          className="absolute rounded-full bg-white/85"
+          className="absolute rounded-full bg-white/60"
           style={{
             left: `${left}%`,
             width: '7px',
             height: '7px',
-            boxShadow: '0 0 4px rgba(148,197,255,0.8)',
+            boxShadow: '0 0 4px rgba(148,197,255,0.5)',
             animation: `wfx-fall ${dur}s linear infinite`,
             animationDelay: `${delay}s`,
           }}
@@ -185,7 +185,7 @@ const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?
       ) : (
         <div
           key={i}
-          className="absolute rounded-full bg-sky-400/45"
+          className="absolute rounded-full bg-sky-400/25"
           style={{
             left: `${left}%`,
             width: '2px',
