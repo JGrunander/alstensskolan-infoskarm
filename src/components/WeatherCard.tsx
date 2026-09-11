@@ -75,13 +75,19 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
   return <Cloud className={className} />;
 };
 
-// Vädereffekterna (sol, moln, regn, snö, hagel) syns ENBART i den smala
-// rutan i mitten där solen brukar synas – inte över hela väderkortet.
-const FxArea = ({ children }: { children: React.ReactNode }) => (
+// Sol-effekten stannar kvar i den smala rutan i mitten (där solikonen sitter).
+// Moln, regn, snö och hagel läggs i stället som en subtil bakgrund över hela kortet.
+const SunFxArea = ({ children }: { children: React.ReactNode }) => (
   <div
     className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl"
     style={{ left: '50%', transform: 'translateX(-50%)', width: '150px' }}
   >
+    {children}
+  </div>
+);
+
+const FullCardFxArea = ({ children }: { children: React.ReactNode }) => (
+  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
     {children}
   </div>
 );
@@ -134,7 +140,7 @@ const CloudsBg = ({ dark = false }: { dark?: boolean }) => (
         style={{ top: c.top, animation: `wfx-drift ${c.dur}s linear infinite`, animationDelay: `${c.delay}s` }}
       >
         <Cloud
-          className={dark ? 'text-slate-500/35' : 'text-slate-400/25'}
+          className={dark ? 'text-slate-500/25' : 'text-slate-400/15'}
           style={{ width: `${70 * c.scale}px`, height: `${70 * c.scale}px` }}
           strokeWidth={1.2}
         />
@@ -154,7 +160,7 @@ const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?
       return snow ? (
         <div
           key={i}
-          className="absolute rounded-full bg-white/80"
+          className="absolute rounded-full bg-white/55"
           style={{
             left: `${left}%`,
             width: '5px',
@@ -166,12 +172,12 @@ const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?
       ) : hail ? (
         <div
           key={i}
-          className="absolute rounded-full bg-white/85"
+          className="absolute rounded-full bg-white/60"
           style={{
             left: `${left}%`,
             width: '7px',
             height: '7px',
-            boxShadow: '0 0 4px rgba(148,197,255,0.8)',
+            boxShadow: '0 0 4px rgba(148,197,255,0.5)',
             animation: `wfx-fall ${dur}s linear infinite`,
             animationDelay: `${delay}s`,
           }}
@@ -179,7 +185,7 @@ const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?
       ) : (
         <div
           key={i}
-          className="absolute rounded-full bg-sky-400/45"
+          className="absolute rounded-full bg-sky-400/25"
           style={{
             left: `${left}%`,
             width: '2px',
@@ -508,11 +514,11 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   return (
     <Card className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      {showSun && <FxArea><Sunshine compact={compact} /></FxArea>}
-      {fx === 'clouds' && <FxArea><CloudsBg /></FxArea>}
-      {fx === 'rain' && <FxArea><PrecipitationBg /></FxArea>}
-      {fx === 'snow' && <FxArea><PrecipitationBg snow /></FxArea>}
-      {fx === 'hail' && <FxArea><PrecipitationBg hail /></FxArea>}
+      {showSun && <SunFxArea><Sunshine compact={compact} /></SunFxArea>}
+      {fx === 'clouds' && <FullCardFxArea><CloudsBg /></FullCardFxArea>}
+      {fx === 'rain' && <FullCardFxArea><PrecipitationBg /></FullCardFxArea>}
+      {fx === 'snow' && <FullCardFxArea><PrecipitationBg snow /></FullCardFxArea>}
+      {fx === 'hail' && <FullCardFxArea><PrecipitationBg hail /></FullCardFxArea>}
       <div className="flex items-start justify-center gap-6 2xl:gap-8 relative z-10" style={{ marginTop: '-1mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
