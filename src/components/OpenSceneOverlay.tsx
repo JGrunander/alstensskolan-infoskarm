@@ -1,4 +1,6 @@
 import oppenScenAsset from "@/assets/oppen-scen.png.asset.json";
+import DigitalClock from "@/components/DigitalClock";
+import { getTvId } from "@/lib/tvId";
 
 interface OpenSceneOverlayProps {
   visible: boolean;
@@ -22,6 +24,9 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
           alt="Skolan har öppen scen"
           className="absolute inset-0 w-full h-full object-cover"
         />
+        {(getTvId() === 1 || getTvId() === 2) && (
+          <DigitalClock size="large" className="top-4 left-4" />
+        )}
       </div>
     </div>
   );
