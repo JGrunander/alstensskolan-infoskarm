@@ -473,11 +473,15 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   if (!weather) return null;
 
-  const showSun = !isAfterSunset && isClearWeather(weather.today.weatherCode);
+  const fx = getWeatherFx(weather.today.weatherCode, isAfterSunset);
+  const showSun = fx === 'sun';
 
   return (
-    <Card className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : 'bg-card/80'}`}>
+    <Card className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
       {showSun && <Sunshine compact={compact} />}
+      {fx === 'clouds' && <CloudsBg />}
+      {fx === 'rain' && <PrecipitationBg />}
+      {fx === 'snow' && <PrecipitationBg snow />}
       <div className="flex items-start justify-center gap-6 2xl:gap-8 relative z-10" style={{ marginTop: '-1mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
