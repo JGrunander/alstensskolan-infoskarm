@@ -513,7 +513,7 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
       {fx === 'rain' && <CenterFxArea><PrecipitationBg /></CenterFxArea>}
       {fx === 'snow' && <CenterFxArea><PrecipitationBg snow /></CenterFxArea>}
       {fx === 'hail' && <CenterFxArea><PrecipitationBg hail /></CenterFxArea>}
-      <div className="flex items-start justify-center gap-6 2xl:gap-8 relative z-10" style={{ marginTop: '-1mm' }}>
+      <div className="flex items-start justify-center gap-12 2xl:gap-16 relative z-10" style={{ marginTop: '-1mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center leading-[1.15]">
@@ -551,7 +551,7 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
       </div>
       {/* Sun time display */}
       {isAfterSunset && sunriseTime ? (
-        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '-4mm' }}>
+        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '1mm' }}>
           <img 
             src={sunsetIcon} 
             alt="Soluppgång"
