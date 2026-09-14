@@ -40,6 +40,7 @@ import WeekendGreeting from "@/components/WeekendGreeting";
 import SkolavslutningOverlay from "@/components/SkolavslutningOverlay";
 import VeckansDjurOverlay from "@/components/VeckansDjurOverlay";
 import OpenSceneOverlay from "@/components/OpenSceneOverlay";
+import CykeldagOverlay from "@/components/CykeldagOverlay";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 
@@ -68,7 +69,7 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene' | 'djur-only';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene' | 'djur-only' | 'cykeldag';
 
 const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
@@ -79,6 +80,11 @@ const getScheduleMode = (): ScheduleMode => {
 
   const tvId = getTvId();
   const day = now.getDay();
+
+  // 4:ornas Cykeldag: tisdag 15 september 2026 kl 07:00–23:00, endast TV 1 & 2.
+  const cykelStart = new Date(2026, 8, 15, 7, 0, 0);
+  const cykelEnd = new Date(2026, 8, 15, 23, 0, 0);
+  if (tvId !== 3 && now >= cykelStart && now < cykelEnd) return 'cykeldag';
 
   // Öppen Scen visas endast fredag 07:00 till lördag 01:00, och bara på TV 1 & 2.
   const hour = now.getHours();
@@ -93,9 +99,10 @@ const getScheduleMode = (): ScheduleMode => {
 
 // Rotation for the "Öppen Scen" image (endast TV 1 & 2):
 // dashboard 25s → öppen-scen-bild 20s
-const getOpenSceneRotation = (current: DisplayMode, _tvId: TvId): { next: DisplayMode; duration: number } => {
-  if (current === 'open-scene') return { next: 'main', duration: 20000 };
-  return { next: 'open-scene', duration: 25000 };
+const getOpenSceneRotation = (current: DisplayMode, _tvId: TvId, mode: ScheduleMode = 'open-scene'): { next: DisplayMode; duration: number } => {
+  const imageMode: DisplayMode = mode === 'cykeldag' ? 'cykeldag' : 'open-scene';
+  if (current === imageMode) return { next: 'main', duration: 20000 };
+  return { next: imageMode, duration: 25000 };
 };
 
 
@@ -107,7 +114,7 @@ const getDjurOnlyRotation = (current: DisplayMode): { next: DisplayMode; duratio
 };
 
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
