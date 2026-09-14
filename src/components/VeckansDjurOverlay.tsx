@@ -4,6 +4,7 @@ import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
 import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
 import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
 import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
+import igelkott from "@/assets/veckans-djur-forskoleklass/veckans-djur-igelkott.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 interface VeckansDjurOverlayProps {
@@ -19,12 +20,24 @@ const DAY_IMAGES = {
   5: { image: fritidsFredag, alt: "Fritidsschema – fredag" },
 } as const;
 
+// Veckans djur/insekt (igelkotten) ersätter fritidsschemat fredag 14:00
+// till lördag 06:00. Därefter är bilden borttagen (ligger arkiverad i
+// mappen veckans-djur-forskoleklass).
+const isIgelkottActive = (now: Date): boolean => {
+  const day = now.getDay();
+  const hour = now.getHours();
+  if (day === 5 && hour >= 14) return true;
+  if (day === 6 && hour < 6) return true;
+  return false;
+};
+
 // Väljer rätt dagsbild. Bytet sker kl. 06:00 varje morgon, dvs. före 06:00
 // på måndag visas fortfarande fredagsbilden. Helger visar måndagsbilden.
 const getDayImage = (now: Date) => {
   const day = now.getDay();
   const beforeSwitch = now.getHours() < 6;
 
+  if (isIgelkottActive(now)) return { image: igelkott, alt: "Veckans djur – Igelkotten" };
   if (day === 0 || day === 6) return DAY_IMAGES[1];
   if (day === 1 && beforeSwitch) return DAY_IMAGES[5];
   if (beforeSwitch) return DAY_IMAGES[(day - 1) as 1 | 2 | 3 | 4];
