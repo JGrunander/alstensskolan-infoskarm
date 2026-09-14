@@ -1,24 +1,22 @@
 import DigitalClock from "@/components/DigitalClock";
-import veckansDjur from "@/assets/veckans-djur-spindel.png.asset.json";
-import veckansDjurMyra from "@/assets/veckans-djur-myra.png.asset.json";
+import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
+import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
+import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
+import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
+import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
 import { getTvId } from "@/lib/tvId";
-
-// Fritids-veckoplaneringen startar måndag 7 september 2026 kl 06:00.
-// Tills dess fortsätter djurbilden att visas på TV 3.
-const FRITIDS_WEEK_START = new Date(2026, 8, 7, 6, 0, 0);
 
 interface VeckansDjurOverlayProps {
   visible: boolean;
 }
 
-// Veckans planering-bilderna är tillfälligt utbytta mot Veckans Djur-bilden
-// (myran). Originalbilderna finns kvar och kan återaktiveras.
+// Veckans fritidsschema för TV 3 – en bild per skoldag.
 const DAY_IMAGES = {
-  1: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
-  2: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
-  3: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
-  4: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
-  5: { image: veckansDjurMyra, alt: "Veckans Djur/insekt – myra" },
+  1: { image: fritidsMandag, alt: "Fritidsschema – måndag" },
+  2: { image: fritidsTisdag, alt: "Fritidsschema – tisdag" },
+  3: { image: fritidsOnsdag, alt: "Fritidsschema – onsdag" },
+  4: { image: fritidsTorsdag, alt: "Fritidsschema – torsdag" },
+  5: { image: fritidsFredag, alt: "Fritidsschema – fredag" },
 } as const;
 
 // Väljer rätt dagsbild. Bytet sker kl. 06:00 varje morgon, dvs. före 06:00
@@ -40,11 +38,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
   const now = new Date();
-  const showFritidsSchedule = now >= FRITIDS_WEEK_START;
-
-  const { image, alt } = showFritidsSchedule
-    ? getDayImage(now)
-    : { image: veckansDjur, alt: "Veckans djur – spindel" };
+  const { image, alt } = getDayImage(now);
 
   return (
     <div
@@ -60,9 +54,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
           alt={alt}
           className="absolute inset-0 w-full h-full object-cover"
         />
-        {showFritidsSchedule && (
-          <DigitalClock size="large" className="bottom-4 right-4" />
-        )}
+        <DigitalClock size="large" className="bottom-4 right-4" />
       </div>
     </div>
   );
