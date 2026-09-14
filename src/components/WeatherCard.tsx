@@ -75,8 +75,7 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
   return <Cloud className={className} />;
 };
 
-// Sol-effekten ligger kvar i den smala rutan i mitten. Moln, regn, snö och hagel
-// ligger som en mycket svag överläggning över hela väderkortet, även över texten.
+// Vädereffekten ligger i en smal ruta i mitten mellan Idag och Imorgon.
 const CenterFxArea = ({ children }: { children: React.ReactNode }) => (
   <div
     className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl"
