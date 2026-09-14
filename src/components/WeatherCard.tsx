@@ -107,7 +107,7 @@ const Sunshine = ({ compact = false }: { compact?: boolean }) => {
 // aktuellt väder: moln, regnmoln, snömoln eller hagel. Ligger bakom texten.
 const FaintWeatherIcon = ({ fx, compact = false }: { fx: 'clouds' | 'rain' | 'snow' | 'hail'; compact?: boolean }) => {
   const Icon = fx === 'rain' ? CloudRain : fx === 'snow' ? CloudSnow : fx === 'hail' ? CloudHail : Cloud;
-  const topOffset = compact ? '38%' : '35%';
+  const topOffset = compact ? 'calc(38% - 4mm)' : 'calc(35% - 4mm)';
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
       <Icon
