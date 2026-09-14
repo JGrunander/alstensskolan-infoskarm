@@ -75,16 +75,6 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
   return <Cloud className={className} />;
 };
 
-// Sol-effekten ligger kvar i den smala rutan i mitten. Moln, regn, snö och hagel
-// ligger som en mycket svag överläggning över hela väderkortet, även över texten.
-const CenterFxArea = ({ children }: { children: React.ReactNode }) => (
-  <div
-    className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl"
-    style={{ left: '50%', transform: 'translateX(-50%)', width: '180px' }}
-  >
-    {children}
-  </div>
-);
 
 const Sunshine = ({ compact = false }: { compact?: boolean }) => {
   const topOffset = compact ? 'calc(38%)' : 'calc(35%)';
@@ -507,29 +497,54 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
   const showSun = fx === 'sun';
 
   return (
-    <Card className={`p-2 2xl:p-3 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden flex flex-col items-center justify-center ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      <div className="relative w-full max-w-[260px] 2xl:max-w-[320px] rounded-2xl border border-foreground/10 bg-card/60 overflow-hidden" style={{ aspectRatio: '16 / 10' }}>
-        {showSun && <Sunshine compact />}
-        {fx === 'clouds' && <CloudsBg />}
-        {fx === 'rain' && <PrecipitationBg />}
-        {fx === 'snow' && <PrecipitationBg snow />}
-        {fx === 'hail' && <PrecipitationBg hail />}
-        <div className="absolute inset-0 flex items-center justify-between px-3 2xl:px-4 z-10">
-          <div className="flex flex-col items-center justify-center">
+    <Card className={`p-2 2xl:p-3 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden flex flex-col ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
+      <div className="relative flex-1 flex items-center justify-center w-full">
+        {/* Vädereffekten ligger lite dold i mitten mellan Idag och Imorgon */}
+        <div
+          className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl opacity-40"
+          style={{ left: '50%', transform: 'translateX(-50%)', width: '180px' }}
+        >
+          {showSun && <Sunshine compact />}
+          {fx === 'clouds' && <CloudsBg />}
+          {fx === 'rain' && <PrecipitationBg />}
+          {fx === 'snow' && <PrecipitationBg snow />}
+          {fx === 'hail' && <PrecipitationBg hail />}
+        </div>
+
+        <div className="relative z-10 flex items-center justify-between w-full px-1 2xl:px-2">
+          {/* Idag */}
+          <div className="flex flex-col items-center justify-center flex-1 text-center leading-[1.1]">
+            <span className="text-[1.2rem] 2xl:text-[1.5rem] font-bold text-muted-foreground mb-1">Idag</span>
             <WeatherIcon
               code={effectiveTodayCode}
-              className={`w-12 h-12 2xl:w-16 2xl:h-16 ${showSun ? 'text-amber-500 [filter:drop-shadow(0_0_10px_rgba(251,191,36,0.8))]' : 'text-foreground'}`}
+              className={`w-12 h-12 2xl:w-16 2xl:h-16 mb-1 ${showSun ? 'text-amber-500 [filter:drop-shadow(0_0_10px_rgba(251,191,36,0.8))]' : 'text-foreground'}`}
             />
-          </div>
-          <div className="text-right leading-[1.1]">
             <p className="text-[2.2rem] 2xl:text-[2.8rem] font-bold text-foreground">
               {weather.today.temperature}°C
             </p>
-            <p className={`text-[1.2rem] 2xl:text-[1.5rem] font-extrabold italic whitespace-nowrap ${!forceRain && !isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
+            <p className={`text-[1.1rem] 2xl:text-[1.4rem] font-extrabold italic whitespace-nowrap ${!forceRain && !isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
               {forceRain ? 'Regn' : weather.today.description}
             </p>
-            <p className={`text-[1.05rem] 2xl:text-[1.3rem] font-extrabold italic tracking-wide ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
+            <p className={`text-[1rem] 2xl:text-[1.25rem] font-extrabold italic tracking-wide ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`}>
               Känns som {weather.today.feelsLike}°
+            </p>
+          </div>
+
+          {/* Imorgon */}
+          <div className="flex flex-col items-center justify-center flex-1 text-center leading-[1.1]">
+            <span className="text-[1.2rem] 2xl:text-[1.5rem] font-bold text-muted-foreground mb-1">Imorgon</span>
+            <WeatherIcon
+              code={weather.tomorrow.weatherCode}
+              className="w-12 h-12 2xl:w-16 2xl:h-16 mb-1 text-foreground"
+            />
+            <p className="text-[2.2rem] 2xl:text-[2.8rem] font-bold text-foreground">
+              {weather.tomorrow.temperature}°C
+            </p>
+            <p className="text-[1.1rem] 2xl:text-[1.4rem] font-extrabold italic whitespace-nowrap text-foreground">
+              {weather.tomorrow.description}
+            </p>
+            <p className={`text-[1rem] 2xl:text-[1.25rem] font-extrabold italic tracking-wide ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`}>
+              Känns som {weather.tomorrow.feelsLike}°
             </p>
           </div>
         </div>
@@ -537,8 +552,8 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
       {/* Sun time display */}
       {isAfterSunset && sunriseTime ? (
         <div className="flex items-center justify-center gap-2 relative z-10 mt-1 2xl:mt-1.5">
-          <img 
-            src={sunsetIcon} 
+          <img
+            src={sunsetIcon}
             alt="Soluppgång"
             className={`${compact ? 'w-[40px] 2xl:w-[54px]' : 'w-[52px] 2xl:w-[70px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
             onClick={handleSunClick}
@@ -549,9 +564,9 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
         </div>
       ) : sunsetTime ? (
         <div className="flex items-center justify-center gap-2 relative z-10 mt-1 2xl:mt-1.5">
-          <img 
-            src={sunsetIcon} 
-            alt="Solnedgång" 
+          <img
+            src={sunsetIcon}
+            alt="Solnedgång"
             className={`${compact ? 'w-[44px] 2xl:w-[60px]' : 'w-[56px] 2xl:w-[76px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
             onClick={handleSunClick}
           />
