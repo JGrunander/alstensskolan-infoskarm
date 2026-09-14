@@ -136,10 +136,10 @@ const Index = () => {
   const showEditorOverviewButton = isEditorMode() && isMain;
   
   const goToNextView = useCallback(() => {
-    if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only') {
+    if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
       const { next } = scheduleMode === 'djur-only'
         ? getDjurOnlyRotation(displayMode)
-        : getOpenSceneRotation(displayMode, getTvId());
+        : getOpenSceneRotation(displayMode, getTvId(), scheduleMode);
       if (next === 'main') setIsTransitioningIn(true);
       setDisplayMode(next);
       if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -204,10 +204,10 @@ const Index = () => {
   useEffect(() => {
     if (isPaused) return;
 
-    if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only') {
+    if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
       const { next, duration } = scheduleMode === 'djur-only'
         ? getDjurOnlyRotation(displayMode)
-        : getOpenSceneRotation(displayMode, getTvId());
+        : getOpenSceneRotation(displayMode, getTvId(), scheduleMode);
       const timer = setTimeout(() => {
         if (next === 'main') setIsTransitioningIn(true);
         setDisplayMode(next);
@@ -375,6 +375,7 @@ const Index = () => {
       <SkolavslutningOverlay />
       <VeckansDjurOverlay visible={displayMode === 'djur'} />
       <OpenSceneOverlay visible={displayMode === 'open-scene'} />
+      <CykeldagOverlay visible={displayMode === 'cykeldag'} />
 
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
