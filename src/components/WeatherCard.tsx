@@ -105,18 +105,20 @@ const Sunshine = ({ compact = false }: { compact?: boolean }) => {
 
 // Svag väderikon i mitten av kortet (där solstrålarna annars syns), kopplad mot
 // aktuellt väder: moln, regnmoln, snömoln eller hagel. Ligger bakom texten.
-const FaintWeatherIcon = ({ fx }: { fx: 'clouds' | 'rain' | 'snow' | 'hail' }) => {
+const FaintWeatherIcon = ({ fx, compact = false }: { fx: 'clouds' | 'rain' | 'snow' | 'hail'; compact?: boolean }) => {
   const Icon = fx === 'rain' ? CloudRain : fx === 'snow' ? CloudSnow : fx === 'hail' ? CloudHail : Cloud;
+  const topOffset = compact ? '38%' : '35%';
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl flex items-start justify-center">
+    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
       <Icon
-        className="text-slate-400/15"
-        style={{ width: '110px', height: '110px', marginTop: '18%', transform: 'translateY(-16mm)' }}
+        className="absolute -translate-x-1/2 -translate-y-1/2 text-slate-400/15 w-28 h-28 2xl:w-40 2xl:h-40"
+        style={{ top: topOffset, left: '50%' }}
         strokeWidth={1.2}
       />
     </div>
   );
 };
+
 
 const isClearWeather = (code: number): boolean => code <= 2;
 
