@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { Cloud, CloudRain, CloudSnow, Sun, CloudSun, ArrowDown, ArrowUp } from "lucide-react";
+import { Cloud, CloudRain, CloudSnow, CloudHail, Sun, CloudSun, ArrowDown, ArrowUp } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import sunsetIcon from "@/assets/sunset-icon-new.png";
@@ -103,86 +103,20 @@ const Sunshine = ({ compact = false }: { compact?: boolean }) => {
   );
 };
 
-const WeatherFxStyles = () => (
-  <style>{`
-    @keyframes wfx-drift { 0% { transform: translateX(-20%); } 100% { transform: translateX(120%); } }
-    @keyframes wfx-fall { 0% { transform: translateY(-20%); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(120%); opacity: 0; } }
-    @keyframes wfx-snow { 0% { transform: translate(0, -20%); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(12px, 120%); opacity: 0; } }
-  `}</style>
-);
-
-const CloudsBg = ({ dark = false }: { dark?: boolean }) => (
-  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
-    <WeatherFxStyles />
-    {[
-      { top: '12%', scale: 1, dur: 46, delay: 0 },
-      { top: '40%', scale: 1.4, dur: 62, delay: -18 },
-      { top: '68%', scale: 0.85, dur: 54, delay: -35 },
-    ].map((c, i) => (
-      <div
-        key={i}
-        className="absolute"
-        style={{ top: c.top, animation: `wfx-drift ${c.dur}s linear infinite`, animationDelay: `${c.delay}s` }}
-      >
-        <Cloud
-          className={dark ? 'text-slate-500/8' : 'text-slate-400/5'}
-          style={{ width: `${70 * c.scale}px`, height: `${70 * c.scale}px` }}
-          strokeWidth={1.2}
-        />
-      </div>
-    ))}
-  </div>
-);
-
-const PrecipitationBg = ({ snow = false, hail = false }: { snow?: boolean; hail?: boolean }) => (
-  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
-    <WeatherFxStyles />
-    <CloudsBg dark />
-    {[...Array(snow ? 20 : hail ? 18 : 32)].map((_, i) => {
-      const left = (i * 37) % 100;
-      const dur = snow ? 6 + (i % 5) : hail ? 0.9 + (i % 3) * 0.2 : 1.1 + (i % 4) * 0.25;
-      const delay = -((i * 0.37) % dur);
-      return snow ? (
-        <div
-          key={i}
-          className="absolute rounded-full bg-white/18"
-          style={{
-            left: `${left}%`,
-            width: '5px',
-            height: '5px',
-            animation: `wfx-snow ${dur}s linear infinite`,
-            animationDelay: `${delay}s`,
-          }}
-        />
-      ) : hail ? (
-        <div
-          key={i}
-          className="absolute rounded-full bg-white/22"
-          style={{
-            left: `${left}%`,
-            width: '7px',
-            height: '7px',
-            boxShadow: '0 0 4px rgba(148,197,255,0.25)',
-            animation: `wfx-fall ${dur}s linear infinite`,
-            animationDelay: `${delay}s`,
-          }}
-        />
-      ) : (
-        <div
-          key={i}
-          className="absolute rounded-full bg-sky-400/8"
-          style={{
-            left: `${left}%`,
-            width: '2px',
-            height: '16px',
-            animation: `wfx-fall ${dur}s linear infinite`,
-            animationDelay: `${delay}s`,
-          }}
-        />
-      );
-    })}
-  </div>
-);
+// Svag väderikon i mitten av kortet (där solstrålarna annars syns), kopplad mot
+// aktuellt väder: moln, regnmoln, snömoln eller hagel. Ligger bakom texten.
+const FaintWeatherIcon = ({ fx }: { fx: 'clouds' | 'rain' | 'snow' | 'hail' }) => {
+  const Icon = fx === 'rain' ? CloudRain : fx === 'snow' ? CloudSnow : fx === 'hail' ? CloudHail : Cloud;
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl flex items-start justify-center">
+      <Icon
+        className="text-slate-400/15"
+        style={{ width: '110px', height: '110px', marginTop: '18%' }}
+        strokeWidth={1.2}
+      />
+    </div>
+  );
+};
 
 const isClearWeather = (code: number): boolean => code <= 2;
 
