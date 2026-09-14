@@ -111,7 +111,7 @@ const FaintWeatherIcon = ({ fx }: { fx: 'clouds' | 'rain' | 'snow' | 'hail' }) =
     <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl flex items-start justify-center">
       <Icon
         className="text-slate-400/15"
-        style={{ width: '110px', height: '110px', marginTop: '18%', transform: 'translateY(-8mm)' }}
+        style={{ width: '110px', height: '110px', marginTop: '18%', transform: 'translateY(-12mm)' }}
         strokeWidth={1.2}
       />
     </div>
