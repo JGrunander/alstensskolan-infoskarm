@@ -75,16 +75,7 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
   return <Cloud className={className} />;
 };
 
-// Sol-effekten ligger kvar i den smala rutan i mitten. Moln, regn, snö och hagel
-// ligger som en mycket svag överläggning över hela väderkortet, även över texten.
-const CenterFxArea = ({ children }: { children: React.ReactNode }) => (
-  <div
-    className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl"
-    style={{ left: '50%', transform: 'translateX(-50%)', width: '180px' }}
-  >
-    {children}
-  </div>
-);
+// Vädereffekterna ligger som ett mjukt överlägg över hela kortet.
 
 const Sunshine = ({ compact = false }: { compact?: boolean }) => {
   const topOffset = compact ? 'calc(38%)' : 'calc(35%)';
