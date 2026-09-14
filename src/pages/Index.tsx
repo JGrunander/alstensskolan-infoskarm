@@ -301,7 +301,7 @@ const Index = () => {
         setIsPaused(true);
         setDisplayMode('main');
       }
-      if (newMode === 'djur-only') setIsPaused(false);
+      if (newMode === 'djur-only' || newMode === 'cykeldag') setIsPaused(false);
       setEaster(isEasterDay());
     };
     const interval = setInterval(checkSchedule, 60000);
