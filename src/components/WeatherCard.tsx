@@ -75,15 +75,6 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
   return <Cloud className={className} />;
 };
 
-// Vädereffekten ligger i en smal ruta i mitten mellan Idag och Imorgon.
-const CenterFxArea = ({ children }: { children: React.ReactNode }) => (
-  <div
-    className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl"
-    style={{ left: '50%', transform: 'translateX(-50%)', width: '180px' }}
-  >
-    {children}
-  </div>
-);
 
 const Sunshine = ({ compact = false }: { compact?: boolean }) => {
   const topOffset = compact ? 'calc(38%)' : 'calc(35%)';
