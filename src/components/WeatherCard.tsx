@@ -75,16 +75,7 @@ const WeatherIcon = ({ code, className }: { code: number; className?: string }) 
   return <Cloud className={className} />;
 };
 
-// Sol-effekten ligger kvar i den smala rutan i mitten. Moln, regn, snö och hagel
-// ligger som en mycket svag överläggning över hela väderkortet, även över texten.
-const CenterFxArea = ({ children }: { children: React.ReactNode }) => (
-  <div
-    className="absolute top-0 bottom-0 pointer-events-none overflow-hidden rounded-xl"
-    style={{ left: '50%', transform: 'translateX(-50%)', width: '180px' }}
-  >
-    {children}
-  </div>
-);
+// Vädereffekterna ligger som ett mjukt överlägg över hela kortet.
 
 const Sunshine = ({ compact = false }: { compact?: boolean }) => {
   const topOffset = compact ? 'calc(38%)' : 'calc(35%)';
@@ -508,11 +499,11 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
 
   return (
     <Card className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      {showSun && <CenterFxArea><Sunshine compact={compact} /></CenterFxArea>}
-      {fx === 'clouds' && <CenterFxArea><CloudsBg /></CenterFxArea>}
-      {fx === 'rain' && <CenterFxArea><PrecipitationBg /></CenterFxArea>}
-      {fx === 'snow' && <CenterFxArea><PrecipitationBg snow /></CenterFxArea>}
-      {fx === 'hail' && <CenterFxArea><PrecipitationBg hail /></CenterFxArea>}
+      {showSun && <Sunshine compact={compact} />}
+      {fx === 'clouds' && <CloudsBg />}
+      {fx === 'rain' && <PrecipitationBg />}
+      {fx === 'snow' && <PrecipitationBg snow />}
+      {fx === 'hail' && <PrecipitationBg hail />}
       <div className="flex items-start justify-center gap-12 2xl:gap-16 relative z-10" style={{ marginTop: '-1mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
