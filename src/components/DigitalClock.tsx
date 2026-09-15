@@ -29,7 +29,7 @@ const DigitalClock = ({ className = "", size = "default", style }: DigitalClockP
   return (
     <div
       className={`absolute z-10 rounded-lg bg-black/70 border border-white/20 ${sizeClasses[size]} ${className}`}
-      style={{ transform: "translateZ(0)" }}
+      style={{ transform: `translateZ(0) ${style?.transform ?? ""}`.trim(), ...style }}
     >
       <p
         className="font-bold text-white tabular-nums tracking-wider"
