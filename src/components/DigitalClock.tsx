@@ -3,9 +3,10 @@ import { useState, useEffect } from "react";
 interface DigitalClockProps {
   className?: string;
   size?: "default" | "large";
+  style?: React.CSSProperties;
 }
 
-const DigitalClock = ({ className = "", size = "default" }: DigitalClockProps) => {
+const DigitalClock = ({ className = "", size = "default", style }: DigitalClockProps) => {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
@@ -28,7 +29,7 @@ const DigitalClock = ({ className = "", size = "default" }: DigitalClockProps) =
   return (
     <div
       className={`absolute z-10 rounded-lg bg-black/70 border border-white/20 ${sizeClasses[size]} ${className}`}
-      style={{ transform: "translateZ(0)" }}
+      style={{ ...style, transform: `translateZ(0) ${style?.transform ?? ""}`.trim() }}
     >
       <p
         className="font-bold text-white tabular-nums tracking-wider"
