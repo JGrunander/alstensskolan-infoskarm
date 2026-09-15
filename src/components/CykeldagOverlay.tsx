@@ -24,7 +24,7 @@ const CykeldagOverlay = ({ visible }: CykeldagOverlayProps) => {
         />
         <DigitalClock
           size="large"
-          className="bottom-4 left-1/2"
+          className="bottom-4 left-1/2 bg-black/40"
           style={{ transform: "translateX(calc(-50% - 2cm)) translateY(1cm)" }}
         />
       </div>
