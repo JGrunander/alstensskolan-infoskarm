@@ -72,13 +72,10 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
           className="absolute inset-0 w-full h-full object-cover"
         />
         {showSignLanguage && (
-          <div
-            className="absolute z-10 bottom-4 left-4 2xl:bottom-6 2xl:left-6 flex items-center gap-[0.6em] rounded-full bg-black/70 border border-white/20 px-[1.4em] py-[0.55em]"
-            style={{ fontSize: "1.4rem" }}
-          >
+          <div className="absolute z-10 bottom-4 left-4 2xl:bottom-6 2xl:left-6 flex items-center gap-[0.6em] rounded-full bg-black/70 border border-white/20 px-[1.3em] py-[0.55em] text-[1.6rem] 2xl:text-[2.4rem]">
             <Hand className="w-[1.5em] h-[1.5em] text-white/90 shrink-0" />
             <span
-              className="font-extrabold text-white tracking-wide"
+              className="font-extrabold text-white tracking-wide leading-none"
               style={{ fontFamily: "'Nunito', sans-serif" }}
             >
               Vi jobbar med teckenspråk
