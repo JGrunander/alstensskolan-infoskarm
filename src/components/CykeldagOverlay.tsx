@@ -22,7 +22,11 @@ const CykeldagOverlay = ({ visible }: CykeldagOverlayProps) => {
           alt="4:ornas Cykeldag"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <DigitalClock size="large" className="bottom-4 left-1/2 -translate-x-1/2" />
+        <DigitalClock
+          size="large"
+          className="bottom-4 left-1/2"
+          style={{ transform: "translateX(calc(-50% - 2cm)) translateY(1cm)" }}
+        />
       </div>
     </div>
   );
