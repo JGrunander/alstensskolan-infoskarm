@@ -52,6 +52,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
 
   const now = new Date();
   const { image, alt } = getDayImage(now);
+  const isFritidsSchema = !isIgelkottActive(now);
 
   return (
     <div
@@ -67,7 +68,10 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
           alt={alt}
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <DigitalClock size="large" className="bottom-4 right-4" />
+        <DigitalClock
+          size="large"
+          className={isFritidsSchema ? "top-4 left-4" : "bottom-4 right-4"}
+        />
       </div>
     </div>
   );
