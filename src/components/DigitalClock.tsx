@@ -6,7 +6,7 @@ interface DigitalClockProps {
   style?: React.CSSProperties;
 }
 
-const DigitalClock = ({ className = "", size = "default" }: DigitalClockProps) => {
+const DigitalClock = ({ className = "", size = "default", style }: DigitalClockProps) => {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
