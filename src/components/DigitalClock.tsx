@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 interface DigitalClockProps {
   className?: string;
   size?: "default" | "large";
+  style?: React.CSSProperties;
 }
 
 const DigitalClock = ({ className = "", size = "default" }: DigitalClockProps) => {
