@@ -1,3 +1,4 @@
+import { Hand } from "lucide-react";
 import DigitalClock from "@/components/DigitalClock";
 import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
 import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
@@ -51,7 +52,10 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
   const now = new Date();
+  const igelkottActive = isIgelkottActive(now);
   const { image, alt } = getDayImage(now);
+  // Markeringen gäller fritidsschemabilderna – inte veckans djur.
+  const showSignLanguage = !igelkottActive;
 
   return (
     <div
@@ -67,6 +71,17 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
           alt={alt}
           className="absolute inset-0 w-full h-full object-cover"
         />
+        {showSignLanguage && (
+          <div className="absolute z-10 bottom-4 left-4 2xl:bottom-6 2xl:left-6 flex items-center gap-[0.6em] rounded-full bg-black/70 border border-white/20 px-[1.3em] py-[0.55em] text-[1.6rem] 2xl:text-[2.4rem]">
+            <Hand className="w-[1.5em] h-[1.5em] text-white/90 shrink-0" />
+            <span
+              className="font-extrabold text-white tracking-wide leading-none"
+              style={{ fontFamily: "'Nunito', sans-serif" }}
+            >
+              Vi jobbar med teckenspråk
+            </span>
+          </div>
+        )}
         <DigitalClock size="large" className="bottom-4 right-4" />
       </div>
     </div>
