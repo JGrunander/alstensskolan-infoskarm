@@ -2,6 +2,14 @@ import { Card } from "@/components/ui/card";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useId } from "react";
 import year2025Asset from "@/assets/year-2025.png.asset.json";
+import blaklockaAsset from "@/assets/vecka39-blaklocka.png.asset.json";
+
+// Blåklocka (VECKA 39): visas söndag 20 sep 2026 kl 23:00 t.o.m. söndag 27 sep 23:59
+const isBlaklockaActive = (date: Date) => {
+  const start = new Date(2026, 8, 20, 23, 0, 0);
+  const end = new Date(2026, 8, 27, 23, 59, 59);
+  return date >= start && date <= end;
+};
 
 interface CurvedWeekLabelProps {
   week: number;
@@ -110,6 +118,13 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 </div>
                 <div className="flex justify-start">
                 {(() => {
+                  if (isBlaklockaActive(today)) {
+                    return (
+                      <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '0mm', marginBottom: '-8px' }}>
+                        <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" className="w-full 2xl:w-[212px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
+                      </div>
+                    );
+                  }
                   const icon = getSeasonalWeekIcon(today);
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '0mm', marginBottom: '-8px' }}>
@@ -136,6 +151,13 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                 </div>
                 <div className="flex justify-start">
                 {(() => {
+                  if (isBlaklockaActive(today)) {
+                    return (
+                      <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '9mm', marginBottom: '-4px' }}>
+                        <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" className="w-full 2xl:w-[179px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
+                      </div>
+                    );
+                  }
                   const icon = getSeasonalWeekIcon(today);
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '9mm', marginBottom: '-4px' }}>
