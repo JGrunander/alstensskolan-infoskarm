@@ -52,7 +52,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
 
   const now = new Date();
   const { image, alt } = getDayImage(now);
-  const isFritidsSchema = !isIgelkottActive(now);
+  const isFritidsSchema = !isVeckansDjurActive(now);
 
   return (
     <div
