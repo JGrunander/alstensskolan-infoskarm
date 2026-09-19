@@ -3,11 +3,19 @@ import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useId } from "react";
 import year2025Asset from "@/assets/year-2025.png.asset.json";
 import blaklockaAsset from "@/assets/vecka39-blaklocka.png.asset.json";
+import maskrosAsset from "@/assets/vecka40-maskros.png.asset.json";
 
 // Blåklocka (VECKA 39): visas söndag 20 sep 2026 kl 23:00 t.o.m. söndag 27 sep 23:59
 const isBlaklockaActive = (date: Date) => {
   const start = new Date(2026, 8, 20, 23, 0, 0);
   const end = new Date(2026, 8, 27, 23, 59, 59);
+  return date >= start && date <= end;
+};
+
+// Maskros (VECKA 40): visas måndag 28 sep 2026 kl. 06:00 t.o.m. söndag 4 okt 23:59
+const isMaskrosActive = (date: Date) => {
+  const start = new Date(2026, 8, 28, 6, 0, 0);
+  const end = new Date(2026, 9, 4, 23, 59, 59);
   return date >= start && date <= end;
 };
 
@@ -125,6 +133,13 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                       </div>
                     );
                   }
+                  if (isMaskrosActive(today)) {
+                    return (
+                      <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '0mm', marginBottom: '-8px' }}>
+                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[212px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
+                      </div>
+                    );
+                  }
                   const icon = getSeasonalWeekIcon(today);
                   return (
                     <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '0mm', marginBottom: '-8px' }}>
@@ -155,6 +170,13 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                     return (
                       <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '9mm', marginBottom: '-4px' }}>
                         <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" className="w-full 2xl:w-[179px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
+                      </div>
+                    );
+                  }
+                  if (isMaskrosActive(today)) {
+                    return (
+                      <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '9mm', marginBottom: '-4px' }}>
+                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[179px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
                       </div>
                     );
                   }
