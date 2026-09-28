@@ -441,14 +441,14 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
         {/* Today's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center leading-[1.15]">
-            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} text-foreground font-bold leading-[1.15]`}>Idag</p>
-            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} font-bold text-foreground leading-[1.15]`}>
+            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} text-foreground font-bold leading-[1.15]`} style={compact ? { marginBottom: '2mm' } : undefined}>Idag</p>
+            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} font-bold text-foreground leading-[1.15]`} style={compact ? { marginBottom: '2mm' } : undefined}>
               {weather.today.temperature}°C
             </p>
-            <p className={`${compact ? 'text-[1.1rem] 2xl:text-[1.55rem]' : 'text-[1.5rem] 2xl:text-[2.1rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${!forceRain && !isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
+            <p className={`${compact ? 'text-[1.1rem] 2xl:text-[1.55rem]' : 'text-[1.5rem] 2xl:text-[2.1rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${!forceRain && !isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`} style={compact ? { marginBottom: '2mm' } : undefined}>
               {forceRain ? 'Regn' : weather.today.description}
             </p>
-            <p className={`${compact ? 'text-[1rem] 2xl:text-[1.35rem]' : 'text-[1.36rem] 2xl:text-[1.92rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`} style={{ marginTop: '-0.5mm', marginBottom: '0.5mm' }}>
+            <p className={`${compact ? 'text-[1rem] 2xl:text-[1.35rem]' : 'text-[1.36rem] 2xl:text-[1.92rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`} style={{ marginTop: '-0.5mm', marginBottom: compact ? '2.5mm' : '0.5mm' }}>
               Känns som {weather.today.feelsLike}°
             </p>
           </div>
@@ -460,14 +460,14 @@ const WeatherCard = ({ compact = false }: { compact?: boolean }) => {
         {/* Tomorrow's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center leading-[1.15]">
-            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} text-foreground font-bold leading-[1.15]`}>Imorgon</p>
-            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} font-bold text-foreground leading-[1.15]`}>
+            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} text-foreground font-bold leading-[1.15]`} style={compact ? { marginBottom: '2mm' } : undefined}>Imorgon</p>
+            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} font-bold text-foreground leading-[1.15]`} style={compact ? { marginBottom: '2mm' } : undefined}>
               {weather.tomorrow.temperature}°C
             </p>
-            <p className={`${compact ? 'text-[1.1rem] 2xl:text-[1.55rem]' : 'text-[1.5rem] 2xl:text-[2.1rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`}>
+            <p className={`${compact ? 'text-[1.1rem] 2xl:text-[1.55rem]' : 'text-[1.5rem] 2xl:text-[2.1rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`} style={compact ? { marginBottom: '2mm' } : undefined}>
               {weather.tomorrow.description}
             </p>
-            <p className={`${compact ? 'text-[1rem] 2xl:text-[1.35rem]' : 'text-[1.36rem] 2xl:text-[1.92rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`} style={{ marginTop: '-0.5mm', marginBottom: '0.5mm' }}>
+            <p className={`${compact ? 'text-[1rem] 2xl:text-[1.35rem]' : 'text-[1.36rem] 2xl:text-[1.92rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`} style={{ marginTop: '-0.5mm', marginBottom: compact ? '2.5mm' : '0.5mm' }}>
               Känns som {weather.tomorrow.feelsLike}°
             </p>
           </div>
