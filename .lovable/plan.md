@@ -1,16 +1,11 @@
-## Mål
-På måndagar visas hela veckan (mån–fre) i matsedeln, vilket gör att onsdag halvt klipps av nederst. Visa istället endast Måndag, Tisdag och Onsdag — Torsdag och Fredag döljs helt på måndagsvyn.
+# TV3: Veckans djur/insekt – gräsand
 
-## Ändring
-Fil: `src/components/MealSchedule.tsx`, raderna 184–221 (måndagsgrenen).
+## Ändringar
+- Spara den uppladdade gräsandsbilden i bildsamlingen för Veckans djur/insekt.
+- Samla hunden och alla tidigare djur/insekter i samma mapp.
+- Visa gräsanden endast på TV3 från fredag kl. 13:00 till söndag kl. 23:00.
+- Under tiden växlar TV3 mellan gräsanden i 20 sekunder och infoskärmen i 25 sekunder.
+- Efter söndag kl. 23:00 återgår TV3 till det vanliga fritidsschemat.
 
-1. Begränsa kommande dagar till tisdag + onsdag genom att ta `.slice(0, 2)` på den kombinerade listan av `tomorrowMeal` + `futureMeals`.
-2. Byt rutnätet från `grid-cols-4` till `grid-cols-2` så de två korten fyller bredden.
-3. Eftersom korten blir bredare ökas typografin lätt: rättens namn till `text-base 2xl:text-lg`, datum till `text-sm 2xl:text-base`. `min-h` justeras eller behålls för konsekvent höjd.
-
-Inga ändringar i andra dagars vy och ingen business-logik rörs.
-
-## Resultat
-Måndagsvyn visar:
-- Idag (måndag) som stort prominent kort högst upp
-- Tisdag och onsdag i en tvåkolumnsrad — onsdag fullt synlig, aldrig klippt
+## Kontroll
+- Kontrollera fredag, helg och sluttiden i en 16:9-vy samt att övriga TV-skärmar inte påverkas.
