@@ -122,7 +122,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </p>
               <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-5mm' }}>
                 <div className="flex justify-center">
-                  <img src={year2025Asset.url} alt="2026" className="h-[3.5rem] 2xl:h-[4.3rem] w-auto object-contain" style={{ marginTop: '-2mm' }} />
+                  <img src={year2025Asset.url} alt="2026" className="h-[3rem] 2xl:h-[3.7rem] w-auto object-contain" style={{ marginTop: '1mm' }} />
                 </div>
                 <div className="flex justify-start">
                 {(() => {
@@ -135,8 +135,8 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   }
                   if (isMaskrosActive(today)) {
                     return (
-                      <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '3mm', marginBottom: '-8px' }}>
-                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[180px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
+                      <div className="relative flex items-center justify-center" style={{ width: '145px', marginTop: '6mm', marginBottom: '-8px' }}>
+                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[152px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
                       </div>
                     );
                   }
@@ -162,7 +162,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
               </p>
               <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-6mm' }}>
                 <div className="flex justify-center">
-                  <img src={year2025Asset.url} alt="2026" className="h-[3.5rem] 2xl:h-[4.3rem] w-auto object-contain" style={{ marginTop: '-2mm' }} />
+                  <img src={year2025Asset.url} alt="2026" className="h-[3rem] 2xl:h-[3.7rem] w-auto object-contain" style={{ marginTop: '1mm' }} />
                 </div>
                 <div className="flex justify-start">
                 {(() => {
@@ -175,7 +175,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   }
                   if (isMaskrosActive(today)) {
                     return (
-                      <div className="relative flex items-center justify-center" style={{ width: '145px', marginTop: '12mm', marginBottom: '-4px' }}>
+                      <div className="relative flex items-center justify-center" style={{ width: '145px', marginTop: '15mm', marginBottom: '-4px' }}>
                         <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[152px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
                       </div>
                     );
