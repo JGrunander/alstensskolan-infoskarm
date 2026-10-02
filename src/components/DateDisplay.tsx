@@ -3,7 +3,8 @@ import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useId } from "react";
 import year2025Asset from "@/assets/year-2025.png.asset.json";
 import blaklockaAsset from "@/assets/vecka39-blaklocka.png.asset.json";
-import maskrosAsset from "@/assets/vecka41-ljung.png.asset.json";
+import maskrosAsset from "@/assets/vecka40-maskros.png.asset.json";
+import ljungAsset from "@/assets/vecka41-ljung.png.asset.json";
 
 // Blåklocka (VECKA 39): visas söndag 20 sep 2026 kl 23:00 t.o.m. söndag 27 sep 23:59
 const isBlaklockaActive = (date: Date) => {
@@ -12,10 +13,17 @@ const isBlaklockaActive = (date: Date) => {
   return date >= start && date <= end;
 };
 
-// Ljung (VECKA 41): visas måndag 28 sep 2026 kl. 06:00 t.o.m. söndag 4 okt 23:59 (ersätter maskrosen vid VECKA 40-platsen)
+// Maskros (VECKA 40): visas måndag 28 sep 2026 kl. 06:00 t.o.m. söndag 4 okt 23:58
 const isMaskrosActive = (date: Date) => {
   const start = new Date(2026, 8, 28, 6, 0, 0);
-  const end = new Date(2026, 9, 4, 23, 59, 59);
+  const end = new Date(2026, 9, 4, 23, 58, 59);
+  return date >= start && date <= end;
+};
+
+// Ljung (VECKA 41): byter in söndag 4 okt 2026 kl. 23:59 och ligger kvar hela nästa vecka t.o.m. söndag 11 okt 23:59
+const isLjungActive = (date: Date) => {
+  const start = new Date(2026, 9, 4, 23, 59, 0);
+  const end = new Date(2026, 9, 11, 23, 59, 59);
   return date >= start && date <= end;
 };
 
