@@ -12,7 +12,7 @@ const isBlaklockaActive = (date: Date) => {
   return date >= start && date <= end;
 };
 
-// Maskros (VECKA 40): visas måndag 28 sep 2026 kl. 06:00 t.o.m. söndag 4 okt 23:59
+// Ljung (VECKA 41): visas måndag 28 sep 2026 kl. 06:00 t.o.m. söndag 4 okt 23:59 (ersätter maskrosen vid VECKA 40-platsen)
 const isMaskrosActive = (date: Date) => {
   const start = new Date(2026, 8, 28, 6, 0, 0);
   const end = new Date(2026, 9, 4, 23, 59, 59);
@@ -136,7 +136,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   if (isMaskrosActive(today)) {
                     return (
                       <div className="relative flex items-center justify-center" style={{ width: '176px', marginTop: '11mm', marginBottom: '-8px' }}>
-                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
+                        <img src={maskrosAsset.url} alt="Vecka 41 – Ljung" className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
                       </div>
                     );
                   }
