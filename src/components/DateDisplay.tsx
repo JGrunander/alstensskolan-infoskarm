@@ -3,7 +3,7 @@ import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useId } from "react";
 import year2025Asset from "@/assets/year-2025.png.asset.json";
 import blaklockaAsset from "@/assets/vecka39-blaklocka.png.asset.json";
-import maskrosAsset from "@/assets/vecka40-maskros.png.asset.json";
+import maskrosAsset from "@/assets/vecka41-ljung.png.asset.json";
 
 // Blåklocka (VECKA 39): visas söndag 20 sep 2026 kl 23:00 t.o.m. söndag 27 sep 23:59
 const isBlaklockaActive = (date: Date) => {
@@ -176,7 +176,7 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
                   if (isMaskrosActive(today)) {
                     return (
                       <div className="relative flex items-center justify-center" style={{ width: '176px', marginTop: '20mm', marginBottom: '-4px' }}>
-                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
+                        <img src={maskrosAsset.url} alt="Vecka 41 – Ljung" className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
                       </div>
                     );
                   }
