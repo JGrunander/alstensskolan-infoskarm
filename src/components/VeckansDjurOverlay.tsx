@@ -4,7 +4,7 @@ import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
 import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
 import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
 import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
-import grasand from "@/assets/veckans-djur-insekt/veckans-djur-grasand.png.asset.json";
+import groda from "@/assets/veckans-djur-insekt/veckans-djur-groda.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 
 interface VeckansDjurOverlayProps {
@@ -20,7 +20,7 @@ const DAY_IMAGES = {
   5: { image: fritidsFredag, alt: "Fritidsschema – fredag" },
 } as const;
 
-// Veckans djur/insekt (gräsanden) ersätter fritidsschemabilden på TV 3
+// Veckans djur/insekt (grodan) ersätter fritidsschemabilden på TV 3
 // från fredag 13:00 till söndag 23:00. Tidigare bilder ligger arkiverade
 // i samma bildsamling.
 const isVeckansDjurActive = (now: Date): boolean => {
@@ -38,7 +38,7 @@ const getDayImage = (now: Date) => {
   const day = now.getDay();
   const beforeSwitch = now.getHours() < 6;
 
-  if (isVeckansDjurActive(now)) return { image: grasand, alt: "Veckans djur/insekt – Gräsand" };
+  if (isVeckansDjurActive(now)) return { image: groda, alt: "Veckans djur/insekt – Groda" };
   if (day === 0 || day === 6) return DAY_IMAGES[1];
   if (day === 1 && beforeSwitch) return DAY_IMAGES[5];
   if (beforeSwitch) return DAY_IMAGES[(day - 1) as 1 | 2 | 3 | 4];
