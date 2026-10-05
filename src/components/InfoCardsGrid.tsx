@@ -367,6 +367,7 @@ const InfoCardsGrid = () => {
   const showSkolavslutningBase = isSkolavslutningWindow();
   const hasSpecialDaysData = displayDays.length > 0;
   const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
+  const isThreeCardLayout = !showSpecialCard;
   const gridCols = showSpecialCard ? "md:grid-cols-4" : "md:grid-cols-3";
 
   // Skolavslutning tar över hela slot:en under sista skolveckan
@@ -382,8 +383,8 @@ const InfoCardsGrid = () => {
 
   return (
     <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
-      <WeatherCard compact={showSpecialCard} />
-      <DateDisplay compact={showSpecialCard} />
+      <WeatherCard compact={showSpecialCard} large={isThreeCardLayout} />
+      <DateDisplay compact={showSpecialCard} large={isThreeCardLayout} />
       {showSpecialCard && (
         <>
             {shouldShowSkolavslutningCard ? (
@@ -523,7 +524,7 @@ const InfoCardsGrid = () => {
           ) : null}
         </>
       )}
-      <Nameday />
+      <Nameday large={isThreeCardLayout} />
     </div>
   );
 };

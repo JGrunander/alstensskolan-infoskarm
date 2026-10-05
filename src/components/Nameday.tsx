@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 
-const Nameday = () => {
+const Nameday = ({ large = false }: { large?: boolean }) => {
   const [nameday, setNameday] = useState<string>("Laddar...");
   const [specialDay, setSpecialDay] = useState<string>("");
   const { toast } = useToast();
@@ -77,8 +77,8 @@ const Nameday = () => {
             fill="url(#heart-grad)"
           />
         </svg>
-        <p className="text-[2rem] 2xl:text-[3rem] text-muted-foreground font-bold">Namnsdag</p>
-        <p className="text-[2.5rem] 2xl:text-[3.5rem] font-bold text-foreground">
+        <p className={`${large ? 'text-[2.25rem] 2xl:text-[3.25rem]' : 'text-[2rem] 2xl:text-[3rem]'} text-muted-foreground font-bold`}>Namnsdag</p>
+        <p className={`${large ? 'text-[2.8rem] 2xl:text-[3.85rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} max-w-full font-bold leading-tight text-foreground`}>
           {nameday}
         </p>
       </div>
