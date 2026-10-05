@@ -317,6 +317,10 @@ const Index = () => {
     const checkSchedule = () => {
       const newMode = getScheduleMode();
       setScheduleMode(prev => {
+        // Lämna den tillfälliga bilden direkt när perioden tar slut.
+        if (prev === 'rastaktiviteter-live' && newMode !== 'rastaktiviteter-live') {
+          setDisplayMode('main');
+        }
         // Auto-resume when entering rastaktiviteter window from paused
         if (prev === 'paused' && newMode === 'rastaktiviteter') {
           setIsPaused(false);
