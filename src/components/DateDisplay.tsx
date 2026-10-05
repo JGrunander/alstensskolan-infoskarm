@@ -88,9 +88,10 @@ const CurvedWeekLabel = ({ week, compact = false, textColor, strokeColor }: Curv
 
 interface DateDisplayProps {
   compact?: boolean;
+  large?: boolean;
 }
 
-const DateDisplay = ({ compact = false }: DateDisplayProps) => {
+const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
   const today = new Date();
 
 
@@ -172,43 +173,43 @@ const DateDisplay = ({ compact = false }: DateDisplayProps) => {
             </>
           ) : (
             <div className="flex w-full min-w-0 flex-col items-center gap-0">
-              <p className="max-w-full whitespace-nowrap text-[2.75rem] font-bold capitalize text-foreground 2xl:text-[3.4rem]" style={{ marginTop: '-3mm' }}>
+              <p className={`max-w-full whitespace-nowrap font-bold capitalize text-foreground ${large ? 'text-[3rem] 2xl:text-[3.7rem]' : 'text-[2.75rem] 2xl:text-[3.4rem]'}`} style={{ marginTop: '-3mm' }}>
                 {formatDateShort(today)}
               </p>
-              <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-6mm' }}>
-                <div className="flex justify-center">
-                  <img src={year2025Asset.url} alt="2026" className="h-[3.63rem] 2xl:h-[4.51rem] w-auto object-contain" style={{ marginTop: '6mm' }} />
+              <div className="grid w-full grid-cols-2 items-center" style={{ marginTop: '1mm' }}>
+                <div className="flex min-w-0 items-center justify-center">
+                  <img src={year2025Asset.url} alt="2026" className={`${large ? 'h-[4rem] 2xl:h-[4.9rem]' : 'h-[3.63rem] 2xl:h-[4.51rem]'} w-auto max-w-full object-contain`} />
                 </div>
-                <div className="flex justify-start">
+                <div className="flex min-w-0 items-center justify-center">
                 {(() => {
                   if (isBlaklockaActive(today)) {
                     return (
-                      <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '9mm', marginBottom: '-4px' }}>
-                        <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" className="w-full 2xl:w-[179px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
+                      <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[170px] 2xl:w-[179px]'}`}>
+                        <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" className="h-auto w-full" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
                       </div>
                     );
                   }
                   if (isLjungActive(today)) {
                     return (
-                      <div className="relative flex items-center justify-center" style={{ width: '176px', marginTop: '20mm', marginBottom: '-4px' }}>
-                        <img src={ljungAsset.url} alt="Vecka 41 – Ljung" className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
+                      <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[176px] 2xl:w-[184px]'}`}>
+                        <img src={ljungAsset.url} alt="Vecka 41 – Ljung" className="h-auto w-full" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
                       </div>
                     );
                   }
                   if (isMaskrosActive(today)) {
                     return (
-                      <div className="relative flex items-center justify-center" style={{ width: '176px', marginTop: '20mm', marginBottom: '-4px' }}>
-                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
+                      <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[176px] 2xl:w-[184px]'}`}>
+                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="h-auto w-full" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
                       </div>
                     );
                   }
                   const icon = getSeasonalWeekIcon(today);
                   return (
-                    <div className="relative flex items-center justify-center" style={{ width: '170px', marginTop: '9mm', marginBottom: '-4px' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[179px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}99)` }} />
+                    <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[170px] 2xl:w-[179px]'}`}>
+                      <img src={icon.src} alt="Säsongsikon" className="h-auto w-full" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}99)` }} />
                       {!icon.hasBakedWeekLabel && (
                       <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm - 2}mm` }}>
-                        <CurvedWeekLabel week={getWeekNumber(today)} textColor={icon.textColor} strokeColor={icon.strokeColor} />
+                        <CurvedWeekLabel week={getWeekNumber(today)} compact={large} textColor={icon.textColor} strokeColor={icon.strokeColor} />
                       </div>
                       )}
                     </div>
