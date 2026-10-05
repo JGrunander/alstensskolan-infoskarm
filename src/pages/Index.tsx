@@ -41,6 +41,7 @@ import SkolavslutningOverlay from "@/components/SkolavslutningOverlay";
 import VeckansDjurOverlay from "@/components/VeckansDjurOverlay";
 import OpenSceneOverlay from "@/components/OpenSceneOverlay";
 import CykeldagOverlay from "@/components/CykeldagOverlay";
+import RastaktiviteterOverlay from "@/components/RastaktiviteterOverlay";
 import Clock from "@/components/Clock";
 import ShieldLogo from "@/components/ShieldLogo";
 
@@ -69,10 +70,16 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene' | 'djur-only' | 'cykeldag';
+type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene' | 'djur-only' | 'cykeldag' | 'rastaktiviteter-live';
 
 const getScheduleMode = (): ScheduleMode => {
   const now = new Date();
+  // Tillfälliga rastaktiviteter på alla skärmar: måndag 5 oktober från
+  // kl. 16:15 till onsdag 7 oktober 2026 kl. 10:00.
+  const rastLiveStart = new Date(2026, 9, 5, 16, 15, 0);
+  const rastLiveEnd = new Date(2026, 9, 7, 10, 0, 0);
+  if (now >= rastLiveStart && now < rastLiveEnd) return 'rastaktiviteter-live';
+
   // Måndag 17 augusti 2026 kl 07:00–20:00 visas välkommen-tillbaka-bilden
   const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
   const end = new Date(2026, 7, 17, 23, 0, 0);
@@ -113,8 +120,14 @@ const getDjurOnlyRotation = (current: DisplayMode): { next: DisplayMode; duratio
   return { next: 'djur', duration: 25000 };
 };
 
+// Tillfällig rotation på alla tre skärmar: 25 s infoskärm → 20 s bild.
+const getRastLiveRotation = (current: DisplayMode): { next: DisplayMode; duration: number } => {
+  if (current === 'rastaktiviteter-live') return { next: 'main', duration: 20000 };
+  return { next: 'rastaktiviteter-live', duration: 25000 };
+};
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag';
+
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag' | 'rastaktiviteter-live';
 
 const Index = () => {
   const [clockPosition, setClockPosition] = useState(getClockPosition());
@@ -136,6 +149,14 @@ const Index = () => {
   const showEditorOverviewButton = isEditorMode() && isMain;
   
   const goToNextView = useCallback(() => {
+    if (scheduleMode === 'rastaktiviteter-live') {
+      const { next } = getRastLiveRotation(displayMode);
+      if (next === 'main') setIsTransitioningIn(true);
+      setDisplayMode(next);
+      if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
+      return;
+    }
+
     if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
       const { next } = scheduleMode === 'djur-only'
         ? getDjurOnlyRotation(displayMode)
@@ -203,6 +224,16 @@ const Index = () => {
   // Timer to switch between display modes
   useEffect(() => {
     if (isPaused) return;
+
+    if (scheduleMode === 'rastaktiviteter-live') {
+      const { next, duration } = getRastLiveRotation(displayMode);
+      const timer = setTimeout(() => {
+        if (next === 'main') setIsTransitioningIn(true);
+        setDisplayMode(next);
+        if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
+      }, duration);
+      return () => clearTimeout(timer);
+    }
 
     if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
       const { next, duration } = scheduleMode === 'djur-only'
@@ -286,6 +317,10 @@ const Index = () => {
     const checkSchedule = () => {
       const newMode = getScheduleMode();
       setScheduleMode(prev => {
+        // Lämna den tillfälliga bilden direkt när perioden tar slut.
+        if (prev === 'rastaktiviteter-live' && newMode !== 'rastaktiviteter-live') {
+          setDisplayMode('main');
+        }
         // Auto-resume when entering rastaktiviteter window from paused
         if (prev === 'paused' && newMode === 'rastaktiviteter') {
           setIsPaused(false);
@@ -301,7 +336,7 @@ const Index = () => {
         setIsPaused(true);
         setDisplayMode('main');
       }
-      if (newMode === 'djur-only' || newMode === 'cykeldag') setIsPaused(false);
+      if (newMode === 'djur-only' || newMode === 'cykeldag' || newMode === 'rastaktiviteter-live') setIsPaused(false);
       setEaster(isEasterDay());
     };
     const interval = setInterval(checkSchedule, 60000);
@@ -376,6 +411,7 @@ const Index = () => {
       <VeckansDjurOverlay visible={displayMode === 'djur'} />
       <OpenSceneOverlay visible={displayMode === 'open-scene'} />
       <CykeldagOverlay visible={displayMode === 'cykeldag'} />
+      <RastaktiviteterOverlay visible={displayMode === 'rastaktiviteter-live'} />
 
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
