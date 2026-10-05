@@ -21,14 +21,14 @@ const DAY_IMAGES = {
 } as const;
 
 // Veckans djur/insekt (grodan) ersätter fritidsschemabilden på TV 3
-// från fredag 13:00 till söndag 23:00. Tidigare bilder ligger arkiverade
-// i samma bildsamling.
+// från fredag 13:00 till söndag 23:59, då infoskärmen/fritidsschemat
+// tar över igen. Tidigare bilder ligger arkiverade i samma bildsamling.
 const isVeckansDjurActive = (now: Date): boolean => {
   const day = now.getDay();
   const hour = now.getHours();
   if (day === 5 && hour >= 13) return true;
   if (day === 6) return true;
-  if (day === 0 && hour < 23) return true;
+  if (day === 0 && (hour < 23 || (hour === 23 && now.getMinutes() < 59))) return true;
   return false;
 };
 
