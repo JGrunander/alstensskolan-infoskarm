@@ -120,9 +120,13 @@ const getDjurOnlyRotation = (current: DisplayMode): { next: DisplayMode; duratio
   return { next: 'djur', duration: 25000 };
 };
 
-// Tillfällig rotation på alla tre skärmar: 25 s infoskärm → 20 s bild.
-const getRastLiveRotation = (current: DisplayMode): { next: DisplayMode; duration: number } => {
-  if (current === 'rastaktiviteter-live') return { next: 'main', duration: 20000 };
+// Tillfällig rotation: TV1/2 visar infoskärm → rastaktiviteter, medan TV3
+// fortsätter med veckoschemat som ett tredje steg.
+const getRastLiveRotation = (current: DisplayMode, tvId: TvId): { next: DisplayMode; duration: number } => {
+  if (current === 'rastaktiviteter-live') {
+    return { next: tvId === 3 ? 'djur' : 'main', duration: 20000 };
+  }
+  if (current === 'djur') return { next: 'main', duration: 20000 };
   return { next: 'rastaktiviteter-live', duration: 25000 };
 };
 
@@ -150,7 +154,7 @@ const Index = () => {
   
   const goToNextView = useCallback(() => {
     if (scheduleMode === 'rastaktiviteter-live') {
-      const { next } = getRastLiveRotation(displayMode);
+      const { next } = getRastLiveRotation(displayMode, getTvId());
       if (next === 'main') setIsTransitioningIn(true);
       setDisplayMode(next);
       if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -226,7 +230,7 @@ const Index = () => {
     if (isPaused) return;
 
     if (scheduleMode === 'rastaktiviteter-live') {
-      const { next, duration } = getRastLiveRotation(displayMode);
+      const { next, duration } = getRastLiveRotation(displayMode, getTvId());
       const timer = setTimeout(() => {
         if (next === 'main') setIsTransitioningIn(true);
         setDisplayMode(next);
