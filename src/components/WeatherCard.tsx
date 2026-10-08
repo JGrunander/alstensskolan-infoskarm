@@ -1,5 +1,5 @@
-import { useEffect, useState, useRef } from "react";
-import { Cloud, CloudRain, CloudSnow, CloudHail, Sun, CloudSun, ArrowDown, ArrowUp } from "lucide-react";
+import { useEffect, useState, useRef, useId } from "react";
+import { Cloud, ArrowDown, ArrowUp } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import sunsetIcon from "@/assets/sunset-icon-new.png";
@@ -16,37 +16,30 @@ interface WeatherData {
   tomorrow: DayWeather;
 }
 
-const getWeatherDescription = (code: number, temperature?: number): string => {
+// Internal codes preserve mixed precipitation, which has no dedicated WMO code.
+const MIXED = 1001;
+const MIXED_THUNDER = 1002;
+const SNOW_THUNDER = 1003;
+
+export const getWeatherDescription = (code: number, _temperature?: number): string => {
   if (code === 0) return "Klart";
   if (code === 1) return "Mestadels klart";
   if (code === 2) return "Delvis molnigt";
   if (code === 3) return "Mulet";
   if (code === 45 || code === 48) return "Dimma";
-  
-  // Precipitation codes — adjust description based on temperature
-  const isPrecipitation = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 71 && code <= 77) || (code >= 85 && code <= 86) || code >= 95;
-  if (isPrecipitation && temperature !== undefined) {
-    if (code >= 95) {
-      if (temperature >= 1) return "Åskväder med regn";
-      if (temperature === 0) return "Åskväder med snöblandat regn";
-      return "Åskväder med snö";
-    }
-    if (temperature >= 1) return "Regn";
-    if (temperature === 0) return "Snöblandat regn";
-    return "Snöfall";
-  }
-  
-  // Fallback without temperature
-  if (code >= 51 && code <= 55) return "Duggregn";
-  if (code >= 56 && code <= 57) return "Underkylt duggregn";
-  if (code >= 61 && code <= 65) return "Regn";
-  if (code >= 66 && code <= 67) return "Underkylt regn";
-  if (code >= 71 && code <= 75) return "Snöfall";
+  if ([51, 53, 55].includes(code)) return "Duggregn";
+  if ([56, 57].includes(code)) return "Underkylt duggregn";
+  if ([61, 63, 65].includes(code)) return "Regn";
+  if ([66, 67].includes(code)) return "Underkylt regn";
+  if ([71, 73, 75].includes(code)) return "Snöfall";
   if (code === 77) return "Snökorn";
-  if (code >= 80 && code <= 82) return "Regnskurar";
-  if (code >= 85 && code <= 86) return "Snöbyar";
+  if ([80, 81, 82].includes(code)) return "Regnskurar";
+  if ([85, 86].includes(code)) return "Snöbyar";
+  if (code === MIXED) return "Snöblandat regn";
+  if (code === MIXED_THUNDER) return "Åska med snöblandat regn";
+  if (code === SNOW_THUNDER) return "Åskväder med snö";
   if (code === 95) return "Åskväder";
-  if (code >= 96 && code <= 99) return "Åskväder med hagel";
+  if ([96, 99].includes(code)) return "Åskväder med hagel";
   return "Okänt";
 };
 
@@ -66,72 +59,100 @@ const getFeelsLikeStyle = (feelsLike: number, actual: number): string => {
   return base;
 };
 
-const WeatherIcon = ({ code, className }: { code: number; className?: string }) => {
-  if (code === 0) return <Sun className={className} />;
-  if (code >= 1 && code <= 2) return <CloudSun className={className} />;
-  if (code === 3 || code === 45 || code === 48) return <Cloud className={className} />;
-  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return <CloudRain className={className} />;
-  if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return <CloudSnow className={className} />;
-  return <Cloud className={className} />;
-};
+const isClearWeather = (code: number): boolean => code >= 0 && code <= 2;
 
-// Vädereffekterna ligger som ett mjukt överlägg över hela kortet.
+type WeatherFx = 'sun' | 'clouds' | 'rain' | 'snow' | 'mixed' | 'hail' | 'none';
 
-const Sunshine = ({ compact = false }: { compact?: boolean }) => {
-  const topOffset = compact ? 'calc(38%)' : 'calc(35%)';
-  const leftOffset = '50%';
-  return (
-  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
-    {/* Warm golden glow */}
-    <div className="absolute -translate-x-1/2 -translate-y-1/2 w-40 h-40 2xl:w-56 2xl:h-56 rounded-full bg-yellow-300/20 blur-3xl animate-pulse" style={{ top: topOffset, left: leftOffset }} />
-    {/* Sun rays rotating */}
-    <div className="absolute -translate-x-1/2 -translate-y-1/2 w-24 h-24 2xl:w-32 2xl:h-32" style={{ top: topOffset, left: leftOffset }}>
-      <div className="w-full h-full animate-[spin_20s_linear_infinite]">
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute top-1/2 left-1/2 w-0.5 h-10 2xl:h-14 bg-gradient-to-b from-yellow-400/40 to-transparent origin-bottom"
-            style={{ transform: `translate(-50%, -100%) rotate(${i * 45}deg)` }}
-          />
-        ))}
-      </div>
-    </div>
-    {/* Corner sparkles */}
-    <div className="absolute top-2 right-3 w-2 h-2 bg-yellow-400/60 rounded-full animate-ping" style={{ animationDuration: '3s' }} />
-    <div className="absolute top-4 left-4 w-1.5 h-1.5 bg-amber-300/50 rounded-full animate-ping" style={{ animationDuration: '4s', animationDelay: '1s' }} />
-  </div>
-  );
-};
-
-// Svag väderikon i mitten av kortet (där solstrålarna annars syns), kopplad mot
-// aktuellt väder: moln, regnmoln, snömoln eller hagel. Ligger bakom texten.
-const FaintWeatherIcon = ({ fx, compact = false }: { fx: 'clouds' | 'rain' | 'snow' | 'hail'; compact?: boolean }) => {
-  const Icon = fx === 'rain' ? CloudRain : fx === 'snow' ? CloudSnow : fx === 'hail' ? CloudHail : Cloud;
-  const topOffset = compact ? 'calc(38% - 4mm)' : 'calc(35% - 4mm)';
-  return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
-      <Icon
-        className="absolute -translate-x-1/2 -translate-y-1/2 text-slate-400/15 w-28 h-28 2xl:w-40 2xl:h-40"
-        style={{ top: topOffset, left: '50%' }}
-        strokeWidth={1.2}
-      />
-    </div>
-  );
-};
-
-
-const isClearWeather = (code: number): boolean => code <= 2;
-
-type WeatherFx = 'sun' | 'clouds' | 'rain' | 'snow' | 'hail' | 'none';
-
-const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx => {
-  if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return 'snow';
-  if (code >= 96 && code <= 99) return 'hail';
-  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return 'rain';
+export const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx => {
+  if (code === MIXED || code === MIXED_THUNDER) return 'mixed';
+  if ([71, 73, 75, 77, 85, 86, SNOW_THUNDER].includes(code)) return 'snow';
+  if ([96, 99].includes(code)) return 'hail';
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95].includes(code)) return 'rain';
   if (code === 3 || code === 45 || code === 48) return 'clouds';
   if (code === 2) return isAfterSunset ? 'clouds' : 'sun';
-  if (code <= 2) return isAfterSunset ? 'none' : 'sun';
+  if (isClearWeather(code)) return isAfterSunset ? 'none' : 'sun';
   return 'clouds';
+};
+
+// One stationary, measured container for every condition. Its square stays clear
+// of actual text bounds; on extremely tight cards it hides instead of covering text.
+const FaintWeatherIcon = ({ fx, compact, large, cardRef }: {
+  fx: WeatherFx; compact: boolean; large: boolean;
+  cardRef: React.RefObject<HTMLDivElement>;
+}) => {
+  const iconRef = useRef<HTMLDivElement>(null);
+  const gradientId = useId();
+  const [size, setSize] = useState(0);
+  useEffect(() => {
+    const card = cardRef.current;
+    const icon = iconRef.current;
+    if (!card || !icon) return;
+    let disposed = false;
+    const measure = () => {
+      if (disposed) return;
+      const bounds = card.getBoundingClientRect();
+      const anchor = icon.getBoundingClientRect();
+      const x = anchor.left + anchor.width / 2;
+      const y = anchor.top + anchor.height / 2;
+      let radius = Math.min(x - bounds.left, bounds.right - x, y - bounds.top, bounds.bottom - y);
+      card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const rect = element.matches('p') ? range.getBoundingClientRect() : element.getBoundingClientRect();
+        const dx = Math.max(rect.left - x, x - rect.right, 0);
+        const dy = Math.max(rect.top - y, y - rect.bottom, 0);
+        radius = Math.min(radius, Math.max(dx, dy) - 5);
+      });
+      const cap = compact ? 64 : large ? 88 : 80;
+      setSize(Math.max(0, Math.min(cap, bounds.width * 0.18, radius * 2)));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(card);
+    card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => observer.observe(element));
+    const mutations = new MutationObserver(measure);
+    mutations.observe(card, { childList: true, characterData: true, subtree: true });
+    measure();
+    document.fonts.ready.then(measure);
+    return () => { disposed = true; observer.disconnect(); mutations.disconnect(); };
+  }, [cardRef, compact, large, fx]);
+
+  const snow = fx === 'snow' || fx === 'mixed';
+  const rain = fx === 'rain' || fx === 'mixed';
+  return (
+    <div ref={iconRef} data-weather-icon={fx} aria-hidden="true"
+      className="weather-symbol absolute pointer-events-none -translate-x-1/2 -translate-y-1/2"
+      style={{ left: '50%', top: compact ? 'calc(38% - 4mm)' : 'calc(35% - 4mm)', width: size, height: size, visibility: size < 16 || fx === 'none' ? 'hidden' : 'visible' }}>
+      <style>{`
+        .weather-symbol { --weather-sun: var(--accent); --weather-sun-warm: 38 92% 57%; --weather-cloud: 210 18% 63%; --weather-cloud-fill: 210 30% 95%; --weather-rain: 207 85% 49%; --weather-snow: 202 75% 86%; --weather-snow-edge: 205 52% 56%; }
+        .weather-symbol svg { display: block; width: 100%; height: 100%; }
+      `}</style>
+      <svg viewBox="0 0 64 64" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {fx === 'sun' ? <>
+          <defs><linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="hsl(var(--weather-sun))" />
+            <stop offset="1" stopColor="hsl(var(--weather-sun-warm))" />
+          </linearGradient></defs>
+          <circle cx="32" cy="32" r="13" fill={`url(#${gradientId})`} />
+          <g stroke="hsl(var(--weather-sun-warm))" strokeWidth="3.5">
+            <path d="M32 7v6 M32 51v6 M7 32h6 M51 32h6 M14.3 14.3l4.2 4.2 M45.5 45.5l4.2 4.2 M14.3 49.7l4.2-4.2 M45.5 18.5l4.2-4.2" />
+          </g>
+        </> : <>
+          <path d={fx === 'clouds' ? 'M17 47h31a10 10 0 0 0 1-20 17 17 0 0 0-32-3 12 12 0 0 0 0 23Z' : 'M17 36h31a9 9 0 0 0 1-18 16 16 0 0 0-30-2 10 10 0 0 0-2 20Z'}
+            fill="hsl(var(--weather-cloud-fill) / 0.85)" stroke="hsl(var(--weather-cloud))" strokeWidth="2.5" />
+          {rain && <g stroke="hsl(var(--weather-rain))" strokeWidth="3.5">
+            <path d={fx === 'mixed' ? 'M20 43l-3 7 M18 54l-2 4' : 'M20 43l-3 7 M34 43l-3 7 M48 43l-3 7 M27 54l-2 4 M41 54l-2 4'} />
+          </g>}
+          {snow && <g stroke="hsl(var(--weather-snow-edge))" strokeWidth="3.5">
+            <path d={fx === 'mixed' ? 'M40 42v14 M34 45l12 8 M34 53l12-8' : 'M22 42v14 M16 45l12 8 M16 53l12-8 M44 42v14 M38 45l12 8 M38 53l12-8'} />
+            <path d={fx === 'mixed' ? 'M40 42v14 M34 45l12 8 M34 53l12-8' : 'M22 42v14 M16 45l12 8 M16 53l12-8 M44 42v14 M38 45l12 8 M38 53l12-8'} stroke="hsl(var(--weather-snow))" strokeWidth="1.8" />
+          </g>}
+          {fx === 'hail' && <g fill="hsl(var(--weather-snow))" stroke="hsl(var(--weather-snow-edge))" strokeWidth="2">
+            <circle cx="20" cy="47" r="3" /><circle cx="34" cy="54" r="3" /><circle cx="48" cy="47" r="3" />
+          </g>}
+        </>}
+      </svg>
+    </div>
+  );
 };
 
 const WEATHER_CACHE_KEY = 'weather_cache';
@@ -196,14 +217,16 @@ const fetchFromYrNo = async (): Promise<WeatherData> => {
   return { today: parseEntry(todayEntry), tomorrow: parseEntry(tomorrowEntry) };
 };
 
-const yrSymbolToWmo = (symbol: string): number => {
+export const yrSymbolToWmo = (symbol: string): number => {
   const base = symbol.replace(/_day|_night|_polartwilight/g, '');
+  if (base.includes('sleet')) return base.includes('thunder') ? MIXED_THUNDER : MIXED;
+  if (base.includes('snow') && base.includes('thunder')) return SNOW_THUNDER;
   const map: Record<string, number> = {
     clearsky: 0, fair: 1, partlycloudy: 2, cloudy: 3,
     fog: 45, lightrain: 61, rain: 63, heavyrain: 65,
     lightrainshowers: 80, rainshowers: 80, heavyrainshowers: 82,
-    lightsleet: 66, sleet: 66, heavysleet: 67,
-    lightsleetshowers: 66, sleetshowers: 66, heavysleetshowers: 67,
+    lightsleet: MIXED, sleet: MIXED, heavysleet: MIXED,
+    lightsleetshowers: MIXED, sleetshowers: MIXED, heavysleetshowers: MIXED,
     lightsnow: 71, snow: 73, heavysnow: 75,
     lightsnowshowers: 85, snowshowers: 85, heavysnowshowers: 86,
     rainandthunder: 95, heavyrainandthunder: 95,
@@ -215,6 +238,19 @@ const yrSymbolToWmo = (symbol: string): number => {
     heavysleetandthunder: 95, heavysnowandthunder: 95,
   };
   return map[base] ?? 3;
+};
+
+export const smhiToWmo = (wsymb2: number): number => {
+  const map: Record<number, number> = {
+    1: 0, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3, 7: 45,
+    8: 80, 9: 81, 10: 82, 11: 95,
+    12: MIXED, 13: MIXED, 14: MIXED,
+    15: 85, 16: 85, 17: 86,
+    18: 61, 19: 63, 20: 65, 21: 95,
+    22: MIXED, 23: MIXED, 24: MIXED,
+    25: 71, 26: 73, 27: 75,
+  };
+  return map[wsymb2] ?? 3;
 };
 
 const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
@@ -247,6 +283,7 @@ const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
 };
 
 const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
 
@@ -349,19 +386,6 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
             ? entry : closest;
         });
         
-        const smhiToWmo = (wsymb2: number): number => {
-          const map: Record<number, number> = {
-            1: 0, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3,
-            7: 3, 8: 61, 9: 61, 10: 65,
-            11: 80, 12: 61, 13: 65,
-            14: 80, 15: 71, 16: 71, 17: 75,
-            18: 71, 19: 71, 20: 75,
-            21: 95, 22: 71, 23: 71, 24: 71,
-            25: 65, 26: 75, 27: 75,
-          };
-          return map[wsymb2] ?? 3;
-        };
-        
         const todayTemp = Math.round(getParam(todayEntry, 't'));
         const todayWsymb = getParam(todayEntry, 'Wsymb2');
         const todayWmo = smhiToWmo(todayWsymb);
@@ -434,10 +458,9 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const showSun = fx === 'sun';
 
   return (
-    <Card className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      {showSun && <Sunshine compact={compact} />}
-      {(fx === 'clouds' || fx === 'rain' || fx === 'snow' || fx === 'hail') && <FaintWeatherIcon fx={fx} compact={compact} />}
-      <div className={`flex items-start justify-center relative z-10 ${compact ? 'gap-4 2xl:gap-8' : 'gap-12 2xl:gap-16'}`} style={{ marginTop: '-1mm' }}>
+    <Card ref={cardRef} className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
+      <FaintWeatherIcon fx={fx} compact={compact} large={large} cardRef={cardRef} />
+      <div data-weather-forecast className={`flex items-start justify-center relative z-10 ${compact ? 'gap-4 2xl:gap-8' : 'gap-12 2xl:gap-16'}`} style={{ marginTop: '-1mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
           <div className="text-center leading-[1.15]">
@@ -475,7 +498,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
       </div>
       {/* Sun time display */}
       {isAfterSunset && sunriseTime ? (
-        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '1mm' }}>
+        <div data-weather-suntimes className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '1mm' }}>
           <img 
             src={sunsetIcon} 
             alt="Soluppgång"
@@ -487,7 +510,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
           </span>
         </div>
       ) : sunsetTime ? (
-        <div className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '3mm' }}>
+        <div data-weather-suntimes className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '3mm' }}>
           <img 
             src={sunsetIcon} 
             alt="Solnedgång" 
