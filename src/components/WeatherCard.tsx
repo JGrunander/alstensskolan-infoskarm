@@ -61,7 +61,7 @@ const getFeelsLikeStyle = (feelsLike: number, actual: number): string => {
 
 const isClearWeather = (code: number): boolean => code >= 0 && code <= 2;
 
-type WeatherFx = 'sun' | 'clouds' | 'rain' | 'snow' | 'mixed' | 'hail' | 'none';
+type WeatherFx = 'sun' | 'moon' | 'partly-cloudy' | 'night-cloudy' | 'clouds' | 'rain' | 'snow' | 'mixed' | 'hail';
 
 export const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx => {
   if (code === MIXED || code === MIXED_THUNDER) return 'mixed';
@@ -69,85 +69,134 @@ export const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx =>
   if ([96, 99].includes(code)) return 'hail';
   if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95].includes(code)) return 'rain';
   if (code === 3 || code === 45 || code === 48) return 'clouds';
-  if (code === 2) return isAfterSunset ? 'clouds' : 'sun';
-  if (isClearWeather(code)) return isAfterSunset ? 'none' : 'sun';
+  if (code === 2) return isAfterSunset ? 'night-cloudy' : 'partly-cloudy';
+  if (isClearWeather(code)) return isAfterSunset ? 'moon' : 'sun';
   return 'clouds';
 };
 
+type IconRect = { left: number; right: number; top: number; bottom: number };
+
+// Every text fragment is an obstacle, not the union of differently aligned lines.
+// A centred rectangle collides only when BOTH axes overlap the expanded obstacle.
+export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text: IconRect[], cap: number) => {
+  const maxWidth = Math.max(0, Math.min(cap, 2 * Math.min(x - bounds.left, bounds.right - x)));
+  const maxHeight = Math.max(0, Math.min(cap, 2 * Math.min(y - bounds.top, bounds.bottom - y)));
+  const gaps = text.map(rect => ({
+    horizontal: Math.max(0, rect.left - x - 5.5, x - rect.right - 5.5),
+    vertical: Math.max(0, rect.top - y - 5.5, y - rect.bottom - 5.5),
+  }));
+  const square = Math.max(0, Math.min(maxWidth, maxHeight, ...gaps.map(gap => 2 * Math.max(gap.horizontal, gap.vertical))));
+  if (square >= cap * 0.8) return { width: square, height: square };
+  // A portrait/landscape illustration can use a narrow gap without becoming a
+  // microscopic square. Limit distortion to 2:1 and maximise actual visible area.
+  let best = { width: square, height: square };
+  for (const width of [maxWidth, square, ...gaps.map(gap => Math.min(maxWidth, gap.horizontal * 2))]) {
+    const height = Math.min(maxHeight, width * 2, ...gaps.filter(gap => width > gap.horizontal * 2 + 0.01).map(gap => gap.vertical * 2));
+    const candidate = { width: Math.min(width, height * 2), height };
+    if (candidate.width * candidate.height > best.width * best.height) best = candidate;
+  }
+  return best;
+};
+
 // One stationary, measured container for every condition. Its square stays clear
-// of actual text bounds; on extremely tight cards it hides instead of covering text.
+// of text; tighter gaps use a fuller rectangular illustration at the same anchor.
 const FaintWeatherIcon = ({ fx, compact, large, cardRef }: {
   fx: WeatherFx; compact: boolean; large: boolean;
   cardRef: React.RefObject<HTMLDivElement>;
 }) => {
   const iconRef = useRef<HTMLDivElement>(null);
-  const gradientId = useId();
-  const [size, setSize] = useState(0);
+  const gradientId = useId().replace(/:/g, '');
+  const [size, setSize] = useState({ width: 0, height: 0 });
   useEffect(() => {
     const card = cardRef.current;
     const icon = iconRef.current;
     if (!card || !icon) return;
     let disposed = false;
+    let frame = 0;
     const measure = () => {
       if (disposed) return;
       const bounds = card.getBoundingClientRect();
-      const anchor = icon.getBoundingClientRect();
-      const x = anchor.left + anchor.width / 2;
-      const y = anchor.top + anchor.height / 2;
-      let radius = Math.min(x - bounds.left, bounds.right - x, y - bounds.top, bounds.bottom - y);
+      // Read the fixed CSS anchor, never the changing icon's dimensions.
+      const x = bounds.left + card.clientLeft + card.clientWidth / 2;
+      const y = bounds.top + card.clientTop + card.clientHeight * (compact ? 0.38 : 0.35) - 4 * 96 / 25.4;
+      const text: IconRect[] = [];
       card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => {
-        const range = document.createRange();
-        range.selectNodeContents(element);
-        const rect = element.matches('p') ? range.getBoundingClientRect() : element.getBoundingClientRect();
-        const dx = Math.max(rect.left - x, x - rect.right, 0);
-        const dy = Math.max(rect.top - y, y - rect.bottom, 0);
-        radius = Math.min(radius, Math.max(dx, dy) - 5);
+        if (element.matches('p')) {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          text.push(...Array.from(range.getClientRects()).filter(rect => rect.width > 0 && rect.height > 0));
+        } else text.push(element.getBoundingClientRect());
       });
-      const cap = compact ? 64 : large ? 88 : 80;
-      setSize(Math.max(0, Math.min(cap, bounds.width * 0.18, radius * 2)));
+      const next = measureWeatherIcon(bounds, x, y, text, compact ? 90 : large ? 125 : 110);
+      setSize(previous => Math.abs(previous.width - next.width) < 0.001 && Math.abs(previous.height - next.height) < 0.001 ? previous : next);
     };
-    const observer = new ResizeObserver(measure);
+    const schedule = () => {
+      if (disposed) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    };
+    const observer = new ResizeObserver(schedule);
     observer.observe(card);
     card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => observer.observe(element));
-    const mutations = new MutationObserver(measure);
+    // Watch text/row insertion too: sun times may arrive after the first measure.
+    // Icon size changes only style attributes, which are deliberately not observed.
+    const mutations = new MutationObserver(schedule);
     mutations.observe(card, { childList: true, characterData: true, subtree: true });
-    measure();
-    document.fonts.ready.then(measure);
-    return () => { disposed = true; observer.disconnect(); mutations.disconnect(); };
+    window.addEventListener('resize', schedule);
+    schedule();
+    document.fonts.ready.then(schedule);
+    return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); mutations.disconnect(); window.removeEventListener('resize', schedule); };
   }, [cardRef, compact, large, fx]);
 
   const snow = fx === 'snow' || fx === 'mixed';
   const rain = fx === 'rain' || fx === 'mixed';
+  const celestial = fx === 'sun' || fx === 'moon';
+  const partly = fx === 'partly-cloudy' || fx === 'night-cloudy';
+  const moon = fx === 'moon' || fx === 'night-cloudy';
   return (
     <div ref={iconRef} data-weather-icon={fx} aria-hidden="true"
       className="weather-symbol absolute pointer-events-none -translate-x-1/2 -translate-y-1/2"
-      style={{ left: '50%', top: compact ? 'calc(38% - 4mm)' : 'calc(35% - 4mm)', width: size, height: size, visibility: size < 16 || fx === 'none' ? 'hidden' : 'visible' }}>
+      style={{ left: '50%', top: compact ? 'calc(38% - 4mm)' : 'calc(35% - 4mm)', width: size.width, height: size.height, visibility: Math.min(size.width, size.height) < 12 ? 'hidden' : 'visible' }}>
       <style>{`
-        .weather-symbol { --weather-sun: var(--accent); --weather-sun-warm: 38 92% 57%; --weather-cloud: 210 18% 63%; --weather-cloud-fill: 210 30% 95%; --weather-rain: 207 85% 49%; --weather-snow: 202 75% 86%; --weather-snow-edge: 205 52% 56%; }
+        .weather-symbol { --weather-sun: 46 100% 65%; --weather-sun-warm: 32 98% 52%; --weather-sun-edge: 30 90% 40%; --weather-cloud: 211 22% 45%; --weather-cloud-fill: 210 35% 99%; --weather-cloud-shade: 212 30% 79%; --weather-rain: 205 95% 54%; --weather-rain-edge: 210 88% 36%; --weather-snow: 194 100% 88%; --weather-snow-edge: 203 76% 43%; --weather-moon: 48 100% 85%; --weather-moon-shade: 39 80% 62%; }
         .weather-symbol svg { display: block; width: 100%; height: 100%; }
       `}</style>
-      <svg viewBox="0 0 64 64" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {fx === 'sun' ? <>
-          <defs><linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="hsl(var(--weather-sun))" />
-            <stop offset="1" stopColor="hsl(var(--weather-sun-warm))" />
-          </linearGradient></defs>
-          <circle cx="32" cy="32" r="13" fill={`url(#${gradientId})`} />
-          <g stroke="hsl(var(--weather-sun-warm))" strokeWidth="3.5">
-            <path d="M32 7v6 M32 51v6 M7 32h6 M51 32h6 M14.3 14.3l4.2 4.2 M45.5 45.5l4.2 4.2 M14.3 49.7l4.2-4.2 M45.5 18.5l4.2-4.2" />
-          </g>
-        </> : <>
-          <path d={fx === 'clouds' ? 'M17 47h31a10 10 0 0 0 1-20 17 17 0 0 0-32-3 12 12 0 0 0 0 23Z' : 'M17 36h31a9 9 0 0 0 1-18 16 16 0 0 0-30-2 10 10 0 0 0-2 20Z'}
-            fill="hsl(var(--weather-cloud-fill) / 0.85)" stroke="hsl(var(--weather-cloud))" strokeWidth="2.5" />
-          {rain && <g stroke="hsl(var(--weather-rain))" strokeWidth="3.5">
-            <path d={fx === 'mixed' ? 'M20 43l-3 7 M18 54l-2 4' : 'M20 43l-3 7 M34 43l-3 7 M48 43l-3 7 M27 54l-2 4 M41 54l-2 4'} />
+      <svg viewBox="0 0 64 64" preserveAspectRatio={celestial ? 'xMidYMid meet' : 'none'} fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <defs>
+          <linearGradient id={`${gradientId}-sun`} x1="0" y1="0" x2="0.8" y2="1">
+            <stop stopColor="hsl(var(--weather-sun))" /><stop offset="1" stopColor="hsl(var(--weather-sun-warm))" />
+          </linearGradient>
+          <linearGradient id={`${gradientId}-cloud`} x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="hsl(var(--weather-cloud-fill))" /><stop offset="1" stopColor="hsl(var(--weather-cloud-shade))" />
+          </linearGradient>
+          <linearGradient id={`${gradientId}-moon`} x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="hsl(var(--weather-moon))" /><stop offset="1" stopColor="hsl(var(--weather-moon-shade))" />
+          </linearGradient>
+        </defs>
+        {(celestial || partly) && <g transform={partly ? 'translate(3 -2) scale(.72)' : undefined}>
+          {moon ? <path d="M43 7A25 25 0 1 0 57 42C37 47 22 25 43 7Z" fill={`url(#${gradientId}-moon)`} stroke="hsl(var(--weather-sun-edge))" strokeWidth="2.5" /> : <>
+            <g stroke="hsl(var(--weather-sun-warm))" strokeWidth="5">
+              <path d="M32 4v6 M32 54v6 M4 32h6 M54 32h6 M12 12l4 4 M48 48l4 4 M12 52l4-4 M48 16l4-4" />
+            </g>
+            <circle cx="32" cy="32" r="18" fill={`url(#${gradientId}-sun)`} stroke="hsl(var(--weather-sun-edge))" strokeWidth="2" />
+            <path d="M21 29a12 12 0 0 1 11-9" stroke="hsl(var(--weather-sun))" strokeWidth="3" />
+          </>}
+        </g>}
+        {!celestial && <>
+          <path d={fx === 'clouds' || partly ? 'M16 53h33a12 12 0 0 0 1-24 17 17 0 0 0-32-4 14 14 0 0 0-2 28Z' : 'M15 36h34a11 11 0 0 0 1-22 17 17 0 0 0-32-3 13 13 0 0 0-3 25Z'}
+            fill={`url(#${gradientId}-cloud)`} stroke="hsl(var(--weather-cloud))" strokeWidth="2.5" />
+          <path d={fx === 'clouds' || partly ? 'M22 29c3-7 14-9 20-2' : 'M22 15c3-7 14-9 20-2'} stroke="hsl(var(--weather-cloud-fill))" strokeWidth="3" />
+          {rain && <g fill="hsl(var(--weather-rain))" stroke="hsl(var(--weather-rain-edge))" strokeWidth="1.5">
+            {(fx === 'mixed' ? [17, 28] : [16, 32, 48]).map(x => <path key={x} d={`M${x + 2} 41c-2 4-7 8-7 12a4 4 0 0 0 8 1c1-4-1-9-1-13Z`} />)}
           </g>}
-          {snow && <g stroke="hsl(var(--weather-snow-edge))" strokeWidth="3.5">
-            <path d={fx === 'mixed' ? 'M40 42v14 M34 45l12 8 M34 53l12-8' : 'M22 42v14 M16 45l12 8 M16 53l12-8 M44 42v14 M38 45l12 8 M38 53l12-8'} />
-            <path d={fx === 'mixed' ? 'M40 42v14 M34 45l12 8 M34 53l12-8' : 'M22 42v14 M16 45l12 8 M16 53l12-8 M44 42v14 M38 45l12 8 M38 53l12-8'} stroke="hsl(var(--weather-snow))" strokeWidth="1.8" />
+          {snow && <g stroke="hsl(var(--weather-snow-edge))" strokeWidth="4">
+            {(fx === 'mixed' ? [46] : [19, 45]).map(x => <g key={x}>
+              <path d={`M${x} 42v16 M${x - 7} 46l14 8 M${x - 7} 54l14-8`} />
+              <path d={`M${x} 42v16 M${x - 7} 46l14 8 M${x - 7} 54l14-8`} stroke="hsl(var(--weather-snow))" strokeWidth="2" />
+            </g>)}
           </g>}
-          {fx === 'hail' && <g fill="hsl(var(--weather-snow))" stroke="hsl(var(--weather-snow-edge))" strokeWidth="2">
-            <circle cx="20" cy="47" r="3" /><circle cx="34" cy="54" r="3" /><circle cx="48" cy="47" r="3" />
+          {fx === 'hail' && <g fill="hsl(var(--weather-snow))" stroke="hsl(var(--weather-snow-edge))" strokeWidth="2.5">
+            <circle cx="16" cy="47" r="4.5" /><circle cx="32" cy="56" r="4.5" /><circle cx="48" cy="47" r="4.5" />
           </g>}
         </>}
       </svg>
@@ -455,7 +504,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   const effectiveTodayCode = forceRain ? 63 : weather.today.weatherCode;
   const fx = getWeatherFx(effectiveTodayCode, forceRain ? false : isAfterSunset);
-  const showSun = fx === 'sun';
+  const showSun = fx === 'sun' || fx === 'partly-cloudy';
 
   return (
     <Card ref={cardRef} className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
