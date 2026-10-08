@@ -12,7 +12,31 @@ const sections = [
 const js = ts.transpileModule(sections.join('\n').replaceAll('export const', 'const'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.None },
 }).outputText;
-const { getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon } = new Function(`${js}; return {getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon};`)();
+const { getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherPngPath, WEATHER_PNG_SCALE } = new Function(`${js}; return {getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherPngPath, WEATHER_PNG_SCALE};`)();
+
+describe('Optional uploaded PNG weather icons', () => {
+  test('today codes select the eight exact public paths', () => {
+    const groups = [
+      ['01-sol', [0, 1]], ['02-delvis-molnigt', [2]], ['03-mulet', [3, 45, 48]],
+      ['04-regn', [51, 53, 55, 56, 57, 61, 63, 66, 80, 81]],
+      ['05-sno', [71, 73, 75, 77, 85, 86]],
+      ['06-snoblandat-regn', [yrSymbolToWmo('sleet_day'), smhiToWmo(22)]],
+      ['07-kraftigt-regn', [65, 67, 82]],
+      ['08-aska', [95, 96, 99, yrSymbolToWmo('sleetandthunder'), yrSymbolToWmo('snowandthunder')]],
+    ];
+    for (const [name, codes] of groups) {
+      for (const code of codes) expect(getWeatherPngPath(code, false)).toBe(`/weather-icons/${name}.png`);
+    }
+  });
+  test('night skies and unknown codes retain SVG fallback', () => {
+    for (const code of [0, 1, 2, -1, 9999]) expect(getWeatherPngPath(code, true)).toBeNull();
+    expect(getWeatherPngPath(63, true)).toBe('/weather-icons/04-regn.png');
+  });
+  test('PNG dimensions reduce by exactly fifteen percent', () => {
+    expect(WEATHER_PNG_SCALE).toBe(0.85);
+    expect(100 * WEATHER_PNG_SCALE).toBe(85);
+  });
+});
 
 describe('Provider precipitation semantics', () => {
   test('snow codes remain snow, freezing rain remains rain', () => {
