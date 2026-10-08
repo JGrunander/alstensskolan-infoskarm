@@ -96,7 +96,9 @@ const FaintWeatherIcon = ({ fx, compact, large, cardRef }: {
       const y = anchor.top + anchor.height / 2;
       let radius = Math.min(x - bounds.left, bounds.right - x, y - bounds.top, bounds.bottom - y);
       card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => {
-        const rect = element.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const rect = element.matches('p') ? range.getBoundingClientRect() : element.getBoundingClientRect();
         const dx = Math.max(rect.left - x, x - rect.right, 0);
         const dy = Math.max(rect.top - y, y - rect.bottom, 0);
         radius = Math.min(radius, Math.max(dx, dy) - 5);
@@ -107,9 +109,11 @@ const FaintWeatherIcon = ({ fx, compact, large, cardRef }: {
     const observer = new ResizeObserver(measure);
     observer.observe(card);
     card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => observer.observe(element));
+    const mutations = new MutationObserver(measure);
+    mutations.observe(card, { childList: true, characterData: true, subtree: true });
     measure();
     document.fonts.ready.then(measure);
-    return () => { disposed = true; observer.disconnect(); };
+    return () => { disposed = true; observer.disconnect(); mutations.disconnect(); };
   }, [cardRef, compact, large, fx]);
 
   const snow = fx === 'snow' || fx === 'mixed';
