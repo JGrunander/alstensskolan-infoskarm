@@ -82,8 +82,8 @@ export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text:
   const maxWidth = Math.max(0, Math.min(cap, 2 * Math.min(x - bounds.left, bounds.right - x)));
   const maxHeight = Math.max(0, Math.min(cap, 2 * Math.min(y - bounds.top, bounds.bottom - y)));
   const gaps = text.map(rect => ({
-    horizontal: Math.max(0, rect.left - x - 5, x - rect.right - 5),
-    vertical: Math.max(0, rect.top - y - 5, y - rect.bottom - 5),
+    horizontal: Math.max(0, rect.left - x - 5.5, x - rect.right - 5.5),
+    vertical: Math.max(0, rect.top - y - 5.5, y - rect.bottom - 5.5),
   }));
   const square = Math.max(0, Math.min(maxWidth, maxHeight, ...gaps.map(gap => 2 * Math.max(gap.horizontal, gap.vertical))));
   if (square >= cap * 0.8) return { width: square, height: square };
