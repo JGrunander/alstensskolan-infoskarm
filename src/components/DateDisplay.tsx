@@ -1,10 +1,29 @@
 import { Card } from "@/components/ui/card";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import year2025Asset from "@/assets/year-2025.png.asset.json";
 import blaklockaAsset from "@/assets/vecka39-blaklocka.png.asset.json";
 import maskrosAsset from "@/assets/vecka40-maskros.png.asset.json";
 import ljungAsset from "@/assets/vecka41-ljung.png.asset.json";
+import rodkloverConfig from "@/assets/vecka42-rodklover.config.json";
+
+// Explicit offset fixes the Stockholm cutoff regardless of the kiosk timezone.
+export const RODKLOVER_START = Date.parse('2026-10-11T23:59:00+02:00');
+const LJUNG_START = Date.parse('2026-10-04T23:59:00+02:00');
+
+// Optional pointer: no missing import or invented image while awaiting upload.
+const weeklyAssetPointers = import.meta.glob<{ url: string }>(
+  '../assets/vecka*.png.asset.json', { eager: true, import: 'default' }
+);
+const rodkloverUrl = weeklyAssetPointers[rodkloverConfig.assetPointer]?.url;
+
+export const getScheduledFlower = (date: Date, readyUrl?: string | null) => {
+  if (date.getTime() < LJUNG_START) return null;
+  if (date.getTime() >= RODKLOVER_START && readyUrl) {
+    return { src: readyUrl, alt: rodkloverConfig.alt };
+  }
+  return { src: ljungAsset.url, alt: 'Vecka 41 – Ljung' };
+};
 
 // Blåklocka (VECKA 39): visas söndag 20 sep 2026 kl 23:00 t.o.m. söndag 27 sep 23:59
 const isBlaklockaActive = (date: Date) => {
@@ -17,13 +36,6 @@ const isBlaklockaActive = (date: Date) => {
 const isMaskrosActive = (date: Date) => {
   const start = new Date(2026, 8, 28, 6, 0, 0);
   const end = new Date(2026, 9, 4, 23, 58, 59);
-  return date >= start && date <= end;
-};
-
-// Ljung (VECKA 41): byter in söndag 4 okt 2026 kl. 23:59 och ligger kvar hela nästa vecka t.o.m. söndag 11 okt 23:59
-const isLjungActive = (date: Date) => {
-  const start = new Date(2026, 9, 4, 23, 59, 0);
-  const end = new Date(2026, 9, 11, 23, 59, 59);
   return date >= start && date <= end;
 };
 
@@ -92,7 +104,35 @@ interface DateDisplayProps {
 }
 
 const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
-  const today = new Date();
+  const [today, setToday] = useState(() => new Date());
+  const [readyRodkloverUrl, setReadyRodkloverUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    const update = () => setToday(new Date());
+    const interval = setInterval(update, 60_000);
+    const remaining = RODKLOVER_START - Date.now();
+    const cutoffTimer = remaining > 0 && remaining <= 2_147_483_647
+      ? setTimeout(update, remaining) : undefined;
+    document.addEventListener('visibilitychange', update);
+    window.addEventListener('focus', update);
+    return () => {
+      clearInterval(interval);
+      if (cutoffTimer !== undefined) clearTimeout(cutoffTimer);
+      document.removeEventListener('visibilitychange', update);
+      window.removeEventListener('focus', update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!rodkloverUrl) return;
+    const image = new Image();
+    image.onload = () => setReadyRodkloverUrl(rodkloverUrl);
+    image.onerror = () => setReadyRodkloverUrl(null);
+    image.src = rodkloverUrl;
+    return () => { image.onload = null; image.onerror = null; };
+  }, []);
+
+  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl);
 
 
   const formatDate = (date: Date) => {
@@ -142,10 +182,10 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
                       </div>
                     );
                   }
-                  if (isLjungActive(today)) {
+                  if (scheduledFlower) {
                     return (
                       <div className="relative flex items-center justify-center" style={{ width: '176px', marginTop: '11mm', marginBottom: '-8px' }}>
-                        <img src={ljungAsset.url} alt="Vecka 41 – Ljung" className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
+                        <img src={scheduledFlower.src} alt={scheduledFlower.alt} onError={() => setReadyRodkloverUrl(null)} className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
                       </div>
                     );
                   }
@@ -189,10 +229,10 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
                       </div>
                     );
                   }
-                  if (isLjungActive(today)) {
+                  if (scheduledFlower) {
                     return (
                       <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[176px] 2xl:w-[184px]'}`}>
-                        <img src={ljungAsset.url} alt="Vecka 41 – Ljung" className="h-auto w-full" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
+                        <img src={scheduledFlower.src} alt={scheduledFlower.alt} onError={() => setReadyRodkloverUrl(null)} className="h-auto w-full" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
                       </div>
                     );
                   }
