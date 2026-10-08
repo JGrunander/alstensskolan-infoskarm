@@ -76,6 +76,23 @@ export const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx =>
 
 type IconRect = { left: number; right: number; top: number; bottom: number };
 
+export const WEATHER_PNG_SCALE = 0.85;
+
+export const getWeatherPngPath = (code: number, isAfterSunset: boolean): string | null => {
+  const path = (name: string) => `/weather-icons/${name}.png`;
+  if ([95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code)) return path('08-aska');
+  if (code === MIXED) return path('06-snoblandat-regn');
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return path('05-sno');
+  if ([65, 67, 82].includes(code)) return path('07-kraftigt-regn');
+  if ([51, 53, 55, 56, 57, 61, 63, 66, 80, 81].includes(code)) return path('04-regn');
+  if ([3, 45, 48].includes(code)) return path('03-mulet');
+  // The PNG collection has no night or standalone hail image; retain the SVG.
+  if (isAfterSunset && isClearWeather(code)) return null;
+  if (code === 2) return path('02-delvis-molnigt');
+  if (code === 0 || code === 1) return path('01-sol');
+  return null;
+};
+
 // Every text fragment is an obstacle, not the union of differently aligned lines.
 // A centred rectangle collides only when BOTH axes overlap the expanded obstacle.
 export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text: IconRect[], cap: number) => {
@@ -100,13 +117,17 @@ export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text:
 
 // One stationary, measured container for every condition. Its square stays clear
 // of text; tighter gaps use a fuller rectangular illustration at the same anchor.
-const FaintWeatherIcon = ({ fx, compact, large, cardRef }: {
+const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
   fx: WeatherFx; compact: boolean; large: boolean;
+  pngPath: string | null;
   cardRef: React.RefObject<HTMLDivElement>;
 }) => {
   const iconRef = useRef<HTMLDivElement>(null);
   const gradientId = useId().replace(/:/g, '');
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const [loadedPng, setLoadedPng] = useState<string | null>(null);
+  const [failedPng, setFailedPng] = useState<string | null>(null);
+  const showPng = pngPath !== null && loadedPng === pngPath && failedPng !== pngPath;
   useEffect(() => {
     const card = cardRef.current;
     const icon = iconRef.current;
@@ -161,7 +182,14 @@ const FaintWeatherIcon = ({ fx, compact, large, cardRef }: {
         .weather-symbol { --weather-sun: 46 100% 65%; --weather-sun-warm: 32 98% 52%; --weather-sun-edge: 30 90% 40%; --weather-cloud: 211 22% 45%; --weather-cloud-fill: 210 35% 99%; --weather-cloud-shade: 212 30% 79%; --weather-rain: 205 95% 54%; --weather-rain-edge: 210 88% 36%; --weather-snow: 194 100% 88%; --weather-snow-edge: 203 76% 43%; --weather-moon: 48 100% 85%; --weather-moon-shade: 39 80% 62%; }
         .weather-symbol svg { display: block; width: 100%; height: 100%; }
       `}</style>
-      <svg viewBox="0 0 64 64" preserveAspectRatio={celestial ? 'xMidYMid meet' : 'none'} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      {pngPath && failedPng !== pngPath && <img
+        key={pngPath} src={pngPath} alt="" draggable={false}
+        className="absolute inset-0 w-full h-full object-contain"
+        style={{ transform: `scale(${WEATHER_PNG_SCALE})`, transformOrigin: '50% 50%', visibility: showPng ? 'inherit' : 'hidden' }}
+        onLoad={() => setLoadedPng(pngPath)}
+        onError={() => { setLoadedPng(null); setFailedPng(pngPath); }}
+      />}
+      <svg style={{ visibility: showPng ? 'hidden' : 'inherit' }} viewBox="0 0 64 64" preserveAspectRatio={celestial ? 'xMidYMid meet' : 'none'} fill="none" strokeLinecap="round" strokeLinejoin="round">
         <defs>
           <linearGradient id={`${gradientId}-sun`} x1="0" y1="0" x2="0.8" y2="1">
             <stop stopColor="hsl(var(--weather-sun))" /><stop offset="1" stopColor="hsl(var(--weather-sun-warm))" />
@@ -508,7 +536,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   return (
     <Card ref={cardRef} className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      <FaintWeatherIcon fx={fx} compact={compact} large={large} cardRef={cardRef} />
+      <FaintWeatherIcon fx={fx} pngPath={getWeatherPngPath(effectiveTodayCode, forceRain ? false : isAfterSunset)} compact={compact} large={large} cardRef={cardRef} />
       <div data-weather-forecast className={`flex items-start justify-center relative z-10 ${compact ? 'gap-4 2xl:gap-8' : 'gap-12 2xl:gap-16'}`} style={{ marginTop: '-1mm' }}>
         {/* Today's weather */}
         <div className="flex items-center gap-2">
