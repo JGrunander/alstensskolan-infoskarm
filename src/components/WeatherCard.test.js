@@ -12,7 +12,7 @@ const sections = [
 const js = ts.transpileModule(sections.join('\n').replaceAll('export const', 'const'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.None },
 }).outputText;
-const { getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherAlphaBounds, getWeatherPngPath, WEATHER_PNG_SCALE } = new Function(`${js}; return {getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherAlphaBounds, getWeatherPngPath, WEATHER_PNG_SCALE};`)();
+const { getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherAlphaBounds, getWeatherPngPath, WEATHER_PNG_SCALE, WEATHER_ICON_GROW } = new Function(`${js}; return {getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherAlphaBounds, getWeatherPngPath, WEATHER_PNG_SCALE, WEATHER_ICON_GROW};`)();
 
 describe('Optional uploaded PNG weather icons', () => {
   test('today codes select the eight exact public paths', () => {
@@ -80,9 +80,12 @@ describe('Stationary weather icon safety', () => {
     ];
     expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(90, 1);
   });
-  test('narrow gaps grow 15% with at least 2px glyph clearance', () => {
+  test('the second increase is another 15% of the previously requested size', () => {
+    expect(WEATHER_ICON_GROW / 1.15).toBeCloseTo(1.15, 10);
+  });
+  test('narrow gaps limit successive increases to retain 2px glyph clearance', () => {
     const text = [{ left: 0, right: 175, top: 20, bottom: 160 }];
-    expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(44.85, 1);
+    expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(46, 1);
   });
   test('an occupied anchor is never painted over text', () => {
     expect(measureWeatherIcon(bounds, 200, 100, [{ left: 190, right: 220, top: 90, bottom: 110 }], 90)).toEqual({ width: 0, height: 0 });
