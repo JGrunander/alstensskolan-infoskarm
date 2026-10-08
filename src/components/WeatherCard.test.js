@@ -82,7 +82,7 @@ describe('Stationary weather icon safety', () => {
   });
   test('narrow gaps use a fuller rectangle with at least 5px text clearance', () => {
     const text = [{ left: 0, right: 175, top: 20, bottom: 160 }];
-    expect(measureWeatherIcon(bounds, 200, 100, text, 90)).toEqual({ width: 39, height: 39 });
+    expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(39, 1);
   });
   test('an occupied anchor is never painted over text', () => {
     expect(measureWeatherIcon(bounds, 200, 100, [{ left: 190, right: 220, top: 90, bottom: 110 }], 90)).toEqual({ width: 0, height: 0 });

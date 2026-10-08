@@ -184,11 +184,32 @@ const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
       const x = bounds.left + card.clientLeft + card.clientWidth / 2;
       const y = bounds.top + card.clientTop + card.clientHeight * (compact ? 0.38 : 0.35) - 4 * 96 / 25.4;
       const text: IconRect[] = [];
+      const textContext = document.createElement('canvas').getContext('2d');
       card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => {
-        if (element.matches('p')) {
-          const range = document.createRange();
-          range.selectNodeContents(element);
-          text.push(...Array.from(range.getClientRects()).filter(rect => rect.width > 0 && rect.height > 0));
+        if (element.matches('p') && textContext) {
+          const style = getComputedStyle(element);
+          textContext.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+          let node = walker.nextNode();
+          while (node) {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const metrics = textContext.measureText(node.textContent || '');
+            for (const rect of Array.from(range.getClientRects())) {
+              if (rect.width <= 0 || rect.height <= 0) continue;
+              // Range boxes include large unused font ascent/descent regions.
+              // Protect actual glyph bounds (including italic overhang), not
+              // that empty leading above/below the heading or temperature.
+              const ascent = metrics.fontBoundingBoxAscent;
+              text.push(Number.isFinite(ascent) ? {
+                left: rect.left - Math.max(0, metrics.actualBoundingBoxLeft),
+                right: rect.right + Math.max(0, metrics.actualBoundingBoxRight - metrics.width),
+                top: rect.top + ascent - metrics.actualBoundingBoxAscent,
+                bottom: rect.top + ascent + metrics.actualBoundingBoxDescent,
+              } : rect);
+            }
+            node = walker.nextNode();
+          }
         } else text.push(element.getBoundingClientRect());
       });
       const drawing = drawingRef.current?.getBBox();
