@@ -17,12 +17,10 @@ const { getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherAl
 describe('Optional uploaded PNG weather icons', () => {
   test('today codes select the eight exact public paths', () => {
     const groups = [
-      ['01-sol', [0, 1]], ['02-delvis-molnigt', [2]], ['03-mulet', [3, 45, 48]],
-      ['04-regn', [51, 53, 55, 56, 57, 61, 63, 66, 80, 81]],
-      ['05-sno', [71, 73, 75, 77, 85, 86]],
-      ['06-snoblandat-regn', [yrSymbolToWmo('sleet_day'), smhiToWmo(22)]],
-      ['07-kraftigt-regn', [65, 67, 82]],
-      ['08-aska', [95, 96, 99, yrSymbolToWmo('sleetandthunder'), yrSymbolToWmo('snowandthunder')]],
+      ['01_sol', [0]], ['02_mest_soligt', [1, 2]], ['04_mulet', [3]], ['08_dimma', [45, 48]],
+      ['05_regn', [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, yrSymbolToWmo('sleet_day')]],
+      ['06_sno', [71, 73, 75, 77, 85, 86]],
+      ['07_aska', [95, 96, 99, yrSymbolToWmo('sleetandthunder'), yrSymbolToWmo('snowandthunder')]],
     ];
     for (const [name, codes] of groups) {
       for (const code of codes) expect(getWeatherPngPath(code, false)).toBe(`/weather-icons/${name}.png`);
@@ -30,7 +28,7 @@ describe('Optional uploaded PNG weather icons', () => {
   });
   test('night skies and unknown codes retain SVG fallback', () => {
     for (const code of [0, 1, 2, -1, 9999]) expect(getWeatherPngPath(code, true)).toBeNull();
-    expect(getWeatherPngPath(63, true)).toBe('/weather-icons/04-regn.png');
+    expect(getWeatherPngPath(63, true)).toBe('/weather-icons/05_regn.png');
   });
   test('visible PNG dimensions are not reduced a second time', () => {
     expect(WEATHER_PNG_SCALE).toBe(1);
