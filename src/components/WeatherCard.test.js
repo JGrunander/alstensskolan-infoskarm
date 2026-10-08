@@ -80,9 +80,9 @@ describe('Stationary weather icon safety', () => {
     ];
     expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(90, 1);
   });
-  test('narrow gaps use a fuller rectangle with at least 5px text clearance', () => {
+  test('narrow gaps grow 15% with at least 2px glyph clearance', () => {
     const text = [{ left: 0, right: 175, top: 20, bottom: 160 }];
-    expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(39, 1);
+    expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(44.85, 1);
   });
   test('an occupied anchor is never painted over text', () => {
     expect(measureWeatherIcon(bounds, 200, 100, [{ left: 190, right: 220, top: 90, bottom: 110 }], 90)).toEqual({ width: 0, height: 0 });
@@ -90,8 +90,8 @@ describe('Stationary weather icon safety', () => {
   test('cloud fills its safe horizontal gap without square PNG letterboxing', () => {
     const text = [{ left: 0, right: 130, top: 0, bottom: 70 }, { left: 220, right: 400, top: 0, bottom: 70 }];
     const size = measureWeatherIcon(bounds, 200, 100, text, 400, 1.6);
-    expect(size.width).toBeCloseTo(78.4, 1);
-    expect(size.height).toBeCloseTo(49, 1);
+    expect(size.width).toBeCloseTo(89.6, 1);
+    expect(size.height).toBeCloseTo(56, 1);
   });
   test('long text outside the motif height band does not shrink the horizontal gap', () => {
     const size = measureWeatherIcon(bounds, 200, 100, [{ left: 0, right: 400, top: 160, bottom: 190 }], 105, 1.6);
