@@ -13,6 +13,9 @@ interface Meal {
   description: string | null;
 }
 
+export const isFridayCompactMeals = (weekday: number, hasToday: boolean, pastCount: number, hasUpcoming: boolean) =>
+  weekday === 5 && hasToday && pastCount === 4 && !hasUpcoming;
+
 const MealSchedule = () => {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
@@ -252,11 +255,12 @@ const MealSchedule = () => {
         /* Other days: Show today first, tomorrow, then others */
         (() => {
           const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
+          const fridayCompact = isFridayCompactMeals(new Date().getDay(), Boolean(todayMeal), pastMeals.length, !noUpcoming);
           return (
         <div className="space-y-2 pb-0" style={{ marginTop: '2mm' }}>
           {/* Today's meal - same size as normal weeks */}
           {todayMeal && (
-            <div className={`${noUpcoming ? 'py-3 2xl:py-4 px-2 2xl:px-3' : 'py-2 2xl:py-3 px-2 2xl:px-3'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
+            <div className={`${fridayCompact ? 'py-[1.125rem] 2xl:py-6 px-2 2xl:px-3' : noUpcoming ? 'py-3 2xl:py-4 px-2 2xl:px-3' : 'py-2 2xl:py-3 px-2 2xl:px-3'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
               <div className="flex items-center gap-2 mb-1">
                 <span className={`${noUpcoming ? 'text-base 2xl:text-lg' : 'text-base 2xl:text-lg'} font-semibold uppercase ${easter ? 'text-yellow-600' : 'text-primary'}`}>
                   {formatDate(todayMeal.date)}
@@ -265,11 +269,11 @@ const MealSchedule = () => {
                   IDAG
                 </span>
               </div>
-              <h3 className={`${noUpcoming ? 'text-[1.85rem] 2xl:text-[2.3rem]' : 'text-[1.85rem] 2xl:text-[2.3rem]'} font-bold text-foreground leading-[1.1] line-clamp-2 break-words`}>
+              <h3 className={`${fridayCompact ? 'text-[2.072rem] 2xl:text-[2.576rem]' : 'text-[1.85rem] 2xl:text-[2.3rem] line-clamp-2'} font-bold text-foreground leading-[1.1] break-words`}>
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
-                <p className={`${noUpcoming ? 'text-base 2xl:text-lg mt-1' : 'text-base 2xl:text-lg mt-1'} font-semibold text-foreground/80 leading-snug line-clamp-2`}>{todayMeal.description}</p>
+                <p className={`text-base 2xl:text-lg mt-1 font-semibold text-foreground/80 leading-snug ${fridayCompact ? 'break-words' : 'line-clamp-2'}`}>{todayMeal.description}</p>
               )}
             </div>
           )}
@@ -315,12 +319,12 @@ const MealSchedule = () => {
               {pastMeals.map((meal) => (
                 <div
                   key={meal.id}
-                  className="flex-1 p-2 2xl:p-3 rounded-lg border bg-muted/20 border-border/50"
+                  className={`flex-1 min-w-0 ${fridayCompact ? 'px-2 2xl:px-3 py-[0.6875rem] 2xl:py-4 min-h-[4.6rem] 2xl:min-h-[6.0375rem]' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50`}
                 >
                   <span className="text-xs mb-0.5 font-semibold uppercase text-muted-foreground block">
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <p className="text-sm line-clamp-2 font-medium text-foreground">
+                  <p className={`${fridayCompact ? 'text-[0.98rem] leading-[1.4286] break-words' : 'text-sm line-clamp-2'} font-medium text-foreground`}>
                     {meal.meal_name}
                   </p>
                 </div>
