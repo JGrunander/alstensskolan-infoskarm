@@ -96,9 +96,9 @@ export const getWeatherPngPath = (code: number, isAfterSunset: boolean): string 
 
 // Every text fragment is an obstacle, not the union of differently aligned lines.
 // A centred rectangle collides only when BOTH axes overlap the expanded obstacle.
-// The icon is grown 15% by reclaiming part of the safety margin, so it is as
-// large as possible while actual glyphs are never covered.
-export const WEATHER_ICON_GROW = 1.15;
+// Two successive 15% increases, bounded by the actual collision-free space.
+// Keep the same anchor and never paint over actual glyphs.
+export const WEATHER_ICON_GROW = 1.15 * 1.15;
 export const WEATHER_TEXT_CLEARANCE = 2;
 
 export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text: IconRect[], maxWidth: number, aspect = 1) => {
