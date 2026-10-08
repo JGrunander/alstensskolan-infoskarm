@@ -138,10 +138,10 @@ const FaintWeatherIcon = ({ fx, compact, large, cardRef }: {
     const observer = new ResizeObserver(schedule);
     observer.observe(card);
     card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => observer.observe(element));
-    // Only watch content layers: changing the icon cannot trigger another measure.
+    // Watch text/row insertion too: sun times may arrive after the first measure.
+    // Icon size changes only style attributes, which are deliberately not observed.
     const mutations = new MutationObserver(schedule);
-    card.querySelectorAll('[data-weather-forecast], [data-weather-suntimes]').forEach(element =>
-      mutations.observe(element, { childList: true, characterData: true, subtree: true }));
+    mutations.observe(card, { childList: true, characterData: true, subtree: true });
     window.addEventListener('resize', schedule);
     schedule();
     document.fonts.ready.then(schedule);
