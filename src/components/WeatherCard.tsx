@@ -96,24 +96,35 @@ export const getWeatherPngPath = (code: number, isAfterSunset: boolean): string 
 
 // Every text fragment is an obstacle, not the union of differently aligned lines.
 // A centred rectangle collides only when BOTH axes overlap the expanded obstacle.
+// The icon is grown 15% by reclaiming part of the safety margin, so it is as
+// large as possible while actual glyphs are never covered.
+export const WEATHER_ICON_GROW = 1.15;
+export const WEATHER_TEXT_CLEARANCE = 2;
+
 export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text: IconRect[], maxWidth: number, aspect = 1) => {
   const ratio = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
-  let high = Math.max(0, Math.min(maxWidth,
+  const high = Math.max(0, Math.min(maxWidth,
     2 * Math.min(x - bounds.left, bounds.right - x),
     2 * Math.min(y - bounds.top, bounds.bottom - y) * ratio));
-  let low = 0;
   // Test only text in this candidate's vertical band. A long description below
   // the motif cannot restrict its horizontal gap. Preserve the motif's ratio.
-  for (let i = 0; i < 32; i++) {
-    const width = (low + high) / 2;
-    const halfHeight = width / ratio / 2;
-    const collision = text.some(rect =>
-      y - halfHeight < rect.bottom + 5.5 && y + halfHeight > rect.top - 5.5 &&
-      x - width / 2 < rect.right + 5.5 && x + width / 2 > rect.left - 5.5);
-    if (collision) high = width;
-    else low = width;
-  }
-  const width = Math.floor(low * 100) / 100;
+  const search = (clearance: number) => {
+    let low = 0;
+    let ceiling = high;
+    for (let i = 0; i < 32; i++) {
+      const width = (low + ceiling) / 2;
+      const halfHeight = width / ratio / 2;
+      const collision = text.some(rect =>
+        y - halfHeight < rect.bottom + clearance && y + halfHeight > rect.top - clearance &&
+        x - width / 2 < rect.right + clearance && x + width / 2 > rect.left - clearance);
+      if (collision) ceiling = width;
+      else low = width;
+    }
+    return low;
+  };
+  const base = search(5.5);
+  const grown = search(WEATHER_TEXT_CLEARANCE);
+  const width = Math.floor(Math.min(base * WEATHER_ICON_GROW, grown) * 100) / 100;
   return { width, height: width / ratio };
 };
 
