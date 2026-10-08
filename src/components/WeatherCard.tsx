@@ -81,16 +81,14 @@ export const WEATHER_PNG_SCALE = 1;
 
 export const getWeatherPngPath = (code: number, isAfterSunset: boolean): string | null => {
   const path = (name: string) => `/weather-icons/${name}.png`;
-  if ([95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code)) return path('08-aska');
-  if (code === MIXED) return path('06-snoblandat-regn');
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return path('05-sno');
-  if ([65, 67, 82].includes(code)) return path('07-kraftigt-regn');
-  if ([51, 53, 55, 56, 57, 61, 63, 66, 80, 81].includes(code)) return path('04-regn');
-  if ([3, 45, 48].includes(code)) return path('03-mulet');
-  // The PNG collection has no night or standalone hail image; retain the SVG.
+  if ([95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code)) return path('07_aska');
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return path('06_sno');
+  if (code === MIXED || [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return path('05_regn');
+  if ([45, 48].includes(code)) return path('08_dimma');
+  if (code === 3) return path('04_mulet');
   if (isAfterSunset && isClearWeather(code)) return null;
-  if (code === 2) return path('02-delvis-molnigt');
-  if (code === 0 || code === 1) return path('01-sol');
+  if (code === 1 || code === 2) return path('02_mest_soligt');
+  if (code === 0) return path('01_sol');
   return null;
 };
 
