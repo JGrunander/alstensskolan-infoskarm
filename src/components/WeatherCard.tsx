@@ -76,7 +76,8 @@ export const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx =>
 
 type IconRect = { left: number; right: number; top: number; bottom: number };
 
-export const WEATHER_PNG_SCALE = 0.85;
+// The measured box is the visible motif, not the padded source-image square.
+export const WEATHER_PNG_SCALE = 1;
 
 export const getWeatherPngPath = (code: number, isAfterSunset: boolean): string | null => {
   const path = (name: string) => `/weather-icons/${name}.png`;
@@ -95,24 +96,38 @@ export const getWeatherPngPath = (code: number, isAfterSunset: boolean): string 
 
 // Every text fragment is an obstacle, not the union of differently aligned lines.
 // A centred rectangle collides only when BOTH axes overlap the expanded obstacle.
-export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text: IconRect[], cap: number) => {
-  const maxWidth = Math.max(0, Math.min(cap, 2 * Math.min(x - bounds.left, bounds.right - x)));
-  const maxHeight = Math.max(0, Math.min(cap, 2 * Math.min(y - bounds.top, bounds.bottom - y)));
-  const gaps = text.map(rect => ({
-    horizontal: Math.max(0, rect.left - x - 5.5, x - rect.right - 5.5),
-    vertical: Math.max(0, rect.top - y - 5.5, y - rect.bottom - 5.5),
-  }));
-  const square = Math.max(0, Math.min(maxWidth, maxHeight, ...gaps.map(gap => 2 * Math.max(gap.horizontal, gap.vertical))));
-  if (square >= cap * 0.8) return { width: square, height: square };
-  // A portrait/landscape illustration can use a narrow gap without becoming a
-  // microscopic square. Limit distortion to 2:1 and maximise actual visible area.
-  let best = { width: square, height: square };
-  for (const width of [maxWidth, square, ...gaps.map(gap => Math.min(maxWidth, gap.horizontal * 2))]) {
-    const height = Math.min(maxHeight, width * 2, ...gaps.filter(gap => width > gap.horizontal * 2 + 0.01).map(gap => gap.vertical * 2));
-    const candidate = { width: Math.min(width, height * 2), height };
-    if (candidate.width * candidate.height > best.width * best.height) best = candidate;
+export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text: IconRect[], maxWidth: number, aspect = 1) => {
+  const ratio = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
+  let high = Math.max(0, Math.min(maxWidth,
+    2 * Math.min(x - bounds.left, bounds.right - x),
+    2 * Math.min(y - bounds.top, bounds.bottom - y) * ratio));
+  let low = 0;
+  // Test only text in this candidate's vertical band. A long description below
+  // the motif cannot restrict its horizontal gap. Preserve the motif's ratio.
+  for (let i = 0; i < 32; i++) {
+    const width = (low + high) / 2;
+    const halfHeight = width / ratio / 2;
+    const collision = text.some(rect =>
+      y - halfHeight < rect.bottom + 5.5 && y + halfHeight > rect.top - 5.5 &&
+      x - width / 2 < rect.right + 5.5 && x + width / 2 > rect.left - 5.5);
+    if (collision) high = width;
+    else low = width;
   }
-  return best;
+  const width = Math.floor(low * 100) / 100;
+  return { width, height: width / ratio };
+};
+
+export const getWeatherAlphaBounds = (pixels: Uint8ClampedArray, width: number, height: number) => {
+  let left = width, right = -1, top = height, bottom = -1;
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    // Ignore nearly invisible export noise, not rain/snow or soft visible edges.
+    if (pixels[(y * width + x) * 4 + 3] <= 8) continue;
+    left = Math.min(left, x); right = Math.max(right, x);
+    top = Math.min(top, y); bottom = Math.max(bottom, y);
+  }
+  if (right < left) return null;
+  return { left: Math.max(0, left - 2), top: Math.max(0, top - 2),
+    right: Math.min(width, right + 3), bottom: Math.min(height, bottom + 3) };
 };
 
 // One stationary, measured container for every condition. Its square stays clear
@@ -123,11 +138,39 @@ const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
   cardRef: React.RefObject<HTMLDivElement>;
 }) => {
   const iconRef = useRef<HTMLDivElement>(null);
+  const drawingRef = useRef<SVGGElement>(null);
   const gradientId = useId().replace(/:/g, '');
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [loadedPng, setLoadedPng] = useState<string | null>(null);
+  const [loadedPng, setLoadedPng] = useState<{ path: string; src: string; aspect: number } | null>(null);
+  const [svgBox, setSvgBox] = useState({ x: 0, y: 0, width: 64, height: 64 });
   const [failedPng, setFailedPng] = useState<string | null>(null);
-  const showPng = pngPath !== null && loadedPng === pngPath && failedPng !== pngPath;
+  const showPng = pngPath !== null && loadedPng?.path === pngPath && failedPng !== pngPath;
+  useEffect(() => {
+    if (!pngPath) return;
+    let disposed = false;
+    const image = new Image();
+    image.onload = () => {
+      if (disposed) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        if (!context) throw new Error('No image context');
+        context.drawImage(image, 0, 0);
+        const crop = getWeatherAlphaBounds(context.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+        if (!crop) throw new Error('Empty icon');
+        const width = crop.right - crop.left, height = crop.bottom - crop.top;
+        canvas.width = width; canvas.height = height;
+        context.drawImage(image, crop.left, crop.top, width, height, 0, 0, width, height);
+        setLoadedPng({ path: pngPath, src: canvas.toDataURL('image/png'), aspect: width / height });
+      } catch {
+        setFailedPng(pngPath);
+      }
+    };
+    image.onerror = () => { if (!disposed) setFailedPng(pngPath); };
+    image.src = pngPath;
+    return () => { disposed = true; };
+  }, [pngPath]);
   useEffect(() => {
     const card = cardRef.current;
     const icon = iconRef.current;
@@ -141,14 +184,42 @@ const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
       const x = bounds.left + card.clientLeft + card.clientWidth / 2;
       const y = bounds.top + card.clientTop + card.clientHeight * (compact ? 0.38 : 0.35) - 4 * 96 / 25.4;
       const text: IconRect[] = [];
+      const textContext = document.createElement('canvas').getContext('2d');
       card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => {
-        if (element.matches('p')) {
-          const range = document.createRange();
-          range.selectNodeContents(element);
-          text.push(...Array.from(range.getClientRects()).filter(rect => rect.width > 0 && rect.height > 0));
+        if (element.matches('p') && textContext) {
+          const style = getComputedStyle(element);
+          textContext.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+          let node = walker.nextNode();
+          while (node) {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const metrics = textContext.measureText(node.textContent || '');
+            for (const rect of Array.from(range.getClientRects())) {
+              if (rect.width <= 0 || rect.height <= 0) continue;
+              // Range boxes include large unused font ascent/descent regions.
+              // Protect actual glyph bounds (including italic overhang), not
+              // that empty leading above/below the heading or temperature.
+              const ascent = metrics.fontBoundingBoxAscent;
+              text.push(Number.isFinite(ascent) ? {
+                left: rect.left - Math.max(0, metrics.actualBoundingBoxLeft),
+                right: rect.right + Math.max(0, metrics.actualBoundingBoxRight - metrics.width),
+                top: rect.top + ascent - metrics.actualBoundingBoxAscent,
+                bottom: rect.top + ascent + metrics.actualBoundingBoxDescent,
+              } : rect);
+            }
+            node = walker.nextNode();
+          }
         } else text.push(element.getBoundingClientRect());
       });
-      const next = measureWeatherIcon(bounds, x, y, text, compact ? 90 : large ? 125 : 110);
+      const drawing = drawingRef.current?.getBBox();
+      const box = drawing && drawing.width > 0 ? {
+        x: drawing.x - 2.5, y: drawing.y - 2.5,
+        width: drawing.width + 5, height: drawing.height + 5,
+      } : { x: 0, y: 0, width: 64, height: 64 };
+      setSvgBox(previous => previous.x === box.x && previous.y === box.y && previous.width === box.width && previous.height === box.height ? previous : box);
+      const aspect = showPng && loadedPng ? loadedPng.aspect : box.width / box.height;
+      const next = measureWeatherIcon(bounds, x, y, text, card.clientWidth, aspect);
       setSize(previous => Math.abs(previous.width - next.width) < 0.001 && Math.abs(previous.height - next.height) < 0.001 ? previous : next);
     };
     const schedule = () => {
@@ -167,7 +238,7 @@ const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
     schedule();
     document.fonts.ready.then(schedule);
     return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); mutations.disconnect(); window.removeEventListener('resize', schedule); };
-  }, [cardRef, compact, large, fx]);
+  }, [cardRef, compact, large, fx, showPng, loadedPng]);
 
   const snow = fx === 'snow' || fx === 'mixed';
   const rain = fx === 'rain' || fx === 'mixed';
@@ -182,14 +253,13 @@ const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
         .weather-symbol { --weather-sun: 46 100% 65%; --weather-sun-warm: 32 98% 52%; --weather-sun-edge: 30 90% 40%; --weather-cloud: 211 22% 45%; --weather-cloud-fill: 210 35% 99%; --weather-cloud-shade: 212 30% 79%; --weather-rain: 205 95% 54%; --weather-rain-edge: 210 88% 36%; --weather-snow: 194 100% 88%; --weather-snow-edge: 203 76% 43%; --weather-moon: 48 100% 85%; --weather-moon-shade: 39 80% 62%; }
         .weather-symbol svg { display: block; width: 100%; height: 100%; }
       `}</style>
-      {pngPath && failedPng !== pngPath && <img
-        key={pngPath} src={pngPath} alt="" draggable={false}
+      {showPng && loadedPng && <img
+        key={pngPath} src={loadedPng.src} alt="" draggable={false}
         className="absolute inset-0 w-full h-full object-contain"
-        style={{ transform: `scale(${WEATHER_PNG_SCALE})`, transformOrigin: '50% 50%', visibility: showPng ? 'inherit' : 'hidden' }}
-        onLoad={() => setLoadedPng(pngPath)}
+        style={{ visibility: showPng ? 'inherit' : 'hidden' }}
         onError={() => { setLoadedPng(null); setFailedPng(pngPath); }}
       />}
-      <svg style={{ visibility: showPng ? 'hidden' : 'inherit' }} viewBox="0 0 64 64" preserveAspectRatio={celestial ? 'xMidYMid meet' : 'none'} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <svg style={{ visibility: showPng ? 'hidden' : 'inherit' }} viewBox={`${svgBox.x} ${svgBox.y} ${svgBox.width} ${svgBox.height}`} preserveAspectRatio="xMidYMid meet" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <defs>
           <linearGradient id={`${gradientId}-sun`} x1="0" y1="0" x2="0.8" y2="1">
             <stop stopColor="hsl(var(--weather-sun))" /><stop offset="1" stopColor="hsl(var(--weather-sun-warm))" />
@@ -201,6 +271,7 @@ const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
             <stop stopColor="hsl(var(--weather-moon))" /><stop offset="1" stopColor="hsl(var(--weather-moon-shade))" />
           </linearGradient>
         </defs>
+        <g ref={drawingRef}>
         {(celestial || partly) && <g transform={partly ? 'translate(3 -2) scale(.72)' : undefined}>
           {moon ? <path d="M43 7A25 25 0 1 0 57 42C37 47 22 25 43 7Z" fill={`url(#${gradientId}-moon)`} stroke="hsl(var(--weather-sun-edge))" strokeWidth="2.5" /> : <>
             <g stroke="hsl(var(--weather-sun-warm))" strokeWidth="5">
@@ -227,6 +298,7 @@ const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
             <circle cx="16" cy="47" r="4.5" /><circle cx="32" cy="56" r="4.5" /><circle cx="48" cy="47" r="4.5" />
           </g>}
         </>}
+        </g>
       </svg>
     </div>
   );

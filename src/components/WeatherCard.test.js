@@ -12,7 +12,7 @@ const sections = [
 const js = ts.transpileModule(sections.join('\n').replaceAll('export const', 'const'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.None },
 }).outputText;
-const { getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherPngPath, WEATHER_PNG_SCALE } = new Function(`${js}; return {getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherPngPath, WEATHER_PNG_SCALE};`)();
+const { getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherAlphaBounds, getWeatherPngPath, WEATHER_PNG_SCALE } = new Function(`${js}; return {getWeatherFx, yrSymbolToWmo, smhiToWmo, measureWeatherIcon, getWeatherAlphaBounds, getWeatherPngPath, WEATHER_PNG_SCALE};`)();
 
 describe('Optional uploaded PNG weather icons', () => {
   test('today codes select the eight exact public paths', () => {
@@ -32,9 +32,9 @@ describe('Optional uploaded PNG weather icons', () => {
     for (const code of [0, 1, 2, -1, 9999]) expect(getWeatherPngPath(code, true)).toBeNull();
     expect(getWeatherPngPath(63, true)).toBe('/weather-icons/04-regn.png');
   });
-  test('PNG dimensions reduce by exactly fifteen percent', () => {
-    expect(WEATHER_PNG_SCALE).toBe(0.85);
-    expect(100 * WEATHER_PNG_SCALE).toBe(85);
+  test('visible PNG dimensions are not reduced a second time', () => {
+    expect(WEATHER_PNG_SCALE).toBe(1);
+    expect(100 * WEATHER_PNG_SCALE).toBe(100);
   });
 });
 
@@ -70,7 +70,7 @@ describe('Stationary weather icon safety', () => {
   const bounds = { left: 0, right: 400, top: 0, bottom: 300 };
   test('requested compact, normal and large caps use all available space', () => {
     for (const cap of [90, 110, 125]) {
-      expect(measureWeatherIcon(bounds, 200, 100, [], cap)).toEqual({ width: cap, height: cap });
+      expect(measureWeatherIcon(bounds, 200, 100, [], cap).width).toBeCloseTo(cap, 1);
     }
   });
   test('separate offset text fragments do not create a false central obstacle', () => {
@@ -78,14 +78,31 @@ describe('Stationary weather icon safety', () => {
       { left: 20, right: 140, top: 80, bottom: 110 },
       { left: 260, right: 380, top: 105, bottom: 130 },
     ];
-    expect(measureWeatherIcon(bounds, 200, 100, text, 90)).toEqual({ width: 90, height: 90 });
+    expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(90, 1);
   });
   test('narrow gaps use a fuller rectangle with at least 5px text clearance', () => {
     const text = [{ left: 0, right: 175, top: 20, bottom: 160 }];
-    expect(measureWeatherIcon(bounds, 200, 100, text, 90)).toEqual({ width: 39, height: 78 });
+    expect(measureWeatherIcon(bounds, 200, 100, text, 90).width).toBeCloseTo(39, 1);
   });
   test('an occupied anchor is never painted over text', () => {
     expect(measureWeatherIcon(bounds, 200, 100, [{ left: 190, right: 220, top: 90, bottom: 110 }], 90)).toEqual({ width: 0, height: 0 });
+  });
+  test('cloud fills its safe horizontal gap without square PNG letterboxing', () => {
+    const text = [{ left: 0, right: 130, top: 0, bottom: 70 }, { left: 220, right: 400, top: 0, bottom: 70 }];
+    const size = measureWeatherIcon(bounds, 200, 100, text, 400, 1.6);
+    expect(size.width).toBeCloseTo(78.4, 1);
+    expect(size.height).toBeCloseTo(49, 1);
+  });
+  test('long text outside the motif height band does not shrink the horizontal gap', () => {
+    const size = measureWeatherIcon(bounds, 200, 100, [{ left: 0, right: 400, top: 160, bottom: 190 }], 105, 1.6);
+    expect(size.width).toBeCloseTo(105, 1);
+  });
+  test('alpha crop keeps detached precipitation and removes transparent padding', () => {
+    const pixels = new Uint8ClampedArray(100 * 100 * 4);
+    pixels[(20 * 100 + 20) * 4 + 3] = 255;
+    pixels[(80 * 100 + 70) * 4 + 3] = 255;
+    expect(getWeatherAlphaBounds(pixels, 100, 100)).toEqual({ left: 18, top: 18, right: 73, bottom: 83 });
+    expect(getWeatherAlphaBounds(new Uint8ClampedArray(400), 10, 10)).toBeNull();
   });
   test('partly cloudy has its own sun/cloud symbol, clear nights show the moon', () => {
     expect(getWeatherFx(2, false)).toBe('partly-cloudy');
