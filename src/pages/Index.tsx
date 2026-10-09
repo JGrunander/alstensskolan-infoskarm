@@ -340,7 +340,7 @@ const Index = () => {
         setIsPaused(true);
         setDisplayMode('main');
       }
-      if (newMode === 'djur-only' || newMode === 'cykeldag' || newMode === 'rastaktiviteter-live') setIsPaused(false);
+      if (newMode === 'djur-only' || newMode === 'cykeldag' || newMode === 'rastaktiviteter-live' || newMode === 'open-scene') setIsPaused(false);
       setEaster(isEasterDay());
     };
     const interval = setInterval(checkSchedule, 60000);
