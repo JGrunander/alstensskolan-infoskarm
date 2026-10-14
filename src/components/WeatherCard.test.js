@@ -6,8 +6,8 @@ const source = readFileSync(new URL('./WeatherCard.tsx', import.meta.url), 'utf8
 const part = source.slice(source.indexOf('const MIXED ='), source.indexOf('type Extras'))
   + source.slice(source.indexOf('export const yrSymbolToWmo'), source.indexOf('const fetchFromOpenMeteo'));
 const js = ts.transpileModule(part.replaceAll('export const', 'const').replace(/^export type .*$/gm, ''), { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
-const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone } =
-  new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone};`)();
+const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState } =
+  new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState};`)();
 
 describe('36 weather icons', () => {
   test('every mapped icon file exists', () => {
@@ -46,5 +46,42 @@ describe('Precipitation next hour', () => {
     expect(windDirectionLabel(225)).toBe('SV');
     expect(windDirectionLabel(90)).toBe('O');
     expect(windDirectionLabel(359)).toBe('N');
+  });
+});
+
+describe('sun state in Europe/Stockholm', () => {
+  const daily = {
+    time: ['2026-10-14', '2026-10-15', '2026-10-16'],
+    sunrise: ['2026-10-14T07:25', '2026-10-15T07:27', '2026-10-16T07:29'],
+    sunset: ['2026-10-14T17:44', '2026-10-15T17:41', '2026-10-16T17:39'],
+  };
+  const at = (iso) => getSunState(daily, Date.parse(iso)); // CEST = UTC+2
+  test('03:00 is night, next is sunrise today with up arrow', () => {
+    expect(at('2026-10-14T01:00:00Z')).toEqual({ isNight: true, next: 'sunrise', time: '07:25' });
+  });
+  test('08:00 is day, next is sunset today', () => {
+    expect(at('2026-10-14T06:00:00Z')).toEqual({ isNight: false, next: 'sunset', time: '17:44' });
+  });
+  test('18:30 is night, next is sunrise tomorrow', () => {
+    expect(at('2026-10-14T16:30:00Z')).toEqual({ isNight: true, next: 'sunrise', time: '07:27' });
+  });
+  test('23:59 is night, next is sunrise tomorrow', () => {
+    expect(at('2026-10-14T21:59:00Z')).toEqual({ isNight: true, next: 'sunrise', time: '07:27' });
+  });
+  test('00:00 after midnight matches the new day row', () => {
+    expect(at('2026-10-14T22:00:00Z')).toEqual({ isNight: true, next: 'sunrise', time: '07:27' });
+  });
+  test('exactly sunrise is day, exactly sunset is night', () => {
+    expect(at('2026-10-14T05:25:00Z').isNight).toBe(false);
+    expect(at('2026-10-14T15:44:00Z').isNight).toBe(true);
+  });
+  test('winter time (UTC+1) uses Stockholm wall clock', () => {
+    const w = { time: ['2026-12-01'], sunrise: ['2026-12-01T08:24'], sunset: ['2026-12-01T14:55'] };
+    expect(getSunState(w, Date.parse('2026-12-01T07:30:00Z')).next).toBe('sunset');
+    expect(getSunState(w, Date.parse('2026-12-01T07:20:00Z')).next).toBe('sunrise');
+  });
+  test('missing data gives null, missing tomorrow gives no time claim', () => {
+    expect(getSunState(daily, Date.parse('2026-10-20T10:00:00Z'))).toBe(null);
+    expect(at('2026-10-16T17:00:00Z')).toEqual({ isNight: true, next: 'sunrise', time: null });
   });
 });
