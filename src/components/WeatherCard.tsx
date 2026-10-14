@@ -278,22 +278,22 @@ const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].in
 
 const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void }) => (
   <div className="flex-1 min-w-0 flex flex-col items-start">
-    <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.35em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
-    <div className="flex items-center gap-[0.5em] w-full min-w-0 mt-[0.3em]">
+    <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.45em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
+    <div className="flex items-center gap-[0.5em] w-full min-w-0 mt-[0.2em]">
       <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[5.6em] h-[5.6em] shrink-0 object-contain" />
       <div className="min-w-0 flex flex-col items-start">
-        <span className="text-[3.6em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
-        <span className="text-[1.55em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
-        <span className={`mt-[0.3em] rounded-full px-[0.7em] py-[0.1em] text-[1.1em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
+        <span className="text-[3.9em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
+        <span className="text-[1.68em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
+        <span className={`mt-[0.2em] rounded-full px-[0.7em] py-[0.1em] text-[1.2em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
       </div>
     </div>
   </div>
 );
 
 const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.5em] flex flex-col">
-    <span className="text-[0.95em] font-semibold text-[hsl(var(--weather-ink))] truncate">{title}</span>
-    <div className="flex items-center gap-[0.5em] flex-1 min-w-0 mt-[0.2em]">{children}</div>
+  <div className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.4em] flex flex-col">
+    <span className="text-[1.03em] font-semibold text-[hsl(var(--weather-ink))] truncate">{title}</span>
+    <div className="flex items-center gap-[0.5em] flex-1 min-w-0 mt-[0.15em]">{children}</div>
   </div>
 );
 
@@ -408,7 +408,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}>
-      <div className="h-full flex flex-col px-[1em] pt-[0.8em] pb-[0.8em]">
+      <div className="h-full flex flex-col px-[1em] pt-[0.6em] pb-[0.6em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em]">
           <DayColumn label="Idag" day={today} icon={todayIcon} />
           <div className="w-px bg-border shrink-0" />
@@ -416,9 +416,9 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         </div>
 
         {sunTime && (
-          <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.6em] py-[0.35em]">
+          <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.35em] py-[0.22em]">
             <img src={weatherIconUrl('01_soligt')} alt={sunUp ? 'Soluppgång' : 'Solnedgång'} onClick={handleSunClick} className="w-[2.6em] h-[2.6em] cursor-pointer" />
-            <span className="text-[2em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em]">
+            <span className="text-[2.15em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em]">
               Solen går
               {sunUp ? <ArrowUp className="w-[1em] h-[1em]" strokeWidth={3} /> : <ArrowDown className="w-[1em] h-[1em]" strokeWidth={3} />}
               {sunTime}
@@ -429,18 +429,18 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         <div className="flex gap-[0.6em] flex-1 min-h-0">
           <Tile title="Nederbörd nästa 1h">
             <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <span className={`text-[1.25em] font-bold leading-tight min-w-0 ${nowcast && nowcast.kind !== 'none' ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{nowcast?.text ?? '–'}</span>
+            <span className={`text-[1.35em] font-bold leading-tight min-w-0 ${nowcast && nowcast.kind !== 'none' ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{nowcast?.text ?? '–'}</span>
           </Tile>
           <Tile title="Vind">
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
             <span className="flex flex-col leading-none text-[hsl(var(--weather-ink))] min-w-0">
-              <span className="text-[2em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
-              {extras && <span className="text-[1.1em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
+              <span className="text-[2.15em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
+              {extras && <span className="text-[1.2em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
             </span>
           </Tile>
           <Tile title="Luftfuktighet">
             <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
-            <span className="text-[2em] font-extrabold text-[hsl(var(--weather-ink))] whitespace-nowrap">{extras ? `${extras.humidity}%` : '–'}</span>
+            <span className="text-[2.15em] font-extrabold text-[hsl(var(--weather-ink))] whitespace-nowrap">{extras ? `${extras.humidity}%` : '–'}</span>
           </Tile>
         </div>
       </div>
