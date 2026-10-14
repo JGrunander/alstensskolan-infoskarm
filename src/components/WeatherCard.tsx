@@ -416,9 +416,9 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         </div>
 
         {sunTime && (
-          <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.6em] py-[0.35em]">
+          <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.5em] py-[0.3em]">
             <img src={weatherIconUrl('01_soligt')} alt={sunUp ? 'Soluppgång' : 'Solnedgång'} onClick={handleSunClick} className="w-[2.6em] h-[2.6em] cursor-pointer" />
-            <span className="text-[2em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em]">
+            <span className="text-[2.15em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em]">
               Solen går
               {sunUp ? <ArrowUp className="w-[1em] h-[1em]" strokeWidth={3} /> : <ArrowDown className="w-[1em] h-[1em]" strokeWidth={3} />}
               {sunTime}
