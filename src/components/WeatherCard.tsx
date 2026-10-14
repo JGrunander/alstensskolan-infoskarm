@@ -429,18 +429,18 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         <div className="flex gap-[0.6em] flex-1 min-h-0">
           <Tile title="Nederbörd nästa 1h">
             <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <span className={`text-[1.25em] font-bold leading-tight min-w-0 ${nowcast && nowcast.kind !== 'none' ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{nowcast?.text ?? '–'}</span>
+            <span className={`text-[1.35em] font-bold leading-tight min-w-0 ${nowcast && nowcast.kind !== 'none' ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{nowcast?.text ?? '–'}</span>
           </Tile>
           <Tile title="Vind">
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
             <span className="flex flex-col leading-none text-[hsl(var(--weather-ink))] min-w-0">
-              <span className="text-[2em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
-              {extras && <span className="text-[1.1em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
+              <span className="text-[2.15em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
+              {extras && <span className="text-[1.2em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
             </span>
           </Tile>
           <Tile title="Luftfuktighet">
             <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
-            <span className="text-[2em] font-extrabold text-[hsl(var(--weather-ink))] whitespace-nowrap">{extras ? `${extras.humidity}%` : '–'}</span>
+            <span className="text-[2.15em] font-extrabold text-[hsl(var(--weather-ink))] whitespace-nowrap">{extras ? `${extras.humidity}%` : '–'}</span>
           </Tile>
         </div>
       </div>
