@@ -20,7 +20,15 @@ describe('36 weather icons', () => {
     expect(getWeatherIconName(0, true)).toBe('06_klart_natt');
     expect(getWeatherIconName(0, false)).toBe('01_soligt');
     expect(getWeatherIconName(yrSymbolToWmo('sleet'), false)).toBe('28_snoblandat_regn');
-    expect(getWeatherIconName(smhiToWmo(26), false)).toBe('23_snofall');
+  expect(getWeatherIconName(smhiToWmo(26), false)).toBe('23_snofall');
+  });
+});
+
+describe('Feels-like chip color', () => {
+  test('colder than the temperature is blue, warmer is warm, equal is neutral', () => {
+    expect(feelsLikeChipTone(5, 8)).toBe('colder');
+    expect(feelsLikeChipTone(8, 5)).toBe('warmer');
+    expect(feelsLikeChipTone(8, 8)).toBe('same');
   });
 });
 
