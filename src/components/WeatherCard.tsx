@@ -1,8 +1,7 @@
-import { useEffect, useState, useRef, useId } from "react";
-import { Cloud, ArrowDown, ArrowUp } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
-import sunsetIcon from "@/assets/sunset-icon-new.png";
 
 interface DayWeather {
   temperature: number;
@@ -42,277 +41,80 @@ export const getWeatherDescription = (code: number, _temperature?: number): stri
   if ([96, 99].includes(code)) return "Åskväder med hagel";
   return "Okänt";
 };
-
-// Returns glow effect based on feels-like vs actual temperature difference — dark text with colored glow
-const getFeelsLikeStyle = (feelsLike: number, actual: number): string => {
-  const diff = feelsLike - actual;
-  const base = 'text-foreground';
-  
-  if (diff <= -8) return `${base} [text-shadow:0_0_20px_rgba(96,165,250,1),0_0_40px_rgba(96,165,250,0.8),0_0_60px_rgba(59,130,246,0.5),0_0_80px_rgba(59,130,246,0.3)]`;
-  if (diff <= -5) return `${base} [text-shadow:0_0_16px_rgba(96,165,250,0.9),0_0_32px_rgba(96,165,250,0.7),0_0_50px_rgba(59,130,246,0.4)]`;
-  if (diff <= -3) return `${base} [text-shadow:0_0_12px_rgba(14,165,233,0.85),0_0_28px_rgba(14,165,233,0.6),0_0_40px_rgba(14,165,233,0.3)]`;
-  if (diff <= -1) return `${base} [text-shadow:0_0_10px_rgba(8,145,178,0.8),0_0_22px_rgba(8,145,178,0.5),0_0_34px_rgba(8,145,178,0.3)]`;
-  if (diff >= 8) return `${base} [text-shadow:0_0_20px_rgba(239,68,68,1),0_0_40px_rgba(239,68,68,0.8),0_0_60px_rgba(239,68,68,0.5),0_0_80px_rgba(239,68,68,0.3)]`;
-  if (diff >= 5) return `${base} [text-shadow:0_0_16px_rgba(249,115,22,0.9),0_0_32px_rgba(249,115,22,0.7),0_0_50px_rgba(249,115,22,0.4)]`;
-  if (diff >= 3) return `${base} [text-shadow:0_0_12px_rgba(245,158,11,0.85),0_0_28px_rgba(245,158,11,0.6),0_0_40px_rgba(245,158,11,0.3)]`;
-  if (diff >= 1) return `${base} [text-shadow:0_0_10px_rgba(202,138,4,0.8),0_0_22px_rgba(202,138,4,0.5),0_0_34px_rgba(202,138,4,0.3)]`;
-  return base;
-};
-
 const isClearWeather = (code: number): boolean => code >= 0 && code <= 2;
 
-type WeatherFx = 'sun' | 'moon' | 'partly-cloudy' | 'night-cloudy' | 'clouds' | 'rain' | 'snow' | 'mixed' | 'hail';
-
-export const getWeatherFx = (code: number, isAfterSunset: boolean): WeatherFx => {
-  if (code === MIXED || code === MIXED_THUNDER) return 'mixed';
-  if ([71, 73, 75, 77, 85, 86, SNOW_THUNDER].includes(code)) return 'snow';
-  if ([96, 99].includes(code)) return 'hail';
-  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95].includes(code)) return 'rain';
-  if (code === 3 || code === 45 || code === 48) return 'clouds';
-  if (code === 2) return isAfterSunset ? 'night-cloudy' : 'partly-cloudy';
-  if (isClearWeather(code)) return isAfterSunset ? 'moon' : 'sun';
-  return 'clouds';
-};
-
-type IconRect = { left: number; right: number; top: number; bottom: number };
-
-// The measured box is the visible motif, not the padded source-image square.
-export const WEATHER_PNG_SCALE = 1;
-
-export const getWeatherPngPath = (code: number, isAfterSunset: boolean): string | null => {
-  const path = (name: string) => `/weather-icons/${name}.png`;
-  if ([95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code)) return path('07_aska');
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return path('06_sno');
-  if (code === MIXED || [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return path('05_regn');
-  if ([45, 48].includes(code)) return path('08_dimma');
-  if (code === 3) return path('04_mulet');
-  if (isAfterSunset && isClearWeather(code)) return null;
-  if (code === 1 || code === 2) return path('02_mest_soligt');
-  if (code === 0) return path('01_sol');
-  return null;
-};
-
-// Every text fragment is an obstacle, not the union of differently aligned lines.
-// A centred rectangle collides only when BOTH axes overlap the expanded obstacle.
-// Two successive 15% increases, bounded by the actual collision-free space.
-// Keep the same anchor and never paint over actual glyphs.
-export const WEATHER_ICON_GROW = 1.15 * 1.15;
-export const WEATHER_TEXT_CLEARANCE = 2;
-
-export const measureWeatherIcon = (bounds: IconRect, x: number, y: number, text: IconRect[], maxWidth: number, aspect = 1) => {
-  const ratio = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
-  const high = Math.max(0, Math.min(maxWidth,
-    2 * Math.min(x - bounds.left, bounds.right - x),
-    2 * Math.min(y - bounds.top, bounds.bottom - y) * ratio));
-  // Test only text in this candidate's vertical band. A long description below
-  // the motif cannot restrict its horizontal gap. Preserve the motif's ratio.
-  const search = (clearance: number) => {
-    let low = 0;
-    let ceiling = high;
-    for (let i = 0; i < 32; i++) {
-      const width = (low + ceiling) / 2;
-      const halfHeight = width / ratio / 2;
-      const collision = text.some(rect =>
-        y - halfHeight < rect.bottom + clearance && y + halfHeight > rect.top - clearance &&
-        x - width / 2 < rect.right + clearance && x + width / 2 > rect.left - clearance);
-      if (collision) ceiling = width;
-      else low = width;
-    }
-    return low;
+// One of the 36 canonical icons in public/weather-icons/v36/, chosen from the
+// shared WMO-like code (YR.no, SMHI and Open-Meteo all map into it).
+export const getWeatherIconName = (code: number, isNight: boolean): string => {
+  if (code === 0) return isNight ? '06_klart_natt' : '01_soligt';
+  if (code === 1) return isNight ? '06_klart_natt' : '02_mestadels_klart';
+  if (code === 2) return isNight ? '07_delvis_molnigt_natt' : '03_delvis_molnigt';
+  const map: Record<number, string> = {
+    3: '05_mulet', 45: '09_dimma', 48: '10_frostdimma',
+    51: '11_latt_duggregn', 53: '12_duggregn', 55: '13_kraftigt_duggregn',
+    56: '14_underkylt_duggregn', 57: '14_underkylt_duggregn',
+    61: '15_latt_regn', 63: '16_regn', 65: '17_kraftigt_regn',
+    66: '18_underkylt_regn', 67: '18_underkylt_regn',
+    71: '22_latt_snofall', 73: '23_snofall', 75: '24_kraftigt_snofall', 77: '25_snokorn',
+    80: '19_latta_regnskurar', 81: '20_regnskurar', 82: '21_kraftiga_regnskurar',
+    85: '26_latta_snobyar', 86: '27_kraftiga_snobyar',
+    95: '31_aska', 96: '34_aska_med_hagel', 99: '34_aska_med_hagel',
+    [MIXED]: '28_snoblandat_regn', [MIXED_THUNDER]: '33_aska_med_regn', [SNOW_THUNDER]: '35_aska_med_sno',
   };
-  const base = search(5.5);
-  const grown = search(WEATHER_TEXT_CLEARANCE);
-  const width = Math.floor(Math.min(base * WEATHER_ICON_GROW, grown) * 100) / 100;
-  return { width, height: width / ratio };
+  return map[code] ?? '04_molnigt';
 };
 
-export const getWeatherAlphaBounds = (pixels: Uint8ClampedArray, width: number, height: number) => {
-  let left = width, right = -1, top = height, bottom = -1;
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    // Ignore nearly invisible export noise, not rain/snow or soft visible edges.
-    if (pixels[(y * width + x) * 4 + 3] <= 8) continue;
-    left = Math.min(left, x); right = Math.max(right, x);
-    top = Math.min(top, y); bottom = Math.max(bottom, y);
+export const weatherIconUrl = (name: string) => `/weather-icons/v36/${name}.svg`;
+
+const WIND_DIRS = ['N', 'NO', 'O', 'SO', 'S', 'SV', 'V', 'NV'];
+export const windDirectionLabel = (deg: number): string => WIND_DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+
+export type Nowcast = { text: string; kind: 'rain' | 'snow' | 'none' | 'thunder' };
+
+// 15-minute steps are model forecasts, so times are given as "ca" and in whole quarters.
+export const getNowcast = (precip: number[], snow: number[], thunder: boolean): Nowcast => {
+  const wet = (i: number) => (precip[i] ?? 0) >= 0.1;
+  const isSnow = (i: number) => (snow[i] ?? 0) > 0;
+  const steps = precip.slice(0, 4);
+  if (thunder && steps.some((_, i) => wet(i))) return { text: wet(0) ? 'Åska pågår' : 'Risk för åska', kind: 'thunder' };
+  if (wet(0)) {
+    const label = isSnow(0) ? 'Snö' : 'Regn';
+    const stop = steps.findIndex((_, i) => !wet(i));
+    return { text: stop > 0 ? `${label} slutar om ca ${stop * 15} min` : `${label} nästa timme`, kind: isSnow(0) ? 'snow' : 'rain' };
   }
-  if (right < left) return null;
-  return { left: Math.max(0, left - 2), top: Math.max(0, top - 2),
-    right: Math.min(width, right + 3), bottom: Math.min(height, bottom + 3) };
+  const start = steps.findIndex((_, i) => wet(i));
+  if (start > 0) {
+    const label = isSnow(start) ? 'Snö' : 'Regn';
+    return { text: `${label} börjar om ca ${start * 15} min`, kind: isSnow(start) ? 'snow' : 'rain' };
+  }
+  return { text: 'Uppehåll', kind: 'none' };
 };
 
-// One stationary, measured container for every condition. Its square stays clear
-// of text; tighter gaps use a fuller rectangular illustration at the same anchor.
-const FaintWeatherIcon = ({ fx, pngPath, compact, large, cardRef }: {
-  fx: WeatherFx; compact: boolean; large: boolean;
-  pngPath: string | null;
-  cardRef: React.RefObject<HTMLDivElement>;
-}) => {
-  const iconRef = useRef<HTMLDivElement>(null);
-  const drawingRef = useRef<SVGGElement>(null);
-  const gradientId = useId().replace(/:/g, '');
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const [loadedPng, setLoadedPng] = useState<{ path: string; src: string; aspect: number } | null>(null);
-  const [svgBox, setSvgBox] = useState({ x: 0, y: 0, width: 64, height: 64 });
-  const [failedPng, setFailedPng] = useState<string | null>(null);
-  const showPng = pngPath !== null && loadedPng?.path === pngPath && failedPng !== pngPath;
-  useEffect(() => {
-    if (!pngPath) return;
-    let disposed = false;
-    const image = new Image();
-    image.onload = () => {
-      if (disposed) return;
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
-        const context = canvas.getContext('2d', { willReadFrequently: true });
-        if (!context) throw new Error('No image context');
-        context.drawImage(image, 0, 0);
-        const crop = getWeatherAlphaBounds(context.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
-        if (!crop) throw new Error('Empty icon');
-        const width = crop.right - crop.left, height = crop.bottom - crop.top;
-        canvas.width = width; canvas.height = height;
-        context.drawImage(image, crop.left, crop.top, width, height, 0, 0, width, height);
-        setLoadedPng({ path: pngPath, src: canvas.toDataURL('image/png'), aspect: width / height });
-      } catch {
-        setFailedPng(pngPath);
-      }
-    };
-    image.onerror = () => { if (!disposed) setFailedPng(pngPath); };
-    image.src = pngPath;
-    return () => { disposed = true; };
-  }, [pngPath]);
-  useEffect(() => {
-    const card = cardRef.current;
-    const icon = iconRef.current;
-    if (!card || !icon) return;
-    let disposed = false;
-    let frame = 0;
-    const measure = () => {
-      if (disposed) return;
-      const bounds = card.getBoundingClientRect();
-      // Read the fixed CSS anchor, never the changing icon's dimensions.
-      const x = bounds.left + card.clientLeft + card.clientWidth / 2;
-      const y = bounds.top + card.clientTop + card.clientHeight * (compact ? 0.38 : 0.35) - 4 * 96 / 25.4;
-      const text: IconRect[] = [];
-      const textContext = document.createElement('canvas').getContext('2d');
-      card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => {
-        if (element.matches('p') && textContext) {
-          const style = getComputedStyle(element);
-          textContext.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-          let node = walker.nextNode();
-          while (node) {
-            const range = document.createRange();
-            range.selectNodeContents(node);
-            const metrics = textContext.measureText(node.textContent || '');
-            for (const rect of Array.from(range.getClientRects())) {
-              if (rect.width <= 0 || rect.height <= 0) continue;
-              // Range boxes include large unused font ascent/descent regions.
-              // Protect actual glyph bounds (including italic overhang), not
-              // that empty leading above/below the heading or temperature.
-              const ascent = metrics.fontBoundingBoxAscent;
-              text.push(Number.isFinite(ascent) ? {
-                left: rect.left - Math.max(0, metrics.actualBoundingBoxLeft),
-                right: rect.right + Math.max(0, metrics.actualBoundingBoxRight - metrics.width),
-                top: rect.top + ascent - metrics.actualBoundingBoxAscent,
-                bottom: rect.top + ascent + metrics.actualBoundingBoxDescent,
-              } : rect);
-            }
-            node = walker.nextNode();
-          }
-        } else text.push(element.getBoundingClientRect());
-      });
-      const drawing = drawingRef.current?.getBBox();
-      const box = drawing && drawing.width > 0 ? {
-        x: drawing.x - 2.5, y: drawing.y - 2.5,
-        width: drawing.width + 5, height: drawing.height + 5,
-      } : { x: 0, y: 0, width: 64, height: 64 };
-      setSvgBox(previous => previous.x === box.x && previous.y === box.y && previous.width === box.width && previous.height === box.height ? previous : box);
-      const aspect = showPng && loadedPng ? loadedPng.aspect : box.width / box.height;
-      const next = measureWeatherIcon(bounds, x, y, text, card.clientWidth, aspect);
-      setSize(previous => Math.abs(previous.width - next.width) < 0.001 && Math.abs(previous.height - next.height) < 0.001 ? previous : next);
-    };
-    const schedule = () => {
-      if (disposed) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    };
-    const observer = new ResizeObserver(schedule);
-    observer.observe(card);
-    card.querySelectorAll('[data-weather-forecast] p, [data-weather-suntimes]').forEach(element => observer.observe(element));
-    // Watch text/row insertion too: sun times may arrive after the first measure.
-    // Icon size changes only style attributes, which are deliberately not observed.
-    const mutations = new MutationObserver(schedule);
-    mutations.observe(card, { childList: true, characterData: true, subtree: true });
-    window.addEventListener('resize', schedule);
-    schedule();
-    document.fonts.ready.then(schedule);
-    return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); mutations.disconnect(); window.removeEventListener('resize', schedule); };
-  }, [cardRef, compact, large, fx, showPng, loadedPng]);
+type Extras = { wind: number; windDir: number; humidity: number; nowcast: Nowcast };
 
-  const snow = fx === 'snow' || fx === 'mixed';
-  const rain = fx === 'rain' || fx === 'mixed';
-  const celestial = fx === 'sun' || fx === 'moon';
-  const partly = fx === 'partly-cloudy' || fx === 'night-cloudy';
-  const moon = fx === 'moon' || fx === 'night-cloudy';
-  return (
-    <div ref={iconRef} data-weather-icon={fx} aria-hidden="true"
-      className="weather-symbol absolute pointer-events-none -translate-x-1/2 -translate-y-1/2"
-      style={{ left: '50%', top: compact ? 'calc(38% - 4mm)' : 'calc(35% - 4mm)', width: size.width, height: size.height, visibility: Math.min(size.width, size.height) < 12 ? 'hidden' : 'visible' }}>
-      <style>{`
-        .weather-symbol { --weather-sun: 46 100% 65%; --weather-sun-warm: 32 98% 52%; --weather-sun-edge: 30 90% 40%; --weather-cloud: 211 22% 45%; --weather-cloud-fill: 210 35% 99%; --weather-cloud-shade: 212 30% 79%; --weather-rain: 205 95% 54%; --weather-rain-edge: 210 88% 36%; --weather-snow: 194 100% 88%; --weather-snow-edge: 203 76% 43%; --weather-moon: 48 100% 85%; --weather-moon-shade: 39 80% 62%; }
-        .weather-symbol svg { display: block; width: 100%; height: 100%; }
-      `}</style>
-      {showPng && loadedPng && <img
-        key={pngPath} src={loadedPng.src} alt="" draggable={false}
-        className="absolute inset-0 w-full h-full object-contain"
-        style={{ visibility: showPng ? 'inherit' : 'hidden' }}
-        onError={() => { setLoadedPng(null); setFailedPng(pngPath); }}
-      />}
-      <svg style={{ visibility: showPng ? 'hidden' : 'inherit' }} viewBox={`${svgBox.x} ${svgBox.y} ${svgBox.width} ${svgBox.height}`} preserveAspectRatio="xMidYMid meet" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <defs>
-          <linearGradient id={`${gradientId}-sun`} x1="0" y1="0" x2="0.8" y2="1">
-            <stop stopColor="hsl(var(--weather-sun))" /><stop offset="1" stopColor="hsl(var(--weather-sun-warm))" />
-          </linearGradient>
-          <linearGradient id={`${gradientId}-cloud`} x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="hsl(var(--weather-cloud-fill))" /><stop offset="1" stopColor="hsl(var(--weather-cloud-shade))" />
-          </linearGradient>
-          <linearGradient id={`${gradientId}-moon`} x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="hsl(var(--weather-moon))" /><stop offset="1" stopColor="hsl(var(--weather-moon-shade))" />
-          </linearGradient>
-        </defs>
-        <g ref={drawingRef}>
-        {(celestial || partly) && <g transform={partly ? 'translate(3 -2) scale(.72)' : undefined}>
-          {moon ? <path d="M43 7A25 25 0 1 0 57 42C37 47 22 25 43 7Z" fill={`url(#${gradientId}-moon)`} stroke="hsl(var(--weather-sun-edge))" strokeWidth="2.5" /> : <>
-            <g stroke="hsl(var(--weather-sun-warm))" strokeWidth="5">
-              <path d="M32 4v6 M32 54v6 M4 32h6 M54 32h6 M12 12l4 4 M48 48l4 4 M12 52l4-4 M48 16l4-4" />
-            </g>
-            <circle cx="32" cy="32" r="18" fill={`url(#${gradientId}-sun)`} stroke="hsl(var(--weather-sun-edge))" strokeWidth="2" />
-            <path d="M21 29a12 12 0 0 1 11-9" stroke="hsl(var(--weather-sun))" strokeWidth="3" />
-          </>}
-        </g>}
-        {!celestial && <>
-          <path d={fx === 'clouds' || partly ? 'M16 53h33a12 12 0 0 0 1-24 17 17 0 0 0-32-4 14 14 0 0 0-2 28Z' : 'M15 36h34a11 11 0 0 0 1-22 17 17 0 0 0-32-3 13 13 0 0 0-3 25Z'}
-            fill={`url(#${gradientId}-cloud)`} stroke="hsl(var(--weather-cloud))" strokeWidth="2.5" />
-          <path d={fx === 'clouds' || partly ? 'M22 29c3-7 14-9 20-2' : 'M22 15c3-7 14-9 20-2'} stroke="hsl(var(--weather-cloud-fill))" strokeWidth="3" />
-          {rain && <g fill="hsl(var(--weather-rain))" stroke="hsl(var(--weather-rain-edge))" strokeWidth="1.5">
-            {(fx === 'mixed' ? [17, 28] : [16, 32, 48]).map(x => <path key={x} d={`M${x + 2} 41c-2 4-7 8-7 12a4 4 0 0 0 8 1c1-4-1-9-1-13Z`} />)}
-          </g>}
-          {snow && <g stroke="hsl(var(--weather-snow-edge))" strokeWidth="4">
-            {(fx === 'mixed' ? [46] : [19, 45]).map(x => <g key={x}>
-              <path d={`M${x} 42v16 M${x - 7} 46l14 8 M${x - 7} 54l14-8`} />
-              <path d={`M${x} 42v16 M${x - 7} 46l14 8 M${x - 7} 54l14-8`} stroke="hsl(var(--weather-snow))" strokeWidth="2" />
-            </g>)}
-          </g>}
-          {fx === 'hail' && <g fill="hsl(var(--weather-snow))" stroke="hsl(var(--weather-snow-edge))" strokeWidth="2.5">
-            <circle cx="16" cy="47" r="4.5" /><circle cx="32" cy="56" r="4.5" /><circle cx="48" cy="47" r="4.5" />
-          </g>}
-        </>}
-        </g>
-      </svg>
-    </div>
+const fetchExtras = async (thunder: boolean): Promise<Extras> => {
+  const res = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=wind_speed_10m,wind_direction_10m,relative_humidity_2m&minutely_15=precipitation,snowfall&wind_speed_unit=ms&timezone=Europe/Stockholm&forecast_days=1&past_minutely_15=1&forecast_minutely_15=6`
   );
+  if (!res.ok) throw new Error(`Open-Meteo extras ${res.status}`);
+  const d = await res.json();
+  const times: string[] = d.minutely_15?.time ?? [];
+  const now = Date.now();
+  // Slot containing "now" (local time strings, compared via Stockholm offset-free parse).
+  let idx = times.findIndex((t, i) => {
+    const next = times[i + 1];
+    return next ? new Date(next).getTime() > now : true;
+  });
+  if (idx < 0) idx = 0;
+  const precip = (d.minutely_15?.precipitation ?? []).slice(idx);
+  const snow = (d.minutely_15?.snowfall ?? []).slice(idx);
+  return {
+    wind: Math.round(d.current.wind_speed_10m),
+    windDir: d.current.wind_direction_10m,
+    humidity: Math.round(d.current.relative_humidity_2m),
+    nowcast: getNowcast(precip, snow, thunder),
+  };
 };
-
 const WEATHER_CACHE_KEY = 'weather_cache';
 
 const saveWeatherCache = (data: WeatherData) => {
@@ -439,14 +241,64 @@ const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
     tomorrow: { temperature: tomorrowTemp, feelsLike: tomorrowFeels, weatherCode: tomorrowCode, description: getWeatherDescription(tomorrowCode, tomorrowTemp) },
   };
 };
+const fetchFromSmhi = async (): Promise<WeatherData> => {
+  const response = await fetch(
+    `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/geotype/point/lon/${LON}/lat/${LAT}/data.json`
+  );
+  if (!response.ok) throw new Error(`SMHI returned ${response.status}`);
+  const data = await response.json();
+  const timeSeries = data.timeSeries;
+  const now = new Date();
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(12, 0, 0, 0);
+  const getParam = (entry: any, name: string): number => {
+    const param = entry.parameters.find((p: any) => p.name === name);
+    return param ? param.values[0] : 0;
+  };
+  const closest = (target: Date) => timeSeries.reduce((best: any, entry: any) =>
+    Math.abs(new Date(entry.validTime).getTime() - target.getTime()) < Math.abs(new Date(best.validTime).getTime() - target.getTime()) ? entry : best);
+  const parse = (entry: any): DayWeather => {
+    const t = getParam(entry, 't');
+    const ws = getParam(entry, 'ws');
+    const wmo = smhiToWmo(getParam(entry, 'Wsymb2'));
+    const feelsLike = t <= 10 && ws > 0
+      ? Math.round(13.12 + 0.6215 * t - 11.37 * Math.pow(ws * 3.6, 0.16) + 0.3965 * t * Math.pow(ws * 3.6, 0.16))
+      : Math.round(t);
+    return { temperature: Math.round(t), feelsLike, weatherCode: wmo, description: getWeatherDescription(wmo, t) };
+  };
+  return { today: parse(closest(now)), tomorrow: parse(closest(tomorrow)) };
+};
+
+const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
+
+const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void }) => (
+  <div className="flex-1 min-w-0 flex flex-col items-start">
+    <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.35em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
+    <div className="flex items-center gap-[0.5em] w-full min-w-0 mt-[0.3em]">
+      <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[5.6em] h-[5.6em] shrink-0 object-contain" />
+      <div className="min-w-0 flex flex-col items-start">
+        <span className="text-[3.6em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
+        <span className="text-[1.55em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
+        <span className="mt-[0.3em] rounded-full px-[0.7em] py-[0.1em] text-[1.1em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">Känns som {day.feelsLike}°</span>
+      </div>
+    </div>
+  </div>
+);
+
+const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <div className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.5em] flex flex-col">
+    <span className="text-[0.95em] font-semibold text-[hsl(var(--weather-ink))] truncate">{title}</span>
+    <div className="flex items-center gap-[0.5em] flex-1 min-w-0 mt-[0.2em]">{children}</div>
+  </div>
+);
 
 const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
+  const [extras, setExtras] = useState<Extras | null>(null);
 
   // Tillfälligt testläge: ?regn i adressen tvingar fram regn-vädret i förhandsvisningen.
-  // Tas bort när testet är klart. Påverkar inte publicerade skärmar utan parametern.
   const forceRain = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("regn");
   const [isAfterSunset, setIsAfterSunset] = useState(false);
   const [sunsetTime, setSunsetTime] = useState<string | null>(null);
@@ -467,7 +319,6 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
     }
   };
 
-  // Fetch sun times (sunset + tomorrow's sunrise)
   useEffect(() => {
     const fetchSunTimes = async () => {
       try {
@@ -485,9 +336,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
             sunsetDate.setHours(h, m, 0, 0);
             setIsAfterSunset(now > sunsetDate);
           }
-          if (data.daily.sunrise?.[1]) {
-            setSunriseTime(data.daily.sunrise[1].split("T")[1]);
-          }
+          if (data.daily.sunrise?.[1]) setSunriseTime(data.daily.sunrise[1].split("T")[1]);
         }
       } catch (error) {
         console.error("Failed to fetch sun times:", error);
@@ -500,102 +349,33 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   useEffect(() => {
     const fetchWeather = async () => {
-      // Try YR.no first (most accurate for Nordics)
+      let result: WeatherData | null = null;
       try {
-        const yrData = await fetchFromYrNo();
-        setWeather(yrData);
-        saveWeatherCache(yrData);
+        result = await fetchFromYrNo();
         console.log("Weather loaded from YR.no");
-        setLoading(false);
-        return;
       } catch (yrError) {
         console.warn("YR.no failed, trying SMHI:", yrError);
-      }
-
-      // Fallback 1: SMHI
-      try {
-        const response = await fetch(
-          `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/geotype/point/lon/${LON}/lat/${LAT}/data.json`
-        );
-        const data = await response.json();
-        
-        const timeSeries = data.timeSeries;
-        const now = new Date();
-        const tomorrow = new Date(now);
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        tomorrow.setHours(12, 0, 0, 0);
-        
-        const getParam = (entry: any, name: string): number => {
-          const param = entry.parameters.find((p: any) => p.name === name);
-          return param ? param.values[0] : 0;
-        };
-        
-        const todayEntry = timeSeries.reduce((closest: any, entry: any) => {
-          const entryTime = new Date(entry.validTime);
-          const closestTime = new Date(closest.validTime);
-          return Math.abs(entryTime.getTime() - now.getTime()) < Math.abs(closestTime.getTime() - now.getTime())
-            ? entry : closest;
-        });
-        
-        const tomorrowEntry = timeSeries.reduce((closest: any, entry: any) => {
-          const entryTime = new Date(entry.validTime);
-          const closestTime = new Date(closest.validTime);
-          return Math.abs(entryTime.getTime() - tomorrow.getTime()) < Math.abs(closestTime.getTime() - tomorrow.getTime())
-            ? entry : closest;
-        });
-        
-        const todayTemp = Math.round(getParam(todayEntry, 't'));
-        const todayWsymb = getParam(todayEntry, 'Wsymb2');
-        const todayWmo = smhiToWmo(todayWsymb);
-        
-        const tomorrowTemp = Math.round(getParam(tomorrowEntry, 't'));
-        const tomorrowWsymb = getParam(tomorrowEntry, 'Wsymb2');
-        const tomorrowWmo = smhiToWmo(tomorrowWsymb);
-        
-        const calcFeelsLike = (entry: any): number => {
-          const t = getParam(entry, 't');
-          const ws = getParam(entry, 'ws');
-          if (t <= 10 && ws > 0) {
-            return Math.round(13.12 + 0.6215 * t - 11.37 * Math.pow(ws * 3.6, 0.16) + 0.3965 * t * Math.pow(ws * 3.6, 0.16));
-          }
-          return Math.round(t);
-        };
-        
-        const weatherData: WeatherData = {
-          today: {
-            temperature: todayTemp,
-            feelsLike: calcFeelsLike(todayEntry),
-            weatherCode: todayWmo,
-            description: getWeatherDescription(todayWmo, todayTemp),
-          },
-          tomorrow: {
-            temperature: tomorrowTemp,
-            feelsLike: calcFeelsLike(tomorrowEntry),
-            weatherCode: tomorrowWmo,
-            description: getWeatherDescription(tomorrowWmo, tomorrowTemp),
-          },
-        };
-        
-        setWeather(weatherData);
-        saveWeatherCache(weatherData);
-        console.log("Weather loaded from SMHI");
-      } catch (smhiError) {
-        console.warn("SMHI failed, trying Open-Meteo:", smhiError);
-        
-        // Fallback 2: Open-Meteo
         try {
-          const fallbackData = await fetchFromOpenMeteo();
-          setWeather(fallbackData);
-          saveWeatherCache(fallbackData);
-          console.log("Weather loaded from Open-Meteo (fallback)");
-        } catch (fallbackError) {
-          console.error("All weather sources failed:", fallbackError);
+          result = await fetchFromSmhi();
+          console.log("Weather loaded from SMHI");
+        } catch (smhiError) {
+          console.warn("SMHI failed, trying Open-Meteo:", smhiError);
+          try {
+            result = await fetchFromOpenMeteo();
+            console.log("Weather loaded from Open-Meteo (fallback)");
+          } catch (fallbackError) {
+            console.error("All weather sources failed:", fallbackError);
+          }
         }
-      } finally {
-        setLoading(false);
+      }
+      if (result) { setWeather(result); saveWeatherCache(result); }
+      setLoading(false);
+      try {
+        setExtras(await fetchExtras(result ? isThunder(result.today.weatherCode) : false));
+      } catch (e) {
+        console.warn("Wind/humidity/nowcast failed:", e);
       }
     };
-
     fetchWeather();
     const interval = setInterval(fetchWeather, 10 * 60 * 1000);
     return () => clearInterval(interval);
@@ -611,75 +391,55 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   if (!weather) return null;
 
-  const effectiveTodayCode = forceRain ? 63 : weather.today.weatherCode;
-  const fx = getWeatherFx(effectiveTodayCode, forceRain ? false : isAfterSunset);
-  const showSun = fx === 'sun' || fx === 'partly-cloudy';
+  const today: DayWeather = forceRain ? { ...weather.today, weatherCode: 63, description: 'Regn' } : weather.today;
+  const todayIcon = getWeatherIconName(today.weatherCode, forceRain ? false : isAfterSunset);
+  const tomorrowIcon = getWeatherIconName(weather.tomorrow.weatherCode, false);
+  const sunUp = isAfterSunset && sunriseTime;
+  const sunTime = sunUp ? sunriseTime : sunsetTime;
+  const nowcast = forceRain ? { text: 'Regn nästa timme', kind: 'rain' as const } : extras?.nowcast;
+  const nowcastIcon = nowcast?.kind === 'snow' ? '23_snofall' : nowcast?.kind === 'rain' ? '16_regn' : nowcast?.kind === 'thunder' ? '33_aska_med_regn' : todayIcon;
+
+  // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
+  const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
   return (
-    <Card ref={cardRef} className={`px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 backdrop-blur-sm border-border/50 shadow-lg h-full relative overflow-hidden ${showSun ? 'bg-gradient-to-br from-amber-50/80 via-card/80 to-card/80' : fx === 'rain' || fx === 'snow' ? 'bg-gradient-to-br from-slate-200/70 via-card/80 to-card/80' : 'bg-card/80'}`}>
-      <FaintWeatherIcon fx={fx} pngPath={getWeatherPngPath(effectiveTodayCode, forceRain ? false : isAfterSunset)} compact={compact} large={large} cardRef={cardRef} />
-      <div data-weather-forecast className={`flex items-start justify-center relative z-10 ${compact ? 'gap-4 2xl:gap-8' : 'gap-12 2xl:gap-16'}`} style={{ marginTop: '-1mm' }}>
-        {/* Today's weather */}
-        <div className="flex items-center gap-2">
-          <div className="text-center leading-[1.15]">
-            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : large ? 'text-[2.75rem] 2xl:text-[3.8rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} text-foreground font-bold leading-[1.15]`} style={compact ? { marginBottom: '2mm' } : undefined}>Idag</p>
-            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : large ? 'text-[2.75rem] 2xl:text-[3.8rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} font-bold text-foreground leading-[1.15]`} style={compact ? { marginBottom: '2mm' } : undefined}>
-              {weather.today.temperature}°C
-            </p>
-            <p className={`${compact ? 'text-[1.1rem] 2xl:text-[1.55rem]' : large ? 'text-[1.65rem] 2xl:text-[2.25rem]' : 'text-[1.5rem] 2xl:text-[2.1rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${!forceRain && !isAfterSunset && isClearWeather(weather.today.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`} style={compact ? { marginBottom: '2mm' } : undefined}>
-              {forceRain ? 'Regn' : weather.today.description}
-            </p>
-            <p className={`${compact ? 'text-[1rem] 2xl:text-[1.35rem]' : large ? 'text-[1.5rem] 2xl:text-[2.05rem]' : 'text-[1.36rem] 2xl:text-[1.92rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${getFeelsLikeStyle(weather.today.feelsLike, weather.today.temperature)}`} style={{ marginTop: '-0.5mm', marginBottom: compact ? '2.5mm' : '0.5mm' }}>
-              Känns som {weather.today.feelsLike}°
-            </p>
-          </div>
+    <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}>
+      <div className="h-full flex flex-col px-[1em] pt-[0.8em] pb-[0.8em]">
+        <div data-weather-forecast className="flex items-stretch gap-[1em]">
+          <DayColumn label="Idag" day={today} icon={todayIcon} />
+          <div className="w-px bg-border shrink-0" />
+          <DayColumn label="Imorgon" day={weather.tomorrow} icon={tomorrowIcon} />
         </div>
 
-
-
-
-        {/* Tomorrow's weather */}
-        <div className="flex items-center gap-2">
-          <div className="text-center leading-[1.15]">
-            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : large ? 'text-[2.75rem] 2xl:text-[3.8rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} text-foreground font-bold leading-[1.15]`} style={compact ? { marginBottom: '2mm' } : undefined}>Imorgon</p>
-            <p className={`${compact ? 'text-[2rem] 2xl:text-[2.75rem]' : large ? 'text-[2.75rem] 2xl:text-[3.8rem]' : 'text-[2.5rem] 2xl:text-[3.5rem]'} font-bold text-foreground leading-[1.15]`} style={compact ? { marginBottom: '2mm' } : undefined}>
-              {weather.tomorrow.temperature}°C
-            </p>
-            <p className={`${compact ? 'text-[1.1rem] 2xl:text-[1.55rem]' : large ? 'text-[1.65rem] 2xl:text-[2.25rem]' : 'text-[1.5rem] 2xl:text-[2.1rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${isClearWeather(weather.tomorrow.weatherCode) ? 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]' : 'text-foreground'}`} style={compact ? { marginBottom: '2mm' } : undefined}>
-              {weather.tomorrow.description}
-            </p>
-            <p className={`${compact ? 'text-[1rem] 2xl:text-[1.35rem]' : large ? 'text-[1.5rem] 2xl:text-[2.05rem]' : 'text-[1.36rem] 2xl:text-[1.92rem]'} font-extrabold italic leading-[1.15] whitespace-nowrap ${getFeelsLikeStyle(weather.tomorrow.feelsLike, weather.tomorrow.temperature)}`} style={{ marginTop: '-0.5mm', marginBottom: compact ? '2.5mm' : '0.5mm' }}>
-              Känns som {weather.tomorrow.feelsLike}°
-            </p>
+        {sunTime && (
+          <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.6em] py-[0.35em]">
+            <img src={weatherIconUrl('01_soligt')} alt={sunUp ? 'Soluppgång' : 'Solnedgång'} onClick={handleSunClick} className="w-[2.6em] h-[2.6em] cursor-pointer" />
+            <span className="text-[2em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em]">
+              Solen går
+              {sunUp ? <ArrowUp className="w-[1em] h-[1em]" strokeWidth={3} /> : <ArrowDown className="w-[1em] h-[1em]" strokeWidth={3} />}
+              {sunTime}
+            </span>
           </div>
+        )}
+
+        <div className="flex gap-[0.6em] flex-1 min-h-0">
+          <Tile title="Nederbörd nästa 1h">
+            <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3em] h-[3em] shrink-0" />
+            <span className={`text-[1.25em] font-bold leading-tight min-w-0 ${nowcast && nowcast.kind !== 'none' ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{nowcast?.text ?? '–'}</span>
+          </Tile>
+          <Tile title="Vind">
+            <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
+            <span className="flex flex-col leading-none text-[hsl(var(--weather-ink))] min-w-0">
+              <span className="text-[2em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
+              {extras && <span className="text-[1.1em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
+            </span>
+          </Tile>
+          <Tile title="Luftfuktighet">
+            <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
+            <span className="text-[2em] font-extrabold text-[hsl(var(--weather-ink))] whitespace-nowrap">{extras ? `${extras.humidity}%` : '–'}</span>
+          </Tile>
         </div>
       </div>
-      {/* Sun time display */}
-      {isAfterSunset && sunriseTime ? (
-        <div data-weather-suntimes className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '1mm' }}>
-          <img 
-            src={sunsetIcon} 
-            alt="Soluppgång"
-            className={`${compact ? 'w-[48px] 2xl:w-[66px]' : 'w-[70px] 2xl:w-[92px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
-            onClick={handleSunClick}
-          />
-          <span className={`${compact ? 'text-[1.2rem] 2xl:text-[1.65rem]' : large ? 'text-[1.85rem] 2xl:text-[2.7rem]' : 'text-[1.7rem] 2xl:text-[2.5rem]'} text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap`}>
-            <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowUp className="w-8 h-8 2xl:w-11 2xl:h-11 text-yellow-500 [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]" strokeWidth={4} style={{ marginTop: '2mm' }} /> <span className="font-semibold underline">{sunriseTime}</span>
-          </span>
-        </div>
-      ) : sunsetTime ? (
-        <div data-weather-suntimes className="flex items-center justify-center gap-2 relative z-10" style={{ marginTop: '3mm' }}>
-          <img 
-            src={sunsetIcon} 
-            alt="Solnedgång" 
-            className={`${compact ? 'w-[53px] 2xl:w-[73px]' : 'w-[77px] 2xl:w-[102px]'} h-auto rounded-xl cursor-pointer hover:scale-110 transition-transform`}
-            onClick={handleSunClick}
-          />
-          <span className={`${compact ? 'text-[1.2rem] 2xl:text-[1.65rem]' : large ? 'text-[1.85rem] 2xl:text-[2.7rem]' : 'text-[1.7rem] 2xl:text-[2.5rem]'} text-muted-foreground font-semibold flex items-center gap-1.5 whitespace-nowrap`}>
-            <span className="font-bold bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 bg-clip-text text-transparent [filter:drop-shadow(0_0_8px_rgba(251,191,36,0.7))]">Solen</span> går <ArrowDown className="w-8 h-8 2xl:w-11 2xl:h-11 text-foreground" strokeWidth={4} style={{ marginTop: '2mm' }} /> <span className="font-semibold underline">{sunsetTime}</span>
-          </span>
-        </div>
-      ) : null}
     </Card>
   );
 };
