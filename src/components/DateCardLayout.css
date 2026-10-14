@@ -1,0 +1,70 @@
+/* Scoped to datumrutan, without changing WeatherCard/Nameday/InfoCardsGrid. */
+.alsten-date {
+  box-sizing: border-box;
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 5px 12px 10px;
+  background: linear-gradient(145deg, #fff8f9 0%, #fffafa 100%);
+  border: 1px solid #f2dadd;
+  border-radius: 14px;
+  color: #103b2b;
+}
+.alsten-date__heading {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(17px, 3.35cqw, 40px);
+  font-weight: 800;
+  line-height: 1.16;
+  white-space: nowrap;
+  min-width: 0;
+}
+.alsten-date__bottom {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  padding-top: 5px;
+}
+.alsten-date__half {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.alsten-date__year img,
+.alsten-date__week img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 88%;
+  max-height: 100%;
+  object-fit: contain;
+}
+/* Week art may be an existing wrapper containing a curved-week overlay. */
+.alsten-date__week > * {
+  max-width: 94%;
+  max-height: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.alsten-date__week > * img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.alsten-date__divider { height: 75%; align-self: center; background: #ebcad1; }
+.alsten-date__year-fallback { font-size: clamp(24px, 6.5cqw, 65px); font-weight: 800; }
+@container (max-width: 410px) {
+  .alsten-date { padding: 4px 7px 7px; }
+  .alsten-date__bottom { column-gap: 4px; padding-top: 2px; }
+  .alsten-date__heading { font-size: clamp(13px, 4.15cqw, 24px); }
+  .alsten-date__divider { height: 67%; }
+}
