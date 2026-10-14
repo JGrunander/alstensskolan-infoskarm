@@ -59,6 +59,15 @@
   align-items: center;
   justify-content: center;
 }
+/* Year and week art are shown 20 % smaller than before. Scaling the rendered
+   picture (not the box) keeps the exact same centre, so the heading, the
+   divider and the card size stay where they were. */
+.alsten-date__year img,
+.alsten-date__year .alsten-date__year-fallback,
+.alsten-date__week > * {
+  transform: scale(0.8);
+  transform-origin: center center;
+}
 .alsten-date__week > * img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .alsten-date__divider { height: 75%; align-self: center; background: #ebcad1; }
 .alsten-date__year-fallback { font-size: clamp(24px, 6.5cqw, 65px); font-weight: 800; }
