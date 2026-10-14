@@ -276,7 +276,7 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
 
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
 
-export const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void }) => (
+const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void }) => (
   <div className="flex-1 min-w-0 flex flex-col items-start">
     <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.45em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
     <div className="flex items-center gap-[0.5em] w-full min-w-0 mt-[0.3em]">
@@ -292,7 +292,7 @@ export const DayColumn = ({ label, day, icon, onIconClick }: { label: string; da
 
 const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.5em] flex flex-col">
-    <span className="text-[0.95em] font-semibold text-[hsl(var(--weather-ink))] truncate">{title}</span>
+    <span className="text-[1.03em] font-semibold text-[hsl(var(--weather-ink))] truncate">{title}</span>
     <div className="flex items-center gap-[0.5em] flex-1 min-w-0 mt-[0.2em]">{children}</div>
   </div>
 );
