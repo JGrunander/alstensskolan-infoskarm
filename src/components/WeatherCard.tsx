@@ -69,6 +69,10 @@ export const weatherIconUrl = (name: string) => `/weather-icons/v36/${name}.svg`
 const WIND_DIRS = ['N', 'NO', 'O', 'SO', 'S', 'SV', 'V', 'NV'];
 export const windDirectionLabel = (deg: number): string => WIND_DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 
+// Färgkodning av "Känns som": kallare änTemperaturen ger blå chip, varmare ger varm chip, lika ger neutral.
+export const feelsLikeChipTone = (feels: number, temp: number): 'colder' | 'warmer' | 'same' =>
+  feels < temp ? 'colder' : feels > temp ? 'warmer' : 'same';
+
 export type Nowcast = { text: string; kind: 'rain' | 'snow' | 'none' | 'thunder' };
 
 // 15-minute steps are model forecasts, so times are given as "ca" and in whole quarters.
@@ -280,7 +284,7 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
       <div className="min-w-0 flex flex-col items-start">
         <span className="text-[3.6em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
         <span className="text-[1.55em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
-        <span className="mt-[0.3em] rounded-full px-[0.7em] py-[0.1em] text-[1.1em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">Känns som {day.feelsLike}°</span>
+        <span className={`mt-[0.3em] rounded-full px-[0.7em] py-[0.1em] text-[1.1em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
       </div>
     </div>
   </div>
