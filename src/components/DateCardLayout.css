@@ -17,7 +17,7 @@
 .alsten-date__heading {
   margin: 0;
   text-align: center;
-  font-size: clamp(21px, 7.75cqw, 60px);
+  font-size: clamp(26px, 9.6875cqw, 75px);
   font-weight: 800;
   line-height: 1.16;
   white-space: nowrap;
@@ -65,6 +65,6 @@
 @container (max-width: 410px) {
   .alsten-date { padding: 4px 7px 7px; }
   .alsten-date__bottom { column-gap: 4px; padding-top: 2px; }
-  .alsten-date__heading { font-size: clamp(16px, 8cqw, 37px); }
+  .alsten-date__heading { font-size: clamp(20px, 10cqw, 46px); }
   .alsten-date__divider { height: 67%; }
 }
