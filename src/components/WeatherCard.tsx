@@ -95,6 +95,31 @@ export const getNowcast = (precip: number[], snow: number[], thunder: boolean): 
   return { text: 'Uppehåll', kind: 'none' };
 };
 
+export type SunDaily = { time: string[]; sunrise: string[]; sunset: string[] };
+
+// Stockholm wall-clock "YYYY-MM-DDTHH:MM" for an instant, independent of the browser's time zone (handles DST).
+export const stockholmStamp = (ms: number): string => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+};
+
+// Open-Meteo returns offset-free Stockholm local strings; compare them as strings against Stockholm "now"
+// so the browser's time zone is never involved. Returns null if today's row is missing.
+export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean; next: 'sunrise' | 'sunset'; time: string | null } | null => {
+  const now = stockholmStamp(nowMs);
+  const i = daily.time.indexOf(now.slice(0, 10));
+  const rise = daily.sunrise[i]?.slice(0, 16);
+  const set = daily.sunset[i]?.slice(0, 16);
+  if (i < 0 || !rise || !set) return null;
+  const hm = (s?: string) => (s && s.length >= 16 ? s.slice(11, 16) : null);
+  if (now < rise) return { isNight: true, next: 'sunrise', time: hm(rise) };
+  if (now < set) return { isNight: false, next: 'sunset', time: hm(set) };
+  return { isNight: true, next: 'sunrise', time: hm(daily.sunrise[i + 1]) };
+};
+
 type Extras = { wind: number; windDir: number; humidity: number; nowcast: Nowcast };
 
 const fetchExtras = async (thunder: boolean): Promise<Extras> => {
@@ -305,9 +330,8 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   // Tillfälligt testläge: ?regn i adressen tvingar fram regn-vädret i förhandsvisningen.
   const forceRain = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("regn");
-  const [isAfterSunset, setIsAfterSunset] = useState(false);
-  const [sunsetTime, setSunsetTime] = useState<string | null>(null);
-  const [sunriseTime, setSunriseTime] = useState<string | null>(null);
+  const [sunDaily, setSunDaily] = useState<SunDaily | null>(null);
+  const [nowMs, setNowMs] = useState(() => Date.now());
   const navigate = useNavigate();
   const clickCountRef = useRef(0);
   const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -328,24 +352,19 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
     const fetchSunTimes = async () => {
       try {
         const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&daily=sunset,sunrise&timezone=Europe/Stockholm&forecast_days=2`
+          `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&daily=sunset,sunrise&timezone=Europe/Stockholm&forecast_days=3`
         );
+        if (!response.ok) throw new Error(`Open-Meteo sun ${response.status}`);
         const data = await response.json();
-        if (data.daily) {
-          if (data.daily.sunset?.[0]) {
-            const timeOnly = data.daily.sunset[0].split("T")[1];
-            setSunsetTime(timeOnly);
-            const [h, m] = timeOnly.split(":").map(Number);
-            const now = new Date();
-            const sunsetDate = new Date(now);
-            sunsetDate.setHours(h, m, 0, 0);
-            setIsAfterSunset(now > sunsetDate);
-          }
-          if (data.daily.sunrise?.[1]) setSunriseTime(data.daily.sunrise[1].split("T")[1]);
+        const d = data.daily;
+        // Keep the last valid data when the response is incomplete.
+        if (Array.isArray(d?.time) && Array.isArray(d?.sunrise) && Array.isArray(d?.sunset)) {
+          setSunDaily({ time: d.time, sunrise: d.sunrise, sunset: d.sunset });
         }
       } catch (error) {
         console.error("Failed to fetch sun times:", error);
       }
+      setNowMs(Date.now());
     };
     fetchSunTimes();
     const interval = setInterval(fetchSunTimes, 60000);
@@ -397,10 +416,11 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   if (!weather) return null;
 
   const today: DayWeather = forceRain ? { ...weather.today, weatherCode: 63, description: 'Regn' } : weather.today;
-  const todayIcon = getWeatherIconName(today.weatherCode, forceRain ? false : isAfterSunset);
+  const sun = sunDaily ? getSunState(sunDaily, nowMs) : null;
+  const todayIcon = getWeatherIconName(today.weatherCode, forceRain ? false : !!sun?.isNight);
   const tomorrowIcon = getWeatherIconName(weather.tomorrow.weatherCode, false);
-  const sunUp = isAfterSunset && sunriseTime;
-  const sunTime = sunUp ? sunriseTime : sunsetTime;
+  const sunUp = sun?.next === 'sunrise';
+  const sunTime = sun?.time ?? null;
   const nowcast = forceRain ? { text: 'Regn nästa timme', kind: 'rain' as const } : extras?.nowcast;
   const nowcastIcon = nowcast?.kind === 'snow' ? '23_snofall' : nowcast?.kind === 'rain' ? '16_regn' : nowcast?.kind === 'thunder' ? '33_aska_med_regn' : todayIcon;
 
