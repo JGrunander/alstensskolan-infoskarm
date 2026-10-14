@@ -1,4 +1,4 @@
-import { Card } from "@/components/ui/card";
+import DateCardLayout from "./DateCardLayout";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useEffect, useId, useState } from "react";
 import year2025Asset from "@/assets/year-2025.png.asset.json";
@@ -160,109 +160,40 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
     return Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
   };
 
-  return (
-    <div className="flex flex-col items-center">
-      <Card className="px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 bg-gradient-to-br from-secondary/10 to-secondary/5 border-secondary/20 overflow-hidden h-full flex items-start justify-center w-full">
-        <div className="flex w-full min-w-0 flex-col gap-1.5 items-center text-center">
-          {compact ? (
-            <>
-               <p className="max-w-full whitespace-nowrap text-[2rem] font-bold capitalize text-foreground 2xl:text-[2.5rem]" style={{ marginTop: '-3mm' }}>
-                {formatDateShort(today)}
-              </p>
-              <div className="flex justify-evenly items-center w-full" style={{ marginTop: '-5mm' }}>
-                <div className="flex justify-center">
-                  <img src={year2025Asset.url} alt="2026" className="h-[3.63rem] 2xl:h-[4.51rem] w-auto object-contain" style={{ marginTop: '6mm' }} />
-                </div>
-                <div className="flex justify-start">
-                {(() => {
-                  if (isBlaklockaActive(today)) {
-                    return (
-                      <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '0mm', marginBottom: '-8px' }}>
-                        <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" className="w-full 2xl:w-[212px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
-                      </div>
-                    );
-                  }
-                  if (scheduledFlower) {
-                    return (
-                      <div className="relative flex items-center justify-center" style={{ width: '176px', marginTop: '11mm', marginBottom: '-8px' }}>
-                        <img src={scheduledFlower.src} alt={scheduledFlower.alt} onError={() => setReadyRodkloverUrl(null)} className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
-                      </div>
-                    );
-                  }
-                  if (isMaskrosActive(today)) {
-                    return (
-                      <div className="relative flex items-center justify-center" style={{ width: '176px', marginTop: '11mm', marginBottom: '-8px' }}>
-                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="w-full 2xl:w-[184px] h-auto" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))' }} />
-                      </div>
-                    );
-                  }
-                  const icon = getSeasonalWeekIcon(today);
-                  return (
-                    <div className="relative flex items-center justify-center" style={{ width: '200px', marginTop: '0mm', marginBottom: '-8px' }}>
-                      <img src={icon.src} alt="Säsongsikon" className="w-full 2xl:w-[212px] h-auto" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}88)` }} />
-                      {!icon.hasBakedWeekLabel && (
-                      <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm - 2}mm` }}>
-                        <CurvedWeekLabel week={getWeekNumber(today)} compact textColor={icon.textColor} strokeColor={icon.strokeColor} />
-                      </div>
-                      )}
-                    </div>
-                  );
-                })()}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="flex w-full min-w-0 flex-col items-center gap-0">
-              <p className={`max-w-full whitespace-nowrap font-bold capitalize text-foreground ${large ? 'text-[3rem] 2xl:text-[3.7rem]' : 'text-[2.75rem] 2xl:text-[3.4rem]'}`} style={{ marginTop: '-3mm' }}>
-                {formatDateShort(today)}
-              </p>
-              <div className="grid w-full grid-cols-2 items-center" style={{ marginTop: '1mm' }}>
-                <div className="flex min-w-0 items-center justify-center">
-                  <img src={year2025Asset.url} alt="2026" className={`${large ? 'h-[4rem] 2xl:h-[4.9rem]' : 'h-[3.63rem] 2xl:h-[4.51rem]'} w-auto max-w-full object-contain`} />
-                </div>
-                <div className="flex min-w-0 items-center justify-center">
-                {(() => {
-                  if (isBlaklockaActive(today)) {
-                    return (
-                      <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[170px] 2xl:w-[179px]'}`}>
-                        <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" className="h-auto w-full" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
-                      </div>
-                    );
-                  }
-                  if (scheduledFlower) {
-                    return (
-                      <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[176px] 2xl:w-[184px]'}`}>
-                        <img src={scheduledFlower.src} alt={scheduledFlower.alt} onError={() => setReadyRodkloverUrl(null)} className="h-auto w-full" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
-                      </div>
-                    );
-                  }
-                  if (isMaskrosActive(today)) {
-                    return (
-                      <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[176px] 2xl:w-[184px]'}`}>
-                        <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" className="h-auto w-full" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.4))' }} />
-                      </div>
-                    );
-                  }
-                  const icon = getSeasonalWeekIcon(today);
-                  return (
-                    <div className={`relative flex items-center justify-center ${large ? 'w-[190px] 2xl:w-[204px]' : 'w-[170px] 2xl:w-[179px]'}`}>
-                      <img src={icon.src} alt="Säsongsikon" className="h-auto w-full" style={{ filter: `drop-shadow(0 4px 10px ${icon.shadowColor}99)` }} />
-                      {!icon.hasBakedWeekLabel && (
-                      <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm - 2}mm` }}>
-                        <CurvedWeekLabel week={getWeekNumber(today)} compact={large} textColor={icon.textColor} strokeColor={icon.strokeColor} />
-                      </div>
-                      )}
-                    </div>
-                  );
-                })()}
-                </div>
-              </div>
-              {/* PARKIS UTMANINGEN - disabled until re-enabled */}
-            </div>
-          )}
+  const renderWeekContent = () => {
+    const shadow = 'drop-shadow(0 2px 4px rgba(0,0,0,0.18))';
+    if (isBlaklockaActive(today)) {
+      return <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" style={{ filter: shadow }} />;
+    }
+    if (scheduledFlower) {
+      return <img src={scheduledFlower.src} alt={scheduledFlower.alt} onError={() => setReadyRodkloverUrl(null)} style={{ filter: shadow }} />;
+    }
+    if (isMaskrosActive(today)) {
+      return <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" style={{ filter: shadow }} />;
+    }
+    const icon = getSeasonalWeekIcon(today);
+    return (
+      <div className="relative">
+        <img src={icon.src} alt="Säsongsikon" style={{ filter: `drop-shadow(0 2px 4px ${icon.shadowColor}55)` }} />
+        {!icon.hasBakedWeekLabel && (
+          <div className="absolute inset-0 flex items-center justify-center" style={{ marginTop: `${icon.textOffsetMm - 2}mm` }}>
+            <CurvedWeekLabel week={getWeekNumber(today)} compact={compact || large} textColor={icon.textColor} strokeColor={icon.strokeColor} />
+          </div>
+        )}
+      </div>
+    );
+  };
 
-        </div>
-    </Card>
+  const dateLabel = formatDateShort(today).replace(/(^|\s)(\p{L})/gu, (_m, sp, ch) => sp + ch.toUpperCase());
+
+  return (
+    <div className="flex h-full w-full flex-col">
+      <DateCardLayout
+        dateLabel={dateLabel}
+        year={today.getFullYear()}
+        yearImageUrl={year2025Asset.url}
+        weekContent={renderWeekContent()}
+      />
     </div>
   );
 };
