@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
+import sunsetIcon from "@/assets/sunset-icon.png";
 
 interface DayWeather {
   temperature: number;
@@ -417,11 +418,12 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
         {sunTime && (
           <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.35em] py-[0.22em]">
+            <img src={sunsetIcon} alt="Sol" className="w-[2.6em] h-[1.8em] shrink-0 object-cover rounded-[0.35em]" />
             <span onClick={handleSunClick} className="text-[2.15em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em] cursor-pointer">
               Solen går
               {sunUp
-                ? <ArrowUp className="w-[1.3em] h-[1.3em] text-[hsl(var(--weather-sun))] [filter:drop-shadow(0_0_6px_rgba(251,191,36,0.7))]" strokeWidth={3.5} />
-                : <ArrowDown className="w-[1.3em] h-[1.3em]" strokeWidth={3.5} />}
+                ? <ArrowUp className="w-[0.95em] h-[0.95em] text-[hsl(var(--weather-sun))] [filter:drop-shadow(0_0_4px_rgba(251,191,36,0.6))]" strokeWidth={3.5} />
+                : <ArrowDown className="w-[0.95em] h-[0.95em] text-[hsl(var(--weather-ink))]" strokeWidth={3.5} />}
               {sunTime}
             </span>
           </div>
