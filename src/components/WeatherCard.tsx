@@ -69,7 +69,7 @@ export const weatherIconUrl = (name: string) => `/weather-icons/v36/${name}.svg`
 const WIND_DIRS = ['N', 'NO', 'O', 'SO', 'S', 'SV', 'V', 'NV'];
 export const windDirectionLabel = (deg: number): string => WIND_DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 
-// Färgkodning av "Känns som": kallare änTemperaturen ger blå chip, varmare ger varm chip, lika ger neutral.
+// Färgkodning av "Känns som": kallare än temperaturen ger blå chip, varmare ger varm chip, lika ger neutral.
 export const feelsLikeChipTone = (feels: number, temp: number): 'colder' | 'warmer' | 'same' =>
   feels < temp ? 'colder' : feels > temp ? 'warmer' : 'same';
 
