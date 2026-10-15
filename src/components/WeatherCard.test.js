@@ -32,6 +32,24 @@ describe('Feels-like chip color', () => {
   });
 });
 
+describe('Feels-like differs from the temperature when it is windy', () => {
+  // Bug this locks in: with the old cap at 10 °C, an 11 °C day showed "Känns som 11°" — identical to the temperature.
+  test('11°C with 5 m/s wind feels like 9°, not 11°', () => {
+    expect(windChillFeelsLike(11, 5)).toBe(9);
+    expect(windChillFeelsLike(11, 5)).toBeLessThan(11);
+  });
+  test('10°C with wind still uses the wind chill formula', () => {
+    expect(windChillFeelsLike(10, 5)).toBe(8);
+  });
+  test('no wind gives the temperature itself', () => {
+    expect(windChillFeelsLike(11, 0)).toBe(11);
+    expect(windChillFeelsLike(8, 0)).toBe(8);
+  });
+  test('warm days above 15°C keep the plain temperature', () => {
+    expect(windChillFeelsLike(20, 5)).toBe(20);
+  });
+});
+
 describe('Precipitation next hour', () => {
   test('rain starting, stopping and dry', () => {
     expect(getNowcast([0, 0, 0.4, 0.5], [0,0,0,0], false).text).toBe('Regn börjar om ca 30 min');
