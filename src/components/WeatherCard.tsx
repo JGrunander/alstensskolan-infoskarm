@@ -203,10 +203,7 @@ const fetchFromYrNo = async (): Promise<WeatherData> => {
     const instant = entry.data.instant.details;
     const temp = Math.round(instant.air_temperature);
     const wind = instant.wind_speed || 0;
-    // Wind chill calculation
-    const feelsLike = temp <= 10 && wind > 0
-      ? Math.round(13.12 + 0.6215 * instant.air_temperature - 11.37 * Math.pow(wind * 3.6, 0.16) + 0.3965 * instant.air_temperature * Math.pow(wind * 3.6, 0.16))
-      : temp;
+    const feelsLike = windChillFeelsLike(instant.air_temperature, wind);
     // YR.no symbol_code to WMO mapping
     const symbolCode: string = entry.data.next_1_hours?.summary?.symbol_code || entry.data.next_6_hours?.summary?.symbol_code || 'cloudy';
     const wmoCode = yrSymbolToWmo(symbolCode);
@@ -301,9 +298,7 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
     const t = getParam(entry, 't');
     const ws = getParam(entry, 'ws');
     const wmo = smhiToWmo(getParam(entry, 'Wsymb2'));
-    const feelsLike = t <= 10 && ws > 0
-      ? Math.round(13.12 + 0.6215 * t - 11.37 * Math.pow(ws * 3.6, 0.16) + 0.3965 * t * Math.pow(ws * 3.6, 0.16))
-      : Math.round(t);
+    const feelsLike = windChillFeelsLike(t, ws);
     return { temperature: Math.round(t), feelsLike, weatherCode: wmo, description: getWeatherDescription(wmo, t) };
   };
   return { today: parse(closest(now)), tomorrow: parse(closest(tomorrow)) };
