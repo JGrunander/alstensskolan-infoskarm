@@ -4,10 +4,11 @@ import ts from 'typescript';
 
 const source = readFileSync(new URL('./WeatherCard.tsx', import.meta.url), 'utf8');
 const part = source.slice(source.indexOf('const MIXED ='), source.indexOf('type Extras'))
-  + source.slice(source.indexOf('export const yrSymbolToWmo'), source.indexOf('const fetchFromOpenMeteo'));
+  + source.slice(source.indexOf('export const yrSymbolToWmo'), source.indexOf('const fetchFromOpenMeteo'))
+  + source.slice(source.indexOf('export const FIT_FLOOR'), source.indexOf('const useFitScale'));
 const js = ts.transpileModule(part.replaceAll('export const', 'const').replace(/^export type .*$/gm, ''), { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
-const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike } =
-  new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike};`)();
+const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike, fitScale, FIT_FLOOR } =
+  new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike, fitScale, FIT_FLOOR};`)();
 
 describe('36 weather icons', () => {
   test('every mapped icon file exists', () => {
@@ -104,6 +105,52 @@ describe('sun state in Europe/Stockholm', () => {
   });
 });
 
+describe('Idag/Imorgon columns are 15 % larger', () => {
+  const em = (re) => parseFloat(source.match(re)[1]);
+  test('the day chip, temperature, weather word and feels-like chip are exactly 15 % up', () => {
+    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*bg-\[hsl\(var\(--weather-chip\)\)\]/)).toBeCloseTo(1.45 * 1.15, 4);
+    expect(em(/text-\[([0-9.]+)em\] font-extrabold leading-none/)).toBeCloseTo(3.9 * 1.15, 4);
+    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*break-words/)).toBeCloseTo(1.68 * 1.15, 4);
+    expect(em(/text-\[([0-9.]+)em\] font-semibold whitespace-nowrap/)).toBeCloseTo(1.38 * 1.15, 4);
+  });
+  test('the day icons are exactly 15 % larger', () => {
+    expect(em(/w-\[([0-9.]+)em\] h-\[[0-9.]+em\] shrink-0 object-contain/)).toBeCloseTo(5.6 * 1.15, 4);
+  });
+  test('the tile titles, nowcast line and wind direction keep their earlier sizes', () => {
+    expect(em(/text-\[([0-9.]+)em\][^\n]*text-balance/)).toBe(1.363);
+    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight min-w-0/)).toBe(1.35);
+    expect(source.match(/text-\[1.38em\] font-bold mt-/g)?.length ?? 0).toBe(0);
+    expect(em(/text-\[([0-9.]+)em\] font-bold mt-\[/)).toBe(1.38);
+  });
+});
+
+describe('Weather text never wraps to a second line', () => {
+  // Varför: en vädertext som "Mestadels klart" gick över två rader och gjorde
+  // väderrutan ~34 px högre, Which knuffade ner matsedeln under TV-kanten.
+  test('a word that fits keeps its intended size', () => {
+    expect(fitScale(80, 186.6)).toBe(1);
+  });
+  test('"Mestadels klart" shrinks only as much as the column requires', () => {
+    const s = fitScale(194, 186.6);
+    expect(s).toBeCloseTo(186.6 / 194, 5);
+    expect(s).toBeGreaterThan(FIT_FLOOR);
+    expect(27.45 * s).toBeGreaterThan(23.87); // aldrig mindre än den gamla vädertexten
+  });
+  test('never shrinks below the floor', () => {
+    expect(fitScale(400, 186.6)).toBe(FIT_FLOOR);
+  });
+  test('a missing measurement never shrinks the text', () => {
+    expect(fitScale(0, 0)).toBe(1);
+    expect(fitScale(100, 0)).toBe(1);
+    expect(fitScale(0, 186.6)).toBe(1);
+  });
+  test('the description and the feels-like chip are measured before they are drawn', () => {
+    expect(source).toContain('useFitScale(1.932, day.description, room)');
+    expect(source).toContain('useFitScale(1.587, feelsText, room)');
+    expect(source).toContain('new ResizeObserver(measure)');
+  });
+});
+
 describe('Smallest text in the weather card', () => {
   const tiers = [...source.matchAll(/text-\[([0-9.]+)em\]/g)].map((m) => parseFloat(m[1]));
   test('the tile titles are 15 % larger than the previous 1.185em smallest tier', () => {
@@ -114,13 +161,12 @@ describe('Smallest text in the weather card', () => {
   test('the smallest text left in the card is the 1.35em nowcast line', () => {
     expect(Math.min(...tiers)).toBe(1.35);
   });
-  test('the feels-like chips and wind direction are 15 % larger than the old 1.2em', () => {
-    const chips = tiers.filter((t) => t === 1.38);
-    expect(chips.length).toBe(2);
-    for (const t of chips) expect(t / 1.2).toBeCloseTo(1.15, 2);
+  test('the wind direction stayed at 1.38em while the feels-like chip grew to 1.587em', () => {
+    expect(tiers.filter((t) => t === 1.38).length).toBe(1);
+    expect(tiers.filter((t) => t === 1.587).length).toBe(1);
   });
   test('no other text tier changed', () => {
-    expect(tiers.filter((t) => t !== 1.363 && t !== 1.38).sort((a, b) => a - b))
-      .toEqual([1.35, 1.45, 1.68, 2.15, 2.15, 2.15, 3.9]);
+    expect(tiers.filter((t) => ![1.363, 1.38, 1.6675, 1.932, 4.485, 1.587].includes(t)).sort((a, b) => a - b))
+      .toEqual([1.35, 2.15, 2.15, 2.15]);
   });
 });

@@ -317,7 +317,13 @@ const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].in
 // under FIT_FLOOR, som motsvarar den gamla storleken. Eftersom mätningen alltid
 // görs i den avsedda storleken blir faktorn oförändrad vid omräkning, så
 // ResizeObserver kan inte svänga fram och tillbaka.
-const FIT_FLOOR = 0.68; // Räcker för "Åskväder med hagel"; ännu längre ord får radbryta i stället för att klippas
+export const FIT_FLOOR = 0.68; // Räcker för "Åskväder med hagel"; ännu längre ord får radbryta i stället för att klippas
+
+// Krympningen görs alltid i den avsedda storleken: bara så mycket som behövs för
+// att få plats, aldrig mer än 1 och aldrig under golvet. Utan mått gäller ingen
+// krympning, så en missad mätning aldrig kan göra texten mindre än avsett.
+export const fitScale = (need: number, room: number): number =>
+  need > 0 && room > 0 ? Math.min(1, Math.max(FIT_FLOOR, room / need)) : 1;
 
 const useFitScale = (intendedEm: number, text: string, room: () => number) => {
   const ref = useRef<HTMLSpanElement | null>(null);
