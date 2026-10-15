@@ -6,9 +6,12 @@ import blaklockaAsset from "@/assets/vecka39-blaklocka.png.asset.json";
 import maskrosAsset from "@/assets/vecka40-maskros.png.asset.json";
 import ljungAsset from "@/assets/vecka41-ljung.png.asset.json";
 import rodkloverConfig from "@/assets/vecka42-rodklover.config.json";
+import karleksortImage from "@/assets/vecka43-karleksort.png";
 
-// Explicit offset fixes the Stockholm cutoff regardless of the kiosk timezone.
+// Tidpunkterna är angivna i Stockholms sommartid (UTC+02:00).
+// Rödklöver behåller sin befintliga starttid.
 export const RODKLOVER_START = Date.parse('2026-10-11T23:59:00+02:00');
+export const KARLEKSORT_START = Date.parse('2026-10-18T23:59:00+02:00');
 const LJUNG_START = Date.parse('2026-10-04T23:59:00+02:00');
 
 // Optional pointer: no missing import or invented image while awaiting upload.
@@ -17,10 +20,20 @@ const weeklyAssetPointers = import.meta.glob<{ url: string }>(
 );
 const rodkloverUrl = weeklyAssetPointers[rodkloverConfig.assetPointer]?.url;
 
-export const getScheduledFlower = (date: Date, readyUrl?: string | null) => {
-  if (date.getTime() < LJUNG_START) return null;
-  if (date.getTime() >= RODKLOVER_START && readyUrl) {
-    return { src: readyUrl, alt: rodkloverConfig.alt };
+// Tredje parametern är valfri för att bevara nuvarande tester/anrop.
+// Om vecka 43-bilden inte går att läsa visas den tidigare bilden i stället.
+export const getScheduledFlower = (
+  date: Date,
+  readyRodkloverUrl?: string | null,
+  readyKarleksortUrl?: string | null
+) => {
+  const time = date.getTime();
+  if (time < LJUNG_START) return null;
+  if (time >= KARLEKSORT_START && readyKarleksortUrl) {
+    return { src: readyKarleksortUrl, alt: 'Vecka 43 – Kärleksört' };
+  }
+  if (time >= RODKLOVER_START && readyRodkloverUrl) {
+    return { src: readyRodkloverUrl, alt: rodkloverConfig.alt };
   }
   return { src: ljungAsset.url, alt: 'Vecka 41 – Ljung' };
 };
@@ -106,18 +119,21 @@ interface DateDisplayProps {
 const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
   const [today, setToday] = useState(() => new Date());
   const [readyRodkloverUrl, setReadyRodkloverUrl] = useState<string | null>(null);
+  const [readyKarleksortUrl, setReadyKarleksortUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const update = () => setToday(new Date());
     const interval = setInterval(update, 60_000);
-    const remaining = RODKLOVER_START - Date.now();
-    const cutoffTimer = remaining > 0 && remaining <= 2_147_483_647
-      ? setTimeout(update, remaining) : undefined;
+    // Uppdatera också exakt vid bildbytena, utan att invänta minutintervallet.
+    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START]
+      .map(cutoff => cutoff - Date.now())
+      .filter(remaining => remaining > 0 && remaining <= 2_147_483_647)
+      .map(remaining => setTimeout(update, remaining));
     document.addEventListener('visibilitychange', update);
     window.addEventListener('focus', update);
     return () => {
       clearInterval(interval);
-      if (cutoffTimer !== undefined) clearTimeout(cutoffTimer);
+      cutoffTimers.forEach(clearTimeout);
       document.removeEventListener('visibilitychange', update);
       window.removeEventListener('focus', update);
     };
@@ -132,8 +148,16 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
     return () => { image.onload = null; image.onerror = null; };
   }, []);
 
-  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl);
+  // Förladda vecka 43-ikonen. Rödklöver ligger kvar tills bilden är redo.
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setReadyKarleksortUrl(karleksortImage);
+    image.onerror = () => setReadyKarleksortUrl(null);
+    image.src = karleksortImage;
+    return () => { image.onload = null; image.onerror = null; };
+  }, []);
 
+  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl);
 
   const formatDate = (date: Date) => {
     return date.toLocaleDateString("sv-SE", {
@@ -166,7 +190,20 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
       return <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" style={{ filter: shadow }} />;
     }
     if (scheduledFlower) {
-      return <img src={scheduledFlower.src} alt={scheduledFlower.alt} onError={() => setReadyRodkloverUrl(null)} style={{ filter: shadow }} />;
+      return (
+        <img
+          src={scheduledFlower.src}
+          alt={scheduledFlower.alt}
+          onError={() => {
+            if (scheduledFlower.alt === 'Vecka 43 – Kärleksört') {
+              setReadyKarleksortUrl(null);
+            } else {
+              setReadyRodkloverUrl(null);
+            }
+          }}
+          style={{ filter: shadow }}
+        />
+      );
     }
     if (isMaskrosActive(today)) {
       return <img src={maskrosAsset.url} alt="Vecka 40 – Maskros" style={{ filter: shadow }} />;
