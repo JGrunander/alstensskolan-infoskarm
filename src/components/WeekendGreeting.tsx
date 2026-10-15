@@ -1,207 +1,107 @@
 import { useEffect, useState } from "react";
-import SeasonSpriteIcon, { getSeasonIconCount } from "@/components/SeasonSpriteIcon";
+import { isEasterDay } from "@/lib/easter";
+import { getWeekendScene } from "@/lib/weekendSchedule";
+import "./WeekendGreeting.css";
+
+import host1Asset from "@/assets/weekend/host-01.png.asset.json";
+const host1 = host1Asset.url;
+import host2Asset from "@/assets/weekend/host-02.png.asset.json";
+const host2 = host2Asset.url;
+import host3Asset from "@/assets/weekend/host-03.png.asset.json";
+const host3 = host3Asset.url;
+import host4Asset from "@/assets/weekend/host-04.png.asset.json";
+const host4 = host4Asset.url;
+import vinter1Asset from "@/assets/weekend/vinter-01.png.asset.json";
+const vinter1 = vinter1Asset.url;
+import vinter2Asset from "@/assets/weekend/vinter-02.png.asset.json";
+const vinter2 = vinter2Asset.url;
+import vinter3Asset from "@/assets/weekend/vinter-03.png.asset.json";
+const vinter3 = vinter3Asset.url;
+import vinter4Asset from "@/assets/weekend/vinter-04.png.asset.json";
+const vinter4 = vinter4Asset.url;
+import var1Asset from "@/assets/weekend/var-01.png.asset.json";
+const var1 = var1Asset.url;
+import var2Asset from "@/assets/weekend/var-02.png.asset.json";
+const var2 = var2Asset.url;
+import var3Asset from "@/assets/weekend/var-03.png.asset.json";
+const var3 = var3Asset.url;
+import var4Asset from "@/assets/weekend/var-04.png.asset.json";
+const var4 = var4Asset.url;
+import sommar1Asset from "@/assets/weekend/sommar-01.png.asset.json";
+const sommar1 = sommar1Asset.url;
+import sommar2Asset from "@/assets/weekend/sommar-02.png.asset.json";
+const sommar2 = sommar2Asset.url;
+import sommar3Asset from "@/assets/weekend/sommar-03.png.asset.json";
+const sommar3 = sommar3Asset.url;
+import sommar4Asset from "@/assets/weekend/sommar-04.png.asset.json";
+const sommar4 = sommar4Asset.url;
+
+// Behåll befintliga påskbilder och den separata skärtorsdagsregeln.
 import easterEgg1 from "@/assets/easter-egg-1.png";
 import easterEgg2 from "@/assets/easter-egg-2.png";
 import easterEgg3 from "@/assets/easter-egg-3.png";
-type Season = "winter" | "spring" | "summer" | "autumn";
 
-// Bestäm årstid baserat på månad
-const getSeason = (month: number): Season => {
-  if (month >= 11 || month <= 1) return "winter";
-  if (month >= 2 && month <= 4) return "spring";
-  if (month >= 5 && month <= 8) return "summer";
-  return "autumn";
-};
+const images = {
+  host: [host1, host2, host3, host4],
+  vinter: [vinter1, vinter2, vinter3, vinter4],
+  var: [var1, var2, var3, var4],
+  sommar: [sommar1, sommar2, sommar3, sommar4],
+} as const;
 
-// Gradienter per säsong
-const seasonGradients: Record<Season, string[]> = {
-  winter: [
-    "from-sky-200 via-blue-300 to-indigo-400",
-    "from-cyan-200 via-sky-300 to-blue-500",
-    "from-slate-200 via-blue-200 to-indigo-300",
-    "from-blue-300 via-indigo-400 to-purple-500",
-  ],
-  spring: [
-    "from-pink-300 via-rose-300 to-green-400",
-    "from-lime-300 via-emerald-400 to-cyan-400",
-    "from-yellow-200 via-pink-300 to-rose-400",
-    "from-green-300 via-lime-300 to-yellow-300",
-  ],
-  summer: [
-    "from-yellow-300 via-orange-400 to-red-500",
-    "from-cyan-300 via-sky-400 to-blue-500",
-    "from-lime-300 via-green-400 to-emerald-500",
-    "from-orange-300 via-amber-400 to-yellow-500",
-  ],
-  autumn: [
-    "from-orange-400 via-amber-500 to-yellow-600",
-    "from-red-400 via-orange-500 to-amber-600",
-    "from-amber-400 via-yellow-500 to-orange-600",
-    "from-rose-400 via-red-500 to-orange-600",
-  ],
-};
+const WEEKEND_LIGHTS = [11, 22, 33, 44, 56, 69, 82, 93];
 
-const seasonTextShadows: Record<Season, string> = {
-  winter: "drop-shadow-[0_2px_12px_rgba(147,197,253,0.7)]",
-  spring: "drop-shadow-[0_2px_12px_rgba(134,239,172,0.6)]",
-  summer: "drop-shadow-[0_2px_12px_rgba(251,191,36,0.6)]",
-  autumn: "drop-shadow-[0_2px_12px_rgba(251,146,60,0.6)]",
-};
-
-import { isEasterDay } from "@/lib/easter";
-
-// Easter-specific gradients
-const easterGradients = [
-  "from-yellow-300 via-pink-300 to-purple-400",
-  "from-green-300 via-yellow-300 to-pink-400",
-  "from-purple-300 via-pink-300 to-yellow-300",
-  "from-amber-300 via-rose-400 to-violet-400",
-];
-
-const WeekendGreeting = () => {
-  const [showMessage, setShowMessage] = useState(isEasterDay());
-  const [season, setSeason] = useState<Season>("winter");
-  const [gradientIndex, setGradientIndex] = useState(0);
-  const [leftIconIndices, setLeftIconIndices] = useState<number[]>([0, 1]);
-  const [rightIconIndices, setRightIconIndices] = useState<number[]>([2, 3]);
-  const [textAnimClass, setTextAnimClass] = useState("animate-bounce-slow");
-  const [isEaster, setIsEaster] = useState(isEasterDay());
-
-  // Shuffle icons helper - now uses indices
-  const shuffleIcons = (currentSeason: Season) => {
-    const count = getSeasonIconCount(currentSeason);
-    const indices = Array.from({ length: count }, (_, i) => i);
-    const shuffled = indices.sort(() => Math.random() - 0.5);
-    setLeftIconIndices([shuffled[0], shuffled[1]]);
-    setRightIconIndices([shuffled[2], shuffled[3]]);
-  };
-
-  // Rotate text animation
-  const rotateTextAnim = () => {
-    const anims = ["animate-bounce-slow", "animate-pulse", "animate-shimmer", "animate-wiggle"];
-    setTextAnimClass(prev => {
-      const idx = anims.indexOf(prev);
-      return anims[(idx + 1) % anims.length];
-    });
-  };
-
-  // Rotate gradient
-  const rotateGradient = (currentSeason: Season) => {
-    setGradientIndex(prev => (prev + 1) % seasonGradients[currentSeason].length);
-  };
+/** ENDAST grafiken i bildhuvudet. Ändrar INTE datumruta, skolfoto, klocka,
+ * karta, välkomsttext, stadsvapen, övriga TV-lägen eller bildspelsschema.
+ */
+export default function WeekendGreeting() {
+  const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    const now = new Date();
-    const currentSeason = getSeason(now.getMonth());
-    setSeason(currentSeason);
-    shuffleIcons(currentSeason);
-
-    // No test mode - run normal scheduling
-
-    const checkVisibility = () => {
-      const now = new Date();
-      const dayOfWeek = now.getDay();
-      const hour = now.getHours();
-
-      const easter = isEasterDay();
-      setIsEaster(easter);
-
-      if (easter) {
-        // Easter: show greeting all day from 01:00
-        setShowMessage(true);
-        return;
-      }
-
-      let shouldShow = false;
-      if (dayOfWeek === 5 && hour >= 14) shouldShow = true;
-      else if (dayOfWeek === 6) shouldShow = true;
-      else if (dayOfWeek === 0 && hour < 23) shouldShow = true;
-
-      setShowMessage(shouldShow);
-    };
-
-    checkVisibility();
-    const checkInterval = setInterval(checkVisibility, 10 * 60 * 1000);
-
-    // Byt ikoner var 8:e sekund
-    const iconInterval = setInterval(() => shuffleIcons(currentSeason), 8000);
-    
-    // Byt text-animation var 6:e sekund
-    const textAnimInterval = setInterval(rotateTextAnim, 6000);
-    
-    // Byt gradient var 10:e sekund
-    const gradientInterval = setInterval(() => rotateGradient(currentSeason), 10000);
-
+    const update = () => setNow(new Date());
+    const timer = window.setInterval(update, 500);
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("focus", update);
     return () => {
-      clearInterval(checkInterval);
-      clearInterval(iconInterval);
-      clearInterval(textAnimInterval);
-      clearInterval(gradientInterval);
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("focus", update);
     };
   }, []);
 
-  if (!showMessage) return null;
+  // Existerande påskregel har företräde; ingen ändring i src/lib/easter.ts.
+  const easter = isEasterDay();
+  const scene = getWeekendScene(now);
+  if (!easter && !scene.visible) return null;
 
-  const activeGradients = isEaster ? easterGradients : seasonGradients[season];
-  const gradient = activeGradients[gradientIndex % activeGradients.length];
-  const textShadow = isEaster 
-    ? "drop-shadow-[0_2px_12px_rgba(250,204,21,0.7)]" 
-    : seasonTextShadows[season];
-
-  // Animerade bokstäver
-  const text = isEaster ? "Trevligt Påsklov!" : "Trevlig helg!";
-  const letters = text.split("");
-
-  const easterEggs = [easterEgg1, easterEgg2, easterEgg3];
+  if (easter) {
+    return (
+      <div className="alsten-weekend alsten-weekend--easter" role="img" aria-label="Trevligt Påsklov!">
+        <img src={easterEgg1} alt="" className="alsten-weekend__egg" />
+        <img src={easterEgg2} alt="" className="alsten-weekend__egg" />
+        <span className="alsten-weekend__easter-title">TREVLIGT PÅSKLOV!</span>
+        <img src={easterEgg3} alt="" className="alsten-weekend__egg" />
+      </div>
+    );
+  }
 
   return (
-    <div className="relative mb-2 text-left -ml-2 overflow-visible" style={{ marginTop: '12mm' }}>
-      <div className="flex items-center gap-0 text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl overflow-visible">
-        {/* Vänster påskägg */}
-        {isEaster && (
-          <div className="flex items-center -mr-3">
-            <img src={easterEggs[0]} alt="Påskägg" className="w-16 h-20 md:w-20 md:h-24 lg:w-24 lg:h-28 animate-bounce-slow -mr-3" style={{ animationDelay: '0.2s' }} />
-            <img src={easterEggs[1]} alt="Påskägg" className="w-14 h-18 md:w-18 md:h-22 lg:w-20 lg:h-24 animate-wiggle" style={{ animationDelay: '0.5s' }} />
-          </div>
-        )}
-        {/* Animerad text med individuella bokstäver */}
-        <span className="flex">
-          {letters.map((letter, i) => (
-            <span
-              key={i}
-              className={`
-                font-black 
-                uppercase
-                tracking-wider
-                leading-[1.1]
-                ${isEaster ? 'text-yellow-400 drop-shadow-[0_2px_12px_rgba(250,204,21,0.7)]' : `text-transparent bg-clip-text bg-gradient-to-r ${gradient} ${textShadow}`}
-                transition-all duration-500
-              `}
-              style={{
-                animation: `${
-                  i % 4 === 0 ? "bounce-slow 2s ease-in-out infinite" :
-                  i % 4 === 1 ? "wiggle 1.2s ease-in-out infinite" :
-                  i % 4 === 2 ? "shimmer 2s ease-in-out infinite" :
-                  "pulse 2s ease-in-out infinite"
-                }`,
-                animationDelay: `${i * 0.08}s`,
-              }}
-            >
-              {letter === " " ? "\u00A0" : letter}
-            </span>
-          ))}
-        </span>
-
-        {/* Höger påskägg */}
-        {isEaster && (
-          <div className="flex items-center -ml-3">
-            <img src={easterEggs[2]} alt="Påskägg" className="w-14 h-18 md:w-18 md:h-22 lg:w-20 lg:h-24 animate-shimmer" style={{ animationDelay: '0.3s' }} />
-            <img src={easterEggs[0]} alt="Påskägg" className="w-16 h-20 md:w-20 md:h-24 lg:w-24 lg:h-28 animate-bounce-slow -ml-3" style={{ animationDelay: '0.7s' }} />
-          </div>
-        )}
+    <div className="alsten-weekend" role="img" aria-label="Trevlig helg!">
+      {images[scene.season].map((src, i) => (
+        <img
+          key={`${scene.season}-${i}`}
+          src={src}
+          alt=""
+          aria-hidden="true"
+          className={`alsten-weekend__banner ${i === scene.index ? "alsten-weekend__banner--active" : ""}`}
+          draggable={false}
+        />
+      ))}
+      {/* CSS-ljusslingan pulserar mjukt; inga snabba blinkningar. */}
+      <div className="alsten-weekend__lights" aria-hidden="true">
+        {WEEKEND_LIGHTS.map((left, i) => (
+          <span key={left} className="alsten-weekend__light" style={{left:`${left}%`,animationDelay:`${i * -0.42}s`}} />
+        ))}
       </div>
     </div>
   );
-};
-
-export default WeekendGreeting;
+}
