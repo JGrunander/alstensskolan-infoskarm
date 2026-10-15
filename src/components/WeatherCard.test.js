@@ -107,9 +107,12 @@ describe('sun state in Europe/Stockholm', () => {
 describe('Smallest text in the weather card', () => {
   const tiers = [...source.matchAll(/text-\[([0-9.]+)em\]/g)].map((m) => parseFloat(m[1]));
   test('the tile titles are 15 % larger than the previous 1.185em smallest tier', () => {
-    const smallest = Math.min(...tiers);
-    expect(smallest).toBe(1.363);
-    expect(smallest / 1.185).toBeCloseTo(1.15, 2);
+    const titleTier = parseFloat(source.match(/text-\[([0-9.]+)em\][^\n]*truncate/)[1]);
+    expect(titleTier).toBe(1.363);
+    expect(titleTier / 1.185).toBeCloseTo(1.15, 2);
+  });
+  test('the smallest text left in the card is the 1.35em nowcast line', () => {
+    expect(Math.min(...tiers)).toBe(1.35);
   });
   test('the feels-like chips and wind direction are 15 % larger than the old 1.2em', () => {
     const chips = tiers.filter((t) => t === 1.38);
