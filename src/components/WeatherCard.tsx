@@ -74,6 +74,15 @@ export const windDirectionLabel = (deg: number): string => WIND_DIRS[Math.round(
 export const feelsLikeChipTone = (feels: number, temp: number): 'colder' | 'warmer' | 'same' =>
   feels < temp ? 'colder' : feels > temp ? 'warmer' : 'same';
 
+// Vindkylningsformeln gäller strikt under +10 °C, men med vind ger den en rimlig
+// "känns som"-temperatur upp till +15 °C — utan detta visade rutan samma värde
+// som temperaturen (t.ex. 11 °C och känns som 11 °C) och sade ingenting.
+export const windChillFeelsLike = (tempC: number, windMs: number): number => {
+  if (!(windMs > 0) || tempC > 15) return Math.round(tempC);
+  const v = Math.pow(windMs * 3.6, 0.16);
+  return Math.round(13.12 + 0.6215 * tempC - 11.37 * v + 0.3965 * tempC * v);
+};
+
 export type Nowcast = { text: string; kind: 'rain' | 'snow' | 'none' | 'thunder' };
 
 // 15-minute steps are model forecasts, so times are given as "ca" and in whole quarters.
