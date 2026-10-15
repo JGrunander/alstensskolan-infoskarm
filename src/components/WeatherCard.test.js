@@ -119,7 +119,6 @@ describe('Idag/Imorgon columns are 15 % larger', () => {
   test('the tile titles, nowcast line and wind direction keep their earlier sizes', () => {
     expect(em(/text-\[([0-9.]+)em\][^\n]*text-balance/)).toBe(1.363);
     expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight min-w-0/)).toBe(1.35);
-    expect(source.match(/text-\[1.38em\] font-bold mt-/g)?.length ?? 0).toBe(0);
     expect(em(/text-\[([0-9.]+)em\] font-bold mt-\[/)).toBe(1.38);
   });
 });
