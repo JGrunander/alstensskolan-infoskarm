@@ -317,7 +317,7 @@ const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].in
 // under FIT_FLOOR, som motsvarar den gamla storleken. Eftersom mätningen alltid
 // görs i den avsedda storleken blir faktorn oförändrad vid omräkning, så
 // ResizeObserver kan inte svänga fram och tillbaka.
-const FIT_FLOOR = 0.72; // Räcker för "Åskväder med hagel"; ännu längre ord får radbryta i stället för att klippas
+const FIT_FLOOR = 0.68; // Räcker för "Åskväder med hagel"; ännu längre ord får radbryta i stället för att klippas
 
 const useFitScale = (intendedEm: number, text: string, room: () => number) => {
   const ref = useRef<HTMLSpanElement | null>(null);
