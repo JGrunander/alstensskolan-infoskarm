@@ -106,10 +106,10 @@ describe('sun state in Europe/Stockholm', () => {
 
 describe('Smallest text in the weather card', () => {
   const tiers = [...source.matchAll(/text-\[([0-9.]+)em\]/g)].map((m) => parseFloat(m[1]));
-  test('the tile titles are 15 % larger than the old 1.03em smallest tier', () => {
+  test('the tile titles are 15 % larger than the previous 1.185em smallest tier', () => {
     const smallest = Math.min(...tiers);
-    expect(smallest).toBe(1.185);
-    expect(smallest / 1.03).toBeCloseTo(1.15, 2);
+    expect(smallest).toBe(1.363);
+    expect(smallest / 1.185).toBeCloseTo(1.15, 2);
   });
   test('the feels-like chips and wind direction are 15 % larger than the old 1.2em', () => {
     const chips = tiers.filter((t) => t === 1.38);
@@ -117,7 +117,7 @@ describe('Smallest text in the weather card', () => {
     for (const t of chips) expect(t / 1.2).toBeCloseTo(1.15, 2);
   });
   test('no other text tier changed', () => {
-    expect(tiers.filter((t) => t !== 1.185 && t !== 1.38).sort((a, b) => a - b))
+    expect(tiers.filter((t) => t !== 1.363 && t !== 1.38).sort((a, b) => a - b))
       .toEqual([1.35, 1.45, 1.68, 2.15, 2.15, 2.15, 3.9]);
   });
 });
