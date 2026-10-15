@@ -107,7 +107,7 @@ describe('sun state in Europe/Stockholm', () => {
 describe('Smallest text in the weather card', () => {
   const tiers = [...source.matchAll(/text-\[([0-9.]+)em\]/g)].map((m) => parseFloat(m[1]));
   test('the tile titles are 15 % larger than the previous 1.185em smallest tier', () => {
-    const titleTier = parseFloat(source.match(/text-\[([0-9.]+)em\][^\n]*truncate/)[1]);
+    const titleTier = parseFloat(source.match(/text-\[([0-9.]+)em\][^\n]*text-balance/)[1]);
     expect(titleTier).toBe(1.363);
     expect(titleTier / 1.185).toBeCloseTo(1.15, 2);
   });

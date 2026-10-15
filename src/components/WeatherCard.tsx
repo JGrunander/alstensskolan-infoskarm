@@ -322,7 +322,7 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
 
 const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.4em] flex flex-col">
-    <span className="text-[1.363em] font-semibold text-[hsl(var(--weather-ink))] truncate">{title}</span>
+    <span className="text-[1.363em] font-semibold leading-tight text-balance text-[hsl(var(--weather-ink))]">{title}</span>
     <div className="flex items-center gap-[0.5em] flex-1 min-w-0 mt-[0.15em]">{children}</div>
   </div>
 );
