@@ -112,9 +112,9 @@ describe('Smallest text in the weather card', () => {
     expect(smallest / 1.03).toBeCloseTo(1.15, 2);
   });
   test('the feels-like chips and wind direction are 15 % larger than the old 1.2em', () => {
-    const nextTier = tiers.filter((t) => t !== 1.185).sort((a, b) => a - b).slice(0, 2);
-    expect(nextTier).toEqual([1.38, 1.38]);
-    for (const t of nextTier) expect(t / 1.2).toBeCloseTo(1.15, 2);
+    const chips = tiers.filter((t) => t === 1.38);
+    expect(chips.length).toBe(2);
+    for (const t of chips) expect(t / 1.2).toBeCloseTo(1.15, 2);
   });
   test('no other text tier changed', () => {
     expect(tiers.filter((t) => t !== 1.185 && t !== 1.38).sort((a, b) => a - b))
