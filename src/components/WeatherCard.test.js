@@ -111,8 +111,13 @@ describe('Smallest text in the weather card', () => {
     expect(smallest).toBe(1.185);
     expect(smallest / 1.03).toBeCloseTo(1.15, 2);
   });
+  test('the feels-like chips and wind direction are 15 % larger than the old 1.2em', () => {
+    const nextTier = tiers.filter((t) => t !== 1.185).sort((a, b) => a - b).slice(0, 2);
+    expect(nextTier).toEqual([1.38, 1.38]);
+    for (const t of nextTier) expect(t / 1.2).toBeCloseTo(1.15, 2);
+  });
   test('no other text tier changed', () => {
-    expect(tiers.filter((t) => t !== 1.185).sort((a, b) => a - b))
-      .toEqual([1.2, 1.2, 1.35, 1.45, 1.68, 2.15, 2.15, 2.15, 3.9]);
+    expect(tiers.filter((t) => t !== 1.185 && t !== 1.38).sort((a, b) => a - b))
+      .toEqual([1.35, 1.45, 1.68, 2.15, 2.15, 2.15, 3.9]);
   });
 });
