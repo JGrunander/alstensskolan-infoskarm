@@ -6,8 +6,8 @@ const source = readFileSync(new URL('./WeatherCard.tsx', import.meta.url), 'utf8
 const part = source.slice(source.indexOf('const MIXED ='), source.indexOf('type Extras'))
   + source.slice(source.indexOf('export const yrSymbolToWmo'), source.indexOf('const fetchFromOpenMeteo'));
 const js = ts.transpileModule(part.replaceAll('export const', 'const').replace(/^export type .*$/gm, ''), { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
-const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState } =
-  new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState};`)();
+const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike } =
+  new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike};`)();
 
 describe('36 weather icons', () => {
   test('every mapped icon file exists', () => {
