@@ -6,3 +6,4 @@
 - Keep the date-card year and week art at one scale factor applied as a centred CSS transform in `DateCardLayout.css`, so the pictures can be resized without moving the heading, the divider or the card box.
 
 - Weather card icons are the 36 SVGs in `public/weather-icons/v36/`, picked by `getWeatherIconName` from the shared WMO-like code, and the card sizes everything in `em` from one base font size so 3- and 4-card rows scale without overlap. Tile titles wrap with `text-balance` instead of truncating, so a long Swedish label is never cut off at any text size.
+- Keep the weather card's day-column text at one intended em size and let `fitScale` shrink it only as much as the measured column requires, so a long Swedish weather word stays on one line instead of making the card taller and pushing the meal section below the TV edge.
