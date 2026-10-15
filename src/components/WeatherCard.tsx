@@ -321,8 +321,8 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
 );
 
 const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.4em] flex flex-col">
-    <span className="text-[1.185em] font-semibold text-[hsl(var(--weather-ink))] truncate">{title}</span>
+  <div className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.32em] flex flex-col">
+    <span className="text-[1.363em] font-semibold leading-tight text-balance text-[hsl(var(--weather-ink))]">{title}</span>
     <div className="flex items-center gap-[0.5em] flex-1 min-w-0 mt-[0.15em]">{children}</div>
   </div>
 );
@@ -433,7 +433,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}>
-      <div className="h-full flex flex-col px-[1em] pt-[0.6em] pb-[0.6em]">
+      <div className="h-full flex flex-col px-[1em] pt-[0.45em] pb-[0.45em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em]">
           <DayColumn label="Idag" day={today} icon={todayIcon} />
           <div className="w-px bg-border shrink-0" />
@@ -441,7 +441,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         </div>
 
         {sunTime && (
-          <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.35em] py-[0.22em]">
+          <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.28em] py-[0.22em]">
             <img src={sunsetIcon} alt="Sol" className="w-[2.6em] h-[1.8em] shrink-0 object-cover rounded-[0.35em]" />
             <span onClick={handleSunClick} className="text-[2.15em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em] cursor-pointer">
               Solen går
