@@ -314,7 +314,7 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
       <div className="min-w-0 flex flex-col items-start">
         <span className="text-[3.9em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
         <span className="text-[1.68em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
-        <span className={`mt-[0.2em] rounded-full px-[0.7em] py-[0.1em] text-[1.2em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
+        <span className={`mt-[0.2em] rounded-full px-[0.7em] py-[0.1em] text-[1.38em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
       </div>
     </div>
   </div>
@@ -462,7 +462,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
             <span className="flex flex-col leading-none text-[hsl(var(--weather-ink))] min-w-0">
               <span className="text-[2.15em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
-              {extras && <span className="text-[1.2em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
+              {extras && <span className="text-[1.38em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
             </span>
           </Tile>
           <Tile title="Luftfuktighet">
