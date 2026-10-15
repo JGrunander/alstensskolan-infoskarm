@@ -306,23 +306,81 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
 
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
 
-// Idag/Imorgon-kolumnerna är 15 % större (chip 1.45→1.6675em, ikon 5.6→6.44em,
-// temperatur 3.9→4.485em, vädertext 1.68→1.932em, känns-som-chip 1.38→1.587em).
-// Chipens sidomarginal och ikongapet har justerats så att ingen text klips när
-// kolumnerna växer.
-const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void }) => (
-  <div className="flex-1 min-w-0 flex flex-col items-start">
-    <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.6675em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
-    <div className="flex items-center gap-[0.4em] w-full min-w-0 mt-[0.15em]">
-      <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[6.44em] h-[6.44em] shrink-0 object-contain" />
-      <div className="min-w-0 flex flex-col items-start">
-        <span className="text-[4.485em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
-        <span className="text-[1.932em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
-        <span className={`mt-[0.2em] rounded-full px-[0.55em] py-[0.1em] text-[1.587em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
+// Allt i Idag/Imorgon-kolumnerna är 15 % större än tidigare: chip 1.45→1.6675em,
+// ikon 5.6→6.44em, temperatur 3.9→4.485em, vädertext 1.68→1.932em och
+// känns-som-chip 1.38→1.587em. Chipens sidomarginal och ikongapet har minskats så
+// att den större texten får plats.
+//
+// Långa ord som "Mestadels klart" eller "Åska med hagel" får inte byta rad, för då
+// växer rutan ~34 px och knuffar ner matsedeln. Texten mäts därför i sin avsedda
+// storlek och krymps bara så mycket som behövs för att få plats på en rad — aldrig
+// under FIT_FLOOR, som motsvarar den gamla storleken. Eftersom mätningen alltid
+// görs i den avsedda storleken blir faktorn oförändrad vid omräkning, så
+// ResizeObserver kan inte svänga fram och tillbaka.
+const FIT_FLOOR = 0.87; // 1.68/1.932 = 1.38/1.587 — aldrig mindre än tidigare
+
+const useFitScale = (intendedEm: number, text: string, room: () => number) => {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const prevFs = el.style.fontSize;
+        const prevWs = el.style.whiteSpace;
+        el.style.fontSize = `${intendedEm}em`;
+        el.style.whiteSpace = "nowrap";
+        const need = el.scrollWidth;
+        el.style.fontSize = prevFs;
+        el.style.whiteSpace = prevWs;
+        const r = room();
+        const next = need > 0 && r > 0 ? Math.min(1, Math.max(FIT_FLOOR, r / need)) : 1;
+        setScale((s) => (Math.abs(s - next) < 0.005 ? s : next));
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    const card = el.closest("[data-weather-card]");
+    if (card) ro.observe(card);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [intendedEm, text]);
+  return { ref, scale };
+};
+
+const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void }) => {
+  const colRef = useRef<HTMLDivElement | null>(null);
+  const textRef = useRef<HTMLDivElement | null>(null);
+  // Utrymmet från textkolumnens vänsterkant till kolonnens högerkant.
+  const room = () => {
+    const col = colRef.current;
+    const txt = textRef.current;
+    if (!col || !txt) return 0;
+    return col.getBoundingClientRect().right - txt.getBoundingClientRect().left;
+  };
+  const feelsText = `Känns som ${day.feelsLike}°`;
+  const desc = useFitScale(1.932, day.description, room);
+  const feels = useFitScale(1.587, feelsText, room);
+  return (
+    <div ref={colRef} className="flex-1 min-w-0 flex flex-col items-start">
+      <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.6675em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
+      <div className="flex items-center gap-[0.4em] w-full min-w-0 mt-[0.05em]">
+        <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[6.44em] h-[6.44em] shrink-0 object-contain" />
+        <div ref={textRef} className="min-w-0 flex flex-col items-start">
+          <span className="text-[4.485em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
+          <span ref={desc.ref} style={{ fontSize: `${1.932 * desc.scale}em` }} className="text-[1.932em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] break-words">{day.description}</span>
+          <span ref={feels.ref} style={{ fontSize: `${1.587 * feels.scale}em` }} className={`mt-[0.1em] rounded-full px-[0.55em] py-[0.1em] text-[1.587em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.32em] flex flex-col">
