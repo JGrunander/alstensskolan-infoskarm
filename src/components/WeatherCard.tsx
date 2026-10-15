@@ -306,15 +306,19 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
 
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
 
+// Idag/Imorgon-kolumnerna är 15 % större (chip 1.45→1.6675em, ikon 5.6→6.44em,
+// temperatur 3.9→4.485em, vädertext 1.68→1.932em, känns-som-chip 1.38→1.587em).
+// Chipens sidomarginal och ikongapet har justerats så att ingen text klips när
+// kolumnerna växer.
 const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void }) => (
   <div className="flex-1 min-w-0 flex flex-col items-start">
-    <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.45em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
-    <div className="flex items-center gap-[0.5em] w-full min-w-0 mt-[0.2em]">
-      <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[5.6em] h-[5.6em] shrink-0 object-contain" />
+    <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.6675em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
+    <div className="flex items-center gap-[0.4em] w-full min-w-0 mt-[0.15em]">
+      <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[6.44em] h-[6.44em] shrink-0 object-contain" />
       <div className="min-w-0 flex flex-col items-start">
-        <span className="text-[3.9em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
-        <span className="text-[1.68em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
-        <span className={`mt-[0.2em] rounded-full px-[0.7em] py-[0.1em] text-[1.38em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
+        <span className="text-[4.485em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
+        <span className="text-[1.932em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
+        <span className={`mt-[0.2em] rounded-full px-[0.55em] py-[0.1em] text-[1.587em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
       </div>
     </div>
   </div>
