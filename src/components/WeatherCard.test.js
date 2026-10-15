@@ -85,3 +85,16 @@ describe('sun state in Europe/Stockholm', () => {
     expect(at('2026-10-16T17:00:00Z')).toEqual({ isNight: true, next: 'sunrise', time: null });
   });
 });
+
+describe('Smallest text in the weather card', () => {
+  const tiers = [...source.matchAll(/text-\[([0-9.]+)em\]/g)].map((m) => parseFloat(m[1]));
+  test('the tile titles are 15 % larger than the old 1.03em smallest tier', () => {
+    const smallest = Math.min(...tiers);
+    expect(smallest).toBe(1.185);
+    expect(smallest / 1.03).toBeCloseTo(1.15, 2);
+  });
+  test('no other text tier changed', () => {
+    expect(tiers.filter((t) => t !== 1.185).sort((a, b) => a - b))
+      .toEqual([1.2, 1.2, 1.35, 1.45, 1.68, 2.15, 2.15, 2.15, 3.9]);
+  });
+});
