@@ -5,4 +5,4 @@
 - Keep the date-card heading at one CSS clamp size as the intended size and let DateCardLayout shrink it only when the measured label would not fit, so long Swedish month names are never cut off and the measured value cannot oscillate.
 - Keep the date-card year and week art at one scale factor applied as a centred CSS transform in `DateCardLayout.css`, so the pictures can be resized without moving the heading, the divider or the card box.
 
-- Weather card icons are the 36 SVGs in `public/weather-icons/v36/`, picked by `getWeatherIconName` from the shared WMO-like code, and the card sizes everything in `em` from one base font size so 3- and 4-card rows scale without overlap.
+- Weather card icons are the 36 SVGs in `public/weather-icons/v36/`, picked by `getWeatherIconName` from the shared WMO-like code, and the card sizes everything in `em` from one base font size so 3- and 4-card rows scale without overlap. Tile titles wrap with `text-balance` instead of truncating, so a long Swedish label is never cut off at any text size.
