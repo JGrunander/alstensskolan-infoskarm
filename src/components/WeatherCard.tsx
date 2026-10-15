@@ -362,7 +362,7 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
     const col = colRef.current;
     const txt = textRef.current;
     if (!col || !txt) return 0;
-    return col.getBoundingClientRect().right - txt.getBoundingClientRect().left;
+    return col.getBoundingClientRect().right - txt.getBoundingClientRect().left - 2;
   };
   const feelsText = `Känns som ${day.feelsLike}°`;
   const desc = useFitScale(1.932, day.description, room);
@@ -374,7 +374,7 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
         <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[6.44em] h-[6.44em] shrink-0 object-contain" />
         <div ref={textRef} className="min-w-0 flex flex-col items-start">
           <span className="text-[4.485em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
-          <span ref={desc.ref} style={{ fontSize: `${1.932 * desc.scale}em` }} className="text-[1.932em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] break-words">{day.description}</span>
+          <span ref={desc.ref} style={{ fontSize: `${1.932 * desc.scale}em`, whiteSpace: desc.scale > FIT_FLOOR + 0.001 ? "nowrap" : undefined }} className="text-[1.932em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] break-words">{day.description}</span>
           <span ref={feels.ref} style={{ fontSize: `${1.587 * feels.scale}em` }} className={`mt-[0.1em] rounded-full px-[0.55em] py-[0.1em] text-[1.587em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
         </div>
       </div>
