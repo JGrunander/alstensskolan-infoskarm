@@ -1,0 +1,69 @@
+/* Isolerad CSS: påverkar INTE skolhuvud, datum, klocka eller TV3:s overlay. */
+.alsten-weekend {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: min(42vw, 780px);
+  aspect-ratio: 6 / 1;
+  height: auto;
+  margin-top: 12mm;   /* Behåll befintlig vertikal placering */
+  margin-left: -8px;  /* Ursprunglig -ml-2 */
+  margin-bottom: 8px; /* Ursprunglig mb-2 */
+  isolation: isolate;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+.alsten-weekend__banner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 1250ms ease-in-out;
+  will-change: opacity;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.22));
+}
+.alsten-weekend__banner--active { opacity: 1; }
+.alsten-weekend__lights { position: absolute; inset: 0; pointer-events: none; }
+.alsten-weekend__light {
+  position: absolute;
+  top: 8%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff9d6;
+  box-shadow: 0 0 4px 2px #fff9d6, 0 0 12px 5px rgba(255,203,92,.5);
+  animation: alsten-weekend-light 3.6s ease-in-out infinite;
+  opacity: .42;
+}
+@keyframes alsten-weekend-light {
+  0%,100% { opacity: .28; transform: scale(.7); }
+  50%     { opacity: .82; transform: scale(1.2); }
+}
+/* Extra marginal för små webbfönster. TV1–3 kör i huvudsak 1920×1080. */
+@media (max-width: 1000px) {
+  .alsten-weekend { width: min(55vw, 600px); }
+}
+@media (max-width: 640px) {
+  .alsten-weekend { width: min(84vw, 500px); margin-top: 7mm; margin-left: 0; }
+}
+.alsten-weekend--easter {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: min(55vw, 980px);
+}
+.alsten-weekend__easter-title {
+  white-space: nowrap;
+  font: 900 clamp(18px, 3.3vw, 64px)/1 'Nunito',sans-serif;
+  color: #ffe35d;
+  text-shadow: 0 2px 8px rgba(60,40,5,.85), 0 0 14px rgba(249,202,50,.45);
+}
+.alsten-weekend__egg { display: block; width: clamp(30px, 3.5vw, 62px); height: auto; max-height: 95px; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) {
+  .alsten-weekend__banner { transition: none; will-change: auto; }
+  .alsten-weekend__light { animation: none; opacity: .65; }
+}
