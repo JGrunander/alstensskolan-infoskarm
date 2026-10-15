@@ -74,6 +74,15 @@ export const windDirectionLabel = (deg: number): string => WIND_DIRS[Math.round(
 export const feelsLikeChipTone = (feels: number, temp: number): 'colder' | 'warmer' | 'same' =>
   feels < temp ? 'colder' : feels > temp ? 'warmer' : 'same';
 
+// Vindkylningsformeln gäller strikt under +10 °C, men med vind ger den en rimlig
+// "känns som"-temperatur upp till +15 °C — utan detta visade rutan samma värde
+// som temperaturen (t.ex. 11 °C och känns som 11 °C) och sade ingenting.
+export const windChillFeelsLike = (tempC: number, windMs: number): number => {
+  if (!(windMs > 0) || tempC > 15) return Math.round(tempC);
+  const v = Math.pow(windMs * 3.6, 0.16);
+  return Math.round(13.12 + 0.6215 * tempC - 11.37 * v + 0.3965 * tempC * v);
+};
+
 export type Nowcast = { text: string; kind: 'rain' | 'snow' | 'none' | 'thunder' };
 
 // 15-minute steps are model forecasts, so times are given as "ca" and in whole quarters.
@@ -194,10 +203,7 @@ const fetchFromYrNo = async (): Promise<WeatherData> => {
     const instant = entry.data.instant.details;
     const temp = Math.round(instant.air_temperature);
     const wind = instant.wind_speed || 0;
-    // Wind chill calculation
-    const feelsLike = temp <= 10 && wind > 0
-      ? Math.round(13.12 + 0.6215 * instant.air_temperature - 11.37 * Math.pow(wind * 3.6, 0.16) + 0.3965 * instant.air_temperature * Math.pow(wind * 3.6, 0.16))
-      : temp;
+    const feelsLike = windChillFeelsLike(instant.air_temperature, wind);
     // YR.no symbol_code to WMO mapping
     const symbolCode: string = entry.data.next_1_hours?.summary?.symbol_code || entry.data.next_6_hours?.summary?.symbol_code || 'cloudy';
     const wmoCode = yrSymbolToWmo(symbolCode);
@@ -292,9 +298,7 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
     const t = getParam(entry, 't');
     const ws = getParam(entry, 'ws');
     const wmo = smhiToWmo(getParam(entry, 'Wsymb2'));
-    const feelsLike = t <= 10 && ws > 0
-      ? Math.round(13.12 + 0.6215 * t - 11.37 * Math.pow(ws * 3.6, 0.16) + 0.3965 * t * Math.pow(ws * 3.6, 0.16))
-      : Math.round(t);
+    const feelsLike = windChillFeelsLike(t, ws);
     return { temperature: Math.round(t), feelsLike, weatherCode: wmo, description: getWeatherDescription(wmo, t) };
   };
   return { today: parse(closest(now)), tomorrow: parse(closest(tomorrow)) };
@@ -310,7 +314,7 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
       <div className="min-w-0 flex flex-col items-start">
         <span className="text-[3.9em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
         <span className="text-[1.68em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.15em] break-words">{day.description}</span>
-        <span className={`mt-[0.2em] rounded-full px-[0.7em] py-[0.1em] text-[1.2em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
+        <span className={`mt-[0.2em] rounded-full px-[0.7em] py-[0.1em] text-[1.38em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>Känns som {day.feelsLike}°</span>
       </div>
     </div>
   </div>
@@ -458,7 +462,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
             <span className="flex flex-col leading-none text-[hsl(var(--weather-ink))] min-w-0">
               <span className="text-[2.15em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
-              {extras && <span className="text-[1.2em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
+              {extras && <span className="text-[1.38em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
             </span>
           </Tile>
           <Tile title="Luftfuktighet">

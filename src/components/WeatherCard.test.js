@@ -6,8 +6,8 @@ const source = readFileSync(new URL('./WeatherCard.tsx', import.meta.url), 'utf8
 const part = source.slice(source.indexOf('const MIXED ='), source.indexOf('type Extras'))
   + source.slice(source.indexOf('export const yrSymbolToWmo'), source.indexOf('const fetchFromOpenMeteo'));
 const js = ts.transpileModule(part.replaceAll('export const', 'const').replace(/^export type .*$/gm, ''), { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
-const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState } =
-  new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState};`)();
+const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike } =
+  new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike};`)();
 
 describe('36 weather icons', () => {
   test('every mapped icon file exists', () => {
@@ -29,6 +29,24 @@ describe('Feels-like chip color', () => {
     expect(feelsLikeChipTone(5, 8)).toBe('colder');
     expect(feelsLikeChipTone(8, 5)).toBe('warmer');
     expect(feelsLikeChipTone(8, 8)).toBe('same');
+  });
+});
+
+describe('Feels-like differs from the temperature when it is windy', () => {
+  // Bug this locks in: with the old cap at 10 °C, an 11 °C day showed "Känns som 11°" — identical to the temperature.
+  test('11°C with 5 m/s wind feels like 9°, not 11°', () => {
+    expect(windChillFeelsLike(11, 5)).toBe(9);
+    expect(windChillFeelsLike(11, 5)).toBeLessThan(11);
+  });
+  test('10°C with wind still uses the wind chill formula', () => {
+    expect(windChillFeelsLike(10, 5)).toBe(8);
+  });
+  test('no wind gives the temperature itself', () => {
+    expect(windChillFeelsLike(11, 0)).toBe(11);
+    expect(windChillFeelsLike(8, 0)).toBe(8);
+  });
+  test('warm days above 15°C keep the plain temperature', () => {
+    expect(windChillFeelsLike(20, 5)).toBe(20);
   });
 });
 
@@ -93,8 +111,13 @@ describe('Smallest text in the weather card', () => {
     expect(smallest).toBe(1.185);
     expect(smallest / 1.03).toBeCloseTo(1.15, 2);
   });
+  test('the feels-like chips and wind direction are 15 % larger than the old 1.2em', () => {
+    const chips = tiers.filter((t) => t === 1.38);
+    expect(chips.length).toBe(2);
+    for (const t of chips) expect(t / 1.2).toBeCloseTo(1.15, 2);
+  });
   test('no other text tier changed', () => {
-    expect(tiers.filter((t) => t !== 1.185).sort((a, b) => a - b))
-      .toEqual([1.2, 1.2, 1.35, 1.45, 1.68, 2.15, 2.15, 2.15, 3.9]);
+    expect(tiers.filter((t) => t !== 1.185 && t !== 1.38).sort((a, b) => a - b))
+      .toEqual([1.35, 1.45, 1.68, 2.15, 2.15, 2.15, 3.9]);
   });
 });
