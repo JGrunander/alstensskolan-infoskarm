@@ -342,8 +342,7 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
         const need = el.scrollWidth;
         el.style.fontSize = prevFs;
         el.style.whiteSpace = prevWs;
-        const r = room();
-        const next = need > 0 && r > 0 ? Math.min(1, Math.max(FIT_FLOOR, r / need)) : 1;
+        const next = fitScale(need, room());
         setScale((s) => (Math.abs(s - next) < 0.005 ? s : next));
       });
     };
