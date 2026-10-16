@@ -1,5 +1,6 @@
 import cykeldagAsset from "@/assets/cykeldag-4orna.png.asset.json";
 import DigitalClock from "@/components/DigitalClock";
+import { useImageReady } from "@/hooks/use-image-ready";
 
 interface CykeldagOverlayProps {
   visible: boolean;
@@ -8,11 +9,12 @@ interface CykeldagOverlayProps {
 // Helskärmsoverlay för "4:ornas Cykeldag". Visas på TV 1 & 2 och styrs av
 // rotationstimern i Index.tsx (25 s infoskärm / 20 s bild).
 const CykeldagOverlay = ({ visible }: CykeldagOverlayProps) => {
+  const ready = useImageReady(cykeldagAsset.url);
   return (
     <div
       className="fixed inset-0 z-[70] pointer-events-none bg-black flex items-center justify-center transition-opacity ease-in-out"
       style={{
-        opacity: visible ? 1 : 0,
+        opacity: visible && ready ? 1 : 0,
         transitionDuration: "1200ms",
       }}
     >
