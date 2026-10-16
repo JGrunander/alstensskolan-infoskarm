@@ -16,6 +16,10 @@ export interface VissteDuEvent {
   theme: string;
   dateNote: string;
   rank: number;
+  weekStartDate: string;
+  lastDisplayDate: string;
+  dayOfWeek: string;
+  observedOnWeekend: boolean;
 }
 
 type Props = { date?: Date; earlyClosingActive?: boolean };
@@ -28,11 +32,16 @@ export function stockholmDateKey(date: Date): string {
   return `${val("year")}-${val("month")}-${val("day")}`;
 }
 
+const MONTHS = ["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"];
+export function swedishDate(key: string): string {
+  const [, m, d] = key.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]}`;
+}
+
 /**
- * Picks the day's theme event. The registry contains BOTH displayDate (last
- * school display day) and previousSchoolDate (first school display day), so a
- * theme shows on two school days. Weekends and early closings show nothing;
- * highest rank wins when events share a day.
+ * Weekly logic: a theme shows from the Monday of its calendar week
+ * (weekStartDate) through lastDisplayDate (the theme day, or Friday for
+ * weekend themes). Weekends and early closings show nothing; highest rank wins.
  */
 export function getVissteDuEvent(date: Date, earlyClosingActive = false): VissteDuEvent | null {
   if (earlyClosingActive) return null;
@@ -40,8 +49,21 @@ export function getVissteDuEvent(date: Date, earlyClosingActive = false): Visste
   const utcWeekday = new Date(`${key}T12:00:00Z`).getUTCDay();
   if (utcWeekday === 0 || utcWeekday === 6) return null;
   return (events as VissteDuEvent[])
-    .filter((e) => key === e.previousSchoolDate || key === e.displayDate)
-    .sort((a, b) => b.rank - a.rank || a.title.localeCompare(b.title, "sv"))[0] ?? null;
+    .filter((e) => key >= e.weekStartDate && key <= e.lastDisplayDate)
+    .sort((a, b) => b.rank - a.rank || a.observedDate.localeCompare(b.observedDate) || a.title.localeCompare(b.title, "sv"))[0] ?? null;
+}
+
+/** "Idag är det X" on the theme day, otherwise "På <event weekday> är det X". */
+export function eventHeading(event: VissteDuEvent, date: Date): string {
+  const key = stockholmDateKey(date);
+  const theme = event.title.startsWith("Rocka sockorna") ? "Rocka sockorna" : event.title;
+  const when = key === event.observedDate ? "Idag" : `På ${event.dayOfWeek}`;
+  return `${when} är det ${theme}`;
+}
+
+export function observedLine(event: VissteDuEvent, date: Date): string {
+  if (event.observedOnWeekend) return `Temadagen är ${swedishDate(event.observedDate)}`;
+  return stockholmDateKey(date) === event.observedDate ? "" : swedishDate(event.observedDate);
 }
 
 function Lightbulb() {
@@ -281,14 +303,15 @@ function useStockholmDateKey(date?: Date): string {
 
 export default function VissteDuCard({ date, earlyClosingActive = false }: Props) {
   const key = useStockholmDateKey(date);
-  const event = getVissteDuEvent(date ?? new Date(`${key}T12:00:00Z`), earlyClosingActive);
+  const now = date ?? new Date(`${key}T12:00:00Z`);
+  const event = getVissteDuEvent(now, earlyClosingActive);
   if (!event) return null;
   return (
     <section className="visste-card" aria-label={`Visste du? ${event.title}`}>
       <header className="visste-top"><Lightbulb /><h3>Visste du?</h3></header>
-      <div className="visste-theme">{event.theme}</div>
+      <div className="visste-theme">{eventHeading(event, now)}</div>
       <p className="visste-fact">{event.fact}</p>
-      {event.dateNote && <div className="visste-observed">{event.dateNote}</div>}
+      {observedLine(event, now) && <div className="visste-observed">{observedLine(event, now)}</div>}
       <div className="visste-decor" role="img" aria-label={`Symbol för ${event.title}`}><ThemeIcon icon={event.icon} /></div>
     </section>
   );

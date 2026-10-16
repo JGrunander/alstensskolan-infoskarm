@@ -8,11 +8,14 @@
     "priority": "Hög",
     "note": "Viktig internationell dag; lyft på fredag",
     "source": "https://fn.se/",
-    "previousSchoolDate": "2026-10-22",
     "icon": "🌍",
     "theme": "FN-dagen",
     "dateNote": "Uppmärksammas 24 oktober",
-    "rank": 30
+    "rank": 30,
+    "weekStartDate": "2026-10-19",
+    "lastDisplayDate": "2026-10-23",
+    "dayOfWeek": "lördag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2026-11-10",
@@ -23,11 +26,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2026-11-09",
     "icon": "🔬",
     "theme": "Världsdagen för vetenskap",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2026-11-09",
+    "lastDisplayDate": "2026-11-10",
+    "dayOfWeek": "tisdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2026-11-16",
@@ -38,11 +44,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2026-11-13",
     "icon": "🤝",
     "theme": "Internationella toleransdagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2026-11-16",
+    "lastDisplayDate": "2026-11-16",
+    "dayOfWeek": "måndag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2026-11-19",
@@ -53,11 +62,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2026-11-18",
     "icon": "💧",
     "theme": "Världstoalettdagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2026-11-16",
+    "lastDisplayDate": "2026-11-19",
+    "dayOfWeek": "torsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2026-11-20",
@@ -68,11 +80,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2026-11-19",
     "icon": "🧒",
     "theme": "Internationella barndagen",
     "dateNote": "",
-    "rank": 25
+    "rank": 25,
+    "weekStartDate": "2026-11-16",
+    "lastDisplayDate": "2026-11-20",
+    "dayOfWeek": "fredag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2026-12-03",
@@ -83,11 +98,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2026-12-02",
     "icon": "♿",
     "theme": "Internationella dagen för personer med funktionsnedsättning",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2026-11-30",
+    "lastDisplayDate": "2026-12-03",
+    "dayOfWeek": "torsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2026-12-10",
@@ -98,11 +116,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://tidsbild.se/temadagar/temadagar-lista/",
-    "previousSchoolDate": "2026-12-09",
     "icon": "🏅",
     "theme": "Nobeldagen",
     "dateNote": "",
-    "rank": 20
+    "rank": 20,
+    "weekStartDate": "2026-12-07",
+    "lastDisplayDate": "2026-12-10",
+    "dayOfWeek": "torsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2026-12-10",
@@ -113,11 +134,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2026-12-09",
     "icon": "🕊️",
     "theme": "Dagen för mänskliga rättigheter",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2026-12-07",
+    "lastDisplayDate": "2026-12-10",
+    "dayOfWeek": "torsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2026-12-11",
@@ -128,11 +152,14 @@
     "priority": "Hög",
     "note": "Viktig svensk skoltradition; lyft på fredag",
     "source": "https://www.nordiskamuseet.se/",
-    "previousSchoolDate": "2026-12-10",
     "icon": "🕯️",
     "theme": "Lucia",
     "dateNote": "Uppmärksammas 13 december",
-    "rank": 30
+    "rank": 30,
+    "weekStartDate": "2026-12-07",
+    "lastDisplayDate": "2026-12-11",
+    "dayOfWeek": "söndag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-01-27",
@@ -143,11 +170,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-01-26",
     "icon": "🕯️",
     "theme": "Förintelsens minnesdag",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-01-25",
+    "lastDisplayDate": "2027-01-27",
+    "dayOfWeek": "onsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-02-05",
@@ -158,11 +188,14 @@
     "priority": "Mycket hög",
     "note": "Helgundantag – viktig dag för skolans undervisning",
     "source": "https://www.sametinget.se/",
-    "previousSchoolDate": "2027-02-04",
     "icon": "☀️",
     "theme": "Samernas nationaldag",
     "dateNote": "Uppmärksammas 6 februari",
-    "rank": 5
+    "rank": 5,
+    "weekStartDate": "2027-02-01",
+    "lastDisplayDate": "2027-02-05",
+    "dayOfWeek": "lördag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-02-09",
@@ -173,11 +206,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://www.ica.se/artikel/fakta-om-fettisdagen/",
-    "previousSchoolDate": "2027-02-08",
     "icon": "🥯",
     "theme": "Fettisdagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-02-08",
+    "lastDisplayDate": "2027-02-09",
+    "dayOfWeek": "tisdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-02-11",
@@ -188,11 +224,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://www.unesco.org/en/sciences/days",
-    "previousSchoolDate": "2027-02-10",
     "icon": "🔬",
     "theme": "Internationella dagen för kvinnor och flickor inom vetenskap",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-02-08",
+    "lastDisplayDate": "2027-02-11",
+    "dayOfWeek": "torsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-02-12",
@@ -203,11 +242,14 @@
     "priority": "Valfri",
     "note": "Vänskapstema; valfritt fredag",
     "source": "https://temadag.se/",
-    "previousSchoolDate": "2027-02-11",
     "icon": "💗",
     "theme": "Alla hjärtans dag",
     "dateNote": "Uppmärksammas 14 februari",
-    "rank": 5
+    "rank": 5,
+    "weekStartDate": "2027-02-08",
+    "lastDisplayDate": "2027-02-12",
+    "dayOfWeek": "söndag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-02-19",
@@ -218,11 +260,14 @@
     "priority": "Hög",
     "note": "Viktig för flerspråkighet och inkludering; fredag",
     "source": "https://www.unesco.org/en/days/mother-language",
-    "previousSchoolDate": "2027-02-18",
     "icon": "💬",
     "theme": "Internationella modersmålsdagen",
     "dateNote": "Uppmärksammas 21 februari",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-02-15",
+    "lastDisplayDate": "2027-02-19",
+    "dayOfWeek": "söndag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-03-08",
@@ -233,11 +278,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-03-05",
     "icon": "🤝",
     "theme": "Internationella kvinnodagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-03-08",
+    "lastDisplayDate": "2027-03-08",
+    "dayOfWeek": "måndag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-03-12",
@@ -248,11 +296,14 @@
     "priority": "Medel",
     "note": "Relevant för undervisningen; fredag",
     "source": "https://www.unesco.org/en/days/mathematics",
-    "previousSchoolDate": "2027-03-11",
     "icon": "📐",
     "theme": "Internationella matematikdagen",
     "dateNote": "Uppmärksammas 14 mars",
-    "rank": 5
+    "rank": 5,
+    "weekStartDate": "2027-03-08",
+    "lastDisplayDate": "2027-03-12",
+    "dayOfWeek": "söndag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-03-19",
@@ -263,11 +314,14 @@
     "priority": "Mycket hög",
     "note": "VIKTIGT UNDANTAG: uppmärksamma fredag före söndagen",
     "source": "https://www.svenskadownforeningen.se/rocka-sockorna/",
-    "previousSchoolDate": "2027-03-18",
     "icon": "🧦",
     "theme": "Rocka sockorna – Världsdagen för Downs syndrom",
     "dateNote": "Uppmärksammas 21 mars",
-    "rank": 30
+    "rank": 30,
+    "weekStartDate": "2027-03-15",
+    "lastDisplayDate": "2027-03-19",
+    "dayOfWeek": "söndag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-03-22",
@@ -278,11 +332,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-03-19",
     "icon": "💧",
     "theme": "Världsvattendagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-03-22",
+    "lastDisplayDate": "2027-03-22",
+    "dayOfWeek": "måndag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-03-25",
@@ -293,11 +350,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://tidsbild.se/temadagar/temadagar-lista/",
-    "previousSchoolDate": "2027-03-24",
     "icon": "🧇",
     "theme": "Våffeldagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-03-22",
+    "lastDisplayDate": "2027-03-25",
+    "dayOfWeek": "torsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-04-02",
@@ -308,11 +368,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag – värdegrund",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-04-01",
     "icon": "♾️",
     "theme": "Världsautismdagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-03-29",
+    "lastDisplayDate": "2027-04-02",
+    "dayOfWeek": "fredag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-04-07",
@@ -323,11 +386,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-04-06",
     "icon": "🩺",
     "theme": "Världshälsodagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-04-05",
+    "lastDisplayDate": "2027-04-07",
+    "dayOfWeek": "onsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-04-22",
@@ -338,11 +404,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-04-21",
     "icon": "🌎",
     "theme": "Internationella dagen för Moder Jord",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-04-19",
+    "lastDisplayDate": "2027-04-22",
+    "dayOfWeek": "torsdag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-04-23",
@@ -353,11 +422,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-04-22",
     "icon": "📚",
     "theme": "Världsbokdagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-04-19",
+    "lastDisplayDate": "2027-04-23",
+    "dayOfWeek": "fredag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-04-30",
@@ -368,11 +440,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://tidsbild.se/temadagar/temadagar-lista/",
-    "previousSchoolDate": "2027-04-29",
     "icon": "🔥",
     "theme": "Valborgsmässoafton",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-04-26",
+    "lastDisplayDate": "2027-04-30",
+    "dayOfWeek": "fredag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-05-21",
@@ -383,11 +458,14 @@
     "priority": "Hög",
     "note": "Relevant för naturkunskap; fredag",
     "source": "https://www.un.org/en/observances/biological-diversity-day",
-    "previousSchoolDate": "2027-05-20",
     "icon": "🦋",
     "theme": "Biologiska mångfaldens dag",
     "dateNote": "Uppmärksammas 22 maj",
-    "rank": 25
+    "rank": 25,
+    "weekStartDate": "2027-05-17",
+    "lastDisplayDate": "2027-05-21",
+    "dayOfWeek": "lördag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-05-21",
@@ -398,11 +476,14 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-05-20",
     "icon": "🌍",
     "theme": "Världsdagen för kulturell mångfald",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-05-17",
+    "lastDisplayDate": "2027-05-21",
+    "dayOfWeek": "fredag",
+    "observedOnWeekend": false
   },
   {
     "displayDate": "2027-06-04",
@@ -413,11 +494,14 @@
     "priority": "Medel",
     "note": "Svensk högtid; fredag om skolan har öppet",
     "source": "https://www.nordiskamuseet.se/",
-    "previousSchoolDate": "2027-06-03",
     "icon": "🇸🇪",
     "theme": "Sveriges nationaldag",
     "dateNote": "Uppmärksammas 6 juni",
-    "rank": 30
+    "rank": 30,
+    "weekStartDate": "2027-05-31",
+    "lastDisplayDate": "2027-06-04",
+    "dayOfWeek": "söndag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-06-04",
@@ -428,11 +512,14 @@
     "priority": "Hög",
     "note": "Viktig miljödag; fredag om skolan har öppet",
     "source": "https://www.unep.org/events/un-day/world-environment-day-2027",
-    "previousSchoolDate": "2027-06-03",
     "icon": "🌱",
     "theme": "Världsmiljödagen",
     "dateNote": "Uppmärksammas 5 juni",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-05-31",
+    "lastDisplayDate": "2027-06-04",
+    "dayOfWeek": "lördag",
+    "observedOnWeekend": true
   },
   {
     "displayDate": "2027-06-08",
@@ -443,10 +530,13 @@
     "priority": "Hög",
     "note": "Ordinarie vardag",
     "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/",
-    "previousSchoolDate": "2027-06-07",
     "icon": "🐟",
     "theme": "Världshavsdagen",
     "dateNote": "",
-    "rank": 10
+    "rank": 10,
+    "weekStartDate": "2027-06-07",
+    "lastDisplayDate": "2027-06-08",
+    "dayOfWeek": "tisdag",
+    "observedOnWeekend": false
   }
 ]
