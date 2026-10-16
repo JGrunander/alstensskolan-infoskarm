@@ -17,8 +17,8 @@ const d = (iso) => new Date(`${iso}T12:00:00+02:00`);
 describe('visste-du events list', () => {
   test('every event has both display days, an icon, a theme and a rank', () => {
     for (const e of events) {
-      expect(typeof e.previousSchoolDate).toBe('string');
-      expect(e.previousSchoolDate <= e.displayDate).toBe(true);
+      expect(typeof e.weekStartDate).toBe('string');
+      expect(e.weekStartDate <= e.lastDisplayDate).toBe(true);
       expect(typeof e.icon).toBe('string');
       expect(e.icon.length).toBeGreaterThan(0);
       expect(typeof e.theme).toBe('string');
