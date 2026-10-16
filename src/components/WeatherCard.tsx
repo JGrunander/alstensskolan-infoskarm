@@ -3,7 +3,7 @@ import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import sunriseIcon from "@/assets/icons/sunrise.svg";
-import sunsetIcon from "@/assets/icons/sunset.svg";
+import sunsetIcon from "@/assets/sunset-icon.png";
 
 interface DayWeather {
   temperature: number;
@@ -510,7 +510,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
         {sunTime && (
           <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] border-y border-border/70 my-[0.12em] py-[0.14em]">
-            {/* Nya solikoner (4:3) i godkänd stil, +15 % från tidigare 2.6em×1.8em; ikon, pil och tid växlar i synk via sunUp. */}
+            {/* Solnedgång = den gamla bilden (solen över havet), soluppgång = den nya ikonen; ikon, pil och tid växlar i synk via sunUp. */}
             <img src={sunUp ? sunriseIcon : sunsetIcon} alt={sunUp ? "Soluppgång" : "Solnedgång"} className="w-[2.99em] h-[2.07em] shrink-0 object-contain rounded-[0.4em]" />
             <span onClick={handleSunClick} className="text-[2.15em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em] cursor-pointer">
               Solen går
