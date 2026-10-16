@@ -36,6 +36,31 @@ export function getVissteDuEvent(date: Date, earlyClosingActive = false): Visste
     .sort((a, b) => (scores[b.priority] ?? 0) - (scores[a.priority] ?? 0))[0] ?? null;
 }
 
+/** Small inline decor (SVG, no emoji fonts needed on the kiosk browsers). */
+function Bee() {
+  return (
+    <svg className="visste-bee" viewBox="0 0 40 32" aria-hidden="true">
+      <ellipse cx="14" cy="10" rx="9" ry="6" fill="#e6f2e9" stroke="#8fae9c" strokeWidth="1.2" transform="rotate(-24 14 10)" />
+      <ellipse cx="27" cy="9" rx="8" ry="5.5" fill="#e6f2e9" stroke="#8fae9c" strokeWidth="1.2" transform="rotate(-10 27 9)" />
+      <ellipse cx="21" cy="20" rx="13" ry="9" fill="#f6c945" stroke="#a98a1f" strokeWidth="1.4" transform="rotate(-14 21 20)" />
+      <path d="M14 13.5c-1.8 3.4-2.2 7.4-1 11M21 11.8c-1.9 4.3-2.4 9.2-1.2 13.7M28 12.6c-1.4 3.8-1.8 7.8-.9 11.6" stroke="#4a3f16" strokeWidth="2.6" fill="none" transform="rotate(-14 21 20)" />
+      <circle cx="9.5" cy="16.5" r="4" fill="#4a3f16" />
+    </svg>
+  );
+}
+function Flower() {
+  return (
+    <svg className="visste-flower" viewBox="0 0 36 40" aria-hidden="true">
+      <path d="M18 22v16" stroke="#5c7a5f" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M18 30c-4-1-7-3.5-8-7 4 0 7.5 2.5 8 7z" fill="#7ea284" />
+      {[0, 60, 120, 180, 240, 300].map((r) => (
+        <ellipse key={r} cx="18" cy="10.5" rx="4.6" ry="8" fill="#e98aa5" stroke="#c96b89" strokeWidth="1" transform={`rotate(${r} 18 17)`} />
+      ))}
+      <circle cx="18" cy="17" r="5" fill="#f6c945" stroke="#c9a13b" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
 function Lightbulb() {
   return (
     <svg className="visste-bulb" viewBox="0 0 32 40" fill="none" aria-hidden="true">
