@@ -479,13 +479,6 @@ const InfoCardsGrid = () => {
             </Card>
           ) : vissteDuEvent ? (
             <VissteDuCard />
-          ) : hasSpecialDaysData ? (
-            <FourCardDidYouKnow
-              items={displayDays.map((upcoming) => ({
-                prefix: getWeekdayPrefix(upcoming.date, upcoming.weekday, upcoming.isThemeDay),
-                name: upcoming.name,
-              }))}
-            />
           ) : null}
         </div>
       )}
