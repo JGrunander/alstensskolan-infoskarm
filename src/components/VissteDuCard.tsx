@@ -83,7 +83,7 @@ export default function VissteDuCard({ date = new Date(), earlyClosingActive = f
       <header className="visste-top"><Lightbulb /><h3>Visste du?</h3></header>
       <p className="visste-fact">{event.fact}</p>
       {shifted && <div className="visste-observed">{event.title}: {observed}</div>}
-      <div className="visste-decor" aria-hidden="true"><span className="visste-flight">〰</span><span className="visste-bee">🐝</span><span className="visste-flower">🌸</span></div>
+      <div className="visste-decor" aria-hidden="true"><span className="visste-flight">〰</span><Bee /><Flower /></div>
     </section>
   );
 }
