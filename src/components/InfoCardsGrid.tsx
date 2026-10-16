@@ -2,6 +2,7 @@ import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import { FourCardEarlyClosing, FourCardDidYouKnow } from "@/components/FourCardSpecials";
+import VissteDuCard, { getVissteDuEvent } from "@/components/VissteDuCard";
 import "./InfoCardsGrid.four.css";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
@@ -368,7 +369,9 @@ const InfoCardsGrid = () => {
 
   const showSkolavslutningBase = isSkolavslutningWindow();
   const hasSpecialDaysData = displayDays.length > 0;
-  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
+  // Curated 2026/2027 "Visste du?"-theme day (school-local date); early closing wins the slot below.
+  const vissteDuEvent = getVissteDuEvent(new Date(), false);
+  const showSpecialCard = hasSpecialDaysData || vissteDuEvent !== null || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
   const isThreeCardLayout = !showSpecialCard;
   const gridCols = showSpecialCard ? "info-cards-grid--four" : "md:grid-cols-3";
 
@@ -473,6 +476,8 @@ const InfoCardsGrid = () => {
                 </div>
               </div>
             </Card>
+          ) : vissteDuEvent ? (
+            <VissteDuCard />
           ) : hasSpecialDaysData ? (
             <FourCardDidYouKnow
               items={displayDays.map((upcoming) => ({
