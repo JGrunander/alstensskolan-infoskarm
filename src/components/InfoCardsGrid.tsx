@@ -1,7 +1,7 @@
 import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
-import { FourCardEarlyClosing, FourCardDidYouKnow } from "@/components/FourCardSpecials";
+import { FourCardEarlyClosing } from "@/components/FourCardSpecials";
 import VissteDuCard, { getVissteDuEvent } from "@/components/VissteDuCard";
 import "./InfoCardsGrid.four.css";
 import WeatherCard from "@/components/WeatherCard";
@@ -96,28 +96,6 @@ const weekdayMapAfter: Record<string, string> = {
   "Fredag": "I FREDAGS"
 };
 
-const getWeekdayPrefix = (dateStr: string, weekday: string, isThemeDay?: boolean): string => {
-  const [day, month] = dateStr.split("/").map(Number);
-  const today = new Date();
-  const targetDate = new Date(today.getFullYear(), month - 1, day);
-  
-  // Reset time parts for accurate comparison
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const targetStart = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
-  
-  const diffMs = targetStart.getTime() - todayStart.getTime();
-  const diffDays = diffMs / (1000 * 60 * 60 * 24);
-  
-  if (diffDays === 0) {
-    return weekdayMapToday;
-  } else if (diffDays === 1) {
-    return "IMORGON";
-  } else if (targetStart > todayStart) {
-    return weekdayMapBefore[weekday] || weekday;
-  } else {
-    return weekdayMapAfter[weekday] || weekday;
-  }
-};
 
 // Hardcoded Swedish theme days (inofficiella temadagar)
 // Some have fixed dates, others depend on Easter
@@ -371,7 +349,8 @@ const InfoCardsGrid = () => {
   const hasSpecialDaysData = displayDays.length > 0;
   // Curated 2026/2027 "Visste du?"-theme day (school-local date); early closing wins the slot below.
   const vissteDuEvent = getVissteDuEvent(new Date(), false);
-  const showSpecialCard = hasSpecialDaysData || vissteDuEvent !== null || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
+  // No generic fallback: without a curated theme day or an active notice the grid stays in three-card mode.
+  const showSpecialCard = vissteDuEvent !== null || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
   const isThreeCardLayout = !showSpecialCard;
   const gridCols = showSpecialCard ? "info-cards-grid--four" : "md:grid-cols-3";
 
@@ -478,13 +457,6 @@ const InfoCardsGrid = () => {
             </Card>
           ) : vissteDuEvent ? (
             <VissteDuCard />
-          ) : hasSpecialDaysData ? (
-            <FourCardDidYouKnow
-              items={displayDays.map((upcoming) => ({
-                prefix: getWeekdayPrefix(upcoming.date, upcoming.weekday, upcoming.isThemeDay),
-                name: upcoming.name,
-              }))}
-            />
           ) : null}
         </div>
       )}

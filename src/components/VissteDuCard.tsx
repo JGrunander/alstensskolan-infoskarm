@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import events from "./visste-du-events.json";
 import "./visste-du.css";
 
@@ -10,55 +11,37 @@ export interface VissteDuEvent {
   priority: string;
   note: string;
   source: string;
+  previousSchoolDate: string;
+  icon: string;
+  theme: string;
+  dateNote: string;
+  rank: number;
 }
 
 type Props = { date?: Date; earlyClosingActive?: boolean };
+const timeZone = "Europe/Stockholm";
 
 /** School-local calendar day (Europe/Stockholm), e.g. "2026-10-16". */
-function swedishLocalDateKey(date: Date): string {
-  const parts = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
-  const get = (t: string) => parts.find((x) => x.type === t)?.value ?? "";
-  return `${get("year")}-${get("month")}-${get("day")}`;
+export function stockholmDateKey(date: Date): string {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const val = (key: string) => parts.find((p) => p.type === key)?.value ?? "";
+  return `${val("year")}-${val("month")}-${val("day")}`;
 }
-
-const scores: Record<string, number> = { "Mycket hög": 3, "Hög": 2, "Medel": 1, "Valfri": 0 };
 
 /**
- * Picks the day's theme event: weekdays only, early closing always wins,
- * highest priority when several events share a displayDate.
+ * Picks the day's theme event. The registry contains BOTH displayDate (last
+ * school display day) and previousSchoolDate (first school display day), so a
+ * theme shows on two school days. Weekends and early closings show nothing;
+ * highest rank wins when events share a day.
  */
 export function getVissteDuEvent(date: Date, earlyClosingActive = false): VissteDuEvent | null {
-  const key = swedishLocalDateKey(date);
-  const day = new Date(`${key}T12:00:00Z`).getUTCDay();
-  if (day === 0 || day === 6 || earlyClosingActive) return null;
+  if (earlyClosingActive) return null;
+  const key = stockholmDateKey(date);
+  const utcWeekday = new Date(`${key}T12:00:00Z`).getUTCDay();
+  if (utcWeekday === 0 || utcWeekday === 6) return null;
   return (events as VissteDuEvent[])
-    .filter((e) => e.displayDate === key)
-    .sort((a, b) => (scores[b.priority] ?? 0) - (scores[a.priority] ?? 0))[0] ?? null;
-}
-
-/** Small inline decor (SVG, no emoji fonts needed on the kiosk browsers). */
-function Bee() {
-  return (
-    <svg className="visste-bee" viewBox="0 0 40 32" aria-hidden="true">
-      <ellipse cx="14" cy="10" rx="9" ry="6" fill="#e6f2e9" stroke="#8fae9c" strokeWidth="1.2" transform="rotate(-24 14 10)" />
-      <ellipse cx="27" cy="9" rx="8" ry="5.5" fill="#e6f2e9" stroke="#8fae9c" strokeWidth="1.2" transform="rotate(-10 27 9)" />
-      <ellipse cx="21" cy="20" rx="13" ry="9" fill="#f6c945" stroke="#a98a1f" strokeWidth="1.4" transform="rotate(-14 21 20)" />
-      <path d="M14 13.5c-1.8 3.4-2.2 7.4-1 11M21 11.8c-1.9 4.3-2.4 9.2-1.2 13.7M28 12.6c-1.4 3.8-1.8 7.8-.9 11.6" stroke="#4a3f16" strokeWidth="2.6" fill="none" transform="rotate(-14 21 20)" />
-      <circle cx="9.5" cy="16.5" r="4" fill="#4a3f16" />
-    </svg>
-  );
-}
-function Flower() {
-  return (
-    <svg className="visste-flower" viewBox="0 0 36 40" aria-hidden="true">
-      <path d="M18 22v16" stroke="#5c7a5f" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M18 30c-4-1-7-3.5-8-7 4 0 7.5 2.5 8 7z" fill="#7ea284" />
-      {[0, 60, 120, 180, 240, 300].map((r) => (
-        <ellipse key={r} cx="18" cy="10.5" rx="4.6" ry="8" fill="#e98aa5" stroke="#c96b89" strokeWidth="1" transform={`rotate(${r} 18 17)`} />
-      ))}
-      <circle cx="18" cy="17" r="5" fill="#f6c945" stroke="#c9a13b" strokeWidth="1.2" />
-    </svg>
-  );
+    .filter((e) => key === e.previousSchoolDate || key === e.displayDate)
+    .sort((a, b) => b.rank - a.rank || a.title.localeCompare(b.title, "sv"))[0] ?? null;
 }
 
 function Lightbulb() {
@@ -71,19 +54,242 @@ function Lightbulb() {
   );
 }
 
-export default function VissteDuCard({ date = new Date(), earlyClosingActive = false }: Props) {
-  const event = getVissteDuEvent(date, earlyClosingActive);
+/**
+ * Per-theme icon. The kiosk browsers have no emoji fonts, so each emoji in the
+ * JSON registry maps to a small inline SVG in the card's cream/green palette.
+ */
+function ThemeIcon({ icon }: { icon: string }) {
+  const g = "#254d3f";
+  const lg = "#709785";
+  const y = "#f6c945";
+  const b = "#7fb3d5";
+  const r = "#d96a6a";
+  const common = { className: "visste-theme-icon", viewBox: "0 0 48 48", "aria-hidden": true as const };
+  switch (icon) {
+    case "🌍":
+    case "🌎":
+      return (
+        <svg {...common}>
+          <circle cx="24" cy="24" r="17" fill={b} stroke={g} strokeWidth="2" />
+          <path d="M12 20c4-3 9-2 11 1s1 7-3 8-8-1-9-4 0-4 1-5zM27 13c3-1 7 1 8 4s-1 6-4 6-5-3-5-6 0-3 1-4zM26 32c3-2 8-1 9 2s-2 6-6 6-5-3-5-5 1-2 2-3z" fill="#7ea284" />
+        </svg>
+      );
+    case "🔬":
+      return (
+        <svg {...common}>
+          <path d="M20 6h8M24 6v10" stroke={g} strokeWidth="3" strokeLinecap="round" />
+          <path d="M24 16l-8 14a4 4 0 0 0 4 5h8a4 4 0 0 0 4-5l-8-14z" fill="#DBE9D8" stroke={g} strokeWidth="2" />
+          <path d="M14 40h20" stroke={g} strokeWidth="3" strokeLinecap="round" />
+          <circle cx="24" cy="28" r="3" fill={b} />
+        </svg>
+      );
+    case "🤝":
+      return (
+        <svg {...common}>
+          <path d="M6 18l8-4 10 8 10-8 8 4-10 14a6 6 0 0 1-8 0L6 18z" fill="#e9c46a" stroke={g} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M14 14l10 8 10-8" fill="none" stroke={g} strokeWidth="2" />
+        </svg>
+      );
+    case "💧":
+      return (
+        <svg {...common}>
+          <path d="M24 6c6 8 12 14 12 22a12 12 0 0 1-24 0c0-8 6-14 12-22z" fill={b} stroke={g} strokeWidth="2" />
+          <path d="M18 28a6 6 0 0 0 6 6" stroke="#eaf4fb" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+    case "🧒":
+      return (
+        <svg {...common}>
+          <circle cx="24" cy="16" r="8" fill="#f2c9a0" stroke={g} strokeWidth="2" />
+          <path d="M12 42c0-8 5-13 12-13s12 5 12 13" fill={r} stroke={g} strokeWidth="2" />
+          <circle cx="21" cy="15" r="1.4" fill={g} /><circle cx="27" cy="15" r="1.4" fill={g} />
+          <path d="M21 19c1.5 1.5 4.5 1.5 6 0" stroke={g} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+    case "♿":
+      return (
+        <svg {...common}>
+          <circle cx="24" cy="30" r="12" fill="none" stroke={g} strokeWidth="3" />
+          <circle cx="22" cy="9" r="4" fill={b} stroke={g} strokeWidth="1.6" />
+          <path d="M22 14v10h10l4 9" fill="none" stroke={b} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "🏅":
+      return (
+        <svg {...common}>
+          <path d="M17 4l7 12 7-12" fill="none" stroke={r} strokeWidth="4" strokeLinecap="round" />
+          <circle cx="24" cy="28" r="11" fill={y} stroke={g} strokeWidth="2" />
+          <path d="M24 22l2 4 4 .5-3 3 .8 4.5-3.8-2-3.8 2 .8-4.5-3-3 4-.5z" fill={g} />
+        </svg>
+      );
+    case "🕊️":
+      return (
+        <svg {...common}>
+          <path d="M10 30c6 2 14 1 18-4l8-10c2 6 0 14-6 18s-14 4-20-4z" fill="#eef4ee" stroke={g} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="33" cy="17" r="1.6" fill={g} />
+          <path d="M14 32c-2 3-5 5-8 5 3 1 7 1 10-1" fill="#eef4ee" stroke={g} strokeWidth="1.6" />
+        </svg>
+      );
+    case "🕯️":
+      return (
+        <svg {...common}>
+          <rect x="19" y="20" width="10" height="20" rx="2" fill="#f3e6c8" stroke={g} strokeWidth="2" />
+          <path d="M24 6c3 4 4 6 4 9a4 4 0 0 1-8 0c0-3 1-5 4-9z" fill={y} stroke={g} strokeWidth="1.6" />
+          <path d="M14 42h20" stroke={g} strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
+    case "☀️":
+      return (
+        <svg {...common}>
+          <circle cx="24" cy="24" r="10" fill={y} stroke={g} strokeWidth="2" />
+          {Array.from({ length: 8 }, (_, i) => {
+            const a = (i * Math.PI) / 4;
+            const x1 = 24 + Math.cos(a) * 14, y1 = 24 + Math.sin(a) * 14;
+            const x2 = 24 + Math.cos(a) * 19, y2 = 24 + Math.sin(a) * 19;
+            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={g} strokeWidth="2.4" strokeLinecap="round" />;
+          })}
+        </svg>
+      );
+    case "🥯":
+      return (
+        <svg {...common}>
+          <circle cx="24" cy="24" r="15" fill="#e0a35e" stroke={g} strokeWidth="2" />
+          <circle cx="24" cy="24" r="5.5" fill="#fbfaf0" stroke={g} strokeWidth="1.6" />
+          {[[16, 16], [31, 14], [34, 26], [18, 32], [27, 34]].map(([x, y2], i) => (
+            <circle key={i} cx={x} cy={y2} r="1.3" fill="#fbfaf0" />
+          ))}
+        </svg>
+      );
+    case "💗":
+      return (
+        <svg {...common}>
+          <path d="M24 40C12 30 8 22 12 15c3-5 10-5 12 0 2-5 9-5 12 0 4 7 0 15-12 25z" fill={r} stroke={g} strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+      );
+    case "💬":
+      return (
+        <svg {...common}>
+          <rect x="8" y="10" width="32" height="22" rx="7" fill="#DBE9D8" stroke={g} strokeWidth="2" />
+          <path d="M16 32l-2 8 9-8" fill="#DBE9D8" stroke={g} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="17" cy="21" r="2" fill={g} /><circle cx="24" cy="21" r="2" fill={g} /><circle cx="31" cy="21" r="2" fill={g} />
+        </svg>
+      );
+    case "📐":
+      return (
+        <svg {...common}>
+          <path d="M10 38L38 10v28H10z" fill="#DBE9D8" stroke={g} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M20 38L38 20M28 38l10-10" stroke={lg} strokeWidth="1.6" />
+        </svg>
+      );
+    case "🧦":
+      return (
+        <svg {...common}>
+          <path d="M14 6h10v16l6 8a7 7 0 0 1-9 9l-8-6a6 6 0 0 1-2-6V6z" fill={r} stroke={g} strokeWidth="2" strokeLinejoin="round" transform="rotate(12 24 24)" />
+          <path d="M14 6h10v5H14z" fill={y} stroke={g} strokeWidth="1.6" transform="rotate(12 24 24)" />
+        </svg>
+      );
+    case "🧇":
+      return (
+        <svg {...common}>
+          <rect x="9" y="9" width="30" height="30" rx="6" fill="#e0a35e" stroke={g} strokeWidth="2" />
+          <path d="M19 9v30M29 9v30M9 19h30M9 29h30" stroke={g} strokeWidth="1.6" />
+        </svg>
+      );
+    case "♾️":
+      return (
+        <svg {...common}>
+          <path d="M14 24a6 6 0 1 1 6 6c-4 0-6-4-8-6s-4-6-8-6a6 6 0 1 1 6-6c4 0 6 4 8 6s4 6 8 6a6 6 0 1 0-6-6" fill="none" stroke={b} strokeWidth="4" strokeLinecap="round" transform="translate(6 0) scale(0.85) translate(4 4)" />
+        </svg>
+      );
+    case "🩺":
+      return (
+        <svg {...common}>
+          <path d="M14 8v10a8 8 0 0 0 16 0V8" fill="none" stroke={g} strokeWidth="3" strokeLinecap="round" />
+          <path d="M22 26v4a8 8 0 0 0 16 0v-3" fill="none" stroke={g} strokeWidth="3" strokeLinecap="round" />
+          <circle cx="38" cy="23" r="4.5" fill={r} stroke={g} strokeWidth="1.8" />
+        </svg>
+      );
+    case "📚":
+      return (
+        <svg {...common}>
+          <rect x="8" y="12" width="9" height="26" rx="1.5" fill={r} stroke={g} strokeWidth="1.8" />
+          <rect x="19" y="9" width="9" height="29" rx="1.5" fill={b} stroke={g} strokeWidth="1.8" />
+          <rect x="30" y="14" width="9" height="24" rx="1.5" fill={y} stroke={g} strokeWidth="1.8" transform="rotate(8 34 26)" />
+        </svg>
+      );
+    case "🔥":
+      return (
+        <svg {...common}>
+          <path d="M24 5c4 7 10 11 10 20a10 10 0 0 1-20 0c0-5 3-8 5-11 1 3 2 4 4 5-1-5 0-9 1-14z" fill="#e8833a" stroke={g} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M24 22c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z" fill={y} />
+        </svg>
+      );
+    case "🦋":
+      return (
+        <svg {...common}>
+          <ellipse cx="15" cy="18" rx="8" ry="10" fill={b} stroke={g} strokeWidth="1.8" transform="rotate(-18 15 18)" />
+          <ellipse cx="33" cy="18" rx="8" ry="10" fill={b} stroke={g} strokeWidth="1.8" transform="rotate(18 33 18)" />
+          <ellipse cx="16" cy="33" rx="6" ry="7" fill="#a8d0e6" stroke={g} strokeWidth="1.6" transform="rotate(-14 16 33)" />
+          <ellipse cx="32" cy="33" rx="6" ry="7" fill="#a8d0e6" stroke={g} strokeWidth="1.6" transform="rotate(14 32 33)" />
+          <rect x="22" y="12" width="4" height="26" rx="2" fill={g} />
+        </svg>
+      );
+    case "🇸🇪":
+      return (
+        <svg {...common}>
+          <rect x="8" y="12" width="32" height="24" rx="3" fill="#2b6cb0" stroke={g} strokeWidth="2" />
+          <path d="M18 12v24M8 24h32" stroke={y} strokeWidth="4" />
+        </svg>
+      );
+    case "🌱":
+      return (
+        <svg {...common}>
+          <path d="M24 42V24" stroke={g} strokeWidth="3" strokeLinecap="round" />
+          <path d="M24 26c-8 0-13-5-13-13 8 0 13 5 13 13z" fill="#7ea284" stroke={g} strokeWidth="1.8" />
+          <path d="M24 22c0-8 5-13 13-13 0 8-5 13-13 13z" fill="#9bbb8f" stroke={g} strokeWidth="1.8" />
+        </svg>
+      );
+    case "🐟":
+      return (
+        <svg {...common}>
+          <path d="M8 24c6-8 14-12 22-9 4 2 7 5 8 9-1 4-4 7-8 9-8 3-16-1-22-9z" fill={b} stroke={g} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M8 24l-4-6v12z" fill={b} stroke={g} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="31" cy="21" r="1.8" fill={g} />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <circle cx="24" cy="24" r="15" fill="#DBE9D8" stroke={g} strokeWidth="2" />
+          <path d="M24 14v12l7 5" stroke={g} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+  }
+}
+
+// Refreshes even if the information screen is left open over midnight.
+function useStockholmDateKey(date?: Date): string {
+  const [key, setKey] = useState(() => stockholmDateKey(date ?? new Date()));
+  useEffect(() => {
+    setKey(stockholmDateKey(date ?? new Date()));
+    if (date) return;
+    const id = window.setInterval(() => setKey(stockholmDateKey(new Date())), 30000);
+    return () => window.clearInterval(id);
+  }, [date]);
+  return key;
+}
+
+export default function VissteDuCard({ date, earlyClosingActive = false }: Props) {
+  const key = useStockholmDateKey(date);
+  const event = getVissteDuEvent(date ?? new Date(`${key}T12:00:00Z`), earlyClosingActive);
   if (!event) return null;
-  const shifted = event.displayDate !== event.observedDate;
-  const observed = shifted
-    ? new Intl.DateTimeFormat("sv-SE", { timeZone: "UTC", day: "numeric", month: "long" }).format(new Date(`${event.observedDate}T12:00:00Z`))
-    : null;
   return (
     <section className="visste-card" aria-label={`Visste du? ${event.title}`}>
       <header className="visste-top"><Lightbulb /><h3>Visste du?</h3></header>
+      <div className="visste-theme">{event.theme}</div>
       <p className="visste-fact">{event.fact}</p>
-      {shifted && <div className="visste-observed">{event.title}: {observed}</div>}
-      <div className="visste-decor" aria-hidden="true"><span className="visste-flight">〰</span><Bee /><Flower /></div>
+      {event.dateNote && <div className="visste-observed">{event.dateNote}</div>}
+      <div className="visste-decor" role="img" aria-label={`Symbol för ${event.title}`}><ThemeIcon icon={event.icon} /></div>
     </section>
   );
 }
