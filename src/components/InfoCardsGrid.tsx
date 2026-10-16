@@ -1,7 +1,7 @@
 import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
-import { FourCardEarlyClosing, FourCardDidYouKnow } from "@/components/FourCardSpecials";
+import { FourCardEarlyClosing } from "@/components/FourCardSpecials";
 import VissteDuCard, { getVissteDuEvent } from "@/components/VissteDuCard";
 import "./InfoCardsGrid.four.css";
 import WeatherCard from "@/components/WeatherCard";
