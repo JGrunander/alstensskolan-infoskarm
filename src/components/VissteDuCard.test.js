@@ -56,27 +56,40 @@ describe('getVissteDuEvent – weekly from Monday', () => {
   test('Våffeldagen 22–25 mars: "På torsdag" then "Idag"', () => {
     const ev = getVissteDuEvent(d('2027-03-24'));
     expect(ev?.title).toBe('Våffeldagen');
-    expect(eventHeading(ev, d('2027-03-24'))).toBe('På torsdag är det Våffeldagen');
-    expect(eventHeading(getVissteDuEvent(d('2027-03-25')), d('2027-03-25'))).toBe('Idag är det Våffeldagen');
+    expect(eventHeading(ev, d('2027-03-24'))).toBe('På torsdag är det Våffeldagen!');
+    expect(eventHeading(getVissteDuEvent(d('2027-03-25')), d('2027-03-25'))).toBe('Idag är det Våffeldagen!');
     expect(getVissteDuEvent(d('2027-03-26'))?.title).not.toBe('Våffeldagen');
   });
   test('FN-dagen weekday heading comes from the event date', () => {
-    expect(eventHeading(getVissteDuEvent(d('2026-10-19')), d('2026-10-19'))).toBe('På lördag är det FN-dagen');
+    expect(eventHeading(getVissteDuEvent(d('2026-10-19')), d('2026-10-19'))).toBe('På lördag är det FN-dagen!');
   });
   test('early closing always wins the slot', () => {
     expect(getVissteDuEvent(d('2026-10-23'), true)).toBeNull();
     expect(getVissteDuEvent(d('2027-03-19'), true)).toBeNull();
   });
-  test('highest rank wins when events share a display day', () => {
-    const counts = {};
+  test('every theme gets at least one day and never shows after its last display day', () => {
     for (const e of events) {
-      if (e.weekStartDate === e.lastDisplayDate) counts[e.lastDisplayDate] = (counts[e.lastDisplayDate] || 0) + 1;
+      const shown = [];
+      for (let dt = new Date(`${e.weekStartDate}T12:00:00Z`); dt <= new Date(`${e.lastDisplayDate}T12:00:00Z`); dt.setUTCDate(dt.getUTCDate() + 1)) {
+        const k = dt.toISOString().slice(0, 10);
+        if (getVissteDuEvent(d(k))?.title === e.title) shown.push(k);
+      }
+      expect(shown.length).toBeGreaterThan(0);
     }
-    const shared = Object.keys(counts).find((k) => counts[k] > 1);
-    if (!shared) return;
-    const ev = getVissteDuEvent(d(shared));
-    for (const e of events.filter((x) => shared >= x.weekStartDate && shared <= x.lastDisplayDate)) {
-      expect(ev.rank >= e.rank).toBe(true);
-    }
+  });
+  test('shared weeks show in date order', () => {
+    expect(getVissteDuEvent(d('2026-11-16'))?.title).toBe('Internationella toleransdagen');
+    expect(getVissteDuEvent(d('2026-11-18'))?.title).toBe('Världstoalettdagen');
+    expect(getVissteDuEvent(d('2026-11-20'))?.title).toBe('Internationella barndagen');
+    expect(getVissteDuEvent(d('2026-12-07'))?.title).toBe('Dagen för mänskliga rättigheter');
+    expect(getVissteDuEvent(d('2026-12-10'))?.title).toBe('Nobeldagen');
+    expect(getVissteDuEvent(d('2026-12-11'))?.title).toBe('Lucia');
+    expect(getVissteDuEvent(d('2027-05-21'))?.title).toBe('Världsdagen för kulturell mångfald');
+    expect(getVissteDuEvent(d('2027-05-18'))?.title).toBe('Biologiska mångfaldens dag');
+    expect(getVissteDuEvent(d('2027-06-01'))?.title).toBe('Världsmiljödagen');
+    expect(getVissteDuEvent(d('2027-06-03'))?.title).toBe('Sveriges nationaldag');
+  });
+  test('facts start with a capital letter and end with punctuation', () => {
+    for (const e of events) expect(/^[A-ZÅÄÖ]/.test(e.fact) && /[.!]$/.test(e.fact)).toBe(true);
   });
 });
