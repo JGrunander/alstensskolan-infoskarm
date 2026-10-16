@@ -10,6 +10,15 @@ const js = ts.transpileModule(part.replaceAll('export const', 'const').replace(/
 const { getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike, fitScale, FIT_FLOOR } =
   new Function(`${js}; return {getWeatherIconName, getNowcast, windDirectionLabel, yrSymbolToWmo, smhiToWmo, feelsLikeChipTone, getSunState, windChillFeelsLike, fitScale, FIT_FLOOR};`)();
 
+describe('Sun row pictures', () => {
+  test('sunset shows the old sun-over-sea picture, sunrise shows the new icon', () => {
+    expect(source).toContain('import sunsetIcon from "@/assets/sunset-icon.png"');
+    expect(source).toContain('import sunriseIcon from "@/assets/icons/sunrise.svg"');
+    expect(source).toContain('src={sunUp ? sunriseIcon : sunsetIcon}');
+    expect(existsSync(new URL('../assets/sunset-icon.png', import.meta.url))).toBe(true);
+  });
+});
+
 describe('36 weather icons', () => {
   test('every mapped icon file exists', () => {
     const codes = [0,1,2,3,45,48,51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,99,1001,1002,1003,-1];
