@@ -7,7 +7,7 @@
 /* Four cards on the actual school TV (1920px, Tailwind 2xl): 31/29/24/16. */
 @media (min-width: 1536px) {
   .info-cards-grid.info-cards-grid--four {
-    grid-template-columns: minmax(0, 31fr) minmax(0, 29fr) minmax(0, 24fr) minmax(0, 16fr);
+    grid-template-columns: minmax(0, 31fr) minmax(0, 29fr) minmax(0, 27fr) minmax(0, 13fr);
     align-items: stretch;
   }
   /* Keep a stable height while special cards rotate, without clipping normal cards. */
