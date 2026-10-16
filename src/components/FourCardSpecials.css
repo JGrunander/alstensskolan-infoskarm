@@ -1,0 +1,38 @@
+.four-special {
+  container-type: inline-size;
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 14px;
+  padding: clamp(12px, 1.1vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  color: #133e2e;
+}
+.four-special--early { background: linear-gradient(145deg, #f2faf4, #e5f6eb); border: 1px solid #d5e9dc; }
+.four-special--facts { background: linear-gradient(145deg, #f3fbf6, #edfaf7); border: 1px solid #d5e9dc; }
+.four-special__heading { display:flex; align-items:center; gap:12px; min-width:0; }
+.four-special__heading-copy { min-width:0; }
+.four-special__heading h2 { font-size:clamp(20px, 6.5cqw, 32px); line-height:1.13; font-weight:800; overflow-wrap:anywhere; }
+.four-special__eyebrow { font-size: clamp(15px, 4.4cqw, 22px); font-weight:750; color:#bb244d; margin-top:4px; }
+.four-special__icon { width:clamp(48px, 15cqw, 74px); height:clamp(48px, 15cqw, 74px); border-radius:50%; flex:none; display:grid; place-items:center; }
+.four-special__icon svg {width:65%;height:65%;stroke-width:2.5;}
+.four-special__icon--clock {background:#fde8e8;color:#0b5b4d;}
+.four-special__icon--idea {background:#fff0b9;color:#e49a06;}
+.four-special__main {min-width:0; flex:1; display:flex;flex-direction:column;justify-content:center;}
+.four-special__main p {font-size:clamp(18px,5.0cqw,25px);line-height:1.31;overflow-wrap:anywhere;font-weight:550;}
+.four-special__main strong {font-weight:850;color:#103b2b;white-space:nowrap;}
+.four-special__fact-prefix {font-size:clamp(16px,4.4cqw,22px);line-height:1.18;color:#246848;font-weight:800;margin-bottom:6px;overflow-wrap:anywhere;}
+.four-special__fact-main p {font-size:clamp(17px,4.9cqw,25px);overflow-wrap:anywhere;}
+.four-special__note {display:flex;align-items:center;gap:12px;border-radius:12px;background:#fbe9e9;padding:12px;font-size:clamp(14px,3.8cqw,19px);font-weight:650;color:#3e4b43;line-height:1.2;}
+.four-special__note svg {width:25px;height:25px;flex:none;color:#bc2650;}
+.four-special__counter {color:#48645a;font-size:13px;text-align:right;}
+@container (max-width: 350px) {
+ .four-special {padding:10px;gap:7px;}
+ .four-special__heading{gap:7px;}
+ .four-special__note{padding:8px;gap:7px;}
+}

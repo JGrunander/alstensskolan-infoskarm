@@ -1,6 +1,8 @@
 import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
+import { FourCardEarlyClosing, FourCardDidYouKnow } from "@/components/FourCardSpecials";
+import "./InfoCardsGrid.four.css";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
 import { Star, AlertTriangle, CalendarDays } from "lucide-react";
@@ -368,7 +370,7 @@ const InfoCardsGrid = () => {
   const hasSpecialDaysData = displayDays.length > 0;
   const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
   const isThreeCardLayout = !showSpecialCard;
-  const gridCols = showSpecialCard ? "md:grid-cols-4" : "md:grid-cols-3";
+  const gridCols = showSpecialCard ? "info-cards-grid--four" : "md:grid-cols-3";
 
   // Skolavslutning tar över hela slot:en under sista skolveckan
   const shouldShowSkolavslutningCard = showSkolavslutningBase;
@@ -382,13 +384,13 @@ const InfoCardsGrid = () => {
 
 
   return (
-    <div className={`grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
+    <div className={`info-cards-grid grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
       <WeatherCard compact={showSpecialCard} large={isThreeCardLayout} />
       <DateDisplay compact={showSpecialCard} large={isThreeCardLayout} />
       {showSpecialCard && (
-        <>
+        <div className="info-special-slot">
             {shouldShowSkolavslutningCard ? (
-            <Card className="p-0 border-0 overflow-hidden relative shadow-xl flex items-center justify-center" style={{ background: 'linear-gradient(145deg, #fde68a 0%, #fbbf24 100%)' }}>
+            <Card className="legacy-special-image p-0 border-0 overflow-hidden relative shadow-xl flex items-center justify-center" style={{ background: 'linear-gradient(145deg, #fde68a 0%, #fbbf24 100%)' }}>
               <img
                 src={skolavslutningImg.url}
                 alt="Skolavslutning torsdag - Vi önskar alla elever ett härligt sommarlov"
@@ -396,39 +398,9 @@ const InfoCardsGrid = () => {
               />
             </Card>
           ) : shouldShowAptCard && aptDate ? (
-            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%)' }}>
-              {/* Decorative circles */}
-              <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #fbbf24 0%, transparent 70%)' }} />
-              <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
-              
-              {/* Top banner */}
-              <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(0,0,0,0.15)' }}>
-                <img src={aptAlertIcon} alt="" className="w-[53px] h-[53px] 2xl:w-[63px] 2xl:h-[63px] object-contain drop-shadow-md" />
-                <p className="text-xl 2xl:text-2xl font-black text-white uppercase tracking-[0.15em] text-center leading-tight">
-                  Viktigt<br />meddelande
-                </p>
-                <img src={aptAlertIcon} alt="" className="w-[53px] h-[53px] 2xl:w-[63px] 2xl:h-[63px] object-contain drop-shadow-md scale-x-[-1]" />
-              </div>
-
-              <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex flex-col items-center gap-3 2xl:gap-4" style={{ paddingTop: '0mm' }}>
-                <div className="flex flex-col gap-1 items-center">
-                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md text-center">
-                    Tidig stängning
-                  </p>
-                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md text-center">
-                    <span className="underline">{getAptDayLabel(aptDate)}</span>
-                  </p>
-                  <p className="text-[2.5rem] 2xl:text-[3rem] font-black leading-none drop-shadow-md text-center" style={{ color: '#fde68a' }}>
-                    KL. 15:15
-                  </p>
-                  <p className="text-xl 2xl:text-2xl text-white font-semibold mt-1 italic text-center">
-                    APT för personalen
-                  </p>
-                </div>
-              </div>
-            </Card>
+            <FourCardEarlyClosing dayLabel={getAptDayLabel(aptDate)} time="15:15" />
           ) : shouldShowWeeklyCard ? (
-            <Card className="p-6 2xl:p-10 bg-gradient-to-br from-primary/15 to-primary/5 border-primary/30">
+            <Card className="legacy-special-card p-6 2xl:p-10 bg-gradient-to-br from-primary/15 to-primary/5 border-primary/30">
               <div className="flex items-start gap-3 2xl:gap-5">
                 <CalendarDays className="w-10 h-10 2xl:w-16 2xl:h-16 text-primary flex-shrink-0" />
                 <div className="flex flex-col gap-0.5 -translate-y-[7mm]" style={{ fontFamily: "'Caveat', cursive" }}>
@@ -445,7 +417,7 @@ const InfoCardsGrid = () => {
               </div>
             </Card>
           ) : shouldShowMatchCard ? (
-            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #0e7490 0%, #0891b2 45%, #06b6d4 100%)' }}>
+            <Card className="legacy-special-card p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #0e7490 0%, #0891b2 45%, #06b6d4 100%)' }}>
               {/* Decorative circles */}
               <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #fde68a 0%, transparent 70%)' }} />
               <div className="absolute -bottom-8 -left-8 w-36 h-36 rounded-full opacity-15" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
@@ -472,7 +444,7 @@ const InfoCardsGrid = () => {
               </div>
             </Card>
           ) : shouldShowVikingaCard ? (
-            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #3a2a1a 0%, #5a3a22 45%, #7a4a28 100%)' }}>
+            <Card className="legacy-special-card p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #3a2a1a 0%, #5a3a22 45%, #7a4a28 100%)' }}>
               {/* Decorative runes/circles */}
               <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #f5d28a 0%, transparent 70%)' }} />
               <div className="absolute -bottom-8 -left-8 w-36 h-36 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
@@ -502,29 +474,16 @@ const InfoCardsGrid = () => {
               </div>
             </Card>
           ) : hasSpecialDaysData ? (
-            <Card className="p-6 2xl:p-10 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20">
-              <div className="flex items-start gap-3 2xl:gap-5">
-                {(() => {
-                  const themeIcon = displayDays.find(d => d.isThemeDay && themeDayIcons[d.name]);
-                  if (themeIcon) {
-                    return <img src={themeDayIcons[themeIcon.name]} alt={themeIcon.name} className="w-24 h-24 2xl:w-32 2xl:h-32 flex-shrink-0 object-contain rounded-xl" />;
-                  }
-                  return <Star className="w-10 h-10 2xl:w-16 2xl:h-16 text-yellow-400 fill-yellow-400 flex-shrink-0" />;
-                })()}
-                <div className="flex flex-col gap-0.5 -translate-y-[7mm]" style={{ fontFamily: "'Caveat', cursive" }}>
-                  <p className="text-[2.78rem] 2xl:text-[3.47rem] font-bold text-foreground leading-tight">Visste du?</p>
-                  {displayDays.map((upcoming, index) => (
-                    <p key={index} className="text-[2.08rem] 2xl:text-[2.78rem] text-foreground font-semibold leading-tight">
-                      {getWeekdayPrefix(upcoming.date, upcoming.weekday, upcoming.isThemeDay)} – {upcoming.name}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </Card>
+            <FourCardDidYouKnow
+              items={displayDays.map((upcoming) => ({
+                prefix: getWeekdayPrefix(upcoming.date, upcoming.weekday, upcoming.isThemeDay),
+                name: upcoming.name,
+              }))}
+            />
           ) : null}
-        </>
+        </div>
       )}
-      <Nameday large={isThreeCardLayout} />
+      <Nameday large={isThreeCardLayout} compact={showSpecialCard} />
     </div>
   );
 };
