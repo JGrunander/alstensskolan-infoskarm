@@ -477,6 +477,8 @@ const InfoCardsGrid = () => {
                 </div>
               </div>
             </Card>
+          ) : vissteDuEvent ? (
+            <VissteDuCard />
           ) : hasSpecialDaysData ? (
             <FourCardDidYouKnow
               items={displayDays.map((upcoming) => ({
