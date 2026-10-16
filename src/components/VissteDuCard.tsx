@@ -41,7 +41,7 @@ export function swedishDate(key: string): string {
 /**
  * Weekly logic: a theme shows from the Monday of its calendar week
  * (weekStartDate) through lastDisplayDate (the theme day, or Friday for
- * weekend themes). Weekends and early closings show nothing; highest rank wins.
+ * weekend themes). Weekends and early closings show nothing; the theme whose display window ends first wins (so every day in a shared week gets its turn), then highest rank.
  */
 export function getVissteDuEvent(date: Date, earlyClosingActive = false): VissteDuEvent | null {
   if (earlyClosingActive) return null;
@@ -50,7 +50,7 @@ export function getVissteDuEvent(date: Date, earlyClosingActive = false): Visste
   if (utcWeekday === 0 || utcWeekday === 6) return null;
   return (events as VissteDuEvent[])
     .filter((e) => key >= e.weekStartDate && key <= e.lastDisplayDate)
-    .sort((a, b) => b.rank - a.rank || a.observedDate.localeCompare(b.observedDate) || a.title.localeCompare(b.title, "sv"))[0] ?? null;
+    .sort((a, b) => a.lastDisplayDate.localeCompare(b.lastDisplayDate) || b.rank - a.rank || a.title.localeCompare(b.title, "sv"))[0] ?? null;
 }
 
 /** "Idag är det X" on the theme day, otherwise "På <event weekday> är det X". */
@@ -58,7 +58,7 @@ export function eventHeading(event: VissteDuEvent, date: Date): string {
   const key = stockholmDateKey(date);
   const theme = event.title.startsWith("Rocka sockorna") ? "Rocka sockorna" : event.title;
   const when = key === event.observedDate ? "Idag" : `På ${event.dayOfWeek}`;
-  return `${when} är det ${theme}`;
+  return `${when} är det ${theme}!`;
 }
 
 export function observedLine(event: VissteDuEvent, date: Date): string {
