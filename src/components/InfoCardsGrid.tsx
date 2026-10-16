@@ -2,6 +2,7 @@ import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import { FourCardEarlyClosing, FourCardDidYouKnow } from "@/components/FourCardSpecials";
+import VissteDuCard, { getVissteDuEvent } from "@/components/VissteDuCard";
 import "./InfoCardsGrid.four.css";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
@@ -380,6 +381,9 @@ const InfoCardsGrid = () => {
   // Slot-based rotation: 1 = Vikinga, 2 = Matchtröjan, 0 = Visste du
   const shouldShowMatchCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showMatchCardBase && currentSlot === 2;
   const shouldShowVikingaCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showVikingaCardBase && currentSlot === 1;
+
+  // Curated 2026/2027 "Visste du?"-theme day (school-local date); early closing already won the slot above.
+  const vissteDuEvent = getVissteDuEvent(new Date(), false);
 
 
 
