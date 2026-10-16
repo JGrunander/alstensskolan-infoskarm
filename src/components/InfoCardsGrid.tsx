@@ -96,28 +96,6 @@ const weekdayMapAfter: Record<string, string> = {
   "Fredag": "I FREDAGS"
 };
 
-const getWeekdayPrefix = (dateStr: string, weekday: string, isThemeDay?: boolean): string => {
-  const [day, month] = dateStr.split("/").map(Number);
-  const today = new Date();
-  const targetDate = new Date(today.getFullYear(), month - 1, day);
-  
-  // Reset time parts for accurate comparison
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const targetStart = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
-  
-  const diffMs = targetStart.getTime() - todayStart.getTime();
-  const diffDays = diffMs / (1000 * 60 * 60 * 24);
-  
-  if (diffDays === 0) {
-    return weekdayMapToday;
-  } else if (diffDays === 1) {
-    return "IMORGON";
-  } else if (targetStart > todayStart) {
-    return weekdayMapBefore[weekday] || weekday;
-  } else {
-    return weekdayMapAfter[weekday] || weekday;
-  }
-};
 
 // Hardcoded Swedish theme days (inofficiella temadagar)
 // Some have fixed dates, others depend on Easter
