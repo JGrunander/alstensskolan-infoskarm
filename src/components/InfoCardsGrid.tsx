@@ -371,7 +371,8 @@ const InfoCardsGrid = () => {
   const hasSpecialDaysData = displayDays.length > 0;
   // Curated 2026/2027 "Visste du?"-theme day (school-local date); early closing wins the slot below.
   const vissteDuEvent = getVissteDuEvent(new Date(), false);
-  const showSpecialCard = hasSpecialDaysData || vissteDuEvent !== null || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
+  // No generic fallback: without a curated theme day or an active notice the grid stays in three-card mode.
+  const showSpecialCard = vissteDuEvent !== null || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
   const isThreeCardLayout = !showSpecialCard;
   const gridCols = showSpecialCard ? "info-cards-grid--four" : "md:grid-cols-3";
 
