@@ -369,7 +369,9 @@ const InfoCardsGrid = () => {
 
   const showSkolavslutningBase = isSkolavslutningWindow();
   const hasSpecialDaysData = displayDays.length > 0;
-  const showSpecialCard = hasSpecialDaysData || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
+  // Curated 2026/2027 "Visste du?"-theme day (school-local date); early closing wins the slot below.
+  const vissteDuEvent = getVissteDuEvent(new Date(), false);
+  const showSpecialCard = hasSpecialDaysData || vissteDuEvent !== null || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
   const isThreeCardLayout = !showSpecialCard;
   const gridCols = showSpecialCard ? "info-cards-grid--four" : "md:grid-cols-3";
 
@@ -381,9 +383,6 @@ const InfoCardsGrid = () => {
   // Slot-based rotation: 1 = Vikinga, 2 = Matchtröjan, 0 = Visste du
   const shouldShowMatchCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showMatchCardBase && currentSlot === 2;
   const shouldShowVikingaCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showVikingaCardBase && currentSlot === 1;
-
-  // Curated 2026/2027 "Visste du?"-theme day (school-local date); early closing already won the slot above.
-  const vissteDuEvent = getVissteDuEvent(new Date(), false);
 
 
 
