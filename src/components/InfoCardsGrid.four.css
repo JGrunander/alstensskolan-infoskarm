@@ -1,0 +1,31 @@
+/* Scoped only to the info card grid; main layout, heading and meal schedule remain unchanged. */
+.info-cards-grid > * { min-width: 0; }
+.info-special-slot { min-width: 0; min-height: 0; display: flex; align-self: stretch; }
+.info-special-slot > * { min-width: 0; width: 100%; min-height: 0; }
+
+/* Normal 3 cards: existing md:grid-cols-3 remains in effect, no changes. */
+/* Four cards on the actual school TV (1920px, Tailwind 2xl): 31/29/24/16. */
+@media (min-width: 1536px) {
+  .info-cards-grid.info-cards-grid--four {
+    grid-template-columns: minmax(0, 31fr) minmax(0, 29fr) minmax(0, 24fr) minmax(0, 16fr);
+    align-items: stretch;
+  }
+  /* Keep a stable height while special cards rotate, without clipping normal cards. */
+  .info-cards-grid.info-cards-grid--four > * { min-height: clamp(312px, 17vw, 340px); }
+  /* Safety rules for legacy special cards that are not APT or Visste du. */
+  .info-special-slot .legacy-special-card { padding: 12px 14px; }
+  .info-special-slot .legacy-special-card img { max-width: 25%; height: auto; object-fit: contain; }
+  .info-special-slot .legacy-special-card p { font-size: clamp(16px, 1.35vw, 25px); line-height: 1.18; overflow-wrap: anywhere; }
+  .info-special-slot .legacy-special-card [class*="-translate-y-"] { transform: none; }
+  .info-special-slot .legacy-special-card > div { min-width: 0; }
+  .info-special-slot .legacy-special-card > div > div { min-width: 0; }
+}
+/* At tablet/smaller desktop widths, four cards form a readable 2x2 layout. */
+@media (min-width: 768px) and (max-width: 1535px) {
+  .info-cards-grid.info-cards-grid--four { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767px) {
+  .info-cards-grid.info-cards-grid--four { grid-template-columns: minmax(0,1fr); }
+}
+/* The historical school-finishing image must ALWAYS be contained in its card. */
+.info-special-slot .legacy-special-image img { width:100%; height:100%; max-width:100%; object-fit:contain; }

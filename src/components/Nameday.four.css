@@ -1,0 +1,58 @@
+/* Compact nameday ONLY when the extra fourth card is rendered. */
+.nameday-four {
+  box-sizing: border-box;
+  container-type: inline-size;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12px 10px 14px;
+  background: linear-gradient(146deg, #fffdf4 0%, #fffaf0 64%, #fff9e8 100%);
+  border: 1px solid #f2e7c9;
+  border-radius: 14px;
+}
+.nameday-four__content {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+.nameday-four__heart { width: clamp(34px, 13cqw, 49px); height: auto; flex: none; }
+.nameday-four__label {
+  color: #496e59;
+  font-weight: 750;
+  font-size: clamp(16px, 8.1cqw, 25px);
+  line-height: 1.2;
+  margin-top: 7px;
+  white-space: nowrap;
+}
+.nameday-four__divider {
+  display: block;
+  width: 83%;
+  height: 1px;
+  background: #e8d1cf;
+  margin: 12px 0 16px;
+}
+.nameday-four__names { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.nameday-four__name {
+  display: block;
+  width: 100%;
+  color: #103b2b;
+  font-size: clamp(20px, 10.7cqw, 37px);
+  line-height: 1.14;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+/* On tablet/two-column layouts the box has more width: preserve its centered design. */
+@container (min-width: 410px) {
+  .nameday-four__heart { width: 54px; }
+  .nameday-four__label { font-size: 30px; }
+  .nameday-four__name { font-size: 38px; }
+}
