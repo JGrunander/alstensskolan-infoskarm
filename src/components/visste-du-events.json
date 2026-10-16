@@ -1,0 +1,312 @@
+[
+  {
+    "displayDate": "2026-10-16",
+    "observedDate": "2026-10-16",
+    "title": "Världslivsmedelsdagen",
+    "category": "FN / omvärld",
+    "fact": "Visste du att den mat vi äter kommer från både växter och djur?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2026-10-23",
+    "observedDate": "2026-10-24",
+    "title": "FN-dagen",
+    "category": "Samhälle",
+    "fact": "Visste du att FN bildades 1945 för att hjälpa länder samarbeta för fred?",
+    "priority": "Hög",
+    "note": "Viktig internationell dag; lyft på fredag",
+    "source": "https://fn.se/"
+  },
+  {
+    "displayDate": "2026-11-10",
+    "observedDate": "2026-11-10",
+    "title": "Världsdagen för vetenskap",
+    "category": "FN / omvärld",
+    "fact": "Visste du att forskare testar idéer för att förstå hur världen fungerar?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2026-11-16",
+    "observedDate": "2026-11-16",
+    "title": "Internationella toleransdagen",
+    "category": "FN / omvärld",
+    "fact": "Visste du att vi kan tycka olika och ändå visa varandra respekt?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2026-11-19",
+    "observedDate": "2026-11-19",
+    "title": "Världstoalettdagen",
+    "category": "FN / omvärld",
+    "fact": "Visste du att en fungerande toalett och rent vatten är viktiga för vår hälsa?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2026-11-20",
+    "observedDate": "2026-11-20",
+    "title": "Internationella barndagen",
+    "category": "FN / omvärld",
+    "fact": "Visste du att alla barn har rätt att gå i skolan, vara trygga och bli lyssnade på?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2026-12-03",
+    "observedDate": "2026-12-03",
+    "title": "Internationella dagen för personer med funktionsnedsättning",
+    "category": "FN / omvärld",
+    "fact": "Visste du att människor fungerar på olika sätt och att samhället ska vara tillgängligt för alla?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2026-12-10",
+    "observedDate": "2026-12-10",
+    "title": "Dagen för mänskliga rättigheter",
+    "category": "FN / omvärld",
+    "fact": "Visste du att alla människor har samma grundläggande rättigheter?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2026-12-10",
+    "observedDate": "2026-12-10",
+    "title": "Nobeldagen",
+    "category": "Svenskt & historia",
+    "fact": "Visste du att Nobelprisen delas ut den 10 december varje år?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://tidsbild.se/temadagar/temadagar-lista/"
+  },
+  {
+    "displayDate": "2026-12-11",
+    "observedDate": "2026-12-13",
+    "title": "Lucia",
+    "category": "Tradition",
+    "fact": "Visste du att luciafirandet är en tradition med ljus och sång under årets mörkaste tid?",
+    "priority": "Hög",
+    "note": "Viktig svensk skoltradition; lyft på fredag",
+    "source": "https://www.nordiskamuseet.se/"
+  },
+  {
+    "displayDate": "2027-01-27",
+    "observedDate": "2027-01-27",
+    "title": "Förintelsens minnesdag",
+    "category": "FN / omvärld",
+    "fact": "Visste du att den 27 januari är en dag då vi minns Förintelsens offer och pratar om allas lika värde?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2027-02-05",
+    "observedDate": "2027-02-06",
+    "title": "Samernas nationaldag",
+    "category": "Kultur / Sverige",
+    "fact": "Visste du att samerna är ett urfolk med egna språk och traditioner i Sverige och flera andra länder?",
+    "priority": "Mycket hög",
+    "note": "Helgundantag – viktig dag för skolans undervisning",
+    "source": "https://www.sametinget.se/"
+  },
+  {
+    "displayDate": "2027-02-09",
+    "observedDate": "2027-02-09",
+    "title": "Fettisdagen",
+    "category": "Mat & tradition",
+    "fact": "Visste du att fettisdagen flyttar datum varje år och att många äter semlor då?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://www.ica.se/artikel/fakta-om-fettisdagen/"
+  },
+  {
+    "displayDate": "2027-02-11",
+    "observedDate": "2027-02-11",
+    "title": "Internationella dagen för kvinnor och flickor inom vetenskap",
+    "category": "Vetenskap",
+    "fact": "Visste du att både tjejer och killar kan bli forskare och göra nya upptäckter?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://www.unesco.org/en/sciences/days"
+  },
+  {
+    "displayDate": "2027-02-12",
+    "observedDate": "2027-02-14",
+    "title": "Alla hjärtans dag",
+    "category": "Gemenskap",
+    "fact": "Visste du att en vänlig handling kan göra någon annans dag bättre?",
+    "priority": "Valfri",
+    "note": "Vänskapstema; valfritt fredag",
+    "source": "https://temadag.se/"
+  },
+  {
+    "displayDate": "2027-02-19",
+    "observedDate": "2027-02-21",
+    "title": "Internationella modersmålsdagen",
+    "category": "Språk",
+    "fact": "Visste du att det talas tusentals olika språk i världen?",
+    "priority": "Hög",
+    "note": "Viktig för flerspråkighet och inkludering; fredag",
+    "source": "https://www.unesco.org/en/days/mother-language"
+  },
+  {
+    "displayDate": "2027-03-08",
+    "observedDate": "2027-03-08",
+    "title": "Internationella kvinnodagen",
+    "category": "FN / omvärld",
+    "fact": "Visste du att flickor och pojkar ska ha samma rättigheter och möjligheter?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2027-03-12",
+    "observedDate": "2027-03-14",
+    "title": "Internationella matematikdagen",
+    "category": "Lärande",
+    "fact": "Visste du att matematik finns överallt – i naturen, musiken och våra spel?",
+    "priority": "Medel",
+    "note": "Relevant för undervisningen; fredag",
+    "source": "https://www.unesco.org/en/days/mathematics"
+  },
+  {
+    "displayDate": "2027-03-19",
+    "observedDate": "2027-03-21",
+    "title": "Rocka sockorna – Världsdagen för Downs syndrom",
+    "category": "Alla lika värda",
+    "fact": "Visste du att vi rockar olika sockor för att hylla olikheter och allas lika värde?",
+    "priority": "Mycket hög",
+    "note": "VIKTIGT UNDANTAG: uppmärksamma fredag före söndagen",
+    "source": "https://www.svenskadownforeningen.se/rocka-sockorna/"
+  },
+  {
+    "displayDate": "2027-03-22",
+    "observedDate": "2027-03-22",
+    "title": "Världsvattendagen",
+    "category": "FN / omvärld",
+    "fact": "Visste du att vatten behövs av nästan allt levande på jorden?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2027-03-25",
+    "observedDate": "2027-03-25",
+    "title": "Våffeldagen",
+    "category": "Mat & tradition",
+    "fact": "Visste du att våffeldagen i Sverige firas den 25 mars varje år?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://tidsbild.se/temadagar/temadagar-lista/"
+  },
+  {
+    "displayDate": "2027-04-02",
+    "observedDate": "2027-04-02",
+    "title": "Världsautismdagen",
+    "category": "Allas lika värde",
+    "fact": "Visste du att människor kan tänka, känna och uppleva världen på olika sätt?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag – värdegrund",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2027-04-07",
+    "observedDate": "2027-04-07",
+    "title": "Världshälsodagen",
+    "category": "FN / omvärld",
+    "fact": "Visste du att sömn, rörelse och bra mat hjälper kroppen att må bra?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2027-04-22",
+    "observedDate": "2027-04-22",
+    "title": "Internationella dagen för Moder Jord",
+    "category": "FN / omvärld",
+    "fact": "Visste du att små handlingar som att minska matsvinn kan hjälpa miljön?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2027-04-23",
+    "observedDate": "2027-04-23",
+    "title": "Världsbokdagen",
+    "category": "Skola & läsning",
+    "fact": "Visste du att böcker kan ta dig till platser du aldrig har besökt?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2027-04-30",
+    "observedDate": "2027-04-30",
+    "title": "Valborgsmässoafton",
+    "category": "Svenskt & tradition",
+    "fact": "Visste du att vårens ankomst firas med valborgseldar på många håll i Sverige?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://tidsbild.se/temadagar/temadagar-lista/"
+  },
+  {
+    "displayDate": "2027-05-21",
+    "observedDate": "2027-05-22",
+    "title": "Biologiska mångfaldens dag",
+    "category": "Natur",
+    "fact": "Visste du att många olika växter och djur behövs för att naturen ska må bra?",
+    "priority": "Hög",
+    "note": "Relevant för naturkunskap; fredag",
+    "source": "https://www.un.org/en/observances/biological-diversity-day"
+  },
+  {
+    "displayDate": "2027-05-21",
+    "observedDate": "2027-05-21",
+    "title": "Världsdagen för kulturell mångfald",
+    "category": "FN / omvärld",
+    "fact": "Visste du att det finns många sätt att fira, skapa musik och berätta historier?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  },
+  {
+    "displayDate": "2027-06-04",
+    "observedDate": "2027-06-06",
+    "title": "Sveriges nationaldag",
+    "category": "Sverige",
+    "fact": "Visste du att Sveriges nationaldag firas den 6 juni varje år?",
+    "priority": "Medel",
+    "note": "Svensk högtid; fredag om skolan har öppet",
+    "source": "https://www.nordiskamuseet.se/"
+  },
+  {
+    "displayDate": "2027-06-04",
+    "observedDate": "2027-06-05",
+    "title": "Världsmiljödagen",
+    "category": "Miljö",
+    "fact": "Visste du att små val i vardagen kan hjälpa oss ta hand om vår planet?",
+    "priority": "Hög",
+    "note": "Viktig miljödag; fredag om skolan har öppet",
+    "source": "https://www.unep.org/events/un-day/world-environment-day-2027"
+  },
+  {
+    "displayDate": "2027-06-08",
+    "observedDate": "2027-06-08",
+    "title": "Världshavsdagen",
+    "category": "FN / omvärld",
+    "fact": "Visste du att havet täcker ungefär 71 procent av jordens yta?",
+    "priority": "Hög",
+    "note": "Ordinarie vardag",
+    "source": "https://fn.se/vi-gor/vi-utbildar-och-informerar/fn-info/mer-information/internationella-fn-dagar/"
+  }
+]
