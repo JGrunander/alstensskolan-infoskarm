@@ -1,6 +1,7 @@
 import oppenScenAsset from "@/assets/oppen-scen.png.asset.json";
 import DigitalClock from "@/components/DigitalClock";
 import { getTvId } from "@/lib/tvId";
+import { useImageReady } from "@/hooks/use-image-ready";
 
 interface OpenSceneOverlayProps {
   visible: boolean;
@@ -10,11 +11,12 @@ interface OpenSceneOverlayProps {
 // Rendered on all TV screens; visibility is controlled by the dashboard
 // rotation timer in Index.tsx.
 const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
+  const ready = useImageReady(oppenScenAsset.url);
   return (
     <div
       className="fixed inset-0 z-[70] pointer-events-none bg-black flex items-center justify-center transition-opacity ease-in-out"
       style={{
-        opacity: visible ? 1 : 0,
+        opacity: visible && ready ? 1 : 0,
         transitionDuration: "1200ms",
       }}
     >

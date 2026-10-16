@@ -6,6 +6,7 @@ import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
 import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
 import ren from "@/assets/veckans-djur-insekt/veckans-djur-ren.png.asset.json";
 import { getTvId } from "@/lib/tvId";
+import { useImageReady } from "@/hooks/use-image-ready";
 
 interface VeckansDjurOverlayProps {
   visible: boolean;
@@ -49,17 +50,18 @@ const getDayImage = (now: Date) => {
 // Visas ENDAST på TV 3. Bilden fyller skärmen i 16:9-format och tonas in/ut
 // beroende på visible-prop från rotationen i Index.tsx.
 const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
-  if (getTvId() !== 3) return null;
-
   const now = new Date();
   const { image, alt } = getDayImage(now);
+  const ready = useImageReady(image.url);
+  if (getTvId() !== 3) return null;
+
   const isFritidsSchema = !isVeckansDjurActive(now);
 
   return (
     <div
       className="fixed inset-0 z-[70] pointer-events-none bg-black flex items-center justify-center transition-opacity ease-in-out"
       style={{
-        opacity: visible ? 1 : 0,
+        opacity: visible && ready ? 1 : 0,
         transitionDuration: "1200ms",
       }}
     >
