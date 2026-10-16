@@ -9,7 +9,7 @@ const events = JSON.parse(readFileSync(new URL('./visste-du-events.json', import
 const part = source
   .slice(source.indexOf('export function stockholmDateKey'), source.indexOf('function Lightbulb'))
   .replaceAll('export function', 'function');
-const js = ts.transpileModule(`const events = ${JSON.stringify(events)};\n${part}`, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
+const js = ts.transpileModule(`const timeZone = "Europe/Stockholm";\nconst events = ${JSON.stringify(events)};\n${part}`, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
 const { getVissteDuEvent } = new Function(`${js}; return { getVissteDuEvent };`)();
 
 const d = (iso) => new Date(`${iso}T12:00:00+02:00`);
