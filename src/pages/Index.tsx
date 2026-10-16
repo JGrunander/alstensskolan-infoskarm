@@ -312,7 +312,13 @@ const Index = () => {
 
   // Auto-refresh page every 10 minutes
   useEffect(() => {
-    const interval = setInterval(() => window.location.reload(), 10 * 60 * 1000);
+    // Via vakthunden i index.html: laddar bara om när servern svarar, så ett
+    // kort nätverksavbrott inte lämnar skärmen på webbläsarens felsida.
+    const interval = setInterval(() => {
+      const safeReload = (window as unknown as { kioskSafeReload?: (reason: string) => void }).kioskSafeReload;
+      if (safeReload) safeReload('schemalagd omladdning');
+      else window.location.reload();
+    }, 10 * 60 * 1000);
     return () => clearInterval(interval);
   }, []);
 
