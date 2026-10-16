@@ -155,6 +155,32 @@ const fetchExtras = async (thunder: boolean): Promise<Extras> => {
     nowcast: getNowcast(precip, snow, thunder),
   };
 };
+
+const EXTRAS_CACHE_KEY = 'weather_extras_cache';
+
+// Backup for wind/humidity/next-hour precipitation from YR when Open-Meteo is unavailable.
+const fetchExtrasYr = async (thunder: boolean): Promise<Extras> => {
+  const res = await fetch(
+    `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=59.3293&lon=17.9504`,
+    { headers: { 'User-Agent': 'AlstenskolanInfoskarm/1.0 github.com/lovable' } }
+  );
+  if (!res.ok) throw new Error(`YR extras ${res.status}`);
+  const d = await res.json();
+  const ts = d.properties.timeseries[0].data;
+  const det = ts.instant.details;
+  const p = ts.next_1_hours?.details?.precipitation_amount ?? 0;
+  const sym: string = ts.next_1_hours?.summary?.symbol_code ?? '';
+  const isSnow = /snow/.test(sym) && !/sleet/.test(sym);
+  const quarter = p / 4;
+  const precip = [quarter, quarter, quarter, quarter];
+  const snow = isSnow ? precip : [0, 0, 0, 0];
+  return {
+    wind: Math.round(det.wind_speed),
+    windDir: det.wind_from_direction,
+    humidity: Math.round(det.relative_humidity),
+    nowcast: getNowcast(precip, snow, thunder),
+  };
+};
 const WEATHER_CACHE_KEY = 'weather_cache';
 
 const saveWeatherCache = (data: WeatherData) => {
@@ -466,15 +492,27 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
       }
       if (result) { setWeather(result); saveWeatherCache(result); }
       setLoading(false);
-      try {
-        setExtras(await fetchExtras(result ? isThunder(result.today.weatherCode) : false));
-      } catch (e) {
-        console.warn("Wind/humidity/nowcast failed:", e);
+      const thunder = result ? isThunder(result.today.weatherCode) : false;
+      let ex: Extras | null = null;
+      try { ex = await fetchExtras(thunder); } catch (e) {
+        console.warn("Open-Meteo extras failed, trying YR:", e);
+        try { ex = await fetchExtrasYr(thunder); } catch (e2) { console.warn("YR extras failed:", e2); }
+      }
+      if (ex) {
+        setExtras(ex);
+        try { localStorage.setItem(EXTRAS_CACHE_KEY, JSON.stringify({ data: ex, timestamp: Date.now() })); } catch { /* ignore */ }
+      } else {
+        try {
+          const c = JSON.parse(localStorage.getItem(EXTRAS_CACHE_KEY) || 'null');
+          if (c && Date.now() - c.timestamp < 3 * 3600 * 1000) setExtras(c.data);
+        } catch { /* ignore */ }
+        retryTimer = setTimeout(fetchWeather, 60 * 1000);
       }
     };
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
     fetchWeather();
     const interval = setInterval(fetchWeather, 10 * 60 * 1000);
-    return () => clearInterval(interval);
+    return () => { clearInterval(interval); if (retryTimer) clearTimeout(retryTimer); };
   }, []);
 
   if (loading) {
