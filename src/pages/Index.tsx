@@ -52,19 +52,6 @@ import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import valkommenTillbakaImage from "@/assets/valkommen-tillbaka.png.asset.json";
 
-// Get clock position based on day and whether it's a new school week
-const getClockPosition = (): string => {
-  const now = new Date();
-  const day = now.getDay();
-  
-  if (day >= 1 && day <= 3) return 'calc(52% + 6mm)';
-  if (day === 0 || day === 6) return 'calc(52% + 3mm)';
-  if (day === 4) return 'calc(52% + 6mm)';
-  if (day === 5) return 'calc(52.5% + 3.5mm)';
-  
-  return '51%';
-};
-
 // Get page zoom based on day (90% for Mon-Wed)
 const getPageZoom = (): string => {
   return '1';
@@ -134,7 +121,6 @@ const getRastLiveRotation = (current: DisplayMode, tvId: TvId): { next: DisplayM
 type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag' | 'rastaktiviteter-live';
 
 const Index = () => {
-  const [clockPosition, setClockPosition] = useState(getClockPosition());
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
@@ -353,16 +339,6 @@ const Index = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Update clock position
-  useEffect(() => {
-    const checkClockPosition = () => {
-      const newPosition = getClockPosition();
-      if (newPosition !== clockPosition) setClockPosition(newPosition);
-    };
-    const interval = setInterval(checkClockPosition, 60000);
-    return () => clearInterval(interval);
-  }, [clockPosition]);
-
   // Update page zoom
   useEffect(() => {
     const checkPageZoom = () => {
@@ -431,29 +407,27 @@ const Index = () => {
             alt="Ålstensskolan - skolbyggnad med klocka"
             className="w-full h-56 md:h-64 2xl:h-72 object-cover object-[center_60%]"
           />
-          <div 
-            className="absolute top-[22%] -translate-x-1/2 -translate-y-1/2"
-            style={{ left: clockPosition }}
-          >
-            <Clock overlay />
-          </div>
           <img
             src={schoolMap}
             alt="Karta över Ålstensskolan"
             className="absolute top-0 right-0 bottom-0 w-auto max-w-[60%] h-full object-cover object-center rounded-2xl shadow-xl"
           />
-          <div className="absolute left-0 right-0 pt-4 md:pt-6 2xl:pt-8 pb-0 px-4 md:px-6 2xl:px-8 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end" style={{ bottom: '-5mm' }}>
-            <div className="flex-1" />
-            <div style={{ marginBottom: '-5mm' }}><WeekendGreeting /></div>
+          <div className="alsten-hero-left absolute top-0 bottom-0 left-0 px-4 md:px-6 2xl:px-8 py-3 2xl:py-4 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end">
+            <div className="alsten-weekend-row">
+              <div><WeekendGreeting /></div>
+              <div className="alsten-weekend-row__clock">
+                <Clock overlay />
+              </div>
+            </div>
             <div className="inline-flex items-center" style={{ gap: '1mm' }}>
-              <h1 className="text-[3.2rem] md:text-[4rem] 2xl:text-[5rem] font-extrabold text-white" style={{ fontFamily: "'Nunito', sans-serif" }}>
+              <h1 className="alsten-hero-title font-extrabold text-white whitespace-nowrap" style={{ fontFamily: "'Nunito', sans-serif" }}>
                 Välkommen till Ålstensskolan
               </h1>
               <div style={{ marginLeft: '-13mm' }}>
                 <ShieldLogo
                   src={stockholmVapen}
                   alt="Stockholms stads vapen"
-                  className="h-[4.5rem] md:h-[5.5rem] 2xl:h-[6.5rem] w-auto flex-shrink-0"
+                  className="alsten-hero-shield w-auto flex-shrink-0"
                   invert
                   interiorFillColor="#F4E9D0"
                 />
