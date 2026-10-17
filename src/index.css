@@ -230,3 +230,11 @@ All colors MUST be HSL.
 .animate-fade-in {
   animation: page-fade-in 1.5s ease-in-out;
 }
+
+/* Bildhuvudets vänstra del: helgrad + välkomsttext, kartan ligger kvar till höger. */
+.alsten-hero-left { width: 44%; min-width: 0; }
+.alsten-hero-left .alsten-weekend-row { margin-bottom: 6px; }
+.alsten-hero-left .alsten-weekend-row__clock { zoom: 0.6; }
+.alsten-hero-left .alsten-weekend { max-height: 150px; width: min(100%, 960px, 675px); }
+.alsten-hero-title { font-size: clamp(1.6rem, 2.3vw, 2.75rem); line-height: 1.1; }
+.alsten-hero-shield { height: clamp(2.6rem, 3.4vw, 4rem); }
