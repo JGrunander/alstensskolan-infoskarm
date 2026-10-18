@@ -1,10 +1,13 @@
-/* 960 x 214 px vid 1920-skärm. Föräldern kan begränsa bredden.
+/* Samma yttre slot för alla original: högst 780 x 130 px.
    Ingen absolut placering i sidhuvudet, negativa marginaler eller mm-enheter. */
 .alsten-weekend {
   box-sizing: border-box;
   position: relative;
-  width: min(100%, 960px);
-  aspect-ratio: 4.5 / 1;
+  width: min(42vw, 780px, 100%);
+  max-width: 100%;
+  min-width: 0;
+  flex: none;
+  aspect-ratio: 6 / 1;
   margin: 0;
   isolation: isolate;
   overflow: hidden;
@@ -38,7 +41,7 @@
    Inuti vänstra hero-området, utanför kartans egen kolumn. */
 .alsten-weekend-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-columns: minmax(0, 780px) max-content;
   align-items: center;
   gap: clamp(16px, 1.7vw, 32px);
   width: 100%;

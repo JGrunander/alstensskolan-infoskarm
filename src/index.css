@@ -235,8 +235,19 @@ All colors MUST be HSL.
 .alsten-hero-left { width: calc(100% - 240px); min-width: 0; }
 .alsten-hero-left .alsten-weekend-row { margin-bottom: 6px; }
 .alsten-hero-left .alsten-weekend-row__clock { zoom: 0.6; }
-.alsten-hero-left .alsten-weekend { width: min(100%, 860px); }
-.alsten-hero-left .alsten-weekend-row { grid-template-columns: minmax(0, 860px) max-content; justify-content: start; }
-.alsten-hero-left .alsten-weekend-row > div:first-child { width: min(100%, 860px); }
+.alsten-hero-left .alsten-weekend-row { grid-template-columns: minmax(0, 780px) max-content; justify-content: start; }
+.alsten-hero-left .alsten-weekend-row > div:first-child { max-width: 780px; min-width: 0; }
 .alsten-hero-title { font-size: clamp(1.6rem, 2.3vw, 2.75rem); line-height: 1.1; }
 .alsten-hero-shield { height: clamp(2.6rem, 3.4vw, 4rem); }
+
+@media (max-width: 1000px) {
+  .alsten-hero-left .alsten-weekend { width: min(55vw, 600px, 100%); }
+  .alsten-hero-left .alsten-weekend-row { grid-template-columns: minmax(0, 600px) max-content; }
+}
+@media (max-width: 800px) {
+  .alsten-hero-left .alsten-weekend-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .alsten-hero-left .alsten-weekend-row__clock { justify-self: end; max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .alsten-hero-left .alsten-weekend { width: min(84vw, 500px, 100%); }
+}
