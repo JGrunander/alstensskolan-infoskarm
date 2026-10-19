@@ -4,10 +4,10 @@ import { readFileSync } from "node:fs";
 // Exercise the actual adapter expressions without importing browser image modules.
 const source = readFileSync(new URL("./SchoolHeaderV4.tsx", import.meta.url), "utf8");
 const formatter = source.slice(source.indexOf("const schoolTime ="), source.indexOf("function HeaderClock"));
-const computation = source.slice(source.indexOf("  const [now, setNow]"), source.indexOf("  return ("));
-const adapter = new Function("useState", "useEffect", `${formatter}\n${computation}\nreturn { text: schoolTime.format(now), hours: analogTime.getHours(), minutes: analogTime.getMinutes(), seconds: analogTime.getSeconds() };`);
+const computation = source.slice(source.indexOf("  const parts ="), source.indexOf("  return ("));
+const adapter = new Function("now", `${formatter}\n${computation}\nreturn { text: schoolTime.format(now), hours: analogTime.getHours(), minutes: analogTime.getMinutes(), seconds: analogTime.getSeconds() };`);
 function display(instant) {
-  return adapter(() => [new Date(instant), () => {}], () => {});
+  return adapter(new Date(instant));
 }
 
 describe("V4 school clock uses Stockholm for both displays", () => {
