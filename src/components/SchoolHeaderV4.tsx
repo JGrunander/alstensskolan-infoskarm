@@ -23,7 +23,7 @@ function HeaderClock() {
   const analogTime = new Date(now);
   analogTime.setHours(Number(parts.hour), Number(parts.minute), Number(parts.second));
   return (
-    <div className="absolute top-[22%] -translate-x-1/2 -translate-y-1/2" style={{ left: clockLeft(now) }}
+    <div className="absolute top-[calc(22%+4px)] -translate-x-1/2 -translate-y-1/2" style={{ left: clockLeft(now) }}
       aria-label={`Klockan ${schoolTime.format(now)}`}>
       {/* Samma markup som Clock overlay-grenen. */}
       <div className="flex items-center gap-1">
