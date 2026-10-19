@@ -36,14 +36,12 @@
   right: auto; width: min(100%, 30.46875cqw, 585px);
   background: var(--header-v4-fallback); border-radius: .6cqw; font-size: min(2.6cqw, 50px);
 }
-.school-header-v4__clock { display: flex; align-items: center; gap: .7cqw; white-space: nowrap; color: var(--header-v4-foreground); min-width: 0; }
-.school-header-v4__clockface {
-  width: min(3.55cqw, 68px); height: min(3.55cqw, 68px);
-  border-radius: 50%; background: var(--header-v4-clockface); padding: .12cqw;
-  box-shadow: 0 .1cqw .4cqw var(--header-v4-shadow);
+.school-header-v4__clock { display: flex; align-items: center; gap: .208333cqw; white-space: nowrap; color: var(--header-v4-foreground); min-width: 0; }
+.school-header-v4__analog-slot {
+  width: min(7.5cqw, 144px); height: min(7.5cqw, 144px); flex: none;
 }
 .school-header-v4__analog { display: block; width: 100%; height: 100%; }
-.school-header-v4__clock time { font-size: min(3.333cqw, 64px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0; text-shadow: 0 .08cqw .3cqw var(--header-v4-clock-shadow); }
+.school-header-v4__clock time { font-size: min(5cqw, 96px); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0; text-shadow: 0 .08cqw .3cqw var(--header-v4-clock-shadow); }
 .school-header-v4__welcome { min-width: 0; display: flex; align-items: center; gap: .8cqw; color: var(--header-v4-foreground); }
 .school-header-v4__welcome h1 { margin: 0; font-size: min(3cqw, 58px); font-weight: 800; line-height: 1.12; white-space: nowrap; letter-spacing: 0; text-shadow: 0 .08cqw .3cqw var(--header-v4-title-shadow); }
 .school-header-v4__shield { display: block; width: auto; height: min(2.7cqw, 52px); flex: none; }

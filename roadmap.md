@@ -1,4 +1,5 @@
 # V4 bildhuvud
+- [ ] Återställ endast klockans transparenta analoga utseende och stora vita siffror; kontrollera TV1–3 och smalvy utan publicering.
 - [x] Integrera V4 och ready-reserv utan att ändra kort, bilder eller scheman.
 - [x] Kör befintliga tester och kontrollera automatiska byggsignaler.
 - [x] Verifiera TV1–3, alla begärda bredder, 16 motiv, bildfel, påsk och reduced-motion.

@@ -25,7 +25,7 @@ function HeaderClock() {
   analogTime.setHours(Number(parts.hour), Number(parts.minute), Number(parts.second));
   return (
     <div className="school-header-v4__clock" aria-label={`Klockan ${schoolTime.format(now)}`}>
-      <div className="school-header-v4__clockface" aria-hidden="true">
+      <div className="school-header-v4__analog-slot" aria-hidden="true">
         <AnalogClock time={analogTime} className="school-header-v4__analog" />
       </div>
       <time dateTime={now.toISOString()}>{schoolTime.format(now)}</time>
