@@ -1,4 +1,5 @@
 # V4 bildhuvud
+- [ ] Förstora endast fyrarutorslägets namn; mät befintlig skalning och verifiera Tore/Tor, ensamt, långa och fler namn på 1920×1080 utan påverkan på andra rutor.
 - [x] Återställ endast klockans transparenta analoga utseende och stora vita siffror; kontrollerat TV1–3 vid 1920×1080 och 1000/768/390px, även med helghälsning. Analog143,55px/digital95,7px vid faktisk headerbredd1914px. Två tidszonstester godkända, automatisk build OK. Ingen publicering.
 - [x] Integrera V4 och ready-reserv utan att ändra kort, bilder eller scheman.
 - [x] Kör befintliga tester och kontrollera automatiska byggsignaler.
