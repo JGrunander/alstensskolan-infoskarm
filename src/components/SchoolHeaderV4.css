@@ -1,54 +1,8 @@
-/* Same TV composition at every width, sized from the header container. */
-.school-header-v4 {
-  position: relative; width: 100%; aspect-ratio: 20 / 3;
-  container-type: inline-size; overflow: hidden; isolation: isolate;
-  background: var(--header-v4-background); font-family: "Nunito", sans-serif;
-}
-.school-header-v4 *, .school-header-v4 *::before, .school-header-v4 *::after { box-sizing: border-box; }
-.school-header-v4__photo, .school-header-v4__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-.school-header-v4__photo { object-fit: cover; object-position: center 60%; }
-.school-header-v4__shade { background: var(--header-v4-shade); }
-.school-header-v4__layout {
-  position: absolute; inset: 0; display: grid;
-  grid-template-columns: minmax(0, 1fr) 11.6%; gap: 1.25cqw; padding: .625cqw;
-}
-.school-header-v4__main {
-  min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto;
-  gap: .7cqw; padding: .3cqw .625cqw .25cqw;
-}
-.school-header-v4__top {
-  min-width: 0; display: grid; align-items: center;
-  grid-template-columns: minmax(0, min(40.625cqw, 780px)) max-content; gap: 2cqw;
-}
-.school-header-v4__greeting-slot {
-  min-width: 0; width: min(100%, 780px); aspect-ratio: 6 / 1; overflow: hidden; isolation: isolate;
-}
-.school-header-v4 .alsten-weekend {
-  width: 100%; max-width: 100%; min-width: 0; height: 100%; aspect-ratio: 6 / 1;
-  margin: 0; overflow: hidden; background: transparent; box-shadow: none; border-radius: 0;
-}
-.school-header-v4 .alsten-weekend__banner {
-  background: transparent; width: min(100%, 30.46875cqw, 585px);
-  height: 100%; border-radius: .6cqw;
-  filter: drop-shadow(0 .15cqw .25cqw var(--header-v4-shadow));
-}
-.school-header-v4 .alsten-weekend__fallback {
-  right: auto; width: min(100%, 30.46875cqw, 585px);
-  background: var(--header-v4-fallback); border-radius: .6cqw; font-size: min(2.6cqw, 50px);
-}
-.school-header-v4__clock { display: flex; align-items: center; gap: .208333cqw; white-space: nowrap; color: var(--header-v4-foreground); min-width: 0; }
-.school-header-v4__analog-slot {
-  width: min(7.5cqw, 144px); height: min(7.5cqw, 144px); flex: none;
-}
-.school-header-v4__analog { display: block; width: 100%; height: 100%; }
-.school-header-v4__clock time { font-size: min(5cqw, 96px); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0; text-shadow: 0 .08cqw .3cqw var(--header-v4-clock-shadow); }
-.school-header-v4__welcome { min-width: 0; display: flex; align-items: center; gap: .8cqw; color: var(--header-v4-foreground); }
-.school-header-v4__welcome h1 { margin: 0; font-size: min(3cqw, 58px); font-weight: 800; line-height: 1.12; white-space: nowrap; letter-spacing: 0; text-shadow: 0 .08cqw .3cqw var(--header-v4-title-shadow); }
-.school-header-v4__shield { display: block; width: auto; height: min(2.7cqw, 52px); flex: none; }
-.school-header-v4__map { margin: 0; min-width: 0; min-height: 0; overflow: hidden; background: var(--header-v4-map); border-radius: .8cqw; box-shadow: 0 .1cqw .4cqw var(--header-v4-map-shadow); }
-.school-header-v4__map img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.school-header-v4 .alsten-weekend--easter { background: var(--header-v4-easter); border-radius: .6cqw; gap: .3cqw; }
-.school-header-v4 .alsten-weekend__easter-title { font-size: min(1.55cqw, 30px); color: var(--header-v4-easter-ink); text-shadow: none; }
-.school-header-v4 .alsten-weekend__egg { width: min(2.1cqw, 40px); max-height: 80%; }
-@media (prefers-reduced-motion: reduce) { .school-header-v4 .alsten-weekend__banner { transition: none; } }
-.school-header-v4 .alsten-weekend--ready .alsten-weekend__fallback { visibility: hidden; }
+/* Historisk komposition (före V3) styrs av Tailwind-klasser i SchoolHeaderV4.tsx.
+   Här finns bara helghälsningens begränsade slot: max 780x130, i flödet ovanför titeln,
+   så den aldrig påverkar klockans eller kartans absoluta placering. */
+.school-header-v4__greeting-slot { width: min(42vw, 780px, 100%); max-width: 100%; min-width: 0; }
+.school-header-v4__greeting-slot:empty { display: none; }
+.school-header-v4__greeting-slot .alsten-weekend { width: 100%; }
+.school-header-v4__greeting-slot .alsten-weekend--ready .alsten-weekend__fallback { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .school-header-v4__greeting-slot .alsten-weekend__banner { transition: none; } }
