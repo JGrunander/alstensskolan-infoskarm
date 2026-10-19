@@ -8,6 +8,19 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
+    /* Scoped V4 header roles, preserving the approved package palette. */
+    --header-v4-background: #263c30;
+    --header-v4-foreground: white;
+    --header-v4-map: #000;
+    --header-v4-shade: linear-gradient(90deg, rgb(12 26 19 / 40%), rgb(12 26 19 / 12%) 82%), linear-gradient(0deg, rgb(10 24 17 / 62%), transparent 80%);
+    --header-v4-fallback: #fbf4e6;
+    --header-v4-clockface: rgb(255 252 240 / 94%);
+    --header-v4-shadow: rgb(0 0 0 / 15%);
+    --header-v4-clock-shadow: rgb(0 0 0 / 30%);
+    --header-v4-title-shadow: rgb(0 0 0 / 35%);
+    --header-v4-map-shadow: rgb(0 0 0 / 20%);
+    --header-v4-easter: #fff9df;
+    --header-v4-easter-ink: #31582e;
     /* Spring theme - fresh greens, soft pinks, warm light */
     --background: 90 40% 96%;
     --foreground: 140 30% 15%;
