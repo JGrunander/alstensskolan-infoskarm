@@ -10,17 +10,6 @@ import "./SchoolHeaderV4.css";
 const schoolTime = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Stockholm", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 });
-const schoolWeekday = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Stockholm", weekday: "short" });
-const DAY_INDEX: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-
-// Historisk dagsberoende klockplacering (före V3, commit 485949884f).
-function clockLeft(now: Date): string {
-  const day = DAY_INDEX[schoolWeekday.format(now)] ?? 1;
-  if (day === 0 || day === 6) return "calc(52% + 3mm)";
-  if (day === 5) return "calc(52.5% + 3.5mm)";
-  return "calc(52% + 6mm)";
-}
-
 function HeaderClock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -45,6 +34,17 @@ function HeaderClock() {
       </div>
     </div>
   );
+}
+
+const schoolWeekday = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Stockholm", weekday: "short" });
+const DAY_INDEX: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+// Historisk dagsberoende klockplacering (före V3, commit 485949884f).
+function clockLeft(now: Date): string {
+  const day = DAY_INDEX[schoolWeekday.format(now)] ?? 1;
+  if (day === 0 || day === 6) return "calc(52% + 3mm)";
+  if (day === 5) return "calc(52.5% + 3.5mm)";
+  return "calc(52% + 6mm)";
 }
 
 export default function SchoolHeaderV4() {
