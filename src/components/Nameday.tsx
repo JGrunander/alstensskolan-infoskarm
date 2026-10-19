@@ -59,7 +59,8 @@ const Nameday = ({ large = false, compact = false }: NamedayProps) => {
       const lineRatio = parseFloat(style.lineHeight) / intendedSize;
       const count = Math.max(1, names.length);
       const widthSize = intendedSize * Math.max(0, group.clientWidth - 2) / widest;
-      const heightSize = Math.max(0, group.clientHeight - gap * (count - 1) - 2) / (count * lineRatio);
+      // Reserve six pixels for font ascenders/descenders beyond the line box.
+      const heightSize = Math.max(0, group.clientHeight - gap * (count - 1) - 6) / (count * lineRatio);
       const size = Math.min(intendedSize, widthSize, heightSize);
       const value = `${Math.floor(size * 100) / 100}px`;
       if (group.style.getPropertyValue("--nameday-fit-size") !== value) {
