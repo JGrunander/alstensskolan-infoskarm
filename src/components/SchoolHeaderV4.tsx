@@ -10,7 +10,6 @@ import "./SchoolHeaderV4.css";
 const schoolTime = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Stockholm", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 });
-
 function HeaderClock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -24,35 +23,50 @@ function HeaderClock() {
   const analogTime = new Date(now);
   analogTime.setHours(Number(parts.hour), Number(parts.minute), Number(parts.second));
   return (
-    <div className="school-header-v4__clock" aria-label={`Klockan ${schoolTime.format(now)}`}>
-      <div className="school-header-v4__analog-slot" aria-hidden="true">
-        <AnalogClock time={analogTime} className="school-header-v4__analog" />
+    <div className="absolute top-[22%] -translate-x-1/2 -translate-y-1/2" style={{ left: clockLeft(now) }}
+      aria-label={`Klockan ${schoolTime.format(now)}`}>
+      {/* Samma markup som Clock overlay-grenen. */}
+      <div className="flex items-center gap-1">
+        <AnalogClock time={analogTime} className="w-18 h-18 md:w-28 md:h-28 2xl:w-36 2xl:h-36" style={{ marginTop: "2.5mm" }} />
+        <p className="text-6xl md:text-7xl 2xl:text-8xl font-bold text-white tabular-nums drop-shadow-lg" style={{ marginTop: "calc(-1.5rem - 3mm)" }}>
+          <time dateTime={now.toISOString()}>{schoolTime.format(now)}</time>
+        </p>
       </div>
-      <time dateTime={now.toISOString()}>{schoolTime.format(now)}</time>
     </div>
   );
 }
 
+const schoolWeekday = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Stockholm", weekday: "short" });
+const DAY_INDEX: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+// Historisk dagsberoende klockplacering (före V3, commit 485949884f).
+function clockLeft(now: Date): string {
+  const day = DAY_INDEX[schoolWeekday.format(now)] ?? 1;
+  if (day === 0 || day === 6) return "calc(52% + 3mm)";
+  if (day === 5) return "calc(52.5% + 3.5mm)";
+  return "calc(52% + 6mm)";
+}
+
 export default function SchoolHeaderV4() {
   return (
-    <header className="school-header-v4" aria-label="Ålstensskolan">
-      <img className="school-header-v4__photo" src={schoolImage} alt="Ålstensskolans skolbyggnad" />
-      <div className="school-header-v4__shade" aria-hidden="true" />
-      <div className="school-header-v4__layout">
-        <div className="school-header-v4__main">
-          <div className="school-header-v4__top">
-            <div className="school-header-v4__greeting-slot"><WeekendGreeting /></div>
-            <HeaderClock />
-          </div>
-          <div className="school-header-v4__welcome">
-            <h1>Välkommen till Ålstensskolan</h1>
+    <header className="relative overflow-hidden shadow-lg" aria-label="Ålstensskolan">
+      <img src={schoolImage} alt="Ålstensskolan - skolbyggnad med klocka"
+        className="w-full h-56 md:h-64 2xl:h-72 object-cover object-[center_60%]" />
+      <HeaderClock />
+      <img src={schoolMap} alt="Karta över Ålstensskolan"
+        className="absolute top-0 right-0 bottom-0 w-auto max-w-[60%] h-full object-cover object-center rounded-2xl shadow-xl" />
+      <div className="absolute left-0 right-0 pt-4 md:pt-6 2xl:pt-8 pb-0 px-4 md:px-6 2xl:px-8 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end" style={{ bottom: "-5mm" }}>
+        <div className="flex-1" />
+        <div className="school-header-v4__greeting-slot"><WeekendGreeting /></div>
+        <div className="inline-flex items-center" style={{ gap: "1mm" }}>
+          <h1 className="text-[3.2rem] md:text-[4rem] 2xl:text-[5rem] font-extrabold text-white whitespace-nowrap" style={{ fontFamily: "'Nunito', sans-serif" }}>
+            Välkommen till Ålstensskolan
+          </h1>
+          <div style={{ marginLeft: "-13mm" }}>
             <ShieldLogo src={stockholmVapen} alt="Stockholms stads vapen"
-              className="school-header-v4__shield" invert interiorFillColor="#F4E9D0" />
+              className="h-[4.5rem] md:h-[5.5rem] 2xl:h-[6.5rem] w-auto flex-shrink-0" invert interiorFillColor="#F4E9D0" />
           </div>
         </div>
-        <aside className="school-header-v4__map" aria-label="Karta till expeditionen">
-          <img src={schoolMap} alt="Karta över Ålstensskolan med expeditionens placering" />
-        </aside>
       </div>
     </header>
   );
