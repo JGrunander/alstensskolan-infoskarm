@@ -38,6 +38,14 @@ export function swedishDate(key: string): string {
   return `${d} ${MONTHS[m - 1]}`;
 }
 
+const WEEKDAYS = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+
+/** Swedish weekday name for a school-local calendar day key. */
+export function swedishWeekday(key: string): string {
+  const utcDay = new Date(`${key}T12:00:00Z`).getUTCDay();
+  return WEEKDAYS[(utcDay + 6) % 7];
+}
+
 /**
  * Weekly logic: a theme shows from the Monday of its calendar week
  * (weekStartDate) through lastDisplayDate (the theme day, or Friday for
@@ -61,9 +69,14 @@ export function eventHeading(event: VissteDuEvent, date: Date): string {
   return `${when} är det ${theme}!`;
 }
 
+/**
+ * Tells the pupils when the theme day is at school: the actual theme day, or
+ * the school day it is lifted on when that day falls on a weekend.
+ */
 export function observedLine(event: VissteDuEvent, date: Date): string {
-  if (event.observedOnWeekend) return `Temadagen är ${swedishDate(event.observedDate)}`;
-  return stockholmDateKey(date) === event.observedDate ? "" : swedishDate(event.observedDate);
+  const schoolDay = event.observedOnWeekend ? event.lastDisplayDate : event.observedDate;
+  if (!event.observedOnWeekend && stockholmDateKey(date) === schoolDay) return "";
+  return `Temadagen är nu på ${swedishWeekday(schoolDay)} den ${swedishDate(schoolDay)}`;
 }
 
 function Lightbulb() {
