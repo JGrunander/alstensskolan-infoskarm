@@ -38,7 +38,7 @@ export default function WeekendGreeting() {
   const art = weekendArt[scene.season];
   const selected = art[scene.index] ?? art[0];
   return (
-    <div className="alsten-weekend" role="img" aria-label="Trevlig helg!">
+    <div className={`alsten-weekend ${loaded.has(selected.id) ? "alsten-weekend--ready" : ""}`} role="img" aria-label="Trevlig helg!">
       <span className="alsten-weekend__fallback" aria-hidden="true">Trevlig helg!</span>
       {art.map((item) => (
         <svg
