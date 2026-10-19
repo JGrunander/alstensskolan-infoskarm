@@ -166,8 +166,8 @@ describe('Smallest text in the weather card', () => {
     expect(titleTier).toBe(1.64);
     expect(titleTier / 1.363).toBeCloseTo(1.2, 2);
   });
-  test('the smallest text left in the card is the 1.62em nowcast line', () => {
-    expect(Math.min(...tiers)).toBe(1.62);
+  test('the smallest text left in the card is the 1.587em feels-like chip', () => {
+    expect(Math.min(...tiers)).toBe(1.587);
   });
   test('the wind direction grew to 1.66em and the feels-like chip stays at 1.587em', () => {
     expect(tiers.filter((t) => t === 1.66).length).toBe(1);
