@@ -1,5 +1,5 @@
 # V4 bildhuvud
-- [ ] Justera endast fyrarutorsnamnens placering till 18px under avdelaren; verifiera Tore/Tor, långa och fem namn vid 1920×1080, med stabil mätarea och oförändrade rutmått.
+- [x] Justera endast fyrarutorsnamnens placering till 16px under avdelaren; verifiera Tore/Tor, långa och fem namn vid 1920×1080, med stabil mätarea och oförändrade rutmått.
 - [x] Förstora endast fyrarutorslägets namn: TV1–3 × fyra namnfall verifierade vid 1920×1080. Oförändrad ruta 244,91×326,39px, namnarea 210,91×206,72px; Tore/Tor och ensamt 40px, Konstantin/Alexandra 37,95px, fem namn 28px, vikt700 och 17px sidomarginal. Smalvy och ommätning kontrollerade, inga runtimefel; befintligt hjärttest och automatisk build OK. Ingen publicering.
 - [x] Återställ endast klockans transparenta analoga utseende och stora vita siffror; kontrollerat TV1–3 vid 1920×1080 och 1000/768/390px, även med helghälsning. Analog143,55px/digital95,7px vid faktisk headerbredd1914px. Två tidszonstester godkända, automatisk build OK. Ingen publicering.
 - [x] Integrera V4 och ready-reserv utan att ändra kort, bilder eller scheman.
