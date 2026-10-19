@@ -10,7 +10,7 @@ const part = source
   .slice(source.indexOf('export function stockholmDateKey'), source.indexOf('function Lightbulb'))
   .replaceAll('export function', 'function');
 const js = ts.transpileModule(`const timeZone = "Europe/Stockholm";\nconst events = ${JSON.stringify(events)};\n${part}`, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
-const { getVissteDuEvent, eventHeading } = new Function(`${js}; return { getVissteDuEvent, eventHeading };`)();
+const { getVissteDuEvent, eventHeading, observedLine, swedishWeekday } = new Function(`${js}; return { getVissteDuEvent, eventHeading, observedLine, swedishWeekday };`)();
 
 const d = (iso) => new Date(`${iso}T12:00:00+02:00`);
 
@@ -91,5 +91,24 @@ describe('getVissteDuEvent – weekly from Monday', () => {
   });
   test('facts start with a capital letter and end with punctuation', () => {
     for (const e of events) expect(/^[A-ZÅÄÖ]/.test(e.fact) && /[.!]$/.test(e.fact)).toBe(true);
+  });
+});
+
+describe('observedLine – "Temadagen är nu på <veckodag> den <datum>"', () => {
+  test('FN-dagen (saturday 24 October) points at the school day friday 23 October', () => {
+    expect(observedLine(getVissteDuEvent(d('2026-10-19')), d('2026-10-19'))).toBe('Temadagen är nu på fredag den 23 oktober');
+    expect(observedLine(getVissteDuEvent(d('2026-10-23')), d('2026-10-23'))).toBe('Temadagen är nu på fredag den 23 oktober');
+  });
+  test('a weekday theme names its own weekday and date', () => {
+    expect(observedLine(getVissteDuEvent(d('2027-03-24')), d('2027-03-24'))).toBe('Temadagen är nu på torsdag den 25 mars');
+  });
+  test('the line is hidden on the theme day itself', () => {
+    expect(observedLine(getVissteDuEvent(d('2027-03-25')), d('2027-03-25'))).toBe('');
+  });
+  test('a weekend theme lifted on a thursday names thursday', () => {
+    expect(observedLine(getVissteDuEvent(d('2027-05-18')), d('2027-05-18'))).toBe('Temadagen är nu på torsdag den 20 maj');
+  });
+  test('every event stores the weekday its date really falls on', () => {
+    for (const e of events) expect(e.dayOfWeek).toBe(swedishWeekday(e.observedDate));
   });
 });
