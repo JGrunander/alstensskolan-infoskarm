@@ -1,5 +1,7 @@
 # Project architecture rules
 
+- Keep four-card nameday fitting local to Nameday: measure its fixed remaining name area against an unfitted CSS target and apply one common font size; observing the stable area avoids resize feedback and leaves three-card presentation untouched.
+
 - Keep all archived and active weekly animal/insect asset pointers in `src/assets/veckans-djur-insekt/` so TV3 scheduling uses one maintained collection.
 - Keep scheduled date-card flower selection in DateDisplay with optional asset-pointer configuration and explicit zoned cutoffs, so open kiosks update without a second image system or broken missing-asset imports.
 - Keep the date-card heading at one CSS clamp size as the intended size and let DateCardLayout shrink it only when the measured label would not fit, so long Swedish month names are never cut off and the measured value cannot oscillate.

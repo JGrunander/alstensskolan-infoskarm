@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import "./Nameday.four.css";
@@ -38,6 +38,51 @@ const Heart = ({ small = false }: { small?: boolean }) => {
 const Nameday = ({ large = false, compact = false }: NamedayProps) => {
   const [names, setNames] = useState<string[]>(["Laddar..."]);
   const { toast } = useToast();
+  const namesRef = useRef<HTMLDivElement>(null);
+
+  // Measure only the four-card names' fixed remaining space, never a fitted font.
+  useLayoutEffect(() => {
+    const group = namesRef.current;
+    if (!compact || !group) return;
+    let frame = 0;
+    let alive = true;
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    const fit = () => {
+      frame = 0;
+      if (!context || !alive || !group.clientWidth || !group.clientHeight) return;
+      const style = getComputedStyle(group);
+      const intendedSize = parseFloat(style.fontSize);
+      context.font = `${style.fontWeight} ${intendedSize}px ${style.fontFamily}`;
+      const widest = Math.max(1, ...names.map(name => context.measureText(name).width));
+      const gap = parseFloat(style.rowGap) || 0;
+      const lineRatio = parseFloat(style.lineHeight) / intendedSize;
+      const count = Math.max(1, names.length);
+      const widthSize = intendedSize * Math.max(0, group.clientWidth - 2) / widest;
+      const heightSize = Math.max(0, group.clientHeight - gap * (count - 1) - 2) / (count * lineRatio);
+      const size = Math.min(intendedSize, widthSize, heightSize);
+      const value = `${Math.floor(size * 100) / 100}px`;
+      if (group.style.getPropertyValue("--nameday-fit-size") !== value) {
+        group.style.setProperty("--nameday-fit-size", value);
+      }
+    };
+    const schedule = () => {
+      if (alive && !frame) frame = requestAnimationFrame(fit);
+    };
+    fit();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(group);
+    window.addEventListener("resize", schedule);
+    document.fonts.ready.then(schedule);
+    document.fonts.addEventListener("loadingdone", schedule);
+    return () => {
+      alive = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", schedule);
+      document.fonts.removeEventListener("loadingdone", schedule);
+    };
+  }, [compact, names]);
 
   // Keep exactly the same nameday API; only presentation differs with compact=true.
   useEffect(() => {
@@ -78,7 +123,7 @@ const Nameday = ({ large = false, compact = false }: NamedayProps) => {
           <Heart small />
           <h2 className="nameday-four__label">Namnsdag</h2>
           <span className="nameday-four__divider" aria-hidden="true" />
-          <div className="nameday-four__names">
+          <div ref={namesRef} className="nameday-four__names">
             {names.map((name, index) => (
               <span key={`${index}-${name}`} className="nameday-four__name">{name}</span>
             ))}
