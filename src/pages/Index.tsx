@@ -36,20 +36,15 @@ const writeStoredPause = (paused: boolean) => {
   }
 };
 
-import WeekendGreeting from "@/components/WeekendGreeting";
+import SchoolHeaderV4 from "@/components/SchoolHeaderV4";
 import SkolavslutningOverlay from "@/components/SkolavslutningOverlay";
 import VeckansDjurOverlay from "@/components/VeckansDjurOverlay";
 import OpenSceneOverlay from "@/components/OpenSceneOverlay";
 import CykeldagOverlay from "@/components/CykeldagOverlay";
 import RastaktiviteterOverlay from "@/components/RastaktiviteterOverlay";
-import Clock from "@/components/Clock";
-import ShieldLogo from "@/components/ShieldLogo";
 
 import { isEasterDay } from "@/lib/easter";
 import { isEditorMode } from "@/lib/editorMode";
-import schoolImage from "@/assets/alstens-school-entrance.png";
-import schoolMap from "@/assets/school-map-expedition.png";
-import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import valkommenTillbakaImage from "@/assets/valkommen-tillbaka.png.asset.json";
 
 // Get page zoom based on day (90% for Mon-Wed)
@@ -401,40 +396,7 @@ const Index = () => {
 
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
-        <div className="relative overflow-hidden shadow-lg">
-          <img
-            src={schoolImage}
-            alt="Ålstensskolan - skolbyggnad med klocka"
-            className="w-full h-56 md:h-64 2xl:h-72 object-cover object-[center_60%]"
-          />
-          <img
-            src={schoolMap}
-            alt="Karta över Ålstensskolan"
-            className="absolute top-0 right-0 bottom-0 w-auto max-w-[60%] h-full object-cover object-center rounded-2xl shadow-xl"
-          />
-          <div className="alsten-hero-left absolute top-0 bottom-0 left-0 px-4 md:px-6 2xl:px-8 py-3 2xl:py-4 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end">
-            <div className="alsten-weekend-row">
-              <div><WeekendGreeting /></div>
-              <div className="alsten-weekend-row__clock">
-                <Clock overlay />
-              </div>
-            </div>
-            <div className="inline-flex items-center" style={{ gap: '1mm' }}>
-              <h1 className="alsten-hero-title font-extrabold text-white whitespace-nowrap" style={{ fontFamily: "'Nunito', sans-serif" }}>
-                Välkommen till Ålstensskolan
-              </h1>
-              <div style={{ marginLeft: '-13mm' }}>
-                <ShieldLogo
-                  src={stockholmVapen}
-                  alt="Stockholms stads vapen"
-                  className="alsten-hero-shield w-auto flex-shrink-0"
-                  invert
-                  interiorFillColor="#F4E9D0"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        <SchoolHeaderV4 />
         <InfoCardsGrid />
         <div className="flex-1 flex flex-col [&>div]:flex-1">
           <MealSchedule />
