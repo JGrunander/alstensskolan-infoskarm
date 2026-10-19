@@ -5,8 +5,8 @@
 .visste-top h3{margin:0;font-size:clamp(20px,1.45vw,30px);font-weight:800;line-height:1.15;color:#254d3f}
 .visste-theme{font-size:clamp(21px,1.45vw,30px);font-weight:800;line-height:1.18;margin-top:clamp(6px,.45vw,10px);padding-right:6%}
 .visste-fact{margin:clamp(4px,.4vw,8px) 0 0;font-size:clamp(20px,1.4vw,29px);font-weight:650;line-height:1.22;max-width:95%;padding-right:10%;overflow-wrap:break-word}
-/* The school's own theme day: red and bolder so pupils instantly see which day is marked. */
-.visste-observed{font-size:clamp(15px,.95vw,19px);font-weight:800;color:#c62828;margin-top:auto;padding-top:6px;padding-right:25%;text-wrap:balance}
+/* The school's own theme day: red and the heaviest weight on the card so pupils instantly see which day is marked. */
+.visste-observed{font-size:clamp(15px,.95vw,19px);font-weight:900;color:#c62828;margin-top:auto;padding-top:6px;padding-right:25%;text-wrap:balance}
 .visste-decor{position:absolute;bottom:5px;right:8px;width:20%;max-width:56px;line-height:1;pointer-events:none}
 @media(max-width:950px){.visste-card{padding:8px}.visste-theme,.visste-fact{font-size:clamp(16px,1.7vw,20px)}.visste-top h3{font-size:clamp(16px,1.7vw,20px)}}
 
