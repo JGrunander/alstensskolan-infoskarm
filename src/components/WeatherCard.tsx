@@ -429,7 +429,7 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
   };
   const fit = useFitScale(TILE_TITLE_EM, title, room);
   return (
-    <div ref={tileRef} className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.2em] flex flex-col">
+    <div ref={tileRef} data-weather-tile className="flex-1 min-w-0 rounded-[0.7em] bg-[hsl(var(--weather-tile))] px-[0.7em] py-[0.2em] flex flex-col">
       <span ref={fit.ref} style={{ fontSize: `${TILE_TITLE_EM * fit.scale}em`, whiteSpace: fit.scale > FIT_FLOOR + 0.001 ? "nowrap" : undefined }} className="text-[1.64em] font-semibold leading-tight text-[hsl(var(--weather-ink))]">{title}</span>
       <div className="flex items-center gap-[0.5em] flex-1 min-w-0 mt-[0.15em]">{children}</div>
     </div>
@@ -595,13 +595,13 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         <div className="flex gap-[0.6em] flex-1 min-h-0">
           <Tile title="Nederbörd nästa 1h">
             <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <span className={`text-[1.35em] font-bold leading-tight min-w-0 ${nowcast && nowcast.kind !== 'none' ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{nowcast?.text ?? '–'}</span>
+            <NowcastText text={nowcast?.text ?? '–'} active={!!nowcast && nowcast.kind !== 'none'} />
           </Tile>
           <Tile title="Vind">
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
             <span className="flex flex-col leading-none text-[hsl(var(--weather-ink))] min-w-0">
               <span className="text-[2.15em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
-              {extras && <span className="text-[1.38em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
+              {extras && <span className="text-[1.66em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
             </span>
           </Tile>
           <Tile title="Luftfuktighet">
