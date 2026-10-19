@@ -1,7 +1,7 @@
 /* Historisk komposition (före V3) styrs av Tailwind-klasser i SchoolHeaderV4.tsx.
    Här finns bara helghälsningens begränsade slot: max 780x130, i flödet ovanför titeln,
    så den aldrig påverkar klockans eller kartans absoluta placering. */
-.school-header-v4__greeting-slot { width: min(42vw, 780px, 100%); max-width: 100%; min-width: 0; }
+.school-header-v4__greeting-slot { width: min(42vw, 780px, 100%, calc(52vw - 300px)); max-width: 100%; min-width: 0; }
 .school-header-v4__greeting-slot:empty { display: none; }
 .school-header-v4__greeting-slot .alsten-weekend { width: 100%; }
 .school-header-v4__greeting-slot .alsten-weekend--ready .alsten-weekend__fallback { visibility: hidden; }
