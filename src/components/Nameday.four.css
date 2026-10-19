@@ -68,6 +68,10 @@
   overflow-wrap: normal;
   hyphens: none;
 }
+/* Auto-height stacked cards need a stable name slot, independent of fitted text. */
+@media (max-width: 1535px) {
+  .nameday-four__names { min-height: 102px; }
+}
 /* On tablet/two-column layouts the box has more width: preserve its centered design. */
 @container (min-width: 410px) {
   .nameday-four__heart { width: 54px; }
