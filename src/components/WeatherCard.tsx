@@ -474,18 +474,6 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
 const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => {
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const [narrowSize, setNarrowSize] = useState<number | null>(null);
-  useEffect(() => {
-    const card = cardRef.current;
-    if (!card) return;
-    const observer = new ResizeObserver(() => {
-      const width = card.clientWidth;
-      setNarrowSize(width < 320 ? width / 39 : null);
-    });
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, [loading]);
   const [extras, setExtras] = useState<Extras | null>(null);
 
   // Tillfälligt testläge: ?regn i adressen tvingar fram regn-vädret i förhandsvisningen.
