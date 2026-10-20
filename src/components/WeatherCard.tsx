@@ -650,7 +650,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
           </Tile>
           <Tile title="Vind">
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <WindText wind={extras ? extras.wind : null} dir={extras ? windDirectionLabel(extras.windDir) : null} />
+            <WindText wind={extras ? extras.wind : null} dir={extras ? windDirectionLabel(extras.windDir) : null} dirDeg={extras ? extras.windDir : null} />
           </Tile>
           <Tile title="Luftfuktighet">
             <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
