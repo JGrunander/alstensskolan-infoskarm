@@ -7,11 +7,14 @@ import maskrosAsset from "@/assets/vecka40-maskros.png.asset.json";
 import ljungAsset from "@/assets/vecka41-ljung.png.asset.json";
 import rodkloverConfig from "@/assets/vecka42-rodklover.config.json";
 import karleksortImage from "@/assets/vecka43-karleksort.png";
+import rollekaAsset from "@/assets/vecka44-rolleka.png.asset.json";
 
 // Tidpunkterna är angivna i Stockholms sommartid (UTC+02:00).
 // Rödklöver behåller sin befintliga starttid.
 export const RODKLOVER_START = Date.parse('2026-10-11T23:59:00+02:00');
 export const KARLEKSORT_START = Date.parse('2026-10-18T23:59:00+02:00');
+// Svensk vintertid (UTC+01:00) efter söndagens tidsomställning.
+export const ROLLEKA_START = Date.parse('2026-10-25T23:59:00+01:00');
 const LJUNG_START = Date.parse('2026-10-04T23:59:00+02:00');
 
 // Optional pointer: no missing import or invented image while awaiting upload.
@@ -25,10 +28,14 @@ const rodkloverUrl = weeklyAssetPointers[rodkloverConfig.assetPointer]?.url;
 export const getScheduledFlower = (
   date: Date,
   readyRodkloverUrl?: string | null,
-  readyKarleksortUrl?: string | null
+  readyKarleksortUrl?: string | null,
+  readyRollekaUrl?: string | null
 ) => {
   const time = date.getTime();
   if (time < LJUNG_START) return null;
+  if (time >= ROLLEKA_START && readyRollekaUrl) {
+    return { src: readyRollekaUrl, alt: 'Vecka 44 – Rölleka' };
+  }
   if (time >= KARLEKSORT_START && readyKarleksortUrl) {
     return { src: readyKarleksortUrl, alt: 'Vecka 43 – Kärleksört' };
   }
@@ -120,12 +127,13 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
   const [today, setToday] = useState(() => new Date());
   const [readyRodkloverUrl, setReadyRodkloverUrl] = useState<string | null>(null);
   const [readyKarleksortUrl, setReadyKarleksortUrl] = useState<string | null>(null);
+  const [readyRollekaUrl, setReadyRollekaUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const update = () => setToday(new Date());
     const interval = setInterval(update, 60_000);
     // Uppdatera också exakt vid bildbytena, utan att invänta minutintervallet.
-    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START]
+    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START, ROLLEKA_START]
       .map(cutoff => cutoff - Date.now())
       .filter(remaining => remaining > 0 && remaining <= 2_147_483_647)
       .map(remaining => setTimeout(update, remaining));
@@ -157,7 +165,16 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
     return () => { image.onload = null; image.onerror = null; };
   }, []);
 
-  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl);
+  // Tidigare blomma ligger kvar tills vecka 44-bilden är färdigladdad.
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setReadyRollekaUrl(rollekaAsset.url);
+    image.onerror = () => setReadyRollekaUrl(null);
+    image.src = rollekaAsset.url;
+    return () => { image.onload = null; image.onerror = null; };
+  }, []);
+
+  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl, readyRollekaUrl);
 
   const formatDate = (date: Date) => {
     return date.toLocaleDateString("sv-SE", {
@@ -195,7 +212,9 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
           src={scheduledFlower.src}
           alt={scheduledFlower.alt}
           onError={() => {
-            if (scheduledFlower.alt === 'Vecka 43 – Kärleksört') {
+            if (scheduledFlower.alt === 'Vecka 44 – Rölleka') {
+              setReadyRollekaUrl(null);
+            } else if (scheduledFlower.alt === 'Vecka 43 – Kärleksört') {
               setReadyKarleksortUrl(null);
             } else {
               setReadyRodkloverUrl(null);
