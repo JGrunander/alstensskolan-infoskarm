@@ -588,7 +588,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
   return (
-    <Card ref={cardRef} data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: narrowSize ? `min(${baseSize}, ${narrowSize}px)` : baseSize, minHeight: narrowSize ? '212.328125px' : undefined }}>
+    <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em]">
           <DayColumn label="Idag" day={today} icon={todayIcon} />
