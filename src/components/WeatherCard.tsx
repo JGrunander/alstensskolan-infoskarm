@@ -379,8 +379,10 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
     if (card) ro.observe(card);
     const area = el.closest("[data-weather-fit-area]");
     if (area) ro.observe(area);
-    document.fonts.ready.then(measure);
+    let disposed = false;
+    document.fonts.ready.then(() => { if (!disposed) measure(); });
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
@@ -441,7 +443,7 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
   return (
     <div ref={tileRef} data-weather-tile data-weather-fit-area className="min-w-0 rounded-[0.5em] bg-[hsl(var(--weather-tile))] px-[0.5em] py-[0.2em] flex flex-col items-center">
       <div className="w-full h-[2.05em] shrink-0 flex justify-center items-start">
-        <span ref={fit.ref} style={{ fontSize: `${TILE_TITLE_EM * fit.scale}em` }} className="text-[1.64em] font-semibold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap">{title}</span>
+        <span ref={fit.ref} style={{ fontSize: `${TILE_TITLE_EM * fit.scale}em` }} className="text-[1.64em] font-semibold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap shrink-0">{title}</span>
       </div>
       <div data-weather-tile-content className="w-full flex items-center justify-center gap-[0.4em] flex-1 min-w-0 mt-[0.15em]">{children}</div>
     </div>
@@ -588,7 +590,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
-        <div data-weather-forecast className="flex items-stretch gap-[1em] min-h-[12.49em]">
+        <div data-weather-forecast className="flex items-stretch gap-[1em]">
           <DayColumn label="Idag" day={today} icon={todayIcon} />
           <div className="w-px bg-border shrink-0" />
           <DayColumn label="Imorgon" day={weather.tomorrow} icon={tomorrowIcon} />
