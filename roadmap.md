@@ -25,3 +25,5 @@ Verifieringsgränser: lokal bildserver visar inte vissa befintliga datumkortsbil
 - [x] Mindre riktningsbokstav (0.72×) på samma baslinje i stället för lika stor som "3 m/s"; 34 WeatherCard-tester godkända. (Ersatt av kompasspil.)
 - [x] Dagchiparna "Idag"/"Imorgon" i väderrutan 10 % större (1.918em→2.11em); TV 1920×1080 fyrakortsläge: 20,62→22,69px och kortet oförändrat 584×326,4px; trekortsläge med fryst klocka: 29,98px och kort 631,3×366,5px. Ingen klipning, överlapp eller horisontell rullning; sidans totalhöjd 1306px oförändrad före/efter. 34 WeatherCard-tester godkända, automatisk build OK. Publicerar inte.
 - [x] Hjärtat och rubriken "Namnsdag" 15 % större i fyrakortsläget (hjärta 34→39,1px, rubrik 23,47→26,99px); rutan oförändrad 244,9×326,4px. TV 1920×1080: ett/två namn kvar i 40px, långa namn 18,58px och fem namn 25,21px utan klipning eller horisontell rullning. 3 Nameday-tester godkända, automatisk build OK. Publicerar inte.
+
+- [x] Väder 1h framåt: rättvisande kvartsprognos (usePrecipForecast), neutral markering vid uppehåll/saknad data, visad text kortad (rubriken säger 1h).
