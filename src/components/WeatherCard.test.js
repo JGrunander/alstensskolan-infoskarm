@@ -183,4 +183,8 @@ describe('Smallest text in the weather card', () => {
     expect(source).toContain('useFitScale(TILE_TITLE_EM, title, room)');
     expect(source).toContain('useFitScale(NOWCAST_EM, displayText, room)');
   });
+  test('the precipitation icon grew 15 % to 3.45em while the wind icon stayed 3em', () => {
+    expect(source.match(/weatherIconUrl\(nowcastIcon\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3.45');
+    expect(source.match(/weatherIconUrl\('36_vindbyar'\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3');
+  });
 });
