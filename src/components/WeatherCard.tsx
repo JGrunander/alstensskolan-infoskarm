@@ -471,11 +471,14 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   );
 };
 
-// Vinden är EN enhetlig text: "3 m/s O" har samma storlek (2.473em), samma vikt
-// och ligger på samma baslinje. Hela strängen mäts mot den fria bredden efter
-// ikonen så t.ex. "3 m/s SV" krymps i stället för att klippas.
+// Vinden består av vindstyrkan ("3 m/s") i full storlek (2.473em) och en liten
+// kompasspil (0.85×) i stället för riktningsbokstav: pilen pekar åt det håll
+// vinden blåser (från-vind + 180°), upptåg/neråt = norr/söder. Hela raden mäts
+// mot den fria bredden efter ikonen så långa värden krymps i stället för att
+// klippas; pilen har titel med kompassbokstaven.
 const WIND_EM = 2.473;
-const WindText = ({ wind, dir }: { wind: number | null; dir: string | null }) => {
+const WIND_ARROW_FACTOR = 0.85;
+const WindText = ({ wind, dir, dirDeg }: { wind: number | null; dir: string | null; dirDeg?: number | null }) => {
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const room = () => {
     const el = wrapRef.current;
@@ -486,10 +489,18 @@ const WindText = ({ wind, dir }: { wind: number | null; dir: string | null }) =>
     if (!group || !icon) return 0;
     return group.clientWidth - icon.getBoundingClientRect().width - parseFloat(getComputedStyle(group).columnGap) - 2;
   };
-  const text = wind != null ? `${wind} m/s ${dir}` : '–';
-  const fit = useFitScale(WIND_EM, text, room);
+  const valueText = wind != null ? `${wind} m/s` : '–';
+  const fit = useFitScale(WIND_EM, valueText, room);
+  const arrowDeg = dirDeg != null ? (((dirDeg % 360) + 360) % 360) + 180 : null;
   return (
-    <span title={dir ? `${wind} m/s ${dir}` : 'vind'} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${WIND_EM * fit.scale}em` }} className="text-[2.473em] font-extrabold leading-none text-[hsl(var(--weather-ink))] whitespace-nowrap shrink-0 min-w-0">{text}</span>
+    <span title={dir ? `Vind ${wind} m/s från ${dir}` : 'vind'} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${WIND_EM * fit.scale}em` }} className="text-[2.473em] font-extrabold leading-none text-[hsl(var(--weather-ink))] whitespace-nowrap shrink-0 min-w-0 inline-flex items-center">
+      {valueText}
+      {dir && wind != null && (
+        <svg viewBox="0 0 24 24" style={{ width: `${WIND_ARROW_FACTOR}em`, height: `${WIND_ARROW_FACTOR}em`, transform: arrowDeg != null ? `rotate(${arrowDeg}deg)` : undefined }} className="ml-[0.18em] fill-none stroke-[hsl(var(--weather-ink))] stroke-[2.6]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18" /><path d="M5 10l7-7 7 7" />
+        </svg>
+      )}
+    </span>
   );
 };
 
@@ -639,7 +650,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
           </Tile>
           <Tile title="Vind">
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <WindText wind={extras ? extras.wind : null} dir={extras ? windDirectionLabel(extras.windDir) : null} />
+            <WindText wind={extras ? extras.wind : null} dir={extras ? windDirectionLabel(extras.windDir) : null} dirDeg={extras ? extras.windDir : null} />
           </Tile>
           <Tile title="Luftfuktighet">
             <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
