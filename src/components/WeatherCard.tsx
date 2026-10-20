@@ -574,7 +574,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const sunUp = sun?.next === 'sunrise';
   const sunTime = sun?.time ?? null;
   const nowcast = forecast;
-  const nowcastIcon = forecast.icon;
+  const nowcastIcon = forecast.icon ?? todayIcon;
 
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
@@ -604,13 +604,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
           <Tile title="Väder 1h framåt">
-            {nowcastIcon ? (
-              <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.9675em] h-[3.9675em] shrink-0" />
-            ) : (
-              <span aria-hidden="true" className="w-[3.9675em] h-[3.9675em] shrink-0 flex items-center justify-center">
-                <span className="text-[2.142em] font-bold leading-none text-[hsl(var(--weather-ink))]">{nowcast.kind === 'unknown' ? '?' : '–'}</span>
-              </span>
-            )}
+            <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.9675em] h-[3.9675em] shrink-0" />
             <NowcastText text={nowcast.text} active={['rain', 'snow', 'mixed'].includes(nowcast.kind)} />
           </Tile>
           <Tile title="Vind">
