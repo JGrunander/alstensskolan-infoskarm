@@ -452,7 +452,7 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
 
 // Mäter nederbördstexten mot den fria bredden efter ikonen så t.ex.
 // "Regn börjar om ca 15 min" krymps i stället för att radbrytas eller klippas.
-const NOWCAST_EM = 1.863;
+const NOWCAST_EM = 2.142;
 const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const room = () => {
@@ -467,7 +467,7 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   const displayText = nowcastDisplayText(text);
   const fit = useFitScale(NOWCAST_EM, displayText, room);
   return (
-    <span title={text} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${NOWCAST_EM * fit.scale}em` }} className={`text-[1.863em] font-bold leading-tight min-w-0 shrink-0 whitespace-nowrap ${active ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{displayText}</span>
+    <span title={text} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${NOWCAST_EM * fit.scale}em` }} className={`text-[2.142em] font-bold leading-tight min-w-0 shrink-0 whitespace-nowrap ${active ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{displayText}</span>
   );
 };
 
