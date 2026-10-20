@@ -9,7 +9,7 @@
 - [x] Integrera V4 och ready-reserv utan att ändra kort, bilder eller scheman.
 - [x] Kör befintliga tester och kontrollera automatiska byggsignaler.
 - [x] Verifiera TV1–3, alla begärda bredder, 16 motiv, bildfel, påsk och reduced-motion.
-- [ ] Gör all text i väderrutan 15 % större, men temperaturerna (graderna) i Idag/Imorgon helt oförändrade; verifiera TV1–3 vid 1920×1080 i tre- och fyrakortsläge utan klipning, överlapp eller ändrade kortmått.
+- [x] Gör all text i väderrutan 15 % större, men temperaturerna (graderna) i Idag/Imorgon helt oförändrade; verifiera TV1–3 vid 1920×1080 i tre- och fyrakortsläge utan klipning, överlapp eller ändrade kortmått. Dagchip 1.6675→1.918em, vädertext 1.932→2.222em, känns-som-chip 1.825→2.099em, panelrubriker 1.64→1.886em, nederbördsstatus 1.62→1.863em, vindriktning 1.66→1.909em, sol-/vind-/fuktighetsvärden 2.15→2.473em; temperatur 4.485em orörd. Kortmått 584×326px (fyra rutor) och 631×367px (tre rutor) oförändrade, ingen text klippt eller utanför, ingen horisontell rullning. 95 tester godkända, automatisk build OK. Begränsning: "Nederbörd nästa 1h" och "Känns som"-chipen i trekortsvyn är redan så breda att de inte kan växa. Ingen publicering.
 - [x] Redovisa faktisk verifiering i förhandsvisningen; publicera inte.
 - [x] Förstora väderrutans minsta text ("Känns som"-chipen) 15 %; TV1–3 verifierade vid 1920×1080 i tre- och fyrakortsläge. Chip 17,06→19,62px (1.587→1.825em), kortmått 584×326px respektive 631×367px oförändrade vid samma datum, ingen klippt text (scrollW=clientW), ingen horisontell rullning. 32 tester godkända, automatisk build OK. Ingen publicering.
 
