@@ -24,12 +24,13 @@
   text-align: center;
   gap: 0;
 }
-.nameday-four__heart { width: clamp(34px, 13cqw, 49px); height: auto; flex: none; }
+/* Heart and heading are 15 % larger than before (34→39.1px, 10.53→12.11cqw). */
+.nameday-four__heart { width: clamp(39.1px, 14.95cqw, 56.35px); height: auto; flex: none; }
 .nameday-four__label {
   flex: none;
   color: #496e59;
   font-weight: 750;
-  font-size: clamp(20.8px, 10.53cqw, 32.5px);
+  font-size: clamp(23.92px, 12.11cqw, 37.38px);
   line-height: 1.2;
   margin-top: 7px;
   white-space: nowrap;
@@ -74,6 +75,6 @@
 }
 /* On tablet/two-column layouts the box has more width: preserve its centered design. */
 @container (min-width: 410px) {
-  .nameday-four__heart { width: 54px; }
-  .nameday-four__label { font-size: 39px; }
+  .nameday-four__heart { width: 62.1px; }
+  .nameday-four__label { font-size: 44.85px; }
 }
