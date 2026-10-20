@@ -417,10 +417,10 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
   );
 };
 
-// De tre nedersta rutornas texter är 15 % större än tidigare: rubrik 1.64→1.886em,
-// nederbördsstatus 1.62→1.863em och vindriktning 1.66→1.909em. Rubriken mäts i
-// sin avsedda storlek och krymps bara om den inte ryms på en rad — aldrig under
-// FIT_FLOOR — så "Väder 1h framåt" varken radbryts eller klipps.
+// De tre nedersta rutornas texter är 15 % större än tidigare: rubrik 1.64→1.886em
+// och nederbördstatus 1.62→1.863→2.142em. Rubrik och status mäts i sin avsedda
+// storlek och krymps bara om de inte ryms på en rad — aldrig under FIT_FLOOR —
+// så "Väder 1h framåt" varken radbryts eller klipps.
 const TILE_TITLE_EM = 1.886;
 // Presentation only: retain the original forecast/status in data and accessible titles.
 export const weatherDisplayText = (text: string): string => text
