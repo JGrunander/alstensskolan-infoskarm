@@ -131,7 +131,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
   return { isNight: true, next: 'sunrise', time: hm(daily.sunrise[i + 1]) };
 };
 
-type Extras = { wind: number; windRaw?: number; windDir: number; humidity: number; nowcast: Nowcast };
+type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number; nowcast: Nowcast };
 
 const fetchExtras = async (thunder: boolean): Promise<Extras> => {
   const res = await fetch(
@@ -150,7 +150,7 @@ const fetchExtras = async (thunder: boolean): Promise<Extras> => {
   const precip = (d.minutely_15?.precipitation ?? []).slice(idx);
   const snow = (d.minutely_15?.snowfall ?? []).slice(idx);
   return {
-    wind: Math.round(d.current.wind_speed_10m),
+    wind: Number.isFinite(d.current.wind_speed_10m) ? Math.round(d.current.wind_speed_10m) : null,
     windRaw: Number.isFinite(d.current.wind_speed_10m) ? d.current.wind_speed_10m : undefined,
     windDir: d.current.wind_direction_10m,
     humidity: Math.round(d.current.relative_humidity_2m),
@@ -177,7 +177,7 @@ const fetchExtrasYr = async (thunder: boolean): Promise<Extras> => {
   const precip = [quarter, quarter, quarter, quarter];
   const snow = isSnow ? precip : [0, 0, 0, 0];
   return {
-    wind: Math.round(det.wind_speed),
+    wind: Number.isFinite(det.wind_speed) ? Math.round(det.wind_speed) : null,
     windRaw: Number.isFinite(det.wind_speed) ? det.wind_speed : undefined,
     windDir: det.wind_from_direction,
     humidity: Math.round(det.relative_humidity),

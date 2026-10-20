@@ -42,3 +42,8 @@ test('YR retains unrounded 0.4 and original FROM 315', async () => {
   const ex = await createFetchers({properties:{timeseries:[{data:{instant:{details:{wind_speed:0.4,wind_from_direction:315,relative_humidity:70}}}}]}}).fetchExtrasYr(false);
   expect(ex.wind).toBe(0); expect(ex.windRaw).toBe(0.4); expect(ex.windDir).toBe(315);
 });
+test('missing speed never becomes fabricated zero in either source', async () => {
+  const meteo = await createFetchers({current:{wind_speed_10m:null,wind_direction_10m:90,relative_humidity_2m:70}}).fetchExtras(false);
+  const yr = await createFetchers({properties:{timeseries:[{data:{instant:{details:{wind_from_direction:90,relative_humidity:70}}}}]}}).fetchExtrasYr(false);
+  for (const ex of [meteo, yr]) { expect(ex.wind).toBeNull(); expect(ex.windRaw).toBeUndefined(); }
+});
