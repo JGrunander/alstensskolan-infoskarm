@@ -1,5 +1,7 @@
 # Project architecture rules
 
+- Maximize Visste du fact text against its stable remaining body area with measured wrapped bounds and a small banner gap; fit only the fact so the heading, school-date banner and outer card stay unchanged.
+
 - Keep four-card nameday fitting local to Nameday: measure its fixed remaining name area against an unfitted CSS target and apply one common font size; observing the stable area avoids resize feedback and leaves three-card presentation untouched.
 
 - Keep all archived and active weekly animal/insect asset pointers in `src/assets/veckans-djur-insekt/` so TV3 scheduling uses one maintained collection.

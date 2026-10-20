@@ -13,7 +13,7 @@
 .visste-top h3 {margin:0;font-size:calc(clamp(21px,5.7cqw,29px)*var(--visste-fit));font-weight:800;line-height:1.12;}
 .visste-main {flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;padding-top:3px;}
 .visste-theme {font-size:calc(clamp(19px,5.35cqw,27px)*var(--visste-fit));font-weight:800;line-height:1.14;padding-right:3%;overflow-wrap:break-word;}
-.visste-fact {font-size:calc(clamp(18px,5.05cqw,26px)*var(--visste-fit));font-weight:620;line-height:1.18;margin:5px 0 0;overflow-wrap:break-word;}
+.visste-fact {font-size:var(--visste-fact-size,calc(clamp(18px,5.05cqw,26px)*var(--visste-fit)));font-weight:620;line-height:1.18;margin:5px 0 0;overflow-wrap:break-word;}
 /* Deliberate blue school-date banner, inside the preexisting card geometry. */
 .visste-school-banner {
   flex:none; min-width:0; display:grid; grid-template-columns:auto minmax(0,1fr);
