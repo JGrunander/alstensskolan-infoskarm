@@ -187,4 +187,11 @@ describe('Smallest text in the weather card', () => {
     expect(source.match(/weatherIconUrl\(nowcastIcon\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3.45');
     expect(source.match(/weatherIconUrl\('36_vindbyar'\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3');
   });
+  test('the first tile is named "Väder 1h framåt" and wind speed and direction share one line', () => {
+    expect(source).toContain('<Tile title="Väder 1h framåt">');
+    expect(source).not.toContain('<Tile title="Nederbörd nästa 1h">');
+    const wind = source.match(/<Tile title="Vind">[\s\S]*?<\/Tile>/)[0];
+    expect(wind).not.toContain('flex-col');
+    expect(wind).toContain('items-baseline');
+  });
 });
