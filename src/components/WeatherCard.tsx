@@ -471,6 +471,28 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   );
 };
 
+// Vinden är EN enhetlig text: "3 m/s O" har samma storlek (2.473em), samma vikt
+// och ligger på samma baslinje. Hela strängen mäts mot den fria bredden efter
+// ikonen så t.ex. "3 m/s SV" krymps i stället för att klippas.
+const WIND_EM = 2.473;
+const WindText = ({ wind, dir }: { wind: number | null; dir: string | null }) => {
+  const wrapRef = useRef<HTMLSpanElement | null>(null);
+  const room = () => {
+    const el = wrapRef.current;
+    const tile = el?.closest("[data-weather-tile]");
+    if (!el || !tile) return 0;
+    const group = el.parentElement;
+    const icon = group?.firstElementChild;
+    if (!group || !icon) return 0;
+    return group.clientWidth - icon.getBoundingClientRect().width - parseFloat(getComputedStyle(group).columnGap) - 2;
+  };
+  const text = wind != null ? `${wind} m/s ${dir}` : '–';
+  const fit = useFitScale(WIND_EM, text, room);
+  return (
+    <span title={dir ? `${wind} m/s ${dir}` : 'vind'} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${WIND_EM * fit.scale}em` }} className="text-[2.473em] font-extrabold leading-none text-[hsl(var(--weather-ink))] whitespace-nowrap shrink-0 min-w-0">{text}</span>
+  );
+};
+
 const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => {
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
