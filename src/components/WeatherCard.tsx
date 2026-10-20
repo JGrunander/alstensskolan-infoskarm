@@ -610,7 +610,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
           </div>
         )}
 
-        <div data-weather-extras className={`grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 ${compact ? "basis-[36%]" : "basis-[45%]"}`}>
+        <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
           <Tile title="Nederbörd nästa 1h">
             <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3em] h-[3em] shrink-0" />
             <NowcastText text={nowcast?.text ?? '–'} active={!!nowcast && nowcast.kind !== 'none'} />
