@@ -634,15 +634,12 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
           <Tile title="Väder 1h framåt">
-            <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.45em] h-[3.45em] shrink-0" />
+            <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.9675em] h-[3.9675em] shrink-0" />
             <NowcastText text={nowcast?.text ?? '–'} active={!!nowcast && nowcast.kind !== 'none'} />
           </Tile>
           <Tile title="Vind">
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <span className="flex items-baseline justify-center gap-[0.28em] min-w-0 whitespace-nowrap leading-none text-[hsl(var(--weather-ink))]">
-              <span className="text-[2.473em] font-extrabold">{extras ? `${extras.wind} m/s` : '–'}</span>
-              {extras && <span className="text-[1.909em] font-bold">{windDirectionLabel(extras.windDir)}</span>}
-            </span>
+            <WindText wind={extras ? extras.wind : null} dir={extras ? windDirectionLabel(extras.windDir) : null} />
           </Tile>
           <Tile title="Luftfuktighet">
             <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
