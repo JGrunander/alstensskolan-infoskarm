@@ -33,7 +33,7 @@ All colors MUST be HSL.
     --wind-compass-ticks: hsl(208.000 100.000% 97.059%);
     --wind-compass-ring: hsl(214.783 30.131% 44.902%);
     --wind-compass-rose: hsl(214.167 34.286% 41.176%);
-    --wind-compass-letters: hsl(213.333 100.000% 98.235%);
+    --wind-compass-letters: hsl(var(--weather-ink));
     --wind-compass-arrow: hsl(189.231 95.122% 59.804%);
     --wind-compass-muted: hsl(213.600 43.860% 77.647%);
     --wind-compass-arrow-shadow: drop-shadow(0 0 3px hsl(191 100% 58% / 0.5));
