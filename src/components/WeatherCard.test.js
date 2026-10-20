@@ -130,7 +130,7 @@ describe('Idag/Imorgon columns are 15 % larger', () => {
   test('the tile titles, nowcast line and wind direction grew another 15 %', () => {
     expect(em(/text-\[([0-9.]+)em\] font-semibold leading-tight text-\[hsl/)).toBe(1.886);
     expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight min-w-0/)).toBe(1.863);
-    expect(em(/text-\[([0-9.]+)em\] font-bold mt-\[/)).toBe(1.909);
+    expect(em(/text-\[([0-9.]+)em\] font-bold">\{windDirectionLabel/)).toBe(1.909);
   });
 });
 
@@ -186,5 +186,12 @@ describe('Smallest text in the weather card', () => {
   test('the precipitation icon grew 15 % to 3.45em while the wind icon stayed 3em', () => {
     expect(source.match(/weatherIconUrl\(nowcastIcon\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3.45');
     expect(source.match(/weatherIconUrl\('36_vindbyar'\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3');
+  });
+  test('the first tile is named "Väder 1h framåt" and wind speed and direction share one line', () => {
+    expect(source).toContain('<Tile title="Väder 1h framåt">');
+    expect(source).not.toContain('<Tile title="Nederbörd nästa 1h">');
+    const wind = source.match(/<Tile title="Vind">[\s\S]*?<\/Tile>/)[0];
+    expect(wind).not.toContain('flex-col');
+    expect(wind).toContain('items-baseline');
   });
 });
