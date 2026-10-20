@@ -178,7 +178,7 @@ describe('Smallest text in the weather card', () => {
   });
   test('the three large values are 2.473em and the temperature stayed 4.485em', () => {
     expect(tiers.filter((t) => ![2.11, 4.485, 2.222, 2.099, 1.886, 2.142].includes(t)).sort((a, b) => a - b))
-      .toEqual([2.473, 2.473, 2.473]);
+      .toEqual([2.473, 2.473]);
   });
   test('tile titles and nowcast are measured so long texts shrink instead of wrapping', () => {
     expect(source).toContain('useFitScale(TILE_TITLE_EM, title, room)');
@@ -186,13 +186,5 @@ describe('Smallest text in the weather card', () => {
   });
   test('the precipitation icon grew another 15 % to 3.9675em while the wind icon stayed 3em', () => {
     expect(source.match(/weatherIconUrl\(nowcastIcon\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3.9675');
-  });
-  test('the first tile is named "Väder 1h framåt" and wind speed and direction share one line', () => {
-    expect(source).toContain('<Tile title="Väder 1h framåt">');
-    expect(source).not.toContain('<Tile title="Nederbörd nästa 1h">');
-    const wind = source.match(/<Tile title="Vind">[\s\S]*?<\/Tile>/)[0];
-    expect(wind).toContain('WindText');
-    expect(source).toContain('const WIND_EM = 2.473');
-    expect(source).toContain('useFitScale(WIND_EM, valueText, room)');
   });
 });

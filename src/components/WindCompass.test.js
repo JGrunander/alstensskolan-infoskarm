@@ -47,3 +47,8 @@ test('missing speed never becomes fabricated zero in either source', async () =>
   const yr = await createFetchers({properties:{timeseries:[{data:{instant:{details:{wind_from_direction:90,relative_humidity:70}}}}]}}).fetchExtrasYr(false);
   for (const ex of [meteo, yr]) { expect(ex.wind).toBeNull(); expect(ex.windRaw).toBeUndefined(); }
 });
+test("negative wind speed is not retained from either source", async () => {
+  const meteo = await createFetchers({current:{wind_speed_10m:-1,wind_direction_10m:90}}).fetchExtras(false);
+  const yr = await createFetchers({properties:{timeseries:[{data:{instant:{details:{wind_speed:-1,wind_from_direction:90}}}}]}}).fetchExtrasYr(false);
+  for (const ex of [meteo, yr]) { expect(ex.wind).toBeNull(); expect(ex.windRaw).toBeUndefined(); }
+});

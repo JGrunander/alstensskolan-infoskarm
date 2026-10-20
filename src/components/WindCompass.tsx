@@ -35,7 +35,7 @@ export function WindCompass({ fromDegrees, speedMs, className = '', stale = fals
     rotation.current = next;
   }, [target, visible]);
   const label = calm ? 'Vindstilla' : target === null ? 'Vindriktning saknas' : `Vinden blåser mot ${Math.round(target)} grader`;
-  return <svg className={`school-wind-compass ${className}`} viewBox="0 0 400 400" role="img" aria-label={`${label}${stale ? ', sparad väderdata' : ''}`}>
+  return <svg className={`school-wind-compass ${className}`} viewBox="-70 -70 540 540" role="img" aria-label={`${label}${stale ? ', sparad väderdata' : ''}`}>
     <defs><filter id={`${id}-glow`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" /></filter></defs>
     <circle cx="200" cy="200" r="193" fill="var(--wind-compass-face)" />
     <circle cx="200" cy="200" r="187" fill="none" stroke="var(--wind-compass-glow)" strokeWidth="4" filter={`url(#${id}-glow)`} />
@@ -43,9 +43,9 @@ export function WindCompass({ fromDegrees, speedMs, className = '', stale = fals
     {Array.from({length:72},(_,i)=><line key={i} x1="200" y1="20.5" x2="200" y2={i%18===0?33.5:i%6===0?30.5:27} transform={`rotate(${i*5} 200 200)`} stroke="var(--wind-compass-ticks)" strokeWidth={i%18===0?3:i%6===0?1.5:1} />)}
     <circle cx="200" cy="200" r="92.5" fill="none" stroke="var(--wind-compass-ring)" strokeWidth="0.75" />
     {Array.from({length:8},(_,i)=><path key={i} d="M197.5 200L200 80L202.5 200Z" transform={`rotate(${i*45} 200 200)`} fill="var(--wind-compass-rose)" />)}
-    <g fill="var(--wind-compass-letters)" fontFamily="system-ui,sans-serif" fontSize="36" fontWeight="600" textAnchor="middle" dominantBaseline="central"><text x="200" y="56">N</text><text x="344" y="200">Ö</text><text x="200" y="344">S</text><text x="56" y="200">V</text></g>
+    <g fill="var(--wind-compass-letters)" fontFamily="system-ui,sans-serif" fontSize="64" fontWeight="800" textAnchor="middle" dominantBaseline="central"><text x="200" y="-30">N</text><text x="433" y="200">Ö</text><text x="200" y="432">S</text><text x="-33" y="200">V</text></g>
     <g ref={arrow} className="school-wind-compass__arrow" style={{opacity:visible?1:0}}>
-      <g stroke="var(--wind-compass-arrow)" fill="var(--wind-compass-arrow)"><path d="M200 319V98.5" fill="none" strokeWidth="14.5" strokeLinecap="round" /><path d="M200 71.5L223 105.5Q224.5 109.5 220 108L200 100L180 108Q175.5 109.5 177 105.5Z" stroke="none" /></g>
+      <g stroke="var(--wind-compass-arrow)" fill="var(--wind-compass-arrow)"><path d="M200 340V94" fill="none" strokeWidth="28" strokeLinecap="round" /><path d="M200 52L247 120Q250 127 241 124L200 110L159 124Q150 127 153 120Z" stroke="none" /></g>
     </g>
     {!visible && <circle cx="200" cy="200" r={calm?6.5:2.5} fill="var(--wind-compass-muted)" />}
   </svg>;
