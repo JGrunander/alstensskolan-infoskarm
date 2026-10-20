@@ -193,7 +193,7 @@ describe('Smallest text in the weather card', () => {
     expect(wind).not.toContain('flex-col');
     expect(wind).toContain('WindText');
     // Vindstyrkan är full storlek; riktningen är 0.72× mindre men samma rad/baslinje.
-    expect(wind).toContain('WIND_DIR_FACTOR = 0.72');
+    expect(source).toContain('WIND_DIR_FACTOR = 0.72');
     expect(wind).toContain('font-extrabold');
     expect(wind).toMatch(/fontSize: `\$\{WIND_DIR_FACTOR\}em`/);
     expect(source).toContain('const WIND_EM = 2.473');
