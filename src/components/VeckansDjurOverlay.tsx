@@ -1,10 +1,10 @@
+import { useEffect, useState } from "react";
 import DigitalClock from "@/components/DigitalClock";
 import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
 import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
 import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
 import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
 import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
-import ren from "@/assets/veckans-djur-insekt/veckans-djur-ren.png.asset.json";
 import { getTvId } from "@/lib/tvId";
 import { useImageReady } from "@/hooks/use-image-ready";
 
@@ -12,7 +12,10 @@ interface VeckansDjurOverlayProps {
   visible: boolean;
 }
 
-// Veckans fritidsschema för TV 3 – en bild per skoldag.
+// Ligger i public/ och kräver därför ingen genererad .asset.json-fil.
+// Behåll äldre djurbilder (inklusive renen) i bildarkivet.
+const alg = { url: "/veckans-djur-insekt/veckans-djur-alg.png" } as const;
+
 const DAY_IMAGES = {
   1: { image: fritidsMandag, alt: "Fritidsschema – måndag" },
   2: { image: fritidsTisdag, alt: "Fritidsschema – tisdag" },
@@ -21,9 +24,8 @@ const DAY_IMAGES = {
   5: { image: fritidsFredag, alt: "Fritidsschema – fredag" },
 } as const;
 
-// Veckans djur/insekt (renen) ersätter fritidsschemabilden på TV 3
-// från fredag 13:00 till söndag 23:59, då infoskärmen/fritidsschemat
-// tar över igen. Tidigare bilder ligger arkiverade i samma bildsamling.
+// Samma veckoschema som före uppdateringen: fre 13:00 till sön 23:59
+// (bytet sker vid 23:59:00). Tiden avläses i skärmens lokala tidszon.
 const isVeckansDjurActive = (now: Date): boolean => {
   const day = now.getDay();
   const hour = now.getHours();
@@ -33,24 +35,28 @@ const isVeckansDjurActive = (now: Date): boolean => {
   return false;
 };
 
-// Väljer rätt dagsbild. Bytet sker kl. 06:00 varje morgon, dvs. före 06:00
-// på måndag visas fortfarande fredagsbilden. Helger visar måndagsbilden.
+// Ordinarie fritidsschemabild växlar kl. 06:00 på vardagar.
 const getDayImage = (now: Date) => {
   const day = now.getDay();
   const beforeSwitch = now.getHours() < 6;
 
-  if (isVeckansDjurActive(now)) return { image: ren, alt: "Veckans djur/insekt – Ren" };
+  if (isVeckansDjurActive(now)) return { image: alg, alt: "Veckans djur/insekt – Älg" };
   if (day === 0 || day === 6) return DAY_IMAGES[1];
   if (day === 1 && beforeSwitch) return DAY_IMAGES[5];
   if (beforeSwitch) return DAY_IMAGES[(day - 1) as 1 | 2 | 3 | 4];
   return DAY_IMAGES[day as 1 | 2 | 3 | 4 | 5];
 };
 
-
-// Visas ENDAST på TV 3. Bilden fyller skärmen i 16:9-format och tonas in/ut
-// beroende på visible-prop från rotationen i Index.tsx.
+// TV3 växlar mellan huvudskärm 25 s och fritids-/djurbild 20 s.
+// Rotationen styrs fortfarande av Index.tsx – ändra inte den där.
 const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
-  const now = new Date();
+  // Uppdatera bildvalet vid schemagränser även utan omrendering av Index.
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 15_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const { image, alt } = getDayImage(now);
   const ready = useImageReady(image.url);
   if (getTvId() !== 3) return null;
@@ -73,7 +79,15 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
         />
         <DigitalClock
           size="large"
-          className={isFritidsSchema ? "top-4 left-4" : "bottom-4 right-4"}
+          // Fritidsschema: oförändrat uppe till vänster.
+          // Älg: uppe till höger i den mörkgröna toppremsan, utan att täcka fakta.
+          className={isFritidsSchema ? "top-4 left-4" : "top-2 right-4"}
+          // DigitalClock använder inline transform; skala därför via style,
+          // INTE med Tailwind-klassen scale-*, som annars skulle skrivas över.
+          style={isFritidsSchema ? undefined : {
+            transform: "scale(0.84)",
+            transformOrigin: "top right",
+          }}
         />
       </div>
     </div>
