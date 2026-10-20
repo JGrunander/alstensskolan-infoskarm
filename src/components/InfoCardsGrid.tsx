@@ -2,7 +2,7 @@ import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
 import { FourCardEarlyClosing } from "@/components/FourCardSpecials";
-import VissteDuCard, { getVissteDuEvent } from "@/components/VissteDuCard";
+import VissteDuCard, { getVissteDuEvent, stockholmDateKey } from "@/components/VissteDuCard";
 import "./InfoCardsGrid.four.css";
 import WeatherCard from "@/components/WeatherCard";
 import { Card } from "@/components/ui/card";
@@ -199,6 +199,14 @@ const getAptDayLabel = (aptDate: Date): string => {
 };
 
 const InfoCardsGrid = () => {
+  const [stockholmDayKey, setStockholmDayKey] = useState(() => stockholmDateKey(new Date()));
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const next = stockholmDateKey(new Date());
+      setStockholmDayKey(previous => previous === next ? previous : next);
+    }, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
   const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [weekKey, setWeekKey] = useState<string>(getSchoolWeekStart().toISOString());
@@ -348,7 +356,7 @@ const InfoCardsGrid = () => {
   const showSkolavslutningBase = isSkolavslutningWindow();
   const hasSpecialDaysData = displayDays.length > 0;
   // Curated 2026/2027 "Visste du?"-theme day (school-local date); early closing wins the slot below.
-  const vissteDuEvent = getVissteDuEvent(new Date(), false);
+  const vissteDuEvent = getVissteDuEvent(new Date(`${stockholmDayKey}T12:00:00Z`), false);
   // No generic fallback: without a curated theme day or an active notice the grid stays in three-card mode.
   const showSpecialCard = vissteDuEvent !== null || isAptWeek || hasWeeklyEvents || isVikinga || showSkolavslutningBase;
   const isThreeCardLayout = !showSpecialCard;

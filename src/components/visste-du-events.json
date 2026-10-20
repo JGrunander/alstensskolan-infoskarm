@@ -15,7 +15,11 @@
     "weekStartDate": "2026-10-19",
     "lastDisplayDate": "2026-10-23",
     "dayOfWeek": "lördag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 100
   },
   {
     "displayDate": "2026-11-10",
@@ -33,7 +37,11 @@
     "weekStartDate": "2026-11-09",
     "lastDisplayDate": "2026-11-10",
     "dayOfWeek": "tisdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 78
   },
   {
     "displayDate": "2026-11-16",
@@ -51,7 +59,11 @@
     "weekStartDate": "2026-11-16",
     "lastDisplayDate": "2026-11-16",
     "dayOfWeek": "måndag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 86
   },
   {
     "displayDate": "2026-11-19",
@@ -69,7 +81,11 @@
     "weekStartDate": "2026-11-16",
     "lastDisplayDate": "2026-11-19",
     "dayOfWeek": "torsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 60
   },
   {
     "displayDate": "2026-11-20",
@@ -87,7 +103,11 @@
     "weekStartDate": "2026-11-16",
     "lastDisplayDate": "2026-11-20",
     "dayOfWeek": "fredag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 99
   },
   {
     "displayDate": "2026-12-03",
@@ -105,7 +125,11 @@
     "weekStartDate": "2026-11-30",
     "lastDisplayDate": "2026-12-03",
     "dayOfWeek": "torsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 98
   },
   {
     "displayDate": "2026-12-10",
@@ -123,7 +147,11 @@
     "weekStartDate": "2026-12-07",
     "lastDisplayDate": "2026-12-10",
     "dayOfWeek": "torsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 96
   },
   {
     "displayDate": "2026-12-10",
@@ -141,7 +169,11 @@
     "weekStartDate": "2026-12-07",
     "lastDisplayDate": "2026-12-08",
     "dayOfWeek": "torsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 95
   },
   {
     "displayDate": "2026-12-11",
@@ -159,7 +191,11 @@
     "weekStartDate": "2026-12-07",
     "lastDisplayDate": "2026-12-11",
     "dayOfWeek": "söndag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 100
   },
   {
     "displayDate": "2027-01-27",
@@ -177,7 +213,11 @@
     "weekStartDate": "2027-01-25",
     "lastDisplayDate": "2027-01-27",
     "dayOfWeek": "onsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 99
   },
   {
     "displayDate": "2027-02-05",
@@ -195,7 +235,11 @@
     "weekStartDate": "2027-02-01",
     "lastDisplayDate": "2027-02-05",
     "dayOfWeek": "lördag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 96
   },
   {
     "displayDate": "2027-02-09",
@@ -213,7 +257,11 @@
     "weekStartDate": "2027-02-08",
     "lastDisplayDate": "2027-02-09",
     "dayOfWeek": "tisdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 91
   },
   {
     "displayDate": "2027-02-11",
@@ -231,7 +279,11 @@
     "weekStartDate": "2027-02-08",
     "lastDisplayDate": "2027-02-11",
     "dayOfWeek": "torsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 93
   },
   {
     "displayDate": "2027-02-12",
@@ -249,7 +301,11 @@
     "weekStartDate": "2027-02-08",
     "lastDisplayDate": "2027-02-12",
     "dayOfWeek": "söndag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 88
   },
   {
     "displayDate": "2027-02-19",
@@ -267,7 +323,11 @@
     "weekStartDate": "2027-02-15",
     "lastDisplayDate": "2027-02-19",
     "dayOfWeek": "söndag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 97
   },
   {
     "displayDate": "2027-03-08",
@@ -285,7 +345,11 @@
     "weekStartDate": "2027-03-08",
     "lastDisplayDate": "2027-03-08",
     "dayOfWeek": "måndag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 93
   },
   {
     "displayDate": "2027-03-12",
@@ -303,7 +367,11 @@
     "weekStartDate": "2027-03-08",
     "lastDisplayDate": "2027-03-12",
     "dayOfWeek": "söndag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 95
   },
   {
     "displayDate": "2027-03-19",
@@ -321,7 +389,11 @@
     "weekStartDate": "2027-03-15",
     "lastDisplayDate": "2027-03-19",
     "dayOfWeek": "söndag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 100
   },
   {
     "displayDate": "2027-03-22",
@@ -339,7 +411,11 @@
     "weekStartDate": "2027-03-22",
     "lastDisplayDate": "2027-03-22",
     "dayOfWeek": "måndag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 94
   },
   {
     "displayDate": "2027-03-25",
@@ -357,7 +433,11 @@
     "weekStartDate": "2027-03-22",
     "lastDisplayDate": "2027-03-25",
     "dayOfWeek": "torsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 80
   },
   {
     "displayDate": "2027-04-02",
@@ -375,7 +455,11 @@
     "weekStartDate": "2027-03-29",
     "lastDisplayDate": "2027-04-02",
     "dayOfWeek": "fredag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 98
   },
   {
     "displayDate": "2027-04-07",
@@ -393,7 +477,11 @@
     "weekStartDate": "2027-04-05",
     "lastDisplayDate": "2027-04-07",
     "dayOfWeek": "onsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 90
   },
   {
     "displayDate": "2027-04-22",
@@ -411,7 +499,11 @@
     "weekStartDate": "2027-04-19",
     "lastDisplayDate": "2027-04-22",
     "dayOfWeek": "torsdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 95
   },
   {
     "displayDate": "2027-04-23",
@@ -429,7 +521,11 @@
     "weekStartDate": "2027-04-19",
     "lastDisplayDate": "2027-04-23",
     "dayOfWeek": "fredag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 99
   },
   {
     "displayDate": "2027-04-30",
@@ -447,7 +543,11 @@
     "weekStartDate": "2027-04-26",
     "lastDisplayDate": "2027-04-30",
     "dayOfWeek": "fredag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 86
   },
   {
     "displayDate": "2027-05-21",
@@ -465,7 +565,11 @@
     "weekStartDate": "2027-05-17",
     "lastDisplayDate": "2027-05-20",
     "dayOfWeek": "lördag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 99
   },
   {
     "displayDate": "2027-05-21",
@@ -483,7 +587,11 @@
     "weekStartDate": "2027-05-17",
     "lastDisplayDate": "2027-05-21",
     "dayOfWeek": "fredag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 96
   },
   {
     "displayDate": "2027-06-04",
@@ -501,7 +609,11 @@
     "weekStartDate": "2027-05-31",
     "lastDisplayDate": "2027-06-04",
     "dayOfWeek": "söndag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 100
   },
   {
     "displayDate": "2027-06-04",
@@ -519,7 +631,11 @@
     "weekStartDate": "2027-05-31",
     "lastDisplayDate": "2027-06-01",
     "dayOfWeek": "lördag",
-    "observedOnWeekend": true
+    "observedOnWeekend": true,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 97
   },
   {
     "displayDate": "2027-06-08",
@@ -537,6 +653,10 @@
     "weekStartDate": "2027-06-07",
     "lastDisplayDate": "2027-06-08",
     "dayOfWeek": "tisdag",
-    "observedOnWeekend": false
+    "observedOnWeekend": false,
+    "enabled": true,
+    "schoolDateOverride": null,
+    "schoolMessage": null,
+    "schoolPriority": 85
   }
 ]
