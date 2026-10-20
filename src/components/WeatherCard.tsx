@@ -417,7 +417,11 @@ export const weatherDisplayText = (text: string): string => text
   .replace('Underkylt duggregn', 'Underkylt regn');
 export const nowcastDisplayText = (text: string): string => text
   .replace(' börjar om ca ', ' om ca ')
-  .replace(' slutar om ca ', ' slutar ca ');
+  .replace(' slutar om ca ', ' slutar ca ')
+  // Rubriken säger redan "1h framåt"; korta bara den visade texten så den ryms.
+  .replace(' nästa timme', '')
+  .replace(' väntas inom ca ', ' inom ca ')
+  .replace(' i timprognosen', ' (timprognos)');
 const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => {
   const tileRef = useRef<HTMLDivElement | null>(null);
   const room = () => {
@@ -604,7 +608,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
               <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.9675em] h-[3.9675em] shrink-0" />
             ) : (
               <span aria-hidden="true" className="w-[3.9675em] h-[3.9675em] shrink-0 flex items-center justify-center">
-                {nowcast.kind === 'unknown' ? '?' : '–'}
+                <span className="text-[2.142em] font-bold leading-none text-[hsl(var(--weather-ink))]">{nowcast.kind === 'unknown' ? '?' : '–'}</span>
               </span>
             )}
             <NowcastText text={nowcast.text} active={['rain', 'snow', 'mixed'].includes(nowcast.kind)} />
