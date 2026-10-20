@@ -420,7 +420,7 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
 // De tre nedersta rutornas texter är 15 % större än tidigare: rubrik 1.64→1.886em,
 // nederbördsstatus 1.62→1.863em och vindriktning 1.66→1.909em. Rubriken mäts i
 // sin avsedda storlek och krymps bara om den inte ryms på en rad — aldrig under
-// FIT_FLOOR — så "Nederbörd nästa 1h" varken radbryts eller klipps.
+// FIT_FLOOR — så "Väder 1h framåt" varken radbryts eller klipps.
 const TILE_TITLE_EM = 1.886;
 // Presentation only: retain the original forecast/status in data and accessible titles.
 export const weatherDisplayText = (text: string): string => text
@@ -611,15 +611,15 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
-          <Tile title="Nederbörd nästa 1h">
+          <Tile title="Väder 1h framåt">
             <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.45em] h-[3.45em] shrink-0" />
             <NowcastText text={nowcast?.text ?? '–'} active={!!nowcast && nowcast.kind !== 'none'} />
           </Tile>
           <Tile title="Vind">
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <span className="flex flex-col items-center text-center leading-none text-[hsl(var(--weather-ink))] min-w-0">
-              <span className="text-[2.473em] font-extrabold whitespace-nowrap">{extras ? `${extras.wind} m/s` : '–'}</span>
-              {extras && <span className="text-[1.909em] font-bold mt-[0.15em]">{windDirectionLabel(extras.windDir)}</span>}
+            <span className="flex items-baseline justify-center gap-[0.28em] min-w-0 whitespace-nowrap leading-none text-[hsl(var(--weather-ink))]">
+              <span className="text-[2.473em] font-extrabold">{extras ? `${extras.wind} m/s` : '–'}</span>
+              {extras && <span className="text-[1.909em] font-bold">{windDirectionLabel(extras.windDir)}</span>}
             </span>
           </Tile>
           <Tile title="Luftfuktighet">
