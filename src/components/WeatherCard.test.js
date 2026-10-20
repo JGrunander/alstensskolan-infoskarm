@@ -119,7 +119,7 @@ describe('Idag/Imorgon columns are 15 % larger', () => {
   test('the day chip, temperature, weather word and feels-like chip are exactly 15 % up', () => {
     expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*bg-\[hsl\(var\(--weather-chip\)\)\]/)).toBeCloseTo(1.45 * 1.15, 4);
     expect(em(/text-\[([0-9.]+)em\] font-extrabold leading-none/)).toBeCloseTo(3.9 * 1.15, 4);
-    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*break-words/)).toBeCloseTo(1.68 * 1.15, 4);
+    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*mt-\[0.05em\]/)).toBeCloseTo(1.68 * 1.15, 4);
     expect(em(/text-\[([0-9.]+)em\] font-semibold whitespace-nowrap/)).toBeCloseTo(1.38 * 1.15, 4);
   });
   test('the day icons are exactly 15 % larger', () => {
@@ -153,7 +153,7 @@ describe('Weather text never wraps to a second line', () => {
     expect(fitScale(0, 186.6)).toBe(1);
   });
   test('the description and the feels-like chip are measured before they are drawn', () => {
-    expect(source).toContain('useFitScale(1.932, day.description, room)');
+    expect(source).toContain('useFitScale(1.932, description, room)');
     expect(source).toContain('useFitScale(1.587, feelsText, room)');
     expect(source).toContain('new ResizeObserver(measure)');
   });
@@ -179,6 +179,6 @@ describe('Smallest text in the weather card', () => {
   });
   test('tile titles and nowcast are measured so long texts shrink instead of wrapping', () => {
     expect(source).toContain('useFitScale(TILE_TITLE_EM, title, room)');
-    expect(source).toContain('useFitScale(NOWCAST_EM, text, room)');
+    expect(source).toContain('useFitScale(NOWCAST_EM, displayText, room)');
   });
 });
