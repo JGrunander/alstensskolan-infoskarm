@@ -590,7 +590,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
-        <div data-weather-forecast className="flex items-stretch gap-[1em]">
+        <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
           <DayColumn label="Idag" day={today} icon={todayIcon} />
           <div className="w-px bg-border shrink-0" />
           <DayColumn label="Imorgon" day={weather.tomorrow} icon={tomorrowIcon} />
@@ -610,7 +610,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
           </div>
         )}
 
-        <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] flex-1 min-h-0">
+        <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
           <Tile title="Nederbörd nästa 1h">
             <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3em] h-[3em] shrink-0" />
             <NowcastText text={nowcast?.text ?? '–'} active={!!nowcast && nowcast.kind !== 'none'} />
