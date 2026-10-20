@@ -130,7 +130,7 @@ describe('Idag/Imorgon columns are 15 % larger', () => {
   test('the tile titles, nowcast line and wind direction grew another 15 %', () => {
     expect(em(/text-\[([0-9.]+)em\] font-semibold leading-tight text-\[hsl/)).toBe(1.886);
     expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight min-w-0/)).toBe(1.863);
-    expect(em(/text-\[([0-9.]+)em\] font-bold mt-\[/)).toBe(1.909);
+    expect(em(/text-\[([0-9.]+)em\] font-bold">\{windDirectionLabel/)).toBe(1.909);
   });
 });
 
