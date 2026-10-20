@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
+import { WindCompass } from "./WindCompass";
 import sunriseIcon from "@/assets/icons/sunrise.svg";
 import sunsetIcon from "@/assets/sunset-icon.png";
 
@@ -130,7 +131,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
   return { isNight: true, next: 'sunrise', time: hm(daily.sunrise[i + 1]) };
 };
 
-type Extras = { wind: number; windDir: number; humidity: number; nowcast: Nowcast };
+type Extras = { wind: number; windRaw?: number; windDir: number; humidity: number; nowcast: Nowcast };
 
 const fetchExtras = async (thunder: boolean): Promise<Extras> => {
   const res = await fetch(
@@ -150,6 +151,7 @@ const fetchExtras = async (thunder: boolean): Promise<Extras> => {
   const snow = (d.minutely_15?.snowfall ?? []).slice(idx);
   return {
     wind: Math.round(d.current.wind_speed_10m),
+    windRaw: Number.isFinite(d.current.wind_speed_10m) ? d.current.wind_speed_10m : undefined,
     windDir: d.current.wind_direction_10m,
     humidity: Math.round(d.current.relative_humidity_2m),
     nowcast: getNowcast(precip, snow, thunder),
@@ -176,6 +178,7 @@ const fetchExtrasYr = async (thunder: boolean): Promise<Extras> => {
   const snow = isSnow ? precip : [0, 0, 0, 0];
   return {
     wind: Math.round(det.wind_speed),
+    windRaw: Number.isFinite(det.wind_speed) ? det.wind_speed : undefined,
     windDir: det.wind_from_direction,
     humidity: Math.round(det.relative_humidity),
     nowcast: getNowcast(precip, snow, thunder),
@@ -471,36 +474,50 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   );
 };
 
-// Vinden består av vindstyrkan ("3 m/s") i full storlek (2.473em) och en liten
-// kompasspil (0.85×) i stället för riktningsbokstav: pilen pekar åt det håll
-// vinden blåser (från-vind + 180°), upptåg/neråt = norr/söder. Hela raden mäts
-// mot den fria bredden efter ikonen så långa värden krymps i stället för att
-// klippas; pilen har titel med kompassbokstaven.
+// Reserve compass space before fitting the unfitted value against the stable row.
 const WIND_EM = 2.473;
-const WIND_ARROW_FACTOR = 0.85;
-const WindText = ({ wind, dir, dirDeg }: { wind: number | null; dir: string | null; dirDeg?: number | null }) => {
-  const wrapRef = useRef<HTMLSpanElement | null>(null);
+const WindText = ({ wind, dirDeg, speedMs }: { wind: number | null; dirDeg?: number | null; speedMs?: number }) => {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const slotRef = useRef<HTMLDivElement | null>(null);
+  const [compassSize, setCompassSize] = useState(0);
   const room = () => {
-    const el = wrapRef.current;
-    const tile = el?.closest("[data-weather-tile]");
-    if (!el || !tile) return 0;
-    const group = el.parentElement;
-    const icon = group?.firstElementChild;
-    if (!group || !icon) return 0;
-    return group.clientWidth - icon.getBoundingClientRect().width - parseFloat(getComputedStyle(group).columnGap) - 2;
+    const row = rowRef.current;
+    if (!row) return 0;
+    const base = parseFloat(getComputedStyle(row).fontSize);
+    // 3em picture + original 0.4em gap + 3em compass + symmetric 0.2em safety.
+    return row.clientWidth - (3 + 0.4 + 3 + 0.4) * base - 2;
   };
-  const valueText = wind != null ? `${wind} m/s` : '–';
+  const valueText = wind != null && Number.isFinite(wind) ? `${wind} m/s` : '–';
   const fit = useFitScale(WIND_EM, valueText, room);
-  const arrowDeg = dirDeg != null ? (((dirDeg % 360) + 360) % 360) + 180 : null;
+  useEffect(() => {
+    const slot = slotRef.current;
+    const row = rowRef.current;
+    if (!slot || !row) return;
+    let raf = 0;
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const base = parseFloat(getComputedStyle(row).fontSize);
+        const next = Math.max(0, Math.min(4.2 * base, slot.clientWidth - 0.4 * base, slot.clientHeight - 0.4 * base));
+        setCompassSize(old => Math.abs(old - next) < 0.1 ? old : next);
+      });
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(row);
+    ro.observe(slot);
+    measure();
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, [valueText, fit.scale]);
   return (
-    <span title={dir ? `Vind ${wind} m/s från ${dir}` : 'vind'} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${WIND_EM * fit.scale}em` }} className="text-[2.473em] font-extrabold leading-none text-[hsl(var(--weather-ink))] whitespace-nowrap shrink-0 min-w-0 inline-flex items-center">
-      {valueText}
-      {dir && wind != null && (
-        <svg viewBox="0 0 24 24" style={{ width: `${WIND_ARROW_FACTOR}em`, height: `${WIND_ARROW_FACTOR}em`, transform: arrowDeg != null ? `rotate(${arrowDeg}deg)` : undefined }} className="ml-[0.18em] fill-none stroke-[hsl(var(--weather-ink))] stroke-[2.6]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v18" /><path d="M5 10l7-7 7 7" />
-        </svg>
-      )}
-    </span>
+    <div ref={rowRef} data-weather-fit-area className="school-wind-row">
+      <img src={weatherIconUrl('36_vindbyar')} alt="" className="school-wind-picture" />
+      <span ref={fit.ref} style={{ fontSize: `${WIND_EM * fit.scale}em` }} className="text-[2.473em] font-extrabold leading-none text-[hsl(var(--weather-ink))] whitespace-nowrap shrink-0 min-w-0">{valueText}</span>
+      <div ref={slotRef} className="school-wind-slot">
+        {compassSize > 0 && <span className="school-wind-size" style={{ width: compassSize, height: compassSize }}>
+          <WindCompass fromDegrees={dirDeg} speedMs={speedMs} />
+        </span>}
+      </div>
+    </div>
   );
 };
 
@@ -649,8 +666,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
             <NowcastText text={nowcast?.text ?? '–'} active={!!nowcast && nowcast.kind !== 'none'} />
           </Tile>
           <Tile title="Vind">
-            <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <WindText wind={extras ? extras.wind : null} dir={extras ? windDirectionLabel(extras.windDir) : null} dirDeg={extras ? extras.windDir : null} />
+            <WindText wind={extras ? extras.wind : null} dirDeg={extras?.windDir} speedMs={extras?.windRaw} />
           </Tile>
           <Tile title="Luftfuktighet">
             <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
