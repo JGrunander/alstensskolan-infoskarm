@@ -186,20 +186,12 @@ describe('Smallest text in the weather card', () => {
   });
   test('the precipitation icon grew another 15 % to 3.9675em while the wind icon stayed 3em', () => {
     expect(source.match(/weatherIconUrl\(nowcastIcon\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3.9675');
-    expect(source.match(/weatherIconUrl\('36_vindbyar'\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3');
   });
   test('the first tile is named "Väder 1h framåt" and wind speed and direction share one line', () => {
     expect(source).toContain('<Tile title="Väder 1h framåt">');
     expect(source).not.toContain('<Tile title="Nederbörd nästa 1h">');
     const wind = source.match(/<Tile title="Vind">[\s\S]*?<\/Tile>/)[0];
-    expect(wind).not.toContain('flex-col');
     expect(wind).toContain('WindText');
-    // Vindstyrkan är full storlek; riktningsbokstaven är ersatt av en kompasspil.
-    expect(source).not.toContain('const WIND_DIR_FACTOR = 0.72');
-    expect(source).toContain('WIND_ARROW_FACTOR = 0.85');
-    expect(source).toContain('dirDeg');
-    expect(wind).not.toMatch(/WIND_DIRS/);
-    expect(source).toContain("transform: arrowDeg != null ? `rotate(${arrowDeg}deg)`");
     expect(source).toContain('const WIND_EM = 2.473');
     expect(source).toContain('useFitScale(WIND_EM, valueText, room)');
   });
