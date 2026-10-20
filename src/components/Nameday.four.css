@@ -29,7 +29,7 @@
   flex: none;
   color: #496e59;
   font-weight: 750;
-  font-size: clamp(16px, 8.1cqw, 25px);
+  font-size: clamp(20.8px, 10.53cqw, 32.5px);
   line-height: 1.2;
   margin-top: 7px;
   white-space: nowrap;
@@ -75,5 +75,5 @@
 /* On tablet/two-column layouts the box has more width: preserve its centered design. */
 @container (min-width: 410px) {
   .nameday-four__heart { width: 54px; }
-  .nameday-four__label { font-size: 30px; }
+  .nameday-four__label { font-size: 39px; }
 }

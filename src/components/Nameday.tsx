@@ -139,7 +139,7 @@ const Nameday = ({ large = false, compact = false }: NamedayProps) => {
     <Card className="px-3 pt-0 pb-3 2xl:px-4 2xl:pt-0 2xl:pb-4 bg-gradient-to-br from-accent/10 to-accent/5 border-accent/20 h-full flex items-start justify-center overflow-visible">
       <div className="flex flex-col items-center text-center gap-2 2xl:gap-3" style={{ marginTop: "1mm" }}>
         <Heart />
-        <p className={`${large ? "text-[2.25rem] 2xl:text-[3.25rem]" : "text-[2rem] 2xl:text-[3rem]"} text-muted-foreground font-bold`}>
+        <p className={`${large ? "text-[2.925rem] 2xl:text-[4.225rem]" : "text-[2.6rem] 2xl:text-[3.9rem]"} text-muted-foreground font-bold`}>
           Namnsdag
         </p>
         <p className={`${large ? "text-[2.8rem] 2xl:text-[3.85rem]" : "text-[2.5rem] 2xl:text-[3.5rem]"} max-w-full font-bold leading-tight text-foreground`}>
