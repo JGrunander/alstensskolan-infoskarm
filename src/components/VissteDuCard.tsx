@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import events from "./visste-du-events.json";
 import "./visste-du.css";
 
@@ -20,6 +20,10 @@ export interface VissteDuEvent {
   lastDisplayDate: string;
   dayOfWeek: string;
   observedOnWeekend: boolean;
+  enabled?: boolean;
+  schoolDateOverride?: string | null;
+  schoolMessage?: string | null;
+  schoolPriority?: number;
 }
 
 type Props = { date?: Date; earlyClosingActive?: boolean };
@@ -47,37 +51,113 @@ export function swedishWeekday(key: string): string {
 }
 
 /**
- * Weekly logic: a theme shows from the Monday of its calendar week
- * (weekStartDate) through lastDisplayDate (the theme day, or Friday for
- * weekend themes). Weekends and early closings show nothing; the theme whose display window ends first wins (so every day in a shared week gets its turn), then highest rank.
+ * School theme selection, Stockholm local dates. All dates use YYYY-MM-DD only.
+ * A maximum of ONE weekday theme is selected in each ISO school week.
+ * Exception: ONE earlier Mon-Thu theme + ONE chosen weekend theme on Friday.
+ * Never rotate or combine themes. The priority field is curated for F-6 pupils.
  */
-export function getVissteDuEvent(date: Date, earlyClosingActive = false): VissteDuEvent | null {
-  if (earlyClosingActive) return null;
-  const key = stockholmDateKey(date);
-  const utcWeekday = new Date(`${key}T12:00:00Z`).getUTCDay();
-  if (utcWeekday === 0 || utcWeekday === 6) return null;
-  return (events as VissteDuEvent[])
-    .filter((e) => key >= e.weekStartDate && key <= e.lastDisplayDate)
-    .sort((a, b) => a.lastDisplayDate.localeCompare(b.lastDisplayDate) || b.rank - a.rank || a.title.localeCompare(b.title, "sv"))[0] ?? null;
+function validDateKey(key: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+  const d = new Date(`${key}T12:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === key;
 }
 
-/** "Idag är det X" on the theme day, otherwise "På <event weekday> är det X". */
-export function eventHeading(event: VissteDuEvent, date: Date): string {
-  const key = stockholmDateKey(date);
-  const theme = event.title.startsWith("Rocka sockorna") ? "Rocka sockorna" : event.title;
-  const when = key === event.observedDate ? "Idag" : `På ${event.dayOfWeek}`;
-  return `${when} är det ${theme}!`;
+function shiftDays(key: string, days: number): string {
+  const d = new Date(`${key}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function schoolMonday(key: string): string {
+  const weekday = new Date(`${key}T12:00:00Z`).getUTCDay();
+  return shiftDays(key, -(weekday === 0 ? 6 : weekday - 1));
+}
+
+/** An invalid override hides the event instead of silently advertising the wrong date. */
+export function schoolDateForEvent(event: VissteDuEvent): string | null {
+  if (event.enabled === false || !validDateKey(event.observedDate)) return null;
+  const override = event.schoolDateOverride?.trim() ?? '';
+  if (override) {
+    if (!validDateKey(override)) return null;
+    const dow = new Date(`${override}T12:00:00Z`).getUTCDay();
+    if (dow === 0 || dow === 6) return null;
+    return override;
+  }
+  const officialDow = new Date(`${event.observedDate}T12:00:00Z`).getUTCDay();
+  if (officialDow === 6) return shiftDays(event.observedDate, -1);
+  if (officialDow === 0) return shiftDays(event.observedDate, -2);
+  return event.observedDate;
+}
+
+type ThemeCandidate = { event: VissteDuEvent; schoolDate: string; weekend: boolean };
+type ThemeSlot = ThemeCandidate & { startDate: string; endDate: string };
+
+function compareCandidates(a: ThemeCandidate, b: ThemeCandidate): number {
+  return (b.event.schoolPriority ?? b.event.rank ?? 0) - (a.event.schoolPriority ?? a.event.rank ?? 0)
+    || a.schoolDate.localeCompare(b.schoolDate)
+    || a.event.title.localeCompare(b.event.title, 'sv');
 }
 
 /**
- * Tells the pupils when the theme day is at school: the actual theme day, or
- * the school day it is lifted on when that day falls on a weekend.
+ * Resolve collisions BEFORE deciding what to display on each day. This makes
+ * the highest-priority theme stable all week, not dependent on the current day.
+ * If there is a chosen Sat/Sun theme brought to Friday, at most one weekday
+ * theme may precede it; other candidates are discarded, NOT rotated.
  */
-export function observedLine(event: VissteDuEvent, date: Date): string {
-  const schoolDay = event.observedOnWeekend ? event.lastDisplayDate : event.observedDate;
-  if (!event.observedOnWeekend && stockholmDateKey(date) === schoolDay) return "";
-  return `Temadagen är nu på ${swedishWeekday(schoolDay)} den ${swedishDate(schoolDay)}`;
+export function selectSchoolWeekThemes(registry: VissteDuEvent[], mondayKey: string): ThemeSlot[] {
+  const candidates: ThemeCandidate[] = registry.flatMap(event => {
+    const schoolDate = schoolDateForEvent(event);
+    if (!schoolDate || schoolMonday(schoolDate) !== mondayKey) return [];
+    const officialDow = new Date(`${event.observedDate}T12:00:00Z`).getUTCDay();
+    const schoolDow = new Date(`${schoolDate}T12:00:00Z`).getUTCDay();
+    return [{ event, schoolDate, weekend: (officialDow === 6 || officialDow === 0) && schoolDow === 5 }];
+  });
+  if (!candidates.length) return [];
+  const weekends = candidates.filter(c => c.weekend).sort(compareCandidates);
+  const fridayWeekdays = candidates.filter(c => !c.weekend && c.schoolDate === shiftDays(mondayKey, 4)).sort(compareCandidates);
+  const beforeFriday = candidates.filter(c => !c.weekend && c.schoolDate < shiftDays(mondayKey, 4)).sort(compareCandidates);
+  // If a Friday weekday is MORE relevant to F-6 than the weekend candidate,
+  // that weekday wins. Never privilege a lower-ranked weekend theme over it.
+  const weekendFridayWins = weekends.length > 0 &&
+    (!fridayWeekdays.length || compareCandidates(weekends[0], fridayWeekdays[0]) <= 0);
+
+  if (weekendFridayWins) {
+    const friday = weekends[0]; // only ONE weekend theme, even when both Sat and Sun have themes
+    const earlier = beforeFriday[0];
+    return [
+      ...(earlier ? [{ ...earlier, startDate: mondayKey, endDate: earlier.schoolDate }] : []),
+      { ...friday, startDate: earlier ? shiftDays(earlier.schoolDate, 1) : mondayKey, endDate: friday.schoolDate }
+    ];
+  }
+  const winner = candidates.sort(compareCandidates)[0];
+  return [{ ...winner, startDate: mondayKey, endDate: winner.schoolDate }];
 }
+
+/** No weekend display, no two themes in one card. */
+export function getVissteDuEvent(date: Date, earlyClosingActive = false): VissteDuEvent | null {
+  if (earlyClosingActive) return null;
+  const key = stockholmDateKey(date);
+  const dow = new Date(`${key}T12:00:00Z`).getUTCDay();
+  if (dow === 0 || dow === 6) return null;
+  const chosen = selectSchoolWeekThemes(events as VissteDuEvent[], schoolMonday(key));
+  return chosen.find(slot => slot.startDate <= key && key <= slot.endDate)?.event ?? null;
+}
+
+/** Official calendar day in headline, school observance in the blue banner. */
+export function eventHeading(event: VissteDuEvent, date: Date): string {
+  const key = stockholmDateKey(date);
+  const theme = event.title.startsWith('Rocka sockorna') ? 'Rocka sockorna' : event.title;
+  if (key === event.observedDate) return `Idag är det ${theme}!`;
+  if (key > event.observedDate) return `Tidigare i veckan var det ${theme}!`;
+  return `På ${swedishWeekday(event.observedDate)} är det ${theme}!`;
+}
+
+export function observedLine(event: VissteDuEvent): string {
+  const schoolDate = schoolDateForEvent(event);
+  if (!schoolDate) return '';
+  return `Skolan uppmärksammar ${event.title} ${swedishWeekday(schoolDate)} ${swedishDate(schoolDate)}`;
+}
+
 
 function Lightbulb() {
   return (
@@ -314,18 +394,79 @@ function useStockholmDateKey(date?: Date): string {
   return key;
 }
 
-export default function VissteDuCard({ date, earlyClosingActive = false }: Props) {
-  const key = useStockholmDateKey(date);
-  const now = date ?? new Date(`${key}T12:00:00Z`);
-  const event = getVissteDuEvent(now, earlyClosingActive);
-  if (!event) return null;
+// Keep the existing Lightbulb and ThemeIcon SVG components unchanged.
+// Use SVG rather than emoji because the school kiosk browser may lack emoji fonts.
+function SchoolCalendarIcon() {
   return (
-    <section className="visste-card" aria-label={`Visste du? ${event.title}`}>
+    <svg className="visste-school-calendar" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="3" y="6" width="26" height="23" rx="4" fill="#FFFFFF" stroke="#2366AE" strokeWidth="2" />
+      <path d="M3 13H29" stroke="#2366AE" strokeWidth="2" />
+      <path d="M10 3V10M22 3V10" stroke="#2366AE" strokeWidth="3" strokeLinecap="round" />
+      <path d="M9 19H13M19 19H23M9 24H13M19 24H23" stroke="#82A9D9" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Stable outer-box measurement; never change the grid/card dimensions. */
+function useFitCard(eventKey: string) {
+  const boxRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const root = boxRef.current, body = bodyRef.current;
+    if (!root || !body) return;
+    let frame = 0;
+    const fit = () => {
+      root.style.setProperty('--visste-fit', '1');
+      let scale = 1;
+      // Reserve the entire footer first, then scale headline/fact only.
+      while (body.scrollHeight > body.clientHeight + 1 && scale > 0.55) {
+        scale = Math.max(0.55, scale - 0.025);
+        root.style.setProperty('--visste-fit', scale.toFixed(3));
+      }
+    };
+    const scheduleFit = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(fit);
+    };
+    scheduleFit();
+    const observer = new ResizeObserver(scheduleFit);
+    observer.observe(root);
+    document.fonts?.ready.then(scheduleFit).catch(() => {});
+    return () => { window.cancelAnimationFrame(frame); observer.disconnect(); };
+  }, [eventKey]);
+  return { boxRef, bodyRef };
+}
+
+export default function VissteDuCard({ date, earlyClosingActive = false }: Props) {
+  const dayKey = useStockholmDateKey(date);
+  const now = date ?? new Date(`${dayKey}T12:00:00Z`);
+  const event = getVissteDuEvent(now, earlyClosingActive);
+  const { boxRef, bodyRef } = useFitCard(event ? `${event.title}/${dayKey}` : dayKey);
+  if (!event) return null;
+
+  const schoolDate = schoolDateForEvent(event);
+  const dateLabel = schoolDate ? `${swedishWeekday(schoolDate).replace(/^./, c => c.toUpperCase())} ${swedishDate(schoolDate)}` : '';
+  const note = event.schoolMessage?.trim();
+
+  return (
+    <section ref={boxRef} className="visste-card" aria-label={`Visste du? ${event.title}`}>
       <header className="visste-top"><Lightbulb /><h3>Visste du?</h3></header>
-      <div className="visste-theme">{eventHeading(event, now)}</div>
-      <p className="visste-fact">{event.fact}</p>
-      {observedLine(event, now) && <div className="visste-observed">{observedLine(event, now)}</div>}
+      <div className="visste-main" ref={bodyRef}>
+        <div className="visste-theme">{eventHeading(event, now)}</div>
+        <p className="visste-fact">{event.fact}</p>
+      </div>
+      {schoolDate && (
+        <div className="visste-school-banner" aria-label={observedLine(event)}>
+          <SchoolCalendarIcon />
+          <div className="visste-school-text">
+            <span className="visste-school-label">SKOLAN UPPMÄRKSAMMAR</span>
+            {note && <span className="visste-school-note">{note}</span>}
+            <strong className="visste-school-date">{dateLabel}</strong>
+          </div>
+        </div>
+      )}
       <div className="visste-decor" role="img" aria-label={`Symbol för ${event.title}`}><ThemeIcon icon={event.icon} /></div>
     </section>
   );
 }
+
