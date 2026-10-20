@@ -417,10 +417,10 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
   );
 };
 
-// De tre nedersta rutornas texter är 15 % större än tidigare: rubrik 1.64→1.886em,
-// nederbördsstatus 1.62→1.863em och vindriktning 1.66→1.909em. Rubriken mäts i
-// sin avsedda storlek och krymps bara om den inte ryms på en rad — aldrig under
-// FIT_FLOOR — så "Väder 1h framåt" varken radbryts eller klipps.
+// De tre nedersta rutornas texter är 15 % större än tidigare: rubrik 1.64→1.886em
+// och nederbördstatus 1.62→1.863→2.142em. Rubrik och status mäts i sin avsedda
+// storlek och krymps bara om de inte ryms på en rad — aldrig under FIT_FLOOR —
+// så "Väder 1h framåt" varken radbryts eller klipps.
 const TILE_TITLE_EM = 1.886;
 // Presentation only: retain the original forecast/status in data and accessible titles.
 export const weatherDisplayText = (text: string): string => text
@@ -452,7 +452,7 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
 
 // Mäter nederbördstexten mot den fria bredden efter ikonen så t.ex.
 // "Regn börjar om ca 15 min" krymps i stället för att radbrytas eller klippas.
-const NOWCAST_EM = 1.863;
+const NOWCAST_EM = 2.142;
 const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const room = () => {
@@ -467,7 +467,29 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   const displayText = nowcastDisplayText(text);
   const fit = useFitScale(NOWCAST_EM, displayText, room);
   return (
-    <span title={text} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${NOWCAST_EM * fit.scale}em` }} className={`text-[1.863em] font-bold leading-tight min-w-0 shrink-0 whitespace-nowrap ${active ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{displayText}</span>
+    <span title={text} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${NOWCAST_EM * fit.scale}em` }} className={`text-[2.142em] font-bold leading-tight min-w-0 shrink-0 whitespace-nowrap ${active ? 'text-[hsl(var(--weather-precip))]' : 'text-[hsl(var(--weather-ink))]'}`}>{displayText}</span>
+  );
+};
+
+// Vinden är EN enhetlig text: "3 m/s O" har samma storlek (2.473em), samma vikt
+// och ligger på samma baslinje. Hela strängen mäts mot den fria bredden efter
+// ikonen så t.ex. "3 m/s SV" krymps i stället för att klippas.
+const WIND_EM = 2.473;
+const WindText = ({ wind, dir }: { wind: number | null; dir: string | null }) => {
+  const wrapRef = useRef<HTMLSpanElement | null>(null);
+  const room = () => {
+    const el = wrapRef.current;
+    const tile = el?.closest("[data-weather-tile]");
+    if (!el || !tile) return 0;
+    const group = el.parentElement;
+    const icon = group?.firstElementChild;
+    if (!group || !icon) return 0;
+    return group.clientWidth - icon.getBoundingClientRect().width - parseFloat(getComputedStyle(group).columnGap) - 2;
+  };
+  const text = wind != null ? `${wind} m/s ${dir}` : '–';
+  const fit = useFitScale(WIND_EM, text, room);
+  return (
+    <span title={dir ? `${wind} m/s ${dir}` : 'vind'} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${WIND_EM * fit.scale}em` }} className="text-[2.473em] font-extrabold leading-none text-[hsl(var(--weather-ink))] whitespace-nowrap shrink-0 min-w-0">{text}</span>
   );
 };
 
@@ -612,15 +634,12 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
           <Tile title="Väder 1h framåt">
-            <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.45em] h-[3.45em] shrink-0" />
+            <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.9675em] h-[3.9675em] shrink-0" />
             <NowcastText text={nowcast?.text ?? '–'} active={!!nowcast && nowcast.kind !== 'none'} />
           </Tile>
           <Tile title="Vind">
             <img src={weatherIconUrl('36_vindbyar')} alt="" className="w-[3em] h-[3em] shrink-0" />
-            <span className="flex items-baseline justify-center gap-[0.28em] min-w-0 whitespace-nowrap leading-none text-[hsl(var(--weather-ink))]">
-              <span className="text-[2.473em] font-extrabold">{extras ? `${extras.wind} m/s` : '–'}</span>
-              {extras && <span className="text-[1.909em] font-bold">{windDirectionLabel(extras.windDir)}</span>}
-            </span>
+            <WindText wind={extras ? extras.wind : null} dir={extras ? windDirectionLabel(extras.windDir) : null} />
           </Tile>
           <Tile title="Luftfuktighet">
             <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />

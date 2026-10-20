@@ -127,10 +127,9 @@ describe('Idag/Imorgon columns are 15 % larger', () => {
   test('the day icons are exactly 15 % larger', () => {
     expect(em(/w-\[([0-9.]+)em\] h-\[[0-9.]+em\] shrink-0 object-contain/)).toBeCloseTo(5.6 * 1.15, 4);
   });
-  test('the tile titles, nowcast line and wind direction grew another 15 %', () => {
+  test('the tile titles and the nowcast line grew another 15 %', () => {
     expect(em(/text-\[([0-9.]+)em\] font-semibold leading-tight text-\[hsl/)).toBe(1.886);
-    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight min-w-0/)).toBe(1.863);
-    expect(em(/text-\[([0-9.]+)em\] font-bold">\{windDirectionLabel/)).toBe(1.909);
+    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight min-w-0/)).toBe(2.142);
   });
 });
 
@@ -168,23 +167,23 @@ describe('Smallest text in the weather card', () => {
     expect(titleTier).toBe(1.886);
     expect(titleTier / 1.363).toBeCloseTo(1.38, 2);
   });
-  test('the smallest text left in the card is the 1.863em nowcast line', () => {
-    expect(Math.min(...tiers)).toBe(1.863);
+  test('the smallest text left in the card is the 1.886em tile title', () => {
+    expect(Math.min(...tiers)).toBe(1.886);
   });
-  test('the wind direction is 1.909em and the feels-like chip is 2.099em', () => {
-    expect(tiers.filter((t) => t === 1.909).length).toBe(1);
+  test('the feels-like chip is 2.099em and no small wind direction tier remains', () => {
     expect(tiers.filter((t) => t === 2.099).length).toBe(1);
+    expect(tiers.filter((t) => t === 1.909 || t === 1.863).length).toBe(0);
   });
   test('the three large values are 2.473em and the temperature stayed 4.485em', () => {
-    expect(tiers.filter((t) => ![1.918, 4.485, 2.222, 2.099, 1.886, 1.863, 1.909].includes(t)).sort((a, b) => a - b))
+    expect(tiers.filter((t) => ![1.918, 4.485, 2.222, 2.099, 1.886, 2.142].includes(t)).sort((a, b) => a - b))
       .toEqual([2.473, 2.473, 2.473]);
   });
   test('tile titles and nowcast are measured so long texts shrink instead of wrapping', () => {
     expect(source).toContain('useFitScale(TILE_TITLE_EM, title, room)');
     expect(source).toContain('useFitScale(NOWCAST_EM, displayText, room)');
   });
-  test('the precipitation icon grew 15 % to 3.45em while the wind icon stayed 3em', () => {
-    expect(source.match(/weatherIconUrl\(nowcastIcon\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3.45');
+  test('the precipitation icon grew another 15 % to 3.9675em while the wind icon stayed 3em', () => {
+    expect(source.match(/weatherIconUrl\(nowcastIcon\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3.9675');
     expect(source.match(/weatherIconUrl\('36_vindbyar'\)[^>]*className="w-\[([0-9.]+)em\]/)[1]).toBe('3');
   });
   test('the first tile is named "Väder 1h framåt" and wind speed and direction share one line', () => {
@@ -192,6 +191,10 @@ describe('Smallest text in the weather card', () => {
     expect(source).not.toContain('<Tile title="Nederbörd nästa 1h">');
     const wind = source.match(/<Tile title="Vind">[\s\S]*?<\/Tile>/)[0];
     expect(wind).not.toContain('flex-col');
-    expect(wind).toContain('items-baseline');
+    expect(wind).toContain('WindText');
+    // Vinden är EN sträng i EN storlek: ingen mindre riktningsbokstav längre.
+    expect(wind).not.toContain('1.909');
+    expect(source).toContain('const WIND_EM = 2.473');
+    expect(source).toContain('useFitScale(WIND_EM, text, room)');
   });
 });
