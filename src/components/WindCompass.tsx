@@ -43,7 +43,7 @@ export function WindCompass({ fromDegrees, speedMs, className = '', stale = fals
     {Array.from({length:72},(_,i)=><line key={i} x1="200" y1="20.5" x2="200" y2={i%18===0?33.5:i%6===0?30.5:27} transform={`rotate(${i*5} 200 200)`} stroke="var(--wind-compass-ticks)" strokeWidth={i%18===0?3:i%6===0?1.5:1} />)}
     <circle cx="200" cy="200" r="92.5" fill="none" stroke="var(--wind-compass-ring)" strokeWidth="0.75" />
     {Array.from({length:8},(_,i)=><path key={i} d="M197.5 200L200 80L202.5 200Z" transform={`rotate(${i*45} 200 200)`} fill="var(--wind-compass-rose)" />)}
-    <g fill="var(--wind-compass-letters)" fontFamily="system-ui,sans-serif" fontSize="92" fontWeight="900" textAnchor="middle" dominantBaseline="central"><text x="200" y="-36">N</text><text x="441" y="200">Ö</text><text x="200" y="436">S</text><text x="-38" y="200">V</text></g>
+    <g fill="var(--wind-compass-letters)" fontFamily="system-ui,sans-serif" fontSize="92" fontWeight="900" textAnchor="middle" dominantBaseline="central"><text x="200" y="-41">N</text><text x="441" y="200">Ö</text><text x="200" y="436">S</text><text x="-38" y="200">V</text></g>
     <g ref={arrow} className="school-wind-compass__arrow" style={{opacity:visible?1:0}}>
       <g stroke="var(--wind-compass-arrow)" fill="var(--wind-compass-arrow)"><path d="M200 340V94" fill="none" strokeWidth="32.2" strokeLinecap="round" /><path d="M200 52L254.1 120Q257.5 127 247.2 124L200 110L152.9 124Q142.5 127 145.9 120Z" stroke="none" /></g>
     </g>
