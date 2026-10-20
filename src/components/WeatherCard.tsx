@@ -1,3 +1,4 @@
+import { usePrecipForecast } from "./usePrecipForecast";
 import { useEffect, useState, useRef } from "react";
 import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -131,37 +132,27 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
   return { isNight: true, next: 'sunrise', time: hm(daily.sunrise[i + 1]) };
 };
 
-type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number; nowcast: Nowcast };
+type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number };
+// Legacy: getNowcast above is kept for older tests only; "Väder 1h framåt" uses usePrecipForecast.
 
-const fetchExtras = async (thunder: boolean): Promise<Extras> => {
+const fetchExtras = async (): Promise<Extras> => {
   const res = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=wind_speed_10m,wind_direction_10m,relative_humidity_2m&minutely_15=precipitation,snowfall&wind_speed_unit=ms&timezone=Europe/Stockholm&forecast_days=1&past_minutely_15=1&forecast_minutely_15=6`
+    `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=wind_speed_10m,wind_direction_10m,relative_humidity_2m&wind_speed_unit=ms&timezone=Europe/Stockholm`
   );
   if (!res.ok) throw new Error(`Open-Meteo extras ${res.status}`);
   const d = await res.json();
-  const times: string[] = d.minutely_15?.time ?? [];
-  const now = Date.now();
-  // Slot containing "now" (local time strings, compared via Stockholm offset-free parse).
-  let idx = times.findIndex((t, i) => {
-    const next = times[i + 1];
-    return next ? new Date(next).getTime() > now : true;
-  });
-  if (idx < 0) idx = 0;
-  const precip = (d.minutely_15?.precipitation ?? []).slice(idx);
-  const snow = (d.minutely_15?.snowfall ?? []).slice(idx);
   return {
     wind: Number.isFinite(d.current.wind_speed_10m) && d.current.wind_speed_10m >= 0 ? Math.round(d.current.wind_speed_10m) : null,
     windRaw: Number.isFinite(d.current.wind_speed_10m) && d.current.wind_speed_10m >= 0 ? d.current.wind_speed_10m : undefined,
     windDir: d.current.wind_direction_10m,
     humidity: Math.round(d.current.relative_humidity_2m),
-    nowcast: getNowcast(precip, snow, thunder),
   };
 };
 
 const EXTRAS_CACHE_KEY = 'weather_extras_cache';
 
 // Backup for wind/humidity/next-hour precipitation from YR when Open-Meteo is unavailable.
-const fetchExtrasYr = async (thunder: boolean): Promise<Extras> => {
+const fetchExtrasYr = async (): Promise<Extras> => {
   const res = await fetch(
     `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=59.3293&lon=17.9504`,
     { headers: { 'User-Agent': 'AlstenskolanInfoskarm/1.0 github.com/lovable' } }
@@ -170,18 +161,11 @@ const fetchExtrasYr = async (thunder: boolean): Promise<Extras> => {
   const d = await res.json();
   const ts = d.properties.timeseries[0].data;
   const det = ts.instant.details;
-  const p = ts.next_1_hours?.details?.precipitation_amount ?? 0;
-  const sym: string = ts.next_1_hours?.summary?.symbol_code ?? '';
-  const isSnow = /snow/.test(sym) && !/sleet/.test(sym);
-  const quarter = p / 4;
-  const precip = [quarter, quarter, quarter, quarter];
-  const snow = isSnow ? precip : [0, 0, 0, 0];
   return {
     wind: Number.isFinite(det.wind_speed) && det.wind_speed >= 0 ? Math.round(det.wind_speed) : null,
     windRaw: Number.isFinite(det.wind_speed) && det.wind_speed >= 0 ? det.wind_speed : undefined,
     windDir: det.wind_from_direction,
     humidity: Math.round(det.relative_humidity),
-    nowcast: getNowcast(precip, snow, thunder),
   };
 };
 const WEATHER_CACHE_KEY = 'weather_cache';
@@ -433,7 +417,11 @@ export const weatherDisplayText = (text: string): string => text
   .replace('Underkylt duggregn', 'Underkylt regn');
 export const nowcastDisplayText = (text: string): string => text
   .replace(' börjar om ca ', ' om ca ')
-  .replace(' slutar om ca ', ' slutar ca ');
+  .replace(' slutar om ca ', ' slutar ca ')
+  // Rubriken säger redan "1h framåt"; korta bara den visade texten så den ryms.
+  .replace(' nästa timme', '')
+  .replace(' väntas inom ca ', ' inom ca ')
+  .replace(' i timprognosen', ' (timprognos)');
 const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => {
   const tileRef = useRef<HTMLDivElement | null>(null);
   const room = () => {
@@ -545,11 +533,10 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
       }
       if (result) { setWeather(result); saveWeatherCache(result); }
       setLoading(false);
-      const thunder = result ? isThunder(result.today.weatherCode) : false;
       let ex: Extras | null = null;
-      try { ex = await fetchExtras(thunder); } catch (e) {
+      try { ex = await fetchExtras(); } catch (e) {
         console.warn("Open-Meteo extras failed, trying YR:", e);
-        try { ex = await fetchExtrasYr(thunder); } catch (e2) { console.warn("YR extras failed:", e2); }
+        try { ex = await fetchExtrasYr(); } catch (e2) { console.warn("YR extras failed:", e2); }
       }
       if (ex) {
         setExtras(ex);
@@ -568,6 +555,8 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
     return () => { clearInterval(interval); if (retryTimer) clearTimeout(retryTimer); };
   }, []);
 
+  const forecast = usePrecipForecast();
+
   if (loading) {
     return (
       <Card className="p-4 2xl:p-6 bg-card/80 backdrop-blur-sm border-border/50 shadow-lg flex items-center justify-center">
@@ -584,8 +573,8 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const tomorrowIcon = getWeatherIconName(weather.tomorrow.weatherCode, false);
   const sunUp = sun?.next === 'sunrise';
   const sunTime = sun?.time ?? null;
-  const nowcast = forceRain ? { text: 'Regn nästa timme', kind: 'rain' as const } : extras?.nowcast;
-  const nowcastIcon = nowcast?.kind === 'snow' ? '23_snofall' : nowcast?.kind === 'rain' ? '16_regn' : nowcast?.kind === 'thunder' ? '33_aska_med_regn' : todayIcon;
+  const nowcast = forecast;
+  const nowcastIcon = forecast.icon;
 
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
@@ -615,8 +604,14 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
           <Tile title="Väder 1h framåt">
-            <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.9675em] h-[3.9675em] shrink-0" />
-            <NowcastText text={nowcast?.text ?? '–'} active={!!nowcast && nowcast.kind !== 'none'} />
+            {nowcastIcon ? (
+              <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.9675em] h-[3.9675em] shrink-0" />
+            ) : (
+              <span aria-hidden="true" className="w-[3.9675em] h-[3.9675em] shrink-0 flex items-center justify-center">
+                <span className="text-[2.142em] font-bold leading-none text-[hsl(var(--weather-ink))]">{nowcast.kind === 'unknown' ? '?' : '–'}</span>
+              </span>
+            )}
+            <NowcastText text={nowcast.text} active={['rain', 'snow', 'mixed'].includes(nowcast.kind)} />
           </Tile>
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
