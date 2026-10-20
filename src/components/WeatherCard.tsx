@@ -334,9 +334,9 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
 
 // All text i väderrutan är 15 % större än tidigare, men graderna i Idag/Imorgon är
-// orörda: temperaturen 4.485em står kvar. Dagchip 1.6675→1.918em, vädertext
-// 1.932→2.222em och känns-som-chip 1.825→2.099em. Chipens sidomarginal och ikongapet
-// har minskats så att den större texten får plats.
+// orörda: temperaturen 4.485em står kvar. Dagchip 1.6675→1.918em och därefter
+// 2.11em (+10 %), vädertext 1.932→2.222em och känns-som-chip 1.825→2.099em. Chipens
+// sidomarginal och ikongapet har minskats så att den större texten får plats.
 //
 // Långa ord som "Mestadels klart" eller "Åska med hagel" får inte byta rad, för då
 // växer rutan ~34 px och knuffar ner matsedeln. Texten mäts därför i sin avsedda
@@ -404,7 +404,7 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
   const feels = useFitScale(2.099, feelsText, room);
   return (
     <div ref={colRef} className="flex-1 min-w-0 flex flex-col items-center">
-      <span className="rounded-full px-[0.8em] py-[0.15em] text-[1.918em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
+      <span className="rounded-full px-[0.8em] py-[0.15em] text-[2.11em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
       <div className="flex items-center justify-center gap-[0.4em] w-full min-w-0 mt-[0.05em] flex-1">
         <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[6.44em] h-[6.44em] shrink-0 object-contain" />
         <div ref={textRef} data-weather-fit-area className="min-w-0 flex-1 flex flex-col items-center text-center">

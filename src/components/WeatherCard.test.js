@@ -117,7 +117,9 @@ describe('sun state in Europe/Stockholm', () => {
 describe('Idag/Imorgon columns are 15 % larger', () => {
   const em = (re) => parseFloat(source.match(re)[1]);
   test('all text grew 15 % except the temperatures, which stay as they were', () => {
-    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*bg-\[hsl\(var\(--weather-chip\)\)\]/)).toBe(1.918);
+    const dayChip = em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*bg-\[hsl\(var\(--weather-chip\)\)\]/);
+    expect(dayChip).toBe(2.11);
+    expect(dayChip / 1.918).toBeCloseTo(1.1, 2); // "Idag"/"Imorgon" 10 % större
     expect(em(/text-\[([0-9.]+)em\] font-extrabold leading-none/)).toBe(4.485);
     expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*mt-\[0.05em\]/)).toBe(2.222);
     const feelsTier = em(/text-\[([0-9.]+)em\] font-semibold whitespace-nowrap/);
@@ -175,7 +177,7 @@ describe('Smallest text in the weather card', () => {
     expect(tiers.filter((t) => t === 1.909 || t === 1.863).length).toBe(0);
   });
   test('the three large values are 2.473em and the temperature stayed 4.485em', () => {
-    expect(tiers.filter((t) => ![1.918, 4.485, 2.222, 2.099, 1.886, 2.142].includes(t)).sort((a, b) => a - b))
+    expect(tiers.filter((t) => ![2.11, 4.485, 2.222, 2.099, 1.886, 2.142].includes(t)).sort((a, b) => a - b))
       .toEqual([2.473, 2.473, 2.473]);
   });
   test('tile titles and nowcast are measured so long texts shrink instead of wrapping', () => {
