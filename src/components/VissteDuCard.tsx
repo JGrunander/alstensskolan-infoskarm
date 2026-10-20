@@ -416,6 +416,9 @@ function useFitCard(eventKey: string) {
     if (!root || !body) return;
     let frame = 0;
     const fit = () => {
+      const fact = body.querySelector<HTMLElement>('.visste-fact');
+      if (!fact || body.clientHeight === 0) return;
+      root.style.removeProperty('--visste-fact-size');
       root.style.setProperty('--visste-fit', '1');
       let scale = 1;
       // Reserve the entire footer first, then scale headline/fact only.
@@ -423,6 +426,19 @@ function useFitCard(eventKey: string) {
         scale = Math.max(0.55, scale - 0.025);
         root.style.setProperty('--visste-fit', scale.toFixed(3));
       }
+      // Grow only the fact into the stable space above the unchanged banner.
+      // Measure real wrapped lines, keeping a small clear gap below the text.
+      let low = 1, high = body.clientHeight;
+      for (let i = 0; i < 14; i++) {
+        const size = (low + high) / 2;
+        root.style.setProperty('--visste-fact-size', `${size}px`);
+        const fits = fact.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom - 4
+          && fact.scrollWidth <= fact.clientWidth
+          && body.scrollHeight <= body.clientHeight + 1;
+        if (fits) low = size;
+        else high = size;
+      }
+      root.style.setProperty('--visste-fact-size', `${low}px`);
     };
     const scheduleFit = () => {
       window.cancelAnimationFrame(frame);
