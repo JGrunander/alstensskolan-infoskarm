@@ -471,14 +471,14 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   );
 };
 
-// Vinden består av vindstyrkan ("3 m/s") i full storlek (2.473em) och
-// riktningen ("O") något mindre (0.72×) men på samma baslinje och rad, så den
-// läses som en tillhörande etikett i stället för en del av siffran. Hela
-// strängen mäts mot den fria bredden efter ikonen så t.ex. "3 m/s SV" krymps
-// i stället för att klippas.
+// Vinden består av vindstyrkan ("3 m/s") i full storlek (2.473em) och en liten
+// kompasspil (0.85×) i stället för riktningsbokstav: pilen pekar åt det håll
+// vinden blåser (från-vind + 180°), upptåg/neråt = norr/söder. Hela raden mäts
+// mot den fria bredden efter ikonen så långa värden krymps i stället för att
+// klippas; pilen har titel med kompassbokstaven.
 const WIND_EM = 2.473;
-const WIND_DIR_FACTOR = 0.72;
-const WindText = ({ wind, dir }: { wind: number | null; dir: string | null }) => {
+const WIND_ARROW_FACTOR = 0.85;
+const WindText = ({ wind, dir, dirDeg }: { wind: number | null; dir: string | null; dirDeg?: number | null }) => {
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const room = () => {
     const el = wrapRef.current;
@@ -489,13 +489,16 @@ const WindText = ({ wind, dir }: { wind: number | null; dir: string | null }) =>
     if (!group || !icon) return 0;
     return group.clientWidth - icon.getBoundingClientRect().width - parseFloat(getComputedStyle(group).columnGap) - 2;
   };
-  const text = wind != null ? `${wind} m/s ${dir}` : '–';
-  const fit = useFitScale(WIND_EM, text, room);
+  const valueText = wind != null ? `${wind} m/s` : '–';
+  const fit = useFitScale(WIND_EM, valueText, room);
+  const arrowDeg = dirDeg != null ? (((dirDeg % 360) + 360) % 360) + 180 : null;
   return (
-    <span title={dir ? `${wind} m/s ${dir}` : 'vind'} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${WIND_EM * fit.scale}em` }} className="text-[2.473em] font-extrabold leading-none text-[hsl(var(--weather-ink))] whitespace-nowrap shrink-0 min-w-0">
-      {wind != null ? `${wind} m/s` : '–'}
+    <span title={dir ? `Vind ${wind} m/s från ${dir}` : 'vind'} ref={(n) => { wrapRef.current = n; fit.ref.current = n; }} style={{ fontSize: `${WIND_EM * fit.scale}em` }} className="text-[2.473em] font-extrabold leading-none text-[hsl(var(--weather-ink))] whitespace-nowrap shrink-0 min-w-0 inline-flex items-center">
+      {valueText}
       {dir && wind != null && (
-        <span style={{ fontSize: `${WIND_DIR_FACTOR}em` }} className="font-bold">{` ${dir}`}</span>
+        <svg viewBox="0 0 24 24" style={{ width: `${WIND_ARROW_FACTOR}em`, height: `${WIND_ARROW_FACTOR}em`, transform: arrowDeg != null ? `rotate(${arrowDeg}deg)` : undefined }} className="ml-[0.18em] fill-none stroke-[hsl(var(--weather-ink))] stroke-[2.6]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18" /><path d="M5 10l7-7 7 7" />
+        </svg>
       )}
     </span>
   );
