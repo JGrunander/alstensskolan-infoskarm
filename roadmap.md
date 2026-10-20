@@ -9,6 +9,8 @@
 - [x] Integrera V4 och ready-reserv utan att ändra kort, bilder eller scheman.
 - [x] Kör befintliga tester och kontrollera automatiska byggsignaler.
 - [x] Verifiera TV1–3, alla begärda bredder, 16 motiv, bildfel, påsk och reduced-motion.
+- [ ] Gör all text i väderrutan 15 % större, men temperaturerna (graderna) i Idag/Imorgon helt oförändrade; verifiera TV1–3 vid 1920×1080 i tre- och fyrakortsläge utan klipning, överlapp eller ändrade kortmått.
 - [x] Redovisa faktisk verifiering i förhandsvisningen; publicera inte.
+- [x] Förstora väderrutans minsta text ("Känns som"-chipen) 15 %; TV1–3 verifierade vid 1920×1080 i tre- och fyrakortsläge. Chip 17,06→19,62px (1.587→1.825em), kortmått 584×326px respektive 631×367px oförändrade vid samma datum, ingen klippt text (scrollW=clientW), ingen horisontell rullning. 32 tester godkända, automatisk build OK. Ingen publicering.
 
 Verifieringsgränser: lokal bildserver visar inte vissa befintliga datumkortsbilder; måndagens meny saknade data. Fredagens verkliga fem matrutor kontrollerades i separat sidstart. Ingen ändring i dessa moduler. Sidans befintliga 3px ram ger 1914px faktisk headerbredd i 1920px-fönster. Automatisk build OK; separat manuell build/typecheck körs inte i denna miljö.
