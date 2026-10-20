@@ -116,19 +116,21 @@ describe('sun state in Europe/Stockholm', () => {
 
 describe('Idag/Imorgon columns are 15 % larger', () => {
   const em = (re) => parseFloat(source.match(re)[1]);
-  test('the day chip, temperature, weather word and feels-like chip are exactly 15 % up', () => {
-    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*bg-\[hsl\(var\(--weather-chip\)\)\]/)).toBeCloseTo(1.45 * 1.15, 4);
-    expect(em(/text-\[([0-9.]+)em\] font-extrabold leading-none/)).toBeCloseTo(3.9 * 1.15, 4);
-    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*mt-\[0.05em\]/)).toBeCloseTo(1.68 * 1.15, 4);
-    expect(em(/text-\[([0-9.]+)em\] font-semibold whitespace-nowrap/)).toBeCloseTo(1.38 * 1.15, 4);
+  test('all text grew 15 % except the temperatures, which stay as they were', () => {
+    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*bg-\[hsl\(var\(--weather-chip\)\)\]/)).toBe(1.918);
+    expect(em(/text-\[([0-9.]+)em\] font-extrabold leading-none/)).toBe(4.485);
+    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight[^"]*mt-\[0.05em\]/)).toBe(2.222);
+    const feelsTier = em(/text-\[([0-9.]+)em\] font-semibold whitespace-nowrap/);
+    expect(feelsTier).toBe(2.099);
+    expect(feelsTier / 1.825).toBeCloseTo(1.15, 2);
   });
   test('the day icons are exactly 15 % larger', () => {
     expect(em(/w-\[([0-9.]+)em\] h-\[[0-9.]+em\] shrink-0 object-contain/)).toBeCloseTo(5.6 * 1.15, 4);
   });
-  test('the tile titles, nowcast line and wind direction are ~20 % larger', () => {
-    expect(em(/text-\[([0-9.]+)em\] font-semibold leading-tight text-\[hsl/)).toBe(1.64);
-    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight min-w-0/)).toBe(1.62);
-    expect(em(/text-\[([0-9.]+)em\] font-bold mt-\[/)).toBe(1.66);
+  test('the tile titles, nowcast line and wind direction grew another 15 %', () => {
+    expect(em(/text-\[([0-9.]+)em\] font-semibold leading-tight text-\[hsl/)).toBe(1.886);
+    expect(em(/text-\[([0-9.]+)em\] font-bold leading-tight min-w-0/)).toBe(1.863);
+    expect(em(/text-\[([0-9.]+)em\] font-bold mt-\[/)).toBe(1.909);
   });
 });
 
@@ -142,7 +144,7 @@ describe('Weather text never wraps to a second line', () => {
     const s = fitScale(194, 186.6);
     expect(s).toBeCloseTo(186.6 / 194, 5);
     expect(s).toBeGreaterThan(FIT_FLOOR);
-    expect(27.45 * s).toBeGreaterThan(23.87); // aldrig mindre än den gamla vädertexten
+    expect(31.57 * s).toBeGreaterThan(23.87); // aldrig mindre än den gamla vädertexten
   });
   test('never shrinks below the floor', () => {
     expect(fitScale(400, 186.6)).toBe(FIT_FLOOR);
@@ -153,29 +155,29 @@ describe('Weather text never wraps to a second line', () => {
     expect(fitScale(0, 186.6)).toBe(1);
   });
   test('the description and the feels-like chip are measured before they are drawn', () => {
-    expect(source).toContain('useFitScale(1.932, description, room)');
-    expect(source).toContain('useFitScale(1.587, feelsText, room)');
+    expect(source).toContain('useFitScale(2.222, description, room)');
+    expect(source).toContain('useFitScale(2.099, feelsText, room)');
     expect(source).toContain('new ResizeObserver(measure)');
   });
 });
 
 describe('Smallest text in the weather card', () => {
   const tiers = [...source.matchAll(/text-\[([0-9.]+)em\]/g)].map((m) => parseFloat(m[1]));
-  test('the tile titles are ~20 % larger than the previous 1.363em tier', () => {
+  test('the tile titles are 1.886em, 38 % above the original 1.363em tier', () => {
     const titleTier = parseFloat(source.match(/text-\[([0-9.]+)em\] font-semibold leading-tight text-\[hsl/)[1]);
-    expect(titleTier).toBe(1.64);
-    expect(titleTier / 1.363).toBeCloseTo(1.2, 2);
+    expect(titleTier).toBe(1.886);
+    expect(titleTier / 1.363).toBeCloseTo(1.38, 2);
   });
-  test('the smallest text left in the card is the 1.587em feels-like chip', () => {
-    expect(Math.min(...tiers)).toBe(1.587);
+  test('the smallest text left in the card is the 1.863em nowcast line', () => {
+    expect(Math.min(...tiers)).toBe(1.863);
   });
-  test('the wind direction grew to 1.66em and the feels-like chip stays at 1.587em', () => {
-    expect(tiers.filter((t) => t === 1.66).length).toBe(1);
-    expect(tiers.filter((t) => t === 1.587).length).toBe(1);
+  test('the wind direction is 1.909em and the feels-like chip is 2.099em', () => {
+    expect(tiers.filter((t) => t === 1.909).length).toBe(1);
+    expect(tiers.filter((t) => t === 2.099).length).toBe(1);
   });
-  test('no other text tier changed', () => {
-    expect(tiers.filter((t) => ![1.64, 1.66, 1.6675, 1.932, 4.485, 1.587].includes(t)).sort((a, b) => a - b))
-      .toEqual([1.62, 2.15, 2.15, 2.15]);
+  test('the three large values are 2.473em and the temperature stayed 4.485em', () => {
+    expect(tiers.filter((t) => ![1.918, 4.485, 2.222, 2.099, 1.886, 1.863, 1.909].includes(t)).sort((a, b) => a - b))
+      .toEqual([2.473, 2.473, 2.473]);
   });
   test('tile titles and nowcast are measured so long texts shrink instead of wrapping', () => {
     expect(source).toContain('useFitScale(TILE_TITLE_EM, title, room)');
