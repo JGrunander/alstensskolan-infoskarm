@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import { UtensilsCrossed, Snowflake } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { applyTemporaryMealOverrides } from "@/lib/mealOverrides";
+import { applyTemporaryMealOverrides, getStockholmDate, selectMealSource } from "@/lib/mealOverrides";
+import { createMealSourceLoader } from "@/lib/mealSourceLoader";
+import ScheduledMealMenu from './ScheduledMealMenu';
 import { isEasterDay } from "@/lib/easter";
 
 interface Meal {
@@ -19,62 +21,54 @@ export const isFridayCompactMeals = (weekday: number, hasToday: boolean, pastCou
 const MealSchedule = () => {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
+  const [todayDate, setTodayDate] = useState(() => getStockholmDate());
+  const source = selectMealSource();
   const { toast } = useToast();
 
   useEffect(() => {
-    fetchMeals();
-    // Refresh every 30 minutes so kiosks pick up newly published menus
-    const interval = setInterval(fetchMeals, 30 * 60 * 1000);
-    return () => clearInterval(interval);
+    const checkDate = () => setTodayDate(getStockholmDate());
+    const interval = setInterval(checkDate, 1000);
+    window.addEventListener('focus', checkDate);
+    document.addEventListener('visibilitychange', checkDate);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', checkDate);
+      document.removeEventListener('visibilitychange', checkDate);
+    };
   }, []);
 
-  const fetchMeals = async () => {
-    try {
-      const today = new Date();
-      const weekNumber = getWeekNumber(today);
-      const year = today.getFullYear();
-      
-      // Calculate start and end of current week
-      const startOfWeek = new Date(today);
-      const dayOfWeek = startOfWeek.getDay();
-      const diff = dayOfWeek === 0 ? -6 : 1 - dayOfWeek; // Monday as first day
-      startOfWeek.setDate(startOfWeek.getDate() + diff);
-      startOfWeek.setHours(0, 0, 0, 0);
-      
-      const endOfWeek = new Date(startOfWeek);
-      endOfWeek.setDate(endOfWeek.getDate() + 4); // Friday
-      endOfWeek.setHours(23, 59, 59, 999);
-      
-      // Always refresh current week from API first
-      const { error: apiError } = await supabase.functions.invoke("fetch-meals", {
-        body: { week: weekNumber, year }
-      });
-
-      if (apiError) {
-        console.warn("Could not refresh meals from API, showing existing database data:", apiError);
+  useEffect(() => {
+    let active = true;
+    const loader = createMealSourceLoader({
+      now: () => new Date(),
+      refresh: async current => {
+        const { error } = await supabase.functions.invoke('fetch-meals', { body: { week: current.week, year: current.year } });
+        if (error) console.warn('Could not refresh meals from API, showing existing database data:', error);
+      },
+      read: async current => {
+        const { data, error } = await supabase.from('meals').select('*')
+          .gte('date', current.startDate).lte('date', current.endDate).order('date', { ascending: true });
+        if (error) throw error;
+        return applyTemporaryMealOverrides(data || []);
+      },
+    });
+    setLoading(!source.manualMenu);
+    setMeals([]);
+    const fetchMeals = async () => {
+      try {
+        const result = await loader.load();
+        if (active && result) { setMeals(result.meals); setLoading(false); }
+      } catch (error) {
+        if (!active) return;
+        console.error('Error fetching meals:', error);
+        toast({ title: 'Fel', description: 'Kunde inte hämta matsedeln', variant: 'destructive' });
+        setLoading(false);
       }
-
-      // Fetch meals from database for current week
-      const { data: mealsData, error: mealsError } = await supabase
-        .from("meals")
-        .select("*")
-        .gte("date", startOfWeek.toISOString().split("T")[0])
-        .lte("date", endOfWeek.toISOString().split("T")[0])
-        .order("date", { ascending: true });
-
-      if (mealsError) throw mealsError;
-      setMeals(applyTemporaryMealOverrides(mealsData || []));
-    } catch (error) {
-      console.error("Error fetching meals:", error);
-      toast({
-        title: "Fel",
-        description: "Kunde inte hämta matsedeln",
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+    void fetchMeals();
+    const interval = setInterval(() => { void fetchMeals(); }, 30 * 60 * 1000);
+    return () => { active = false; loader.cancel(); clearInterval(interval); };
+  }, [source.key]);
 
   const getWeekNumber = (date: Date): number => {
     const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
@@ -85,19 +79,18 @@ const MealSchedule = () => {
   };
 
   const isToday = (dateString: string) => {
-    const today = new Date().toISOString().split("T")[0];
-    return dateString === today;
+    return dateString === todayDate;
   };
 
   const isTomorrow = (dateString: string) => {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    const [y, m, d] = todayDate.split('-').map(Number);
+    const tomorrow = new Date(Date.UTC(y, m - 1, d + 1));
     return dateString === tomorrow.toISOString().split("T")[0];
   };
 
   const isYesterday = (dateString: string) => {
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
+    const [y, m, d] = todayDate.split('-').map(Number);
+    const yesterday = new Date(Date.UTC(y, m - 1, d - 1));
     return dateString === yesterday.toISOString().split("T")[0];
   };
 
@@ -114,38 +107,30 @@ const MealSchedule = () => {
 
   // Check if today is Monday (show full week view)
   const isMonday = () => {
-    return new Date().getDay() === 1;
+    const [y, m, d] = todayDate.split('-').map(Number);
+    return new Date(y, m - 1, d).getDay() === 1;
   };
 
   // Organize meals: today, tomorrow, future days, past days
   const getOrganizedMeals = () => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    
     const todayMeal = meals.find(meal => isToday(meal.date));
     const tomorrowMeal = meals.find(meal => isTomorrow(meal.date));
     const yesterdayMeal = meals.find(meal => isYesterday(meal.date));
     
     // Future meals (after tomorrow)
     const futureMeals = meals
-      .filter(meal => {
-        const mealDate = new Date(meal.date);
-        mealDate.setHours(0, 0, 0, 0);
-        return mealDate > today && !isTomorrow(meal.date) && !isToday(meal.date);
-      })
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()); // earliest first
+      .filter(meal => meal.date > todayDate && !isTomorrow(meal.date))
+      .sort((a, b) => a.date.localeCompare(b.date));
     
     // All past meals (before today, including yesterday) - sorted by date descending (newest first)
     const allPastMeals = meals
-      .filter(meal => {
-        const mealDate = new Date(meal.date);
-        mealDate.setHours(0, 0, 0, 0);
-        return mealDate < today;
-      })
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()); // newest first (Friday, Thursday, etc.)
+      .filter(meal => meal.date < todayDate)
+      .sort((a, b) => b.date.localeCompare(a.date));
     
     return { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals: allPastMeals };
   };
+
+  if (source.manualMenu) return <ScheduledMealMenu menu={source.manualMenu} today={todayDate} />;
 
   if (loading) {
     return (

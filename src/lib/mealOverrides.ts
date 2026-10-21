@@ -7,6 +7,34 @@ export interface MealOverrideItem {
 
 type Override = { meal_name: string; description: string | null } | null;
 
+export const getStockholmDate = (now = new Date()): string =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+
+const WEEK44_MENU = [
+  { id: 'v44-mon', date: '2026-10-26', weekday: 'Måndag', meal_name: 'Kycklingnuggets, ris, sweetchilisås', description: 'Mjukt bröd, ost' },
+  { id: 'v44-tue', date: '2026-10-27', weekday: 'Tisdag', meal_name: 'Panerad fisk, potatis, kall sås', description: 'Korv med bröd' },
+  { id: 'v44-wed', date: '2026-10-28', weekday: 'Onsdag', meal_name: 'Hamburgare à la foodtruck', description: 'Yoghurt, müsli' },
+  { id: 'v44-thu', date: '2026-10-29', weekday: 'Torsdag', meal_name: 'Tacobuffé (tortillabröd, salsa m.m.)', description: 'Mjukt bröd, smoothie' },
+  { id: 'v44-fri', date: '2026-10-30', weekday: 'Fredag', meal_name: 'Kycklingkorv, pasta', description: 'Pannkakor, sylt, vispgrädde' },
+] as const;
+
+// One source selector for rendering, requests and stale-response protection.
+export const selectMealSource = (now = new Date()) => {
+  const date = getStockholmDate(now);
+  const [y, m, d] = date.split('-').map(Number);
+  const monday = new Date(Date.UTC(y, m - 1, d));
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  const friday = new Date(monday);
+  friday.setUTCDate(friday.getUTCDate() + 4);
+  const thursday = new Date(monday);
+  thursday.setUTCDate(thursday.getUTCDate() + 3);
+  const year = thursday.getUTCFullYear();
+  const week = Math.ceil(((thursday.getTime() - Date.UTC(year, 0, 1)) / 86400000 + 1) / 7);
+  const manualMenu = year === 2026 && week === 44 && date >= '2026-10-26' && date < '2026-11-02'
+    ? WEEK44_MENU : null;
+  return { date, year, week, manualMenu, key: `${year}-${week}`, startDate: monday.toISOString().split('T')[0], endDate: friday.toISOString().split('T')[0] };
+};
+
 // Godkännande av automatisk matsedel (Eiraskolan via Skolmaten.se).
 // Sätt till true när skolköket har godkänt publiceringen.
 const AUTO_MENU_APPROVED = true;
