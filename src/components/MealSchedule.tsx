@@ -22,7 +22,7 @@ const MealSchedule = () => {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
   const [todayDate, setTodayDate] = useState(() => getStockholmDate());
-  const source = selectMealSource(new Date(`${todayDate}T12:00:00+01:00`));
+  const source = selectMealSource();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -68,7 +68,7 @@ const MealSchedule = () => {
     void fetchMeals();
     const interval = setInterval(() => { void fetchMeals(); }, 30 * 60 * 1000);
     return () => { active = false; loader.cancel(); clearInterval(interval); };
-  }, [todayDate]);
+  }, [source.key]);
 
   const getWeekNumber = (date: Date): number => {
     const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
