@@ -1,0 +1,8 @@
+.precip-risk { min-width:0; min-height:0; overflow:hidden; border-radius:.5em; background:hsl(var(--weather-tile)); padding:.2em .5em; display:flex; flex-direction:column; align-items:center; color:hsl(var(--weather-ink)); }
+.precip-risk__title { font-size:1.38em; line-height:1.08; font-weight:650; text-align:center; flex:none; }
+.precip-risk__body { width:100%; min-width:0; min-height:0; flex:1; display:flex; align-items:center; justify-content:center; gap:.25em; }
+.precip-risk__icon { width:3.65em; height:3.65em; flex:none; object-fit:contain; }
+.precip-risk__values { min-width:0; text-align:center; }
+.precip-risk__percent { font-size:3.1em; font-weight:800; line-height:1.05; white-space:nowrap; letter-spacing:0; }
+.precip-risk__label { font-size:1.15em; font-weight:600; line-height:1.05; overflow-wrap:normal; }
+.precip-risk__basis { font-size:.88em; line-height:1.05; flex:none; opacity:.8; text-align:center; }

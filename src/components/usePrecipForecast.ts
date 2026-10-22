@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { describeForecast, parseQuarterForecast, parseYrForecast } from './precipForecast.mjs';
+import { describeRisk, parseRisk, riskUrl, SCHOOL_LOCATION } from './precipRisk.mjs';
 
-const LAT = 59.3293, LON = 17.9504;
-const CACHE_KEY = 'precip_forecast_v2';
+const CACHE_KEY = `precip_risk_v1_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 const TEN_MINUTES = 600000;
 
 export function usePrecipForecast() {
@@ -32,16 +31,10 @@ export function usePrecipForecast() {
       busy = true;
       let next: any = null;
       try {
-        const json = await get(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&minutely_15=precipitation,rain,snowfall&timeformat=unixtime&timezone=UTC&past_minutely_15=1&forecast_minutely_15=8`);
-        next = parseQuarterForecast(json, Date.now());
-        if (describeForecast(next, Date.now()).kind === 'unknown') throw new Error('Prognosen täcker inte nästa timme');
-      } catch {
-        if (!stopped) {
-          try {
-            const json = await get(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}`);
-            next = parseYrForecast(json, Date.now());
-          } catch { next = null; }
-        }
+        const json = await get(riskUrl());
+        next = parseRisk(json, Date.now());
+        if (describeRisk(next, Date.now()).kind === 'unknown') next = null;
+      } catch { next = null;
       } finally { busy = false; }
       if (stopped) return;
       if (next) {
@@ -58,5 +51,5 @@ export function usePrecipForecast() {
     document.addEventListener('visibilitychange', onVisible);
     return () => { stopped = true; controller.abort(); clearInterval(refreshTimer); clearInterval(clockTimer); document.removeEventListener('visibilitychange', onVisible); };
   }, []);
-  return describeForecast(forecast, clock);
+  return describeRisk(forecast, clock);
 }

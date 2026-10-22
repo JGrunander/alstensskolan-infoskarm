@@ -1,4 +1,5 @@
 import { usePrecipForecast } from "./usePrecipForecast";
+import { PrecipRiskTile } from "./PrecipRiskTile";
 import { useEffect, useState, useRef } from "react";
 import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -573,8 +574,6 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const tomorrowIcon = getWeatherIconName(weather.tomorrow.weatherCode, false);
   const sunUp = sun?.next === 'sunrise';
   const sunTime = sun?.time ?? null;
-  const nowcast = forecast;
-  const nowcastIcon = forecast.icon ?? todayIcon;
 
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
@@ -603,10 +602,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
-          <Tile title="Väder 1h framåt">
-            <img src={weatherIconUrl(nowcastIcon)} alt="" className="w-[3.9675em] h-[3.9675em] shrink-0" />
-            <NowcastText text={nowcast.text} active={['rain', 'snow', 'mixed'].includes(nowcast.kind)} />
-          </Tile>
+          <PrecipRiskTile forecast={forecast} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>

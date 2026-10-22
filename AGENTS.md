@@ -1,4 +1,5 @@
 # Project architecture rules
+- Keep precipitation risk local to precipRisk and PrecipRiskTile, with location-keyed cache and UTC interval validation; probability is the maximum of overlapping whole-hour forecasts, never derived from amounts or YR fallback. Fit values against the stable body using an unfitted clone so the tile geometry cannot feed back into sizing.
 - Select scheduled meal sources centrally in mealOverrides before any meal network call; MealSchedule renders local menus directly and uses a cancellable source loader plus a Stockholm date watcher so stale requests cannot cross week boundaries. Keep scheduled menu geometry inside the existing remaining meal area without altering other dashboard sections.
 
 - Maximize Visste du fact text against its stable remaining body area with measured wrapped bounds and a small banner gap; fit only the fact so the heading, school-date banner and outer card stay unchanged.
