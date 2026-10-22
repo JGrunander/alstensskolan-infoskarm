@@ -13,12 +13,15 @@ export function parseRisk(json, receivedAtMs, location = SCHOOL_LOCATION) {
   const h = json?.hourly;
   if (!number(receivedAtMs) || !Array.isArray(h?.time) || !h.time.length) throw new Error('Prognos saknas');
   // Probability is required; type fields may be absent without hiding a valid probability.
-  if (json.hourly_units?.precipitation_probability !== '%') throw new Error('Fel enhet');
+  if (json.hourly_units?.precipitation_probability !== '%' || json.hourly_units?.time !== 'unixtime') throw new Error('Fel enhet');
   if (!Array.isArray(h.precipitation_probability) || h.precipitation_probability.length !== h.time.length) throw new Error('Risk saknas');
+  const typeField = (key, unit) => Array.isArray(h[key]) && h[key].length === h.time.length && json.hourly_units?.[key] === unit ? h[key] : [];
+  const rain = typeField('rain', 'mm'), showers = typeField('showers', 'mm');
+  const snow = typeField('snowfall', 'cm'), codes = typeField('weather_code', 'wmo code');
   const slots = h.time.map((time, i) => {
     if (!number(time)) throw new Error('Ogiltig tid');
     return {startMs: time*1000-HOUR_MS, endMs: time*1000, probability: h.precipitation_probability[i],
-      rain: h.rain?.[i], showers: h.showers?.[i], snow: h.snowfall?.[i], code: h.weather_code?.[i]};
+      rain: rain[i], showers: showers[i], snow: snow[i], code: codes[i]};
   });
   for(let i=1;i<slots.length;i++) if(slots[i].startMs!==slots[i-1].endMs) throw new Error('Prognoslucka');
   return {version: 1, source: 'open-meteo-hourly', receivedAtMs, location: {...location}, slots};

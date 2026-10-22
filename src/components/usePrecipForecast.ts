@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { describeRisk, parseRisk, riskUrl } from './precipRisk.mjs';
+import { describeRisk, parseRisk, riskUrl, SCHOOL_LOCATION } from './precipRisk.mjs';
 
-const CACHE_KEY = 'precip_risk_v1_59.3293_17.9504';
+const CACHE_KEY = `precip_risk_v1_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 const TEN_MINUTES = 600000;
 
 export function usePrecipForecast() {

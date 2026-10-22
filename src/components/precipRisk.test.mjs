@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseRisk,describeRisk,kindFor,riskUrl} from './precipRisk.mjs';
 const hour=3600000, base=Date.UTC(2026,9,21,10), now=base+7*60000;
-const json=()=>({hourly_units:{precipitation_probability:'%'},hourly:{time:[0,1,2,3,4].map(i=>(base+i*hour)/1000),precipitation_probability:[0,20,60,90,0],rain:[0,1,0,0,0],showers:[0,0,0,0,0],snowfall:[0,0,1,0,0],weather_code:[3,61,73,3,3]}});
+const json=()=>({hourly_units:{time:'unixtime',precipitation_probability:'%',rain:'mm',showers:'mm',snowfall:'cm',weather_code:'wmo code'},hourly:{time:[0,1,2,3,4].map(i=>(base+i*hour)/1000),precipitation_probability:[0,20,60,90,0],rain:[0,1,0,0,0],showers:[0,0,0,0,0],snowfall:[0,0,1,0,0],weather_code:[3,61,73,3,3]}});
 test('timestamp is END of probability interval, includes both overlapping hours',()=>{
  const d=parseRisk(json(),now),v=describeRisk(d,now);
  assert.equal(d.slots[1].startMs,base);
@@ -44,4 +44,20 @@ test('missing type is valid, gaps and wrong units rejected',()=>{
 test('zero-risk hour cannot introduce hail into positive rain risk',()=>{
  const j=json();j.hourly.precipitation_probability[1]=60;j.hourly.precipitation_probability[2]=0;j.hourly.weather_code[2]=99;
  const v=describeRisk(parseRisk(j,now),now);assert.equal(v.kind,'rain');assert.equal(v.percent,60);
+});
+test('100 percent remains 100 and code 96 explicitly means hail',()=>{
+ const j=json();j.hourly.precipitation_probability[1]=100;j.hourly.weather_code[1]=96;
+ const v=describeRisk(parseRisk(j,now),now);assert.equal(v.percent,100);assert.equal(v.kind,'hail');
+});
+test('minute reevaluation drops ended hour without refreshing receipt time',()=>{
+ const j=json();j.hourly.precipitation_probability=[0,90,20,0,0];const at=base+59*60000;
+ const d=parseRisk(j,at);assert.equal(describeRisk(d,at).percent,90);
+ assert.equal(describeRisk(d,base+hour).percent,20);
+ assert.equal(describeRisk(d,at+20*60000).percent,20);
+ assert.equal(describeRisk(d,at+20*60000+1).percent,null);
+});
+test('wrong timestamp units rejected; malformed optional type cannot invent precipitation type',()=>{
+ const j=json();j.hourly_units.time='iso8601';assert.throws(()=>parseRisk(j,now));
+ const k=json();k.hourly.rain={1:5};k.hourly.snowfall=[];k.hourly.weather_code='99999';
+ const v=describeRisk(parseRisk(k,now),now);assert.equal(v.percent,60);assert.equal(v.kind,'generic');
 });
