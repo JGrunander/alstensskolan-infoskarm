@@ -467,7 +467,7 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
   const schoolDate = schoolDateForEvent(event);
   const isSchoolToday = isSchoolObservanceToday(event, now);
   const dateLabel = schoolDate
-    ? `${isSchoolToday ? 'Idag – ' : ''}${isSchoolToday ? swedishWeekday(schoolDate) : swedishWeekday(schoolDate).replace(/^./, c => c.toUpperCase())} ${swedishDate(schoolDate)}`
+    ? isSchoolToday ? 'Idag' : `${swedishWeekday(schoolDate).replace(/^./, c => c.toUpperCase())} ${swedishDate(schoolDate)}`
     : '';
   const note = event.schoolMessage?.trim();
 
@@ -484,7 +484,7 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
           <div className="visste-school-text">
             <span className="visste-school-label">SKOLAN UPPMÄRKSAMMAR</span>
             {note && <span className="visste-school-note">{note}</span>}
-            <strong className="visste-school-date">{dateLabel}</strong>
+            <strong className={`visste-school-date${isSchoolToday ? ' visste-school-date--today' : ''}`}>{dateLabel}</strong>
           </div>
         </div>
       )}
