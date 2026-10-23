@@ -30,25 +30,16 @@ describe('Wind compass direction and calm', () => {
   });
 });
 
-const weather = readFileSync(new URL('./WeatherCard.tsx', import.meta.url), 'utf8');
-const fetchCode = weather.slice(weather.indexOf('const fetchExtras ='), weather.indexOf('const WEATHER_CACHE_KEY'));
-const fetchJs = ts.transpileModule(fetchCode, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
-const createFetchers = (payload) => new Function('fetch', `const LAT=59.3293, LON=17.9504; const getNowcast=()=>({text:'Uppehåll',kind:'none'}); ${fetchJs}; return {fetchExtras,fetchExtrasYr}`)(async () => ({ ok: true, json: async () => payload }));
-test('Open-Meteo retains unrounded 0.4 and original FROM 90', async () => {
-  const ex = await createFetchers({current:{wind_speed_10m:0.4,wind_direction_10m:90,relative_humidity_2m:70}}).fetchExtras(false);
-  expect(ex.wind).toBe(0); expect(ex.windRaw).toBe(0.4); expect(ex.windDir).toBe(90);
+import {parseWeatherResponse} from './weatherQuality.mjs';
+const now=Date.parse('2026-10-23T07:00:00Z');
+const weather=(speed,direction)=>({current:{time:'2026-10-23T09:00',temperature_2m:10,apparent_temperature:8,weather_code:3,wind_speed_10m:speed,wind_direction_10m:direction,relative_humidity_2m:70},hourly:{time:['2026-10-24T12:00'],temperature_2m:[11],apparent_temperature:[9],weather_code:[3]}});
+test('coordinated Open-Meteo retains unrounded 0.4 and original FROM 90',()=>{
+ const ex=parseWeatherResponse(weather(.4,90),now).extras;
+ expect(ex.wind).toBe(0);expect(ex.windRaw).toBe(.4);expect(ex.windDir).toBe(90);
 });
-test('YR retains unrounded 0.4 and original FROM 315', async () => {
-  const ex = await createFetchers({properties:{timeseries:[{data:{instant:{details:{wind_speed:0.4,wind_from_direction:315,relative_humidity:70}}}}]}}).fetchExtrasYr(false);
-  expect(ex.wind).toBe(0); expect(ex.windRaw).toBe(0.4); expect(ex.windDir).toBe(315);
-});
-test('missing speed never becomes fabricated zero in either source', async () => {
-  const meteo = await createFetchers({current:{wind_speed_10m:null,wind_direction_10m:90,relative_humidity_2m:70}}).fetchExtras(false);
-  const yr = await createFetchers({properties:{timeseries:[{data:{instant:{details:{wind_from_direction:90,relative_humidity:70}}}}]}}).fetchExtrasYr(false);
-  for (const ex of [meteo, yr]) { expect(ex.wind).toBeNull(); expect(ex.windRaw).toBeUndefined(); }
-});
-test("negative wind speed is not retained from either source", async () => {
-  const meteo = await createFetchers({current:{wind_speed_10m:-1,wind_direction_10m:90}}).fetchExtras(false);
-  const yr = await createFetchers({properties:{timeseries:[{data:{instant:{details:{wind_speed:-1,wind_from_direction:90}}}}]}}).fetchExtrasYr(false);
-  for (const ex of [meteo, yr]) { expect(ex.wind).toBeNull(); expect(ex.windRaw).toBeUndefined(); }
+test('missing and negative speed never become fabricated zero',()=>{
+ for(const speed of [null,undefined,-1,NaN]){
+  const ex=parseWeatherResponse(weather(speed,315),now).extras;
+  expect(ex.wind).toBeNull();expect(ex.windRaw).toBeUndefined();expect(ex.windDir).toBe(315);
+ }
 });

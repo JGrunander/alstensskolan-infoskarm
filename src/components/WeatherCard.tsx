@@ -1,4 +1,7 @@
 import { usePrecipForecast } from "./usePrecipForecast";
+import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh, stockholmNoonTomorrow } from './weatherQuality.mjs';
+import { useRadarNowcast } from './useRadarNowcast';
+import { reconcileRadarRisk, radarWeatherCode } from './nowcastRadar.mjs';
 import { PrecipRiskTile } from "./PrecipRiskTile";
 import { useEffect, useState, useRef } from "react";
 import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
@@ -18,6 +21,11 @@ interface DayWeather {
 interface WeatherData {
   today: DayWeather;
   tomorrow: DayWeather;
+  updatedAtMs?: number;
+  source?: string;
+  forecastTime?: string;
+  extras?: Extras;
+  location?: {latitude: number; longitude: number};
 }
 
 // Internal codes preserve mixed precipitation, which has no dedicated WMO code.
@@ -136,40 +144,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
 type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number };
 // Legacy: getNowcast above is kept for older tests only; "Väder 1h framåt" uses usePrecipForecast.
 
-const fetchExtras = async (): Promise<Extras> => {
-  const res = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=wind_speed_10m,wind_direction_10m,relative_humidity_2m&wind_speed_unit=ms&timezone=Europe/Stockholm`
-  );
-  if (!res.ok) throw new Error(`Open-Meteo extras ${res.status}`);
-  const d = await res.json();
-  return {
-    wind: Number.isFinite(d.current.wind_speed_10m) && d.current.wind_speed_10m >= 0 ? Math.round(d.current.wind_speed_10m) : null,
-    windRaw: Number.isFinite(d.current.wind_speed_10m) && d.current.wind_speed_10m >= 0 ? d.current.wind_speed_10m : undefined,
-    windDir: d.current.wind_direction_10m,
-    humidity: Math.round(d.current.relative_humidity_2m),
-  };
-};
-
-const EXTRAS_CACHE_KEY = 'weather_extras_cache';
-
-// Backup for wind/humidity/next-hour precipitation from YR when Open-Meteo is unavailable.
-const fetchExtrasYr = async (): Promise<Extras> => {
-  const res = await fetch(
-    `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=59.3293&lon=17.9504`,
-    { headers: { 'User-Agent': 'AlstenskolanInfoskarm/1.0 github.com/lovable' } }
-  );
-  if (!res.ok) throw new Error(`YR extras ${res.status}`);
-  const d = await res.json();
-  const ts = d.properties.timeseries[0].data;
-  const det = ts.instant.details;
-  return {
-    wind: Number.isFinite(det.wind_speed) && det.wind_speed >= 0 ? Math.round(det.wind_speed) : null,
-    windRaw: Number.isFinite(det.wind_speed) && det.wind_speed >= 0 ? det.wind_speed : undefined,
-    windDir: det.wind_from_direction,
-    humidity: Math.round(det.relative_humidity),
-  };
-};
-const WEATHER_CACHE_KEY = 'weather_cache';
+const WEATHER_CACHE_KEY = `weather_v3_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 
 const saveWeatherCache = (data: WeatherData) => {
   try {
@@ -183,50 +158,13 @@ const loadWeatherCache = (): WeatherData | null => {
     if (!raw) return null;
     const { data, timestamp } = JSON.parse(raw);
     // Accept cache up to 3 hours old
-    if (Date.now() - timestamp < 3 * 60 * 60 * 1000) return data;
+    if (Date.now() - timestamp < 20 * 60 * 1000 && isWeatherFresh(data?.updatedAtMs, Date.now()) && data?.location?.latitude === SCHOOL_LOCATION.latitude && data?.location?.longitude === SCHOOL_LOCATION.longitude) return data;
     return null;
   } catch { return null; }
 };
 
-const LAT = 59.3293;
-const LON = 17.9504;
-
-const fetchFromYrNo = async (): Promise<WeatherData> => {
-  const res = await fetch(
-    `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}`,
-    { headers: { 'User-Agent': 'AlstenskolanInfoskarm/1.0 github.com/lovable' } }
-  );
-  if (!res.ok) throw new Error(`YR.no returned ${res.status}`);
-  const data = await res.json();
-  const timeseries = data.properties.timeseries;
-
-  const now = new Date();
-  const tomorrow = new Date(now);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  tomorrow.setHours(12, 0, 0, 0);
-
-  const findClosest = (target: Date) => timeseries.reduce((best: any, entry: any) => {
-    const diff = Math.abs(new Date(entry.time).getTime() - target.getTime());
-    const bestDiff = Math.abs(new Date(best.time).getTime() - target.getTime());
-    return diff < bestDiff ? entry : best;
-  });
-
-  const todayEntry = findClosest(now);
-  const tomorrowEntry = findClosest(tomorrow);
-
-  const parseEntry = (entry: any): DayWeather => {
-    const instant = entry.data.instant.details;
-    const temp = Math.round(instant.air_temperature);
-    const wind = instant.wind_speed || 0;
-    const feelsLike = windChillFeelsLike(instant.air_temperature, wind);
-    // YR.no symbol_code to WMO mapping
-    const symbolCode: string = entry.data.next_1_hours?.summary?.symbol_code || entry.data.next_6_hours?.summary?.symbol_code || 'cloudy';
-    const wmoCode = yrSymbolToWmo(symbolCode);
-    return { temperature: temp, feelsLike, weatherCode: wmoCode, description: getWeatherDescription(wmoCode, temp) };
-  };
-
-  return { today: parseEntry(todayEntry), tomorrow: parseEntry(tomorrowEntry) };
-};
+const LAT = SCHOOL_LOCATION.latitude;
+const LON = SCHOOL_LOCATION.longitude;
 
 export const yrSymbolToWmo = (symbol: string): number => {
   const base = symbol.replace(/_day|_night|_polartwilight/g, '');
@@ -261,36 +199,23 @@ export const smhiToWmo = (wsymb2: number): number => {
     22: MIXED, 23: MIXED, 24: MIXED,
     25: 71, 26: 73, 27: 75,
   };
-  return map[wsymb2] ?? 3;
+  return map[wsymb2] ?? -1;
 };
 
 const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
-  const res = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,apparent_temperature,weather_code&timezone=Europe/Stockholm&forecast_days=2`
-  );
-  const data = await res.json();
-
-  const todayTemp = Math.round(data.current.temperature_2m);
-  const todayFeels = Math.round(data.current.apparent_temperature);
-  const todayCode = data.current.weather_code;
-
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  tomorrow.setHours(12, 0, 0, 0);
-  const tomorrowIdx = data.hourly.time.reduce((best: number, t: string, i: number) => {
-    const diff = Math.abs(new Date(t).getTime() - tomorrow.getTime());
-    const bestDiff = Math.abs(new Date(data.hourly.time[best]).getTime() - tomorrow.getTime());
-    return diff < bestDiff ? i : best;
-  }, 0);
-
-  const tomorrowTemp = Math.round(data.hourly.temperature_2m[tomorrowIdx]);
-  const tomorrowFeels = Math.round(data.hourly.apparent_temperature[tomorrowIdx]);
-  const tomorrowCode = data.hourly.weather_code[tomorrowIdx];
-
-  return {
-    today: { temperature: todayTemp, feelsLike: todayFeels, weatherCode: todayCode, description: getWeatherDescription(todayCode, todayTemp) },
-    tomorrow: { temperature: tomorrowTemp, feelsLike: tomorrowFeels, weatherCode: tomorrowCode, description: getWeatherDescription(tomorrowCode, tomorrowTemp) },
-  };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(weatherForecastUrl(), {signal: controller.signal});
+    if (!response.ok) throw new Error('Open-Meteo HTTP ' + response.status);
+    const parsed = parseWeatherResponse(await response.json(), Date.now());
+    return {
+      today: {...parsed.today, description:getWeatherDescription(parsed.today.weatherCode)},
+      tomorrow: {...parsed.tomorrow, description:getWeatherDescription(parsed.tomorrow.weatherCode)},
+      extras: parsed.extras, source: parsed.source,
+      updatedAtMs: parsed.receivedAtMs, forecastTime: parsed.forecastTime, location: SCHOOL_LOCATION,
+    };
+  } finally { clearTimeout(timer); }
 };
 const fetchFromSmhi = async (): Promise<WeatherData> => {
   const response = await fetch(
@@ -299,13 +224,12 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
   if (!response.ok) throw new Error(`SMHI returned ${response.status}`);
   const data = await response.json();
   const timeSeries = data.timeSeries;
+  if (!Array.isArray(timeSeries) || !timeSeries.length) throw new Error('SMHI saknar tidsserie');
   const now = new Date();
-  const tomorrow = new Date(now);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  tomorrow.setHours(12, 0, 0, 0);
+  const tomorrow = new Date(stockholmNoonTomorrow(now.getTime()));
   const getParam = (entry: any, name: string): number => {
     const param = entry.parameters.find((p: any) => p.name === name);
-    return param ? param.values[0] : 0;
+    return typeof param?.values?.[0] === 'number' ? param.values[0] : NaN;
   };
   const closest = (target: Date) => timeSeries.reduce((best: any, entry: any) =>
     Math.abs(new Date(entry.validTime).getTime() - target.getTime()) < Math.abs(new Date(best.validTime).getTime() - target.getTime()) ? entry : best);
@@ -313,10 +237,19 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
     const t = getParam(entry, 't');
     const ws = getParam(entry, 'ws');
     const wmo = smhiToWmo(getParam(entry, 'Wsymb2'));
+    if (!Number.isFinite(t) || !Number.isFinite(ws) || !Number.isFinite(wmo) || wmo < 0) throw new Error('SMHI saknar aktuella värden');
     const feelsLike = windChillFeelsLike(t, ws);
     return { temperature: Math.round(t), feelsLike, weatherCode: wmo, description: getWeatherDescription(wmo, t) };
   };
-  return { today: parse(closest(now)), tomorrow: parse(closest(tomorrow)) };
+  const nowEntry = closest(now), tomorrowEntry = closest(tomorrow);
+  if (Math.abs(Date.parse(nowEntry.validTime)-now.getTime()) > 90*60*1000 ||
+      Math.abs(Date.parse(tomorrowEntry.validTime)-tomorrow.getTime()) > 120*60*1000)
+    throw new Error('SMHI saknar prognoser nära önskad tidpunkt');
+  const ws = getParam(nowEntry, 'ws'), wd = getParam(nowEntry, 'wd'), humidity = getParam(nowEntry, 'r');
+  return { today: parse(nowEntry), tomorrow: parse(tomorrowEntry), location: SCHOOL_LOCATION,
+    updatedAtMs: Date.now(), forecastTime: nowEntry.validTime, source: 'SMHI',
+    extras: Number.isFinite(wd) && wd >= 0 && wd <= 360 && Number.isFinite(humidity) && humidity >= 0 && humidity <= 100
+      ? {wind: ws >= 0 ? Math.round(ws) : null, windRaw: ws >= 0 ? ws : undefined, windDir: wd, humidity: Math.round(humidity)} : undefined }; 
 };
 
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
@@ -466,7 +399,7 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
 const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => {
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
-  const [extras, setExtras] = useState<Extras | null>(null);
+  const [extras, setExtras] = useState<Extras | null>(() => loadWeatherCache()?.extras ?? null);
 
   // Tillfälligt testläge: ?regn i adressen tvingar fram regn-vädret i förhandsvisningen.
   const forceRain = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("regn");
@@ -512,51 +445,32 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   }, []);
 
   useEffect(() => {
-    const fetchWeather = async () => {
-      let result: WeatherData | null = null;
-      try {
-        result = await fetchFromYrNo();
-        console.log("Weather loaded from YR.no");
-      } catch (yrError) {
-        console.warn("YR.no failed, trying SMHI:", yrError);
-        try {
-          result = await fetchFromSmhi();
-          console.log("Weather loaded from SMHI");
-        } catch (smhiError) {
-          console.warn("SMHI failed, trying Open-Meteo:", smhiError);
-          try {
-            result = await fetchFromOpenMeteo();
-            console.log("Weather loaded from Open-Meteo (fallback)");
-          } catch (fallbackError) {
-            console.error("All weather sources failed:", fallbackError);
-          }
-        }
-      }
-      if (result) { setWeather(result); saveWeatherCache(result); }
-      setLoading(false);
-      let ex: Extras | null = null;
-      try { ex = await fetchExtras(); } catch (e) {
-        console.warn("Open-Meteo extras failed, trying YR:", e);
-        try { ex = await fetchExtrasYr(); } catch (e2) { console.warn("YR extras failed:", e2); }
-      }
-      if (ex) {
-        setExtras(ex);
-        try { localStorage.setItem(EXTRAS_CACHE_KEY, JSON.stringify({ data: ex, timestamp: Date.now() })); } catch { /* ignore */ }
-      } else {
-        try {
-          const c = JSON.parse(localStorage.getItem(EXTRAS_CACHE_KEY) || 'null');
-          if (c && Date.now() - c.timestamp < 3 * 3600 * 1000) setExtras(c.data);
-        } catch { /* ignore */ }
-        retryTimer = setTimeout(fetchWeather, 60 * 1000);
-      }
-    };
+    let disposed = false, busy = false;
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    const fetchWeather = async () => {
+      if (disposed || busy) return;
+      busy = true;
+      let result: WeatherData | null = null;
+      try { result = await fetchFromOpenMeteo(); }
+      catch { try { result = await fetchFromSmhi(); } catch { /* keep original cache timestamp */ } }
+      busy = false;
+      if (disposed) return;
+      if (result) { setWeather(result); saveWeatherCache(result); setExtras(result.extras ?? null); }
+      else { if (retryTimer) clearTimeout(retryTimer); retryTimer = setTimeout(fetchWeather, 60000); }
+      setLoading(false);
+      setNowMs(Date.now());
+    };
     fetchWeather();
     const interval = setInterval(fetchWeather, 10 * 60 * 1000);
-    return () => { clearInterval(interval); if (retryTimer) clearTimeout(retryTimer); };
+    const visible = () => { if (!document.hidden) fetchWeather(); };
+    document.addEventListener('visibilitychange', visible);
+    return () => { disposed = true; clearInterval(interval); if (retryTimer) clearTimeout(retryTimer); document.removeEventListener('visibilitychange', visible); };
   }, []);
 
   const forecast = usePrecipForecast();
+  const radar = useRadarNowcast();
+  const effectiveForecast = reconcileRadarRisk(forecast, radar);
+  const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
   if (loading) {
     return (
@@ -566,9 +480,15 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
     );
   }
 
-  if (!weather) return null;
+  if (!weather || !isWeatherFresh(weather.updatedAtMs, nowMs)) {
+    return <Card data-weather-card style={{fontSize: baseSize}} className="h-full bg-card/90 border-border/50 shadow-lg flex items-center justify-center p-4" aria-live="polite">
+      <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile forecast={effectiveForecast} radar={radar} /><Tile title="Vind"><WindDisplay wind={null} fromDegrees={null} iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
+    </Card>;
+  }
 
-  const today: DayWeather = forceRain ? { ...weather.today, weatherCode: 63, description: 'Regn' } : weather.today;
+  const radarCode = radarWeatherCode(weather.today.weatherCode, radar);
+  const today: DayWeather = forceRain ? { ...weather.today, weatherCode: 63, description: 'Regn' }
+    : { ...weather.today, weatherCode: radarCode, description: getWeatherDescription(radarCode) };
   const sun = sunDaily ? getSunState(sunDaily, nowMs) : null;
   const todayIcon = getWeatherIconName(today.weatherCode, forceRain ? false : !!sun?.isNight);
   const tomorrowIcon = getWeatherIconName(weather.tomorrow.weatherCode, false);
@@ -576,10 +496,9 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const sunTime = sun?.time ?? null;
 
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
-  const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
-
   return (
-    <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}>
+    <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}
+      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Idag avser aktuell modellprognos; Imorgon avser prognos kl 12. Yr Nowcast används som radarstödd korttidsprognos när data är verifierad; ingen lokal markobservation.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
           <DayColumn label="Idag" day={today} icon={todayIcon} />
@@ -602,7 +521,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
-          <PrecipRiskTile forecast={forecast} />
+          <PrecipRiskTile forecast={effectiveForecast} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>
