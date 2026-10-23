@@ -1,0 +1,17 @@
+/* Only the two DayColumn summaries use these classes. */
+.weather-summary-v2 { container-type: inline-size; }
+.weather-summary-v2__row { gap: .55em; }
+.weather-summary-v2__icon {
+  width: 9.016em; /* previous 6.44em x 1.4 */
+  max-width: 32%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  flex: 0 0 auto;
+  object-fit: contain;
+  display: block;
+}
+/* Temperature and feels-like chip keep enough room on narrow columns. */
+@container (max-width: 25em) {
+  .weather-summary-v2__icon { max-width: 26%; }
+  .weather-summary-v2__row { gap: .35em; }
+}
