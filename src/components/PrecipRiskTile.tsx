@@ -46,6 +46,5 @@ export function PrecipRiskTile({forecast}: {forecast: RiskView}) {
         <div className="precip-risk__label">{forecast.text}</div>
       </div>
     </div>
-    <div className="precip-risk__basis">{forecast.basis || '\u00a0'}</div>
   </div>;
 }
