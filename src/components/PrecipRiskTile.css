@@ -1,5 +1,5 @@
 /* Keep the existing card's CSS variables, exact sizing and 16:9 proportions. */
-.precip-risk{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:.5em;background:hsl(var(--weather-tile));padding:.2em .5em;display:flex;flex-direction:column;align-items:center;color:hsl(var(--weather-ink));}
+.precip-risk{contain:size;position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:.5em;background:hsl(var(--weather-tile));padding:.2em .5em;display:flex;flex-direction:column;align-items:center;color:hsl(var(--weather-ink));}
 .precip-risk__title{font-size:1.38em;line-height:1.08;font-weight:650;text-align:center;flex:none;}
 .precip-risk__body{width:100%;min-width:0;min-height:0;flex:1;margin-bottom:1.5em;display:flex;align-items:center;justify-content:center;gap:.25em;}
 .precip-risk__icon{width:3.65em;height:100%;max-height:3.65em;min-height:0;flex:none;object-fit:contain;}
