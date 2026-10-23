@@ -1,4 +1,6 @@
 import { usePrecipForecast } from "./usePrecipForecast";
+import { summaryIconUrl } from "./weather-summary/summaryIcons.mjs";
+import "./weather-summary/summaryIcons.css";
 import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh, stockholmNoonTomorrow } from './weatherQuality.mjs';
 import { useRadarNowcast } from './useRadarNowcast';
 import { reconcileRadarRisk, radarWeatherCode } from './nowcastRadar.mjs';
@@ -51,6 +53,7 @@ export const getWeatherDescription = (code: number, _temperature?: number): stri
   if (code === MIXED_THUNDER) return "Åska med snöblandat regn";
   if (code === SNOW_THUNDER) return "Åskväder med snö";
   if (code === 95) return "Åskväder";
+  if (code === 97) return "Kraftigt åskväder";
   if ([96, 99].includes(code)) return "Åskväder med hagel";
   return "Okänt";
 };
@@ -324,10 +327,10 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
   const desc = useFitScale(2.222, description, room);
   const feels = useFitScale(2.099, feelsText, room);
   return (
-    <div ref={colRef} className="flex-1 min-w-0 flex flex-col items-center">
+    <div ref={colRef} className="weather-summary-v2 flex-1 min-w-0 flex flex-col items-center">
       <span className="rounded-full px-[0.8em] py-[0.15em] text-[2.11em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
-      <div className="flex items-center justify-center gap-[0.4em] w-full min-w-0 mt-[0.05em] flex-1">
-        <img src={weatherIconUrl(icon)} alt="" onClick={onIconClick} className="w-[6.44em] h-[6.44em] shrink-0 object-contain" />
+      <div className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 mt-[0.05em] flex-1">
+        <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
         <div ref={textRef} data-weather-fit-area className="min-w-0 flex-1 flex flex-col items-center text-center">
           <span className="text-[4.485em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
           <span ref={desc.ref} title={day.description} style={{ fontSize: `${2.222 * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description}</span>
@@ -490,8 +493,8 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const today: DayWeather = forceRain ? { ...weather.today, weatherCode: 63, description: 'Regn' }
     : { ...weather.today, weatherCode: radarCode, description: getWeatherDescription(radarCode) };
   const sun = sunDaily ? getSunState(sunDaily, nowMs) : null;
-  const todayIcon = getWeatherIconName(today.weatherCode, forceRain ? false : !!sun?.isNight);
-  const tomorrowIcon = getWeatherIconName(weather.tomorrow.weatherCode, false);
+  const todayIcon = summaryIconUrl(today.weatherCode, forceRain ? false : !!sun?.isNight);
+  const tomorrowIcon = summaryIconUrl(weather.tomorrow.weatherCode, false);
   const sunUp = sun?.next === 'sunrise';
   const sunTime = sun?.time ?? null;
 
