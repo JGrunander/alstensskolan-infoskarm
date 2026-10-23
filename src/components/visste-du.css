@@ -28,6 +28,7 @@
 .visste-school-label {font-size:clamp(11px,3cqw,15px);font-weight:850;line-height:1.12;color:#2363a4;letter-spacing:.018em;}
 .visste-school-note {font-size:clamp(11px,2.8cqw,14px);font-weight:650;line-height:1.08;color:#194976;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
 .visste-school-date {font-size:clamp(19px,5.2cqw,27px);font-weight:900;line-height:1.10;color:#0d3375;overflow-wrap:anywhere;}
+.visste-school-date--today {font-size:calc(clamp(19px,5.2cqw,27px)*1.2);line-height:0.916667;}
 /* Relocate the original per-theme SVG away from the date banner. */
 .visste-decor {position:absolute;right:9px;top:9px;width:clamp(23px,7.3cqw,38px);line-height:1;pointer-events:none;}
 .visste-theme-icon {width:100%;height:auto;display:block;}
