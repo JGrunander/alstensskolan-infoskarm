@@ -482,7 +482,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   if (!weather || !isWeatherFresh(weather.updatedAtMs, nowMs)) {
     return <Card data-weather-card style={{fontSize: baseSize}} className="h-full bg-card/90 border-border/50 shadow-lg flex items-center justify-center p-4" aria-live="polite">
-      <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile forecast={effectiveForecast} radar={radar} /><Tile title="Vind"><WindDisplay iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
+      <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile forecast={effectiveForecast} radar={radar} /><Tile title="Vind"><WindDisplay wind={null} fromDegrees={null} iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
     </Card>;
   }
 

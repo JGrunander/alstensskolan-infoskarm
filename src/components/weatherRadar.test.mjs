@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseWeatherResponse,reconcileCurrentCode,isWeatherFresh,weatherForecastUrl,SCHOOL_LOCATION,tomorrowLocalDate,stockholmStamp} from './weatherQuality.mjs';
+import {parseWeatherResponse,reconcileCurrentCode,isWeatherFresh,weatherForecastUrl,SCHOOL_LOCATION,tomorrowLocalDate,stockholmStamp,stockholmNoonTomorrow} from './weatherQuality.mjs';
 import {parseRisk,describeRisk,kindFor,riskUrl} from './precipRisk.mjs';
 const H=3600000;
 const now=Date.parse('2026-10-22T13:52:00Z'); // 15:52 Stockholm
@@ -93,4 +93,26 @@ test('no rain in radar forecast leaves model risk classification unchanged',()=>
  assert.equal(r.available,true);assert.equal(r.nearWet,false);
  const baseline=describeRisk(parseRisk(risk(),at),at);
  assert.deepEqual(reconcileRadarRisk(baseline,r),baseline);
+});
+test('risk display thresholds preserve exact user-selected boundaries',()=>{
+ for(const [percent,level] of [[0,'verylow'],[.1,'low'],[29.99,'low'],[30,'medium'],[59.99,'medium'],[60,'high'],[100,'high']]) {
+  const d=parseRisk(risk([0,percent,percent,0]),at);
+  assert.equal(describeRisk(d,at).level,level);
+ }
+});
+test('school coordinates match the requested school point',()=>{
+ assert.equal(SCHOOL_LOCATION.latitude,59.32578);assert.equal(SCHOOL_LOCATION.longitude,17.957518);
+});
+test('tomorrow noon uses Stockholm even across winter-time boundary',()=>{
+ assert.equal(new Date(stockholmNoonTomorrow(Date.parse('2026-10-24T08:00:00Z')))).toISOString(),'2026-10-25T11:00:00.000Z');
+});
+test('old radar generation cannot become fresh by receiving it again',()=>{
+ const t=Date.parse('2026-10-22T13:07:00Z'),j=nowcast();
+ j.properties.meta.updated_at='2026-10-22T12:00:00Z';
+ assert.equal(describeNowcast(j,t,t).available,false);
+});
+test('future-only radar never claims precipitation right now',()=>{
+ const t=Date.parse('2026-10-22T13:07:00Z'),j=nowcast();
+ j.properties.timeseries=j.properties.timeseries.filter(s=>Date.parse(s.time)>t);
+ assert.equal(describeNowcast(j,t,t).available,false);
 });
