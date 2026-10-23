@@ -1,3 +1,4 @@
+import { sumTodayPrecip, normalizeUnixWeather } from './todayPrecip.mjs';
 /* Ålstensskolan — coordinated *model forecast*, not a rain gauge or radar measurement. */
 export const SCHOOL_LOCATION = Object.freeze({ latitude: 59.32578, longitude: 17.957518 });
 export const WEATHER_MAX_AGE_MS = 20 * 60_000;
@@ -29,10 +30,13 @@ export function weatherForecastUrl(location = SCHOOL_LOCATION) {
   const u = new URL('https://api.open-meteo.com/v1/forecast');
   u.searchParams.set('latitude',String(latitude));u.searchParams.set('longitude',String(longitude));
   u.searchParams.set('current','temperature_2m,apparent_temperature,weather_code,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m,relative_humidity_2m');
-  u.searchParams.set('hourly','temperature_2m,apparent_temperature,weather_code');
+  u.searchParams.set('hourly','temperature_2m,apparent_temperature,weather_code,rain,showers,snowfall');
   u.searchParams.set('minutely_15','precipitation,rain,snowfall');
   u.searchParams.set('wind_speed_unit','ms');u.searchParams.set('timezone','Europe/Stockholm');
-  u.searchParams.set('forecast_days','2');
+  u.searchParams.set('forecast_days','3');
+  u.searchParams.set('past_days','1');
+  u.searchParams.set('timeformat','unixtime');
+  u.searchParams.set('precipitation_unit','mm');
   return u.toString();
 }
 // Current code is primary. A modelled CURRENT precipitation total can only correct a
@@ -50,6 +54,8 @@ export function reconcileCurrentCode(code, precip, rain, showers, snow) {
   return code;
 }
 export function parseWeatherResponse(json, receivedAtMs) {
+  const precipitationToday = sumTodayPrecip(json, receivedAtMs);
+  json = normalizeUnixWeather(json);
   const c=json?.current, h=json?.hourly;
   if (!c || !h || typeof c.time!=='string' || !Array.isArray(h.time)) throw Error('Ofullständig väderprognos');
   const now=stockholmStamp(receivedAtMs);
@@ -86,7 +92,7 @@ export function parseWeatherResponse(json, receivedAtMs) {
   const wind=hasNumber(c.wind_speed_10m)&&c.wind_speed_10m>=0?Math.round(c.wind_speed_10m):null;
   const extras=hasNumber(c.wind_direction_10m) && c.wind_direction_10m>=0 && c.wind_direction_10m<=360 && hasNumber(c.relative_humidity_2m) && c.relative_humidity_2m>=0 && c.relative_humidity_2m<=100 ?
     {wind,windRaw:wind===null?undefined:c.wind_speed_10m,windDir:c.wind_direction_10m,humidity:Math.round(c.relative_humidity_2m)} : undefined;
-  return {today,tomorrow,extras,source:'Open-Meteo',forecastTime:stamp,receivedAtMs};
+  return {today,tomorrow,extras,precipitationToday,source:'Open-Meteo',forecastTime:stamp,receivedAtMs};
 }
 export function isWeatherFresh(updatedAtMs, nowMs) {
   return hasNumber(updatedAtMs) && updatedAtMs <= nowMs+60_000 && nowMs-updatedAtMs <= WEATHER_MAX_AGE_MS;

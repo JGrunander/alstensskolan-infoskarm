@@ -1,0 +1,57 @@
+const HOUR = 3600000;
+const MAX_AGE = 20 * 60000;
+const valid = n => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+export function localStamp(ms) {
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).map(p=>[p.type,p.value]));
+ return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+// Converts the same validated API batch back to the existing main parser's format.
+// Real Unix instants remain authoritative for the accumulation and DST boundaries.
+export function normalizeUnixWeather(json) {
+ if(typeof json?.current?.time !== 'number') return json;
+ const r={...json,current:{...json.current,time:localStamp(json.current.time*1000)}};
+ for(const key of ['hourly','minutely_15']) if(Array.isArray(json[key]?.time))
+  r[key]={...json[key],time:json[key].time.map(t=>typeof t==='number'?localStamp(t*1000):t)};
+ return r;
+}
+export function sumTodayPrecip(json, nowMs) {
+ if(!valid(nowMs))return null;
+ const h=json?.hourly, u=json?.hourly_units;
+ if(!Array.isArray(h?.time)||u?.time!=='unixtime'||u?.rain!=='mm'||u?.showers!=='mm'||u?.snowfall!=='cm')return null;
+ if(!['rain','showers','snowfall'].every(k=>Array.isArray(h[k])&&h[k].length===h.time.length))return null;
+ const date=localStamp(nowMs).slice(0,10);
+ // Find actual Stockholm midnight near now; this also covers 23/25-hour days.
+ let midnight=null;
+ for(let t=Math.floor(nowMs/HOUR)*HOUR;t>=nowMs-27*HOUR;t-=HOUR)
+  if(localStamp(t)===`${date}T00:00`){midnight=t;break;}
+ if(midnight===null)return null;
+ const through=Math.floor(nowMs/HOUR)*HOUR;
+ const rows=new Map();
+ for(let i=0;i<h.time.length;i++){
+  const end=h.time[i]*1000;
+  if(typeof h.time[i]!=='number'||!Number.isFinite(end)||end<=midnight||end>through)continue;
+  if(rows.has(end))return null;
+  rows.set(end,i);
+ }
+ let rainMm=0,snowCm=0;
+ for(let end=midnight+HOUR;end<=through;end+=HOUR){
+  const i=rows.get(end);
+  if(i===undefined||![h.rain?.[i],h.showers?.[i],h.snowfall?.[i]].every(valid))return null;
+  rainMm+=h.rain[i]+h.showers[i];snowCm+=h.snowfall[i];
+ }
+ return {date,rainMm,snowCm,throughMs:through,receivedAtMs:nowMs,kind:'model',source:'Open-Meteo'};
+}
+export function isTodayPrecipFresh(d,nowMs){
+ return valid(nowMs)&&!!d&&d.kind==='model'&&d.source==='Open-Meteo'&&d.date===localStamp(nowMs).slice(0,10)&&valid(d.rainMm)&&valid(d.snowCm)&&valid(d.receivedAtMs)&&nowMs>=d.receivedAtMs-60000&&nowMs-d.receivedAtMs<=MAX_AGE&&valid(d.throughMs)&&localStamp(d.throughMs).slice(0,10)===d.date&&d.throughMs%HOUR===0&&d.throughMs<=nowMs&&nowMs-d.throughMs<=80*60000;
+}
+const number = n => new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}).format(n);
+export function amountText(n,unit){return n>0&&n<0.1?`<0,1 ${unit}`:`${number(n)} ${unit}`;}
+export const RAIN_THRESHOLD_MM = 1;
+export const SNOW_THRESHOLD_CM = 0.5;
+export function gaugeItems(d){
+ const rain={kind:'rain',value:d.rainMm,label:`Beräknat ${amountText(d.rainMm,'mm')} regn`};
+ const snow={kind:'snow',value:d.snowCm,label:`Beräknat ${amountText(d.snowCm,'cm')} nysnö`};
+ return [rain,snow].filter(item=>item.value >= (item.kind==='rain'?RAIN_THRESHOLD_MM:SNOW_THRESHOLD_CM));
+}
+// Fixed 20-unit scale. Larger amounts use a 50, 100, ... scale with visible max.
+export function gaugeScale(n){return n<=20?20:Math.ceil(n/50)*50;}

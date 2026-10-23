@@ -1,3 +1,5 @@
+import { TodayPrecipGauge } from "./TodayPrecipGauge";
+import type { TodayPrecip } from "./todayPrecip.mjs";
 import { usePrecipForecast } from "./usePrecipForecast";
 import { summaryIconUrl } from "./weather-summary/summaryIcons.mjs";
 import "./weather-summary/summaryIcons.css";
@@ -21,6 +23,7 @@ interface DayWeather {
 }
 
 interface WeatherData {
+  precipitationToday?: TodayPrecip | null;
   today: DayWeather;
   tomorrow: DayWeather;
   updatedAtMs?: number;
@@ -215,7 +218,7 @@ const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
     return {
       today: {...parsed.today, description:getWeatherDescription(parsed.today.weatherCode)},
       tomorrow: {...parsed.tomorrow, description:getWeatherDescription(parsed.tomorrow.weatherCode)},
-      extras: parsed.extras, source: parsed.source,
+      precipitationToday: parsed.precipitationToday, extras: parsed.extras, source: parsed.source,
       updatedAtMs: parsed.receivedAtMs, forecastTime: parsed.forecastTime, location: SCHOOL_LOCATION,
     };
   } finally { clearTimeout(timer); }
@@ -314,7 +317,7 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
   return { ref, scale };
 };
 
-const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void }) => {
+const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   // Utrymmet från textkolumnens vänsterkant till kolonnens högerkant.
@@ -327,7 +330,8 @@ const DayColumn = ({ label, day, icon, onIconClick }: { label: string; day: DayW
   const desc = useFitScale(2.222, description, room);
   const feels = useFitScale(2.099, feelsText, room);
   return (
-    <div ref={colRef} className="weather-summary-v2 flex-1 min-w-0 flex flex-col items-center">
+    <div ref={colRef} className="weather-summary-v2 relative flex-1 min-w-0 flex flex-col items-center">
+      {label === "Idag" && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
       <span className="rounded-full px-[0.8em] py-[0.15em] text-[2.11em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
       <div className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 mt-[0.05em] flex-1">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
@@ -504,7 +508,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
       title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Idag avser aktuell modellprognos; Imorgon avser prognos kl 12. Yr Nowcast används som radarstödd korttidsprognos när data är verifierad; ingen lokal markobservation.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
-          <DayColumn label="Idag" day={today} icon={todayIcon} />
+          <DayColumn label="Idag" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />
           <div className="w-px bg-border shrink-0" />
           <DayColumn label="Imorgon" day={weather.tomorrow} icon={tomorrowIcon} />
         </div>

@@ -26,6 +26,18 @@ All colors MUST be HSL.
     --foreground: 140 30% 15%;
     --weather-ink: 155 43% 20%;
     --weather-precip: 207 85% 52%;
+    --today-precip-ink: hsl(206 94% 37%);
+    --today-precip-water-light: hsl(197 100% 88%);
+    --today-precip-water-dark: hsl(203 94% 45%);
+    --today-precip-water-surface: hsl(200 87% 62%);
+    --today-precip-snow-light: hsl(0 0% 100%);
+    --today-precip-snow-dark: hsl(199 69% 83%);
+    --today-precip-glass: hsl(202 81% 94%);
+    --today-precip-glass-rim: hsl(199 100% 95%);
+    --today-precip-outline: hsl(202 32% 42%);
+    --today-precip-ruler: hsl(206 78% 98%);
+    --today-precip-snow-outline: hsl(201 50% 67%);
+    --today-precip-scale-ink: hsl(200 36% 33%);
     --weather-sun: 45 100% 55%;
     --wind-compass-face: hsl(213.962 81.538% 12.745%);
     --wind-compass-glow: hsl(201.300 100.000% 60.784%);
