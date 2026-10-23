@@ -104,7 +104,7 @@ test('school coordinates match the requested school point',()=>{
  assert.equal(SCHOOL_LOCATION.latitude,59.32578);assert.equal(SCHOOL_LOCATION.longitude,17.957518);
 });
 test('tomorrow noon uses Stockholm even across winter-time boundary',()=>{
- assert.equal(new Date(stockholmNoonTomorrow(Date.parse('2026-10-24T08:00:00Z')))).toISOString(),'2026-10-25T11:00:00.000Z');
+ assert.equal(new Date(stockholmNoonTomorrow(Date.parse('2026-10-24T08:00:00Z'))).toISOString(),'2026-10-25T11:00:00.000Z');
 });
 test('old radar generation cannot become fresh by receiving it again',()=>{
  const t=Date.parse('2026-10-22T13:07:00Z'),j=nowcast();
