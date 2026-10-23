@@ -15,8 +15,9 @@ export function normalizeUnixWeather(json) {
  return r;
 }
 export function sumTodayPrecip(json, nowMs) {
+ if(!valid(nowMs))return null;
  const h=json?.hourly, u=json?.hourly_units;
- if(!Array.isArray(h?.time)||u?.rain!=='mm'||u?.showers!=='mm'||u?.snowfall!=='cm')return null;
+ if(!Array.isArray(h?.time)||u?.time!=='unixtime'||u?.rain!=='mm'||u?.showers!=='mm'||u?.snowfall!=='cm')return null;
  const date=localStamp(nowMs).slice(0,10);
  // Find actual Stockholm midnight near now; this also covers 23/25-hour days.
  let midnight=null;
@@ -40,7 +41,7 @@ export function sumTodayPrecip(json, nowMs) {
  return {date,rainMm,snowCm,throughMs:through,receivedAtMs:nowMs,kind:'model',source:'Open-Meteo'};
 }
 export function isTodayPrecipFresh(d,nowMs){
- return !!d&&d.kind==='model'&&d.date===localStamp(nowMs).slice(0,10)&&valid(d.rainMm)&&valid(d.snowCm)&&valid(d.receivedAtMs)&&nowMs>=d.receivedAtMs-60000&&nowMs-d.receivedAtMs<=MAX_AGE&&valid(d.throughMs)&&d.throughMs<=nowMs&&nowMs-d.throughMs<=80*60000;
+ return valid(nowMs)&&!!d&&d.kind==='model'&&d.source==='Open-Meteo'&&d.date===localStamp(nowMs).slice(0,10)&&valid(d.rainMm)&&valid(d.snowCm)&&valid(d.receivedAtMs)&&nowMs>=d.receivedAtMs-60000&&nowMs-d.receivedAtMs<=MAX_AGE&&valid(d.throughMs)&&localStamp(d.throughMs).slice(0,10)===d.date&&d.throughMs%HOUR===0&&d.throughMs<=nowMs&&nowMs-d.throughMs<=80*60000;
 }
 const number = n => new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}).format(n);
 export function amountText(n,unit){return n>0&&n<0.1?`<0,1 ${unit}`:`${number(n)} ${unit}`;}

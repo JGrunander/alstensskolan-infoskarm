@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {sumTodayPrecip,isTodayPrecipFresh,gaugeItems,normalizeUnixWeather} from './todayPrecip.mjs';
 function fixture(start, count){
  const time=Array.from({length:count},(_,i)=>(Date.parse(start)+i*3600000)/1000);
- return {hourly:{time,rain:time.map(()=>1),showers:time.map(()=>.5),snowfall:time.map(()=>.2)},hourly_units:{rain:'mm',showers:'mm',snowfall:'cm'}};
+ return {hourly:{time,rain:time.map(()=>1),showers:time.map(()=>.5),snowfall:time.map(()=>.2)},hourly_units:{time:'unixtime',rain:'mm',showers:'mm',snowfall:'cm'}};
 }
 test('sum completed hours since Stockholm midnight, exclude previous day and future',()=>{
  const now=Date.parse('2026-10-23T10:30:00Z');

@@ -1,5 +1,5 @@
 /* Local only: absolute corner group never contributes height to DayColumn. */
-.today-precip{position:absolute;top:.08em;left:0;width:32%;display:flex;flex-direction:column;align-items:center;gap:.06em;pointer-events:auto;color:#086ab5;line-height:1.05;z-index:1}
+.today-precip{position:absolute;top:.08em;left:0;width:32%;display:flex;flex-direction:column;align-items:center;gap:.06em;pointer-events:auto;color:var(--today-precip-ink);line-height:1.05;z-index:1}
 .today-precip__item{display:flex;flex-direction:column;align-items:center;width:100%;gap:.08em}
 .today-precip__icon{width:1.65em;height:2.2em;display:block;flex:none}
 .today-precip__amount{font-size:1.05em;font-weight:750;text-align:center;white-space:normal;line-height:1.1;overflow-wrap:normal}
