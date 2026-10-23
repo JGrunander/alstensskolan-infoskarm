@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {sumTodayPrecip,isTodayPrecipFresh,gaugeItems,normalizeUnixWeather} from './todayPrecip.mjs';
+import {sumTodayPrecip,isTodayPrecipFresh,gaugeItems,normalizeUnixWeather,gaugeScale} from './todayPrecip.mjs';
+import {parseWeatherResponse,weatherForecastUrl} from './weatherQuality.mjs';
 function fixture(start, count){
  const time=Array.from({length:count},(_,i)=>(Date.parse(start)+i*3600000)/1000);
  return {hourly:{time,rain:time.map(()=>1),showers:time.map(()=>.5),snowfall:time.map(()=>.2)},hourly_units:{time:'unixtime',rain:'mm',showers:'mm',snowfall:'cm'}};
@@ -37,10 +38,52 @@ test('Unix normalization preserves legacy local current/tomorrow parsing',()=>{
  assert.equal(f.current.time,'2026-10-23T12:00');assert.equal(f.hourly.time[0],'2026-10-23T12:00');
 });
 
- test('visibility thresholds use raw daily totals and include exact boundaries',()=>{
-  assert.deepEqual(gaugeItems({rainMm:0,snowCm:0}),[]);
-  assert.deepEqual(gaugeItems({rainMm:0.999,snowCm:0.499}),[]);
-  assert.deepEqual(gaugeItems({rainMm:1,snowCm:0.49}).map(i=>i.label),['Beräknat 1 mm regn']);
-  assert.deepEqual(gaugeItems({rainMm:0.99,snowCm:0.5}).map(i=>i.label),['Beräknat 0,5 cm nysnö']);
-  assert.equal(gaugeItems({rainMm:1,snowCm:0.5}).length,2);
- });
+test('rain threshold is exactly 1 mm before rounding',()=>{
+ assert.equal(gaugeItems({rainMm:.999,snowCm:0}).length,0);
+ assert.deepEqual(gaugeItems({rainMm:1,snowCm:0}).map(i=>i.kind),['rain']);
+});
+test('snow threshold is exactly 0.5 cm before rounding',()=>{
+ assert.equal(gaugeItems({rainMm:0,snowCm:.499}).length,0);
+ assert.deepEqual(gaugeItems({rainMm:0,snowCm:.5}).map(i=>i.kind),['snow']);
+});
+test('dry totals show nothing and qualifying mixed totals show both',()=>{
+ assert.equal(gaugeItems({rainMm:0,snowCm:0}).length,0);
+ assert.equal(gaugeItems({rainMm:1,snowCm:.5}).length,2);
+});
+test('invalid units, arrays, duplicate hours and negative amounts are unavailable',()=>{
+ const now=Date.parse('2026-10-23T10:30Z');
+ for(const mutate of [f=>{f.hourly_units.time='iso8601'},f=>{f.hourly.showers.pop()},f=>{f.hourly.rain[4]=-1},f=>{f.hourly.time[4]=f.hourly.time[3]}]){
+  const f=fixture('2026-10-22T22:00Z',20);mutate(f);assert.equal(sumTodayPrecip(f,now),null);
+ }
+});
+test('full autumn day has 25 real hours and spring day has 23',()=>{
+ // Local midnight is 22Z before autumn switch, 23Z before spring switch.
+ const fall=sumTodayPrecip(fixture('2026-10-24T22:00Z',30),Date.parse('2026-10-25T22:59Z'));
+ assert.equal(fall.rainMm,36); // 24 completed real hours, last hour still pending
+ const spring=sumTodayPrecip(fixture('2026-03-28T23:00Z',30),Date.parse('2026-03-29T21:59Z'));
+ assert.equal(spring.rainMm,33); // 22 completed real hours, last hour still pending
+ assert.equal(normalizeUnixWeather({current:{time:1774746000},hourly:{time:[Date.parse('2026-03-29T00:00Z')/1000,Date.parse('2026-03-29T01:00Z')/1000]}}).hourly.time[1],'2026-03-29T03:00');
+});
+test('old accumulated amounts disappear at Stockholm midnight',()=>{
+ const before=Date.parse('2026-10-23T21:59Z');const data=sumTodayPrecip(fixture('2026-10-22T22:00Z',30),before);
+ assert.equal(isTodayPrecipFresh(data,before),true);
+ assert.equal(isTodayPrecipFresh(data,Date.parse('2026-10-23T22:00Z')),false);
+});
+test('amount persists after dry last hour but a revised model can reduce it',()=>{
+ const now=Date.parse('2026-10-23T10:30Z'),f=fixture('2026-10-22T22:00Z',20);
+ f.hourly.rain[12]=0;f.hourly.showers[12]=0;
+ assert.equal(sumTodayPrecip(f,now).rainMm,16.5);
+ f.hourly.rain.fill(0);f.hourly.showers.fill(0);
+ assert.equal(sumTodayPrecip(f,now).rainMm,0);
+});
+test('main Unix batch preserves wind, tomorrow and optional daily accumulation',()=>{
+ const now=Date.parse('2026-10-23T10:30Z'),f=fixture('2026-10-22T22:00Z',48);
+ f.current={time:now/1000,temperature_2m:10,apparent_temperature:8,weather_code:3,precipitation:0,rain:0,showers:0,snowfall:0,wind_speed_10m:3.4,wind_direction_10m:90,relative_humidity_2m:80};
+ f.hourly.temperature_2m=f.hourly.time.map(()=>12);f.hourly.apparent_temperature=f.hourly.time.map(()=>11);f.hourly.weather_code=f.hourly.time.map(()=>61);
+ const d=parseWeatherResponse(f,now);assert.equal(d.precipitationToday.rainMm,18);assert.equal(d.extras.windRaw,3.4);assert.equal(d.tomorrow.temperature,12);
+ f.current.time-=3600;assert.throws(()=>parseWeatherResponse(f,now));
+ const u=new URL(weatherForecastUrl());assert.equal(u.searchParams.get('timeformat'),'unixtime');assert.equal(u.searchParams.get('past_days'),'1');
+});
+test('large totals use an honest higher scale',()=>{
+ assert.equal(gaugeScale(4),20);assert.equal(gaugeScale(20),20);assert.equal(gaugeScale(75),100);
+});

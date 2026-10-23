@@ -29,14 +29,14 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  const items=data&&isTodayPrecipFresh(data,nowMs)?gaugeItems(data):[];
  useLayoutEffect(()=>{
   const el=ref.current, col=el?.parentElement;if(!el||!col)return;
+  const icon=col.querySelector('.weather-summary-v2__icon');
+  const chip=col.querySelector(':scope > span');
+  if(!icon||!chip){setFits(false);return;}
   const measure=()=>{
-   const icon=col.querySelector('.weather-summary-v2__icon');
-   const chip=col.querySelector(':scope > span');
-   if(!icon||!chip)return;
    const a=el.getBoundingClientRect(),b=icon.getBoundingClientRect(),c=chip.getBoundingClientRect();
    setFits(a.bottom+2<=b.top&&a.right+2<=c.left);
   };
-  const ro=new ResizeObserver(measure);ro.observe(col);measure();
+  const ro=new ResizeObserver(measure);[col,el,icon,chip].forEach(target=>ro.observe(target));measure();
   let stopped=false;document.fonts.ready.then(()=>{if(!stopped)measure();});
   return ()=>{stopped=true;ro.disconnect();};
  },[data?.date,data?.rainMm,data?.snowCm,items.length]);

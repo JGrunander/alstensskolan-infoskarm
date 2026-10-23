@@ -18,6 +18,7 @@ export function sumTodayPrecip(json, nowMs) {
  if(!valid(nowMs))return null;
  const h=json?.hourly, u=json?.hourly_units;
  if(!Array.isArray(h?.time)||u?.time!=='unixtime'||u?.rain!=='mm'||u?.showers!=='mm'||u?.snowfall!=='cm')return null;
+ if(!['rain','showers','snowfall'].every(k=>Array.isArray(h[k])&&h[k].length===h.time.length))return null;
  const date=localStamp(nowMs).slice(0,10);
  // Find actual Stockholm midnight near now; this also covers 23/25-hour days.
  let midnight=null;
