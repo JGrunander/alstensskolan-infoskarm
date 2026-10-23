@@ -126,8 +126,10 @@ describe('Idag/Imorgon columns are 15 % larger', () => {
     expect(feelsTier).toBe(2.099);
     expect(feelsTier / 1.825).toBeCloseTo(1.15, 2);
   });
-  test('the day icons are exactly 15 % larger', () => {
-    expect(em(/w-\[([0-9.]+)em\] h-\[[0-9.]+em\] shrink-0 object-contain/)).toBeCloseTo(5.6 * 1.15, 4);
+  test('the day icons target 40 % wider than 6.44em', () => {
+    const css = require('fs').readFileSync(require('path').join(import.meta.dir, 'weather-summary/summaryIcons.css'), 'utf8');
+    expect(Number(css.match(/width:\s*([0-9.]+)em/)[1])).toBeCloseTo(6.44 * 1.4, 3);
+    expect(src).toContain('className="weather-summary-v2__icon"');
   });
   test('the tile titles and the nowcast line grew another 15 %', () => {
     expect(em(/text-\[([0-9.]+)em\] font-semibold leading-tight text-\[hsl/)).toBe(1.886);
