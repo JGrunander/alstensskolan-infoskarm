@@ -8,13 +8,20 @@ const part = source.slice(source.indexOf('export function stockholmDateKey'), so
   .replaceAll('export function', 'function');
 const compiled = ts.transpileModule(`const timeZone = "Europe/Stockholm";\nconst events = ${JSON.stringify(events)};\n${part}`,
   { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
-const { schoolDateForEvent, getVissteDuEvent, selectSchoolWeekThemes, observedLine, eventHeading } =
-  new Function(`${compiled}; return {schoolDateForEvent,getVissteDuEvent,selectSchoolWeekThemes,observedLine,eventHeading};`)();
+const { schoolDateForEvent, getVissteDuEvent, selectSchoolWeekThemes, observedLine, eventHeading, isSchoolObservanceToday } =
+  new Function(`${compiled}; return {schoolDateForEvent,getVissteDuEvent,selectSchoolWeekThemes,observedLine,eventHeading,isSchoolObservanceToday};`)();
 const d = (key) => new Date(`${key}T12:00:00Z`);
 const byTitle = (title) => events.find(e => e.title === title);
 
 // Week fixtures are evaluated using the real curated JSON registry.
 describe('Automatic school observance dates', () => {
+  test('Today follows the school Friday, not the official Saturday, across Stockholm midnight', () => {
+    const event = byTitle('FN-dagen');
+    expect(isSchoolObservanceToday(event, new Date('2026-10-22T21:59:59Z'))).toBe(false);
+    expect(isSchoolObservanceToday(event, new Date('2026-10-22T22:00:00Z'))).toBe(true);
+    expect(isSchoolObservanceToday(event, new Date('2026-10-23T21:59:59Z'))).toBe(true);
+    expect(isSchoolObservanceToday(event, new Date('2026-10-23T22:00:00Z'))).toBe(false);
+  });
   test('Saturday FN day is Friday before, not Monday after', () => {
     expect(schoolDateForEvent(byTitle('FN-dagen'))).toBe('2026-10-23');
     expect(observedLine(byTitle('FN-dagen'))).toContain('fredag 23 oktober');
