@@ -158,6 +158,10 @@ export function observedLine(event: VissteDuEvent): string {
   return `Skolan uppmärksammar ${event.title} ${swedishWeekday(schoolDate)} ${swedishDate(schoolDate)}`;
 }
 
+export function isSchoolObservanceToday(event: VissteDuEvent, date: Date): boolean {
+  return schoolDateForEvent(event) === stockholmDateKey(date);
+}
+
 
 function Lightbulb() {
   return (
@@ -461,7 +465,10 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
   if (!event) return null;
 
   const schoolDate = schoolDateForEvent(event);
-  const dateLabel = schoolDate ? `${swedishWeekday(schoolDate).replace(/^./, c => c.toUpperCase())} ${swedishDate(schoolDate)}` : '';
+  const isSchoolToday = isSchoolObservanceToday(event, now);
+  const dateLabel = schoolDate
+    ? `${isSchoolToday ? 'Idag – ' : ''}${isSchoolToday ? swedishWeekday(schoolDate) : swedishWeekday(schoolDate).replace(/^./, c => c.toUpperCase())} ${swedishDate(schoolDate)}`
+    : '';
   const note = event.schoolMessage?.trim();
 
   return (
@@ -472,7 +479,7 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
         <p className="visste-fact">{event.fact}</p>
       </div>
       {schoolDate && (
-        <div className="visste-school-banner" aria-label={observedLine(event)}>
+        <div className="visste-school-banner" aria-label={`${observedLine(event)}${isSchoolToday ? ". Idag." : ""}`}>
           <SchoolCalendarIcon />
           <div className="visste-school-text">
             <span className="visste-school-label">SKOLAN UPPMÄRKSAMMAR</span>
