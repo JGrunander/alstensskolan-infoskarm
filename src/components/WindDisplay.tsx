@@ -15,7 +15,7 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs, iconSrc }: {
   const [layout, setLayout] = useState({ scale: 1, size: 0, overflow: false });
   const valid = typeof wind === 'number' && Number.isFinite(wind) && wind >= 0;
   const value = valid ? `${wind} m/s` : '–';
-  const direction = windToLabel(fromDegrees, rawSpeedMs ?? (valid ? wind : undefined));
+  const direction = windToLabel(fromDegrees, rawSpeedMs);
   const screen = getWindScreenId();
   useLayoutEffect(() => {
     const el = row.current, text = measureText.current;
@@ -54,7 +54,7 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs, iconSrc }: {
     </div>
     <div className="school-wind-slot">
       {layout.size > 0 && <span className="school-wind-size" style={{ width: layout.size, height: layout.size }}>
-        <WindCompass fromDegrees={fromDegrees} speedMs={rawSpeedMs ?? (valid ? wind : undefined)} screenTopBearingDeg={TV_SCREEN_TOP_BEARING[screen]} />
+        <WindCompass fromDegrees={fromDegrees} speedMs={rawSpeedMs} screenTopBearingDeg={TV_SCREEN_TOP_BEARING[screen]} />
       </span>}
     </div>
   </div>;
