@@ -20,6 +20,8 @@ const pretty={rain:'Regn',snow:'Snö',mixed:'Regn/snö',generic:'Nederbörd'};
 export function describeNowcast(json, fetchedAtMs, nowMs) {
   if(!numeric(nowMs)||!numeric(fetchedAtMs)||fetchedAtMs>nowMs+60_000||nowMs-fetchedAtMs>NOWCAST_MAX_AGE_MS)return unavailable('Radarprognos inaktuell');
   const meta=json?.properties?.meta;
+  const generatedAt=Date.parse(meta?.updated_at);
+  if(!numeric(generatedAt)||generatedAt>nowMs+60_000||nowMs-generatedAt>NOWCAST_MAX_AGE_MS)return unavailable('Radarprognos inaktuell');
   const coverage=meta?.radar_coverage;
   if(coverage!=='ok')return unavailable(coverage==='no coverage'?'Ingen radartäckning':coverage==='temporarily unavailable'?'Radar tillfälligt nere':'Radartäckning ej verifierad');
   const raw=json?.properties?.timeseries;
@@ -30,8 +32,9 @@ export function describeNowcast(json, fetchedAtMs, nowMs) {
     return {ms,rate,kind:classifyRadarSymbol(row?.data?.next_1_hours?.summary?.symbol_code ?? row?.data?.next_15_minutes?.summary?.symbol_code ?? ''),row};
   }).filter(s=>numeric(s.ms)&&validRate(s.rate)).sort((a,b)=>a.ms-b.ms);
   if(!slots.length)return unavailable('Radarmätning saknas');
-  const closest=slots.reduce((best,s)=>Math.abs(s.ms-nowMs)<Math.abs(best.ms-nowMs)?s:best);
-  if(Math.abs(closest.ms-nowMs)>MAX_POINT_DRIFT_MS)return unavailable('Radarprognos för gammal eller framtida');
+  const past=slots.filter(s=>s.ms<=nowMs);
+  const closest=past.at(-1);
+  if(!closest||nowMs-closest.ms>MAX_POINT_DRIFT_MS)return unavailable('Radarprognos för gammal eller framtida');
   const next=slots.filter(s=>s.ms>=nowMs-2*60_000&&s.ms<=nowMs+ONE_HOUR);
   // Require coverage at least 45 min into the hour to claim something about next hour.
   if(next.length<3 || next.at(-1).ms < nowMs + 45*60_000 || next.some((s,i)=>i>0 && s.ms-next[i-1].ms>15*60_000))return unavailable('Otillräcklig radartidsserie');
@@ -48,7 +51,7 @@ export function describeNowcast(json, fetchedAtMs, nowMs) {
 export function reconcileRadarRisk(risk,radar){
   if(!radar?.available || (!radar.currentWet&&!radar.nearWet))return risk;
   // Radar is evidence of precipitation NOW / near future, not a percentage.
-  return {...risk,kind:radar.kind==='generic'?'generic':radar.kind,
+  return {...risk,percent:null,kind:radar.kind==='generic'?'generic':radar.kind,
     text:radar.text,level:'radar', basis:'',
     detail:`${radar.detail} Övrig modelldata: ${risk.detail||'ej tillgänglig'}`};
 }

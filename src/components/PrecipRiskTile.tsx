@@ -1,8 +1,9 @@
 import type { RiskView } from './precipRisk.mjs';
+import type { RadarView } from './nowcastRadar.mjs';
 import { useLayoutEffect, useRef, useState } from 'react';
 import './PrecipRiskTile.css';
 
-export function PrecipRiskTile({forecast}: {forecast: RiskView}) {
+export function PrecipRiskTile({forecast,radar}: {forecast: RiskView;radar?: RadarView}) {
   const bodyRef=useRef<HTMLDivElement>(null);
   const valuesRef=useRef<HTMLDivElement>(null);
   const [scale,setScale]=useState(1);
@@ -41,6 +42,6 @@ export function PrecipRiskTile({forecast}: {forecast: RiskView}) {
         <div className="precip-risk__status">{forecast.text}</div>
       </div>
     </div>
-    <div className="precip-risk__source">{forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}</div>
+    <div className="precip-risk__source" title={radar?.detail}>{forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}<br/>{forecast.level === 'radar' ? '' : radar?.available ? 'Radar: täckning finns' : 'Radar ej tillgänglig'}</div>
   </div>;
 }

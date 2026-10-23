@@ -12,9 +12,16 @@ export function stockholmStamp(ms) {
 }
 export function tomorrowLocalDate(nowMs) {
   const today = stockholmStamp(nowMs).slice(0,10);
-  const date = new Date(`${today}T00:00:00Z`);
+  const [year,month,day] = today.split('-').map(Number);
+  const date = new Date(Date.UTC(year,month-1,day));
   date.setUTCDate(date.getUTCDate()+1);
   return date.toISOString().slice(0,10);
+}
+export function stockholmNoonTomorrow(nowMs) {
+  const [y,m,d] = tomorrowLocalDate(nowMs).split('-').map(Number);
+  const utc = Date.UTC(y,m-1,d,12);
+  const localHour = Number(stockholmStamp(utc).slice(11,13));
+  return utc - (localHour-12)*3600000;
 }
 export function weatherForecastUrl(location = SCHOOL_LOCATION) {
   const {latitude,longitude} = location;
@@ -69,7 +76,7 @@ export function parseWeatherResponse(json, receivedAtMs) {
   const currCode=reconcileCurrentCode(c.weather_code,
     fine?.precipitation??c.precipitation,
     fine?.rain??c.rain,
-    c.showers, fine?.snowfall??c.snowfall);
+    fine ? 0 : c.showers, fine?.snowfall??c.snowfall);
   if (!hasNumber(c.temperature_2m) || !hasNumber(c.apparent_temperature) || currCode===null) throw Error('Ofullständigt nuväder');
   const target=`${tomorrowLocalDate(receivedAtMs)}T12:00`;
   const ix=h.time.findIndex(s=>s===target || s?.slice(0,16)===target);
@@ -77,7 +84,7 @@ export function parseWeatherResponse(json, receivedAtMs) {
   const today={temperature:Math.round(c.temperature_2m),feelsLike:Math.round(c.apparent_temperature),weatherCode:currCode};
   const tomorrow={temperature:Math.round(h.temperature_2m[ix]),feelsLike:Math.round(h.apparent_temperature[ix]),weatherCode:h.weather_code[ix]};
   const wind=hasNumber(c.wind_speed_10m)&&c.wind_speed_10m>=0?Math.round(c.wind_speed_10m):null;
-  const extras=hasNumber(c.wind_direction_10m) && hasNumber(c.relative_humidity_2m) ?
+  const extras=hasNumber(c.wind_direction_10m) && c.wind_direction_10m>=0 && c.wind_direction_10m<=360 && hasNumber(c.relative_humidity_2m) && c.relative_humidity_2m>=0 && c.relative_humidity_2m<=100 ?
     {wind,windRaw:wind===null?undefined:c.wind_speed_10m,windDir:c.wind_direction_10m,humidity:Math.round(c.relative_humidity_2m)} : undefined;
   return {today,tomorrow,extras,source:'Open-Meteo',forecastTime:stamp,receivedAtMs};
 }

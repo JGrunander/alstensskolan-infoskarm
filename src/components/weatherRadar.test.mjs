@@ -75,7 +75,7 @@ test('radar showing nearby rain never fabricates probability',()=>{
  assert.equal(view.available,true);assert.equal(view.currentWet,false);assert.equal(view.nearWet,true);
  const baseline=describeRisk(parseRisk(risk([0,1,1,0]),at),at);
  const mixed=reconcileRadarRisk(baseline,view);
- assert.equal(mixed.level,'radar');assert.equal(mixed.percent,baseline.percent);
+ assert.equal(mixed.level,'radar');assert.equal(mixed.percent,null);
  assert.equal(radarWeatherCode(3,view),3); // Not raining NOW
 });
 test('no radar coverage, stale radar and no rate do not mean dry',()=>{

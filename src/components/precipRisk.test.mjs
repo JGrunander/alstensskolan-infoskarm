@@ -6,7 +6,7 @@ const json=()=>({hourly_units:{time:'unixtime',precipitation_probability:'%',rai
 test('timestamp is END of probability interval, includes both overlapping hours',()=>{
  const d=parseRisk(json(),now),v=describeRisk(d,now);
  assert.equal(d.slots[1].startMs,base);
- assert.equal(v.percent,60);assert.equal(v.basis,'Högsta timrisk');assert.equal(v.kind,'mixed');
+ assert.equal(v.percent,60);assert.equal(v.level,'high');assert.equal(v.kind,'mixed');
 });
 test('exact hour excludes ended interval and next nonoverlapping interval',()=>{
  const d=parseRisk(json(),base);assert.equal(describeRisk(d,base).percent,20);
@@ -38,7 +38,7 @@ test('missing type is valid, gaps and wrong units rejected',()=>{
  assert.equal(describeRisk(parseRisk(j,now),now).percent,60);
  j.hourly.time[2]+=10;assert.throws(()=>parseRisk(j,now));
  const k=json();k.hourly_units.precipitation_probability='mm';assert.throws(()=>parseRisk(k,now));
- assert.match(riskUrl(),/latitude=59.3293/);assert.throws(()=>riskUrl({latitude:91,longitude:0}));
+ assert.match(riskUrl(),/latitude=59.32578/);assert.throws(()=>riskUrl({latitude:91,longitude:0}));
 });
 
 test('zero-risk hour cannot introduce hail into positive rain risk',()=>{
