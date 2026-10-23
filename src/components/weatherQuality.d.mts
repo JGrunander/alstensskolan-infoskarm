@@ -1,0 +1,13 @@
+export declare const SCHOOL_LOCATION: Readonly<{latitude:number;longitude:number}>;
+export declare const WEATHER_MAX_AGE_MS:number;
+export declare function weatherForecastUrl(location?:{latitude:number;longitude:number}):string;
+export declare function stockholmStamp(ms:number):string;
+export declare function tomorrowLocalDate(nowMs:number):string;
+export declare function reconcileCurrentCode(code:number,precip:number,rain:number,showers:number,snow:number):number|null;
+export declare function isWeatherFresh(updatedAtMs:number|undefined,nowMs:number):boolean;
+export declare function parseWeatherResponse(json:unknown,receivedAtMs:number):{
+  today:{temperature:number;feelsLike:number;weatherCode:number};
+  tomorrow:{temperature:number;feelsLike:number;weatherCode:number};
+  extras?:{wind:number|null;windRaw?:number;windDir:number;humidity:number};
+  source:string;forecastTime:string;receivedAtMs:number;
+};
