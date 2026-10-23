@@ -33,8 +33,9 @@ export function PrecipRiskTile({forecast,radar}: {forecast: RiskView;radar?: Rad
     let disposed=false;document.fonts.ready.then(()=>{if(!disposed)measure();});
     return()=>{disposed=true;observer.disconnect();};
   },[forecast.text,forecast.kind]);
-  return <div data-weather-tile data-precip-risk className="precip-risk" title={forecast.detail}
-    aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail}`}>
+  const sourceDetail = `${forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}. ${radar?.detail ?? 'Radar ej tillgänglig'}`;
+  return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail} ${sourceDetail}`}
+    aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
     <div className="precip-risk__title">Nederbördsrisk<br/>närmaste timmen</div>
     <div ref={bodyRef} className="precip-risk__body">
       <img className="precip-risk__icon" src={`/weather-icons/precip-risk/${forecast.kind}.svg`} alt=""/>
@@ -42,6 +43,5 @@ export function PrecipRiskTile({forecast,radar}: {forecast: RiskView;radar?: Rad
         <div className="precip-risk__status">{forecast.text}</div>
       </div>
     </div>
-    <div className="precip-risk__source" title={radar?.detail}>{forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}<br/>{forecast.level === 'radar' ? '' : radar?.available ? 'Radar: täckning finns' : 'Radar ej tillgänglig'}</div>
   </div>;
 }
