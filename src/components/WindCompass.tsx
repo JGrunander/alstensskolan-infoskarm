@@ -45,7 +45,7 @@ export function WindCompass({ fromDegrees, speedMs, className = '', stale = fals
     rotation.current = next;
   }, [target, visible]);
   const label = calm ? 'Vindstilla' : to === null ? 'Vindriktning saknas' : `Vinden blåser mot ${Math.round(to)} grader`;
-  return <svg className={`school-wind-compass ${className}`} viewBox="-112 -112 624 624" role="img" data-screen-bearing={screenTopBearingDeg} aria-label={`${label}${stale ? ', sparad väderdata' : ''}`}>
+  return <svg className={`school-wind-compass ${className}`} viewBox="-128 -128 656 656" role="img" data-screen-bearing={screenTopBearingDeg} aria-label={`${label}${stale ? ', sparad väderdata' : ''}`}>
     <defs><filter id={`${id}-glow`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" /></filter></defs>
     <circle cx="200" cy="200" r="193" fill="var(--wind-compass-face)" />
     <circle cx="200" cy="200" r="187" fill="none" stroke="var(--wind-compass-glow)" strokeWidth="4" filter={`url(#${id}-glow)`} />
