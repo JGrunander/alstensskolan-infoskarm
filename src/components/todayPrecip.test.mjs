@@ -30,7 +30,7 @@ test('midnight resets and stale model data is hidden',()=>{
  assert.equal(isTodayPrecipFresh({...d,date:'2026-10-22'},now),false);
 });
 test('mixed precipitation shows both true quantities, no snow-to-water conversion',()=>{
- assert.deepEqual(gaugeItems({rainMm:4,snowCm:3}).map(i=>i.label),['Beräknat 4 mm regn','Beräknat 3 cm nysnö']);
+ assert.deepEqual(gaugeItems({rainMm:4,snowCm:3}).map(i=>i.label),['Regnat ≈ 4 mm','Snöat ≈ 3 cm']);
 });
 test('Unix normalization preserves legacy local current/tomorrow parsing',()=>{
  const t=Date.parse('2026-10-23T10:00Z')/1000;
