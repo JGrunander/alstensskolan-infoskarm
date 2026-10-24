@@ -7,3 +7,8 @@
 .today-precip--mixed .today-precip__item{flex-direction:row;justify-content:center;gap:.12em}
 .today-precip--mixed .today-precip__amount{font-size:.88em}
 @container (max-width:25em){.today-precip{width:26%}.today-precip__amount{font-size:.95em}.today-precip--mixed .today-precip__amount{font-size:.8em}}
+
+
+/* Final size: +25% from the original, applied once to both icon and text. */
+.today-precip{font-size:1.25em}
+.today-precip__test{position:absolute;top:0;left:calc(50% + .75em);font-size:.62em;font-weight:800;color:#7a4800;background:#fff1c7;border-radius:.2em;padding:.05em .25em;line-height:1.05}

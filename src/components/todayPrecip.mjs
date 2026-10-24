@@ -49,9 +49,10 @@ export function amountText(n,unit){return n>0&&n<0.1?`<0,1 ${unit}`:`${number(n)
 export const RAIN_THRESHOLD_MM = 1;
 export const SNOW_THRESHOLD_CM = 0.5;
 export function gaugeItems(d){
- const rain={kind:'rain',value:d.rainMm,label:`Beräknat ${amountText(d.rainMm,'mm')} regn`};
- const snow={kind:'snow',value:d.snowCm,label:`Beräknat ${amountText(d.snowCm,'cm')} nysnö`};
+ const rain={kind:'rain',value:d.rainMm,label:`Regnat ≈ ${amountText(d.rainMm,'mm')}`};
+ const snow={kind:'snow',value:d.snowCm,label:`Snöat ≈ ${amountText(d.snowCm,'cm')}`};
  return [rain,snow].filter(item=>item.value >= (item.kind==='rain'?RAIN_THRESHOLD_MM:SNOW_THRESHOLD_CM));
 }
 // Fixed 20-unit scale. Larger amounts use a 50, 100, ... scale with visible max.
 export function gaugeScale(n){return n<=20?20:Math.ceil(n/50)*50;}
+

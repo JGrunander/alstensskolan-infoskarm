@@ -9,3 +9,4 @@ export function gaugeScale(n:number):number;
 
 export const RAIN_THRESHOLD_MM:number;
 export const SNOW_THRESHOLD_CM:number;
+

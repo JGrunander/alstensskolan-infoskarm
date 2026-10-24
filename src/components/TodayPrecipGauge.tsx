@@ -1,4 +1,5 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { saturdayPrecipDemo, DEMO_END_MS } from './saturdayPrecipDemo.mjs';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { gaugeItems, gaugeScale, isTodayPrecipFresh, localStamp } from './todayPrecip.mjs';
 import type { TodayPrecip } from './todayPrecip.mjs';
 import './TodayPrecipGauge.css';
@@ -24,9 +25,20 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
 }
 
 export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:number}) {
+ const [clock,setClock]=useState(()=>Date.now());
+ useEffect(()=>{
+  const update=()=>setClock(Date.now());
+  const tick=setInterval(update,15000);
+  const remaining=DEMO_END_MS-Date.now();
+  const deadline=remaining>0&&remaining<2147483647?setTimeout(update,remaining+10):undefined;
+  window.addEventListener('focus',update);document.addEventListener('visibilitychange',update);
+  return ()=>{clearInterval(tick);if(deadline!==undefined)clearTimeout(deadline);window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update);};
+ },[]);
+ const demo=saturdayPrecipDemo(clock,typeof window==='undefined'?'':window.location.search);
+ const shown=demo??data;
  const ref=useRef<HTMLDivElement>(null);
  const [fits,setFits]=useState(true);
- const items=data&&isTodayPrecipFresh(data,nowMs)?gaugeItems(data):[];
+ const items=shown&&(demo||isTodayPrecipFresh(shown,Math.max(nowMs,clock)))?gaugeItems(shown):[];
  useLayoutEffect(()=>{
   const el=ref.current, col=el?.parentElement;if(!el||!col)return;
   const icon=col.querySelector('.weather-summary-v2__icon');
@@ -39,11 +51,13 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
   const ro=new ResizeObserver(measure);[col,el,icon,chip].forEach(target=>ro.observe(target));measure();
   let stopped=false;document.fonts.ready.then(()=>{if(!stopped)measure();});
   return ()=>{stopped=true;ro.disconnect();};
- },[data?.date,data?.rainMm,data?.snowCm,items.length]);
- if(!data||items.length===0)return null;
- const through=localStamp(data.throughMs).slice(11);
- const title=`Beräknad nederbörd idag sedan midnatt till kl ${through}. ${items.map(i=>i.label).join(' och ')}. Vädermodell från ${data.source}, ingen lokal mätning. Nysnö är dagens snöfall, inte snödjupet på marken.`;
+ },[shown?.date,shown?.rainMm,shown?.snowCm,items.length,!!demo]);
+ if(!shown||items.length===0)return null;
+ const through=localStamp(shown.throughMs).slice(11);
+ const title=demo ? `TEST – påhittat exempel för placering lördag 24 oktober 2026. ${items.map(i=>i.label).join(" och ")}. Stängs automatiskt vid midnatt till söndag.` : `Beräknad nederbörd idag sedan midnatt till kl ${through}. ${items.map(i=>i.label).join(' och ')}. Vädermodell från ${shown.source}, ingen lokal mätning. Nysnö är dagens snöfall, inte snödjupet på marken.`;
  return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':''}`} style={{visibility:fits?'visible':'hidden'}} title={title} aria-label={title}>
+  {demo&&<span className="today-precip__test">TEST</span>}
   {items.map(item=><div className="today-precip__item" key={item.kind}><PrecipGaugeIcon kind={item.kind} value={item.value}/><span className="today-precip__amount">{item.label}</span></div>)}
  </div>;
 }
+
