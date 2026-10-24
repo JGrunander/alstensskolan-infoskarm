@@ -5,3 +5,5 @@ export declare function riskUrl(location?:{latitude:number;longitude:number}):st
 export declare function parseRisk(json:unknown,receivedAtMs:number,location?:{latitude:number;longitude:number}):unknown;
 export declare function describeRisk(data:unknown,nowMs:number,location?:{latitude:number;longitude:number}):RiskView;
 export declare function kindFor(slot:{code?:number;rain?:number;showers?:number;snow?:number}):string;
+
+export declare function supplementRiskTypes(data:any,json:unknown,nowMs:number,location?:{latitude:number;longitude:number}):any;

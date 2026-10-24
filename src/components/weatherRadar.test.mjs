@@ -46,7 +46,7 @@ test('tier high / medium / low / zero, never show Högsta timrisk',()=>{
 });
 test('no invented rain if positive risk but no weather type; do not show old cache',()=>{
  let j=risk();j.hourly.rain=[0,0,0,0];j.hourly.weather_code=[3,3,3,3];let d=parseRisk(j,at);
- assert.equal(describeRisk(d,at).text,'Hög risk för nederbörd');
+ assert.equal(describeRisk(d,at).text,'Hög risk – typ osäker');
  assert.equal(describeRisk(d,at+21*60000).kind,'unknown');
 });
 test('mixed snow and rain, strict validation and bounds',()=>{

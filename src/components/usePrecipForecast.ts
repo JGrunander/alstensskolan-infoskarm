@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { describeRisk, parseRisk, riskUrl, SCHOOL_LOCATION } from './precipRisk.mjs';
+import { smhiForecastUrl } from './smhiSnow.mjs';
+import { describeRisk, parseRisk, riskUrl, supplementRiskTypes, SCHOOL_LOCATION } from './precipRisk.mjs';
 
-const CACHE_KEY = `precip_risk_v2_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const CACHE_KEY = `precip_risk_v3_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 const TEN_MINUTES = 600000;
 
 export function usePrecipForecast() {
@@ -26,23 +27,30 @@ export function usePrecipForecast() {
       // Old WeatherCard extras-cache has incompatible data and is deliberately not read.
       if (cached && cached.receivedAtMs && Date.now() - cached.receivedAtMs <= 1200000) setForecast(cached);
     } catch { /* cache optional */ }
+    function publish(next: any) {
+      if(stopped)return;
+      setForecast(next);
+      try {localStorage.setItem(CACHE_KEY,JSON.stringify(next));}catch{}
+    }
     async function refresh() {
       if (busy || stopped) return;
       busy = true;
-      let next: any = null;
       try {
         const json = await get(riskUrl());
-        next = parseRisk(json, Date.now());
-        if (describeRisk(next, Date.now()).kind === 'unknown') next = null;
-      } catch { next = null;
-      } finally { busy = false; }
-      if (stopped) return;
-      if (next) {
-        setForecast(next);
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify(next)); } catch { /* optional */ }
-      }
-      // Keep original receivedAtMs on failure; stale data cannot become fresh.
-      setClock(Date.now());
+        let next: any = parseRisk(json, Date.now());
+        const view=describeRisk(next,Date.now());
+        if(view.kind==='unknown')return;
+        // Show valid risk immediately; an optional type lookup never blocks it.
+        publish(next);
+        if(view.kind==='generic' && !stopped) {
+          try {
+            const types=await get(smhiForecastUrl());
+            next=supplementRiskTypes(next,types,Date.now());
+            publish(next);
+          }catch{/* Preserve the risk; never guess a precipitation type. */}
+        }
+      } catch {/* Preserve the original receivedAtMs on failure. */}
+      finally {busy=false;if(!stopped)setClock(Date.now());}
     }
     refresh();
     const refreshTimer = setInterval(refresh, TEN_MINUTES);
