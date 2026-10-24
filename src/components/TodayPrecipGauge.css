@@ -4,7 +4,7 @@
 .today-precip__icon{width:1.65em;height:2.2em;display:block;flex:none}
 .today-precip__amount{font-size:1.05em;font-weight:750;text-align:center;white-space:normal;line-height:1.1;overflow-wrap:normal}
 .today-precip--mixed .today-precip__icon{height:1.35em;width:1.05em}
-.today-precip--mixed{padding-top:.8em;gap:.02em}
+.today-precip--mixed{padding-top:.8em;gap:.02em;width:36%}
 .today-precip--mixed .today-precip__item{flex-direction:row;justify-content:center;gap:.1em}
 .today-precip--mixed .today-precip__icon{height:1.1em}
 .today-precip--mixed .today-precip__amount{font-size:.78em}
