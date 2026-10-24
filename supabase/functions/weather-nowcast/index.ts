@@ -30,7 +30,7 @@ async function reload():Promise<State|null>{
     const resp=await fetch(MET_URL,{headers,signal:controller.signal});
     const now=Date.now();
     if(resp.status===304&&state){
-      state={...state,nextFetchMs:cacheDeadline(resp.headers.get('Expires'),now)};
+      state={...state,fetchedAtMs:now,nextFetchMs:cacheDeadline(resp.headers.get('Expires'),now)};
       // A 304 validates the previously retrieved content, but does not make old
       // forecast time slots become "now". Client validates actual time slots.
       return state;

@@ -2,3 +2,7 @@ project_id = "gdxhvgjnraznbzondamm"
 
 [functions.fetch-meals]
 verify_jwt = false
+
+# Fixed public-school weather proxy: no credentials or user-specific data.
+[functions.weather-nowcast]
+verify_jwt = false

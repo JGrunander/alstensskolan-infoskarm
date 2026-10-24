@@ -1,11 +1,12 @@
+import { smhiForecastUrl, parseSmhiSnow } from './smhiSnow.mjs';
 import { TodayPrecipGauge } from "./TodayPrecipGauge";
 import type { TodayPrecip } from "./todayPrecip.mjs";
 import { usePrecipForecast } from "./usePrecipForecast";
 import { summaryIconUrl } from "./weather-summary/summaryIcons.mjs";
 import "./weather-summary/summaryIcons.css";
-import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh, stockholmNoonTomorrow } from './weatherQuality.mjs';
+import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh } from './weatherQuality.mjs';
 import { useRadarNowcast } from './useRadarNowcast';
-import { reconcileRadarRisk, radarWeatherCode } from './nowcastRadar.mjs';
+import { reconcileRadarRisk } from './nowcastRadar.mjs';
 import { PrecipRiskTile } from "./PrecipRiskTile";
 import { useEffect, useState, useRef } from "react";
 import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
@@ -29,6 +30,7 @@ interface WeatherData {
   updatedAtMs?: number;
   source?: string;
   forecastTime?: string;
+  forecastAtMs?: number;
   extras?: Extras;
   location?: {latitude: number; longitude: number};
 }
@@ -150,7 +152,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
 type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number };
 // Legacy: getNowcast above is kept for older tests only; "Väder 1h framåt" uses usePrecipForecast.
 
-const WEATHER_CACHE_KEY = `weather_v3_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const WEATHER_CACHE_KEY = `weather_v5_source_time_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 
 const saveWeatherCache = (data: WeatherData) => {
   try {
@@ -163,8 +165,8 @@ const loadWeatherCache = (): WeatherData | null => {
     const raw = localStorage.getItem(WEATHER_CACHE_KEY);
     if (!raw) return null;
     const { data, timestamp } = JSON.parse(raw);
-    // Accept cache up to 3 hours old
-    if (Date.now() - timestamp < 20 * 60 * 1000 && isWeatherFresh(data?.updatedAtMs, Date.now()) && data?.location?.latitude === SCHOOL_LOCATION.latitude && data?.location?.longitude === SCHOOL_LOCATION.longitude) return data;
+    // Bound both receipt age and the source forecast time; never revive old symbols.
+    if (Date.now() - timestamp < 20 * 60 * 1000 && isWeatherFresh(data?.updatedAtMs, Date.now(), data?.forecastAtMs, data?.source) && data?.location?.latitude === SCHOOL_LOCATION.latitude && data?.location?.longitude === SCHOOL_LOCATION.longitude) return data;
     return null;
   } catch { return null; }
 };
@@ -219,43 +221,21 @@ const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
       today: {...parsed.today, description:getWeatherDescription(parsed.today.weatherCode)},
       tomorrow: {...parsed.tomorrow, description:getWeatherDescription(parsed.tomorrow.weatherCode)},
       precipitationToday: parsed.precipitationToday, extras: parsed.extras, source: parsed.source,
-      updatedAtMs: parsed.receivedAtMs, forecastTime: parsed.forecastTime, location: SCHOOL_LOCATION,
+      updatedAtMs: parsed.receivedAtMs, forecastTime: parsed.forecastTime, forecastAtMs: parsed.forecastAtMs, location: SCHOOL_LOCATION,
     };
   } finally { clearTimeout(timer); }
 };
 const fetchFromSmhi = async (): Promise<WeatherData> => {
-  const response = await fetch(
-    `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/geotype/point/lon/${LON}/lat/${LAT}/data.json`
-  );
-  if (!response.ok) throw new Error(`SMHI returned ${response.status}`);
-  const data = await response.json();
-  const timeSeries = data.timeSeries;
-  if (!Array.isArray(timeSeries) || !timeSeries.length) throw new Error('SMHI saknar tidsserie');
-  const now = new Date();
-  const tomorrow = new Date(stockholmNoonTomorrow(now.getTime()));
-  const getParam = (entry: any, name: string): number => {
-    const param = entry.parameters.find((p: any) => p.name === name);
-    return typeof param?.values?.[0] === 'number' ? param.values[0] : NaN;
-  };
-  const closest = (target: Date) => timeSeries.reduce((best: any, entry: any) =>
-    Math.abs(new Date(entry.validTime).getTime() - target.getTime()) < Math.abs(new Date(best.validTime).getTime() - target.getTime()) ? entry : best);
-  const parse = (entry: any): DayWeather => {
-    const t = getParam(entry, 't');
-    const ws = getParam(entry, 'ws');
-    const wmo = smhiToWmo(getParam(entry, 'Wsymb2'));
-    if (!Number.isFinite(t) || !Number.isFinite(ws) || !Number.isFinite(wmo) || wmo < 0) throw new Error('SMHI saknar aktuella värden');
-    const feelsLike = windChillFeelsLike(t, ws);
-    return { temperature: Math.round(t), feelsLike, weatherCode: wmo, description: getWeatherDescription(wmo, t) };
-  };
-  const nowEntry = closest(now), tomorrowEntry = closest(tomorrow);
-  if (Math.abs(Date.parse(nowEntry.validTime)-now.getTime()) > 90*60*1000 ||
-      Math.abs(Date.parse(tomorrowEntry.validTime)-tomorrow.getTime()) > 120*60*1000)
-    throw new Error('SMHI saknar prognoser nära önskad tidpunkt');
-  const ws = getParam(nowEntry, 'ws'), wd = getParam(nowEntry, 'wd'), humidity = getParam(nowEntry, 'r');
-  return { today: parse(nowEntry), tomorrow: parse(tomorrowEntry), location: SCHOOL_LOCATION,
-    updatedAtMs: Date.now(), forecastTime: nowEntry.validTime, source: 'SMHI',
-    extras: Number.isFinite(wd) && wd >= 0 && wd <= 360 && Number.isFinite(humidity) && humidity >= 0 && humidity <= 100
-      ? {wind: ws >= 0 ? Math.round(ws) : null, windRaw: ws >= 0 ? ws : undefined, windDir: wd, humidity: Math.round(humidity)} : undefined }; 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(smhiForecastUrl(), {signal: controller.signal});
+    if (!response.ok) throw new Error(`SMHI HTTP ${response.status}`);
+    const parsed = parseSmhiSnow(await response.json(), Date.now());
+    return {...parsed,
+      today:{...parsed.today, description:getWeatherDescription(parsed.today.weatherCode)},
+      tomorrow:{...parsed.tomorrow, description:getWeatherDescription(parsed.tomorrow.weatherCode)}};
+  } finally { clearTimeout(timer); }
 };
 
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
@@ -408,10 +388,9 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const [loading, setLoading] = useState(!loadWeatherCache());
   const [extras, setExtras] = useState<Extras | null>(() => loadWeatherCache()?.extras ?? null);
 
-  // Tillfälligt testläge: ?regn i adressen tvingar fram regn-vädret i förhandsvisningen.
-  const forceRain = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("regn");
   const [sunDaily, setSunDaily] = useState<SunDaily | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => { const t=setInterval(()=>setNowMs(Date.now()),30000); return ()=>clearInterval(t); }, []);
   const navigate = useNavigate();
   const clickCountRef = useRef(0);
   const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -447,7 +426,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
       setNowMs(Date.now());
     };
     fetchSunTimes();
-    const interval = setInterval(fetchSunTimes, 60000);
+    const interval = setInterval(fetchSunTimes, 6 * 60 * 60 * 1000);
     return () => clearInterval(interval);
   }, []);
 
@@ -468,7 +447,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
       setNowMs(Date.now());
     };
     fetchWeather();
-    const interval = setInterval(fetchWeather, 10 * 60 * 1000);
+    const interval = setInterval(fetchWeather, 5 * 60 * 1000);
     const visible = () => { if (!document.hidden) fetchWeather(); };
     document.addEventListener('visibilitychange', visible);
     return () => { disposed = true; clearInterval(interval); if (retryTimer) clearTimeout(retryTimer); document.removeEventListener('visibilitychange', visible); };
@@ -487,17 +466,15 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
     );
   }
 
-  if (!weather || !isWeatherFresh(weather.updatedAtMs, nowMs)) {
+  if (!weather || !isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source)) {
     return <Card data-weather-card style={{fontSize: baseSize}} className="h-full bg-card/90 border-border/50 shadow-lg flex items-center justify-center p-4" aria-live="polite">
       <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile forecast={effectiveForecast} radar={radar} /><Tile title="Vind"><WindDisplay wind={null} fromDegrees={null} iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
     </Card>;
   }
 
-  const radarCode = radarWeatherCode(weather.today.weatherCode, radar);
-  const today: DayWeather = forceRain ? { ...weather.today, weatherCode: 63, description: 'Regn' }
-    : { ...weather.today, weatherCode: radarCode, description: getWeatherDescription(radarCode) };
+  const today: DayWeather = {...weather.today, description:getWeatherDescription(weather.today.weatherCode)};
   const sun = sunDaily ? getSunState(sunDaily, nowMs) : null;
-  const todayIcon = summaryIconUrl(today.weatherCode, forceRain ? false : !!sun?.isNight);
+  const todayIcon = summaryIconUrl(today.weatherCode, !!sun?.isNight);
   const tomorrowIcon = summaryIconUrl(weather.tomorrow.weatherCode, false);
   const sunUp = sun?.next === 'sunrise';
   const sunTime = sun?.time ?? null;
@@ -505,7 +482,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}
-      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Idag avser aktuell modellprognos; Imorgon avser prognos kl 12. Yr Nowcast används som radarstödd korttidsprognos när data är verifierad; ingen lokal markobservation.`}>
+      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Idag avser aktuell modellprognos; Imorgon avser prognos kl 12. Dagens ikon följer huvudkällans väderkod. Radar och risk visas separat. Ingen lokal markobservation.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
           <DayColumn label="Idag" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />

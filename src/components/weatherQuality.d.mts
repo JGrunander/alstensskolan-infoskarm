@@ -4,12 +4,12 @@ export declare function weatherForecastUrl(location?:{latitude:number;longitude:
 export declare function stockholmStamp(ms:number):string;
 export declare function tomorrowLocalDate(nowMs:number):string;
 export declare function stockholmNoonTomorrow(nowMs:number):number;
-export declare function reconcileCurrentCode(code:number,precip:number,rain:number,showers:number,snow:number):number|null;
-export declare function isWeatherFresh(updatedAtMs:number|undefined,nowMs:number):boolean;
+export declare function reconcileCurrentCode(code:number,...unused:number[]):number|null;
+export declare function isWeatherFresh(updatedAtMs:number|undefined,nowMs:number,forecastAtMs?:number,source?:string):boolean;
 export declare function parseWeatherResponse(json:unknown,receivedAtMs:number):{
   precipitationToday?:import('./todayPrecip.mjs').TodayPrecip|null;
   today:{temperature:number;feelsLike:number;weatherCode:number};
   tomorrow:{temperature:number;feelsLike:number;weatherCode:number};
   extras?:{wind:number|null;windRaw?:number;windDir:number;humidity:number};
-  source:string;forecastTime:string;receivedAtMs:number;
+  source:string;forecastTime:string;forecastAtMs:number;receivedAtMs:number;
 };
