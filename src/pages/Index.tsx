@@ -3,6 +3,7 @@ import { Pause, Play, SkipForward, MonitorCog } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import { getTvId, type TvId } from "@/lib/tvId";
+import {getDisplayScheduleMode, type ScheduleMode} from "@/lib/schoolSchedule";
 
 // Endast huvudskärmen (utan ?tv=1/2/3) ska kunna pausas manuellt och
 // minnas det mellan sidladdningar. TV 1/2/3 fortsätter alltid sitt
@@ -52,39 +53,7 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-type ScheduleMode = 'slideshow' | 'tuesday-slideshow' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'paused' | 'open-scene' | 'djur-only' | 'cykeldag' | 'rastaktiviteter-live';
-
-const getScheduleMode = (): ScheduleMode => {
-  const now = new Date();
-  // Tillfälliga rastaktiviteter på alla skärmar: måndag 5 oktober från
-  // kl. 16:15 till onsdag 7 oktober 2026 kl. 10:00.
-  const rastLiveStart = new Date(2026, 9, 5, 16, 15, 0);
-  const rastLiveEnd = new Date(2026, 9, 7, 10, 0, 0);
-  if (now >= rastLiveStart && now < rastLiveEnd) return 'rastaktiviteter-live';
-
-  // Måndag 17 augusti 2026 kl 07:00–20:00 visas välkommen-tillbaka-bilden
-  const start = new Date(2026, 7, 17, 7, 0, 0); // month is 0-indexed
-  const end = new Date(2026, 7, 17, 23, 0, 0);
-  if (now >= start && now < end) return 'valkommen-tillbaka';
-
-  const tvId = getTvId();
-  const day = now.getDay();
-
-  // 4:ornas Cykeldag: tisdag 15 september 2026 kl 07:00–23:00, endast TV 1 & 2.
-  const cykelStart = new Date(2026, 8, 15, 7, 0, 0);
-  const cykelEnd = new Date(2026, 8, 15, 23, 0, 0);
-  if (tvId !== 3 && now >= cykelStart && now < cykelEnd) return 'cykeldag';
-
-  // Öppen Scen visas endast fredag 07:00 till lördag 01:00, och bara på TV 1 & 2.
-  const hour = now.getHours();
-  if ((day === 5 && hour >= 7) || (day === 6 && hour < 1)) {
-    return tvId === 3 ? 'djur-only' : 'open-scene';
-  }
-
-  // Övriga dagar: TV 3 växlar mellan infoskärm och djur/fritidsbild;
-  // TV 1 & 2 visar bara infoskärm.
-  return tvId === 3 ? 'djur-only' : 'paused';
-};
+const getScheduleMode = (): ScheduleMode => getDisplayScheduleMode(new Date(),getTvId());
 
 // Rotation for the "Öppen Scen" image (endast TV 1 & 2):
 // dashboard 25s → öppen-scen-bild 20s
@@ -308,26 +277,10 @@ const Index = () => {
     const checkSchedule = () => {
       const newMode = getScheduleMode();
       setScheduleMode(prev => {
-        // Lämna den tillfälliga bilden direkt när perioden tar slut.
-        if (prev === 'rastaktiviteter-live' && newMode !== 'rastaktiviteter-live') {
-          setDisplayMode('main');
-        }
-        // Auto-resume when entering rastaktiviteter window from paused
-        if (prev === 'paused' && newMode === 'rastaktiviteter') {
-          setIsPaused(false);
-        }
-        // Auto-pause when leaving rastaktiviteter window
-        if (prev === 'rastaktiviteter' && newMode === 'paused') {
-          setIsPaused(true);
-          setDisplayMode('main');
-        }
+        // Stop an expired scheduled poster, but keep the user's manual pause choice.
+        if(prev!==newMode)setDisplayMode('main');
         return newMode;
       });
-      if (newMode === 'paused') {
-        setIsPaused(true);
-        setDisplayMode('main');
-      }
-      if (newMode === 'djur-only' || newMode === 'cykeldag' || newMode === 'rastaktiviteter-live' || newMode === 'open-scene') setIsPaused(false);
       setEaster(isEasterDay());
     };
     const interval = setInterval(checkSchedule, 60000);
@@ -345,6 +298,7 @@ const Index = () => {
   }, [pageZoom]);
 
   const ControlButtons = () => {
+    if(!isMain)return null; // TV1/2/3 always follow their own schedules.
     // På huvudskärmen blir paus-knappen tydligt synlig när vi är pausade,
     // så det är uppenbart att skärmen är "stoppad" och redo att ändras.
     // Skip-knappen är fortsatt diskret (visas vid hover).

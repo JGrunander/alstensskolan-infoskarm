@@ -3,10 +3,165 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineMcp } from "npm:@lovable.dev/mcp-js@0.26.3";
 
 // src/lib/mcp/tools/get-display-status.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.26.3";
+
+// src/lib/schoolTime.ts
+var calendar = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+function schoolParts(now = /* @__PURE__ */ new Date()) {
+  const p = Object.fromEntries(calendar.formatToParts(now).map((x) => [x.type, x.value]));
+  const key = `${p.year}-${p.month}-${p.day}`;
+  return { key, year: Number(p.year), month: Number(p.month), day: Number(p.day), hour: Number(p.hour), minute: Number(p.minute), second: Number(p.second), weekday: (/* @__PURE__ */ new Date(`${key}T12:00:00Z`)).getUTCDay() };
+}
+var schoolDateKey = (now = /* @__PURE__ */ new Date()) => schoolParts(now).key;
+function isCalendarDate(key) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+  const date = /* @__PURE__ */ new Date(`${key}T12:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === key;
+}
+function calendarDate(key) {
+  if (!isCalendarDate(key)) throw Error("Ogiltigt datum");
+  return /* @__PURE__ */ new Date(`${key}T12:00:00Z`);
+}
+function addCalendarDays(key, days) {
+  const d = calendarDate(key);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+// src/lib/mealOverrides.ts
+var WEEK44_MENU = [
+  { id: "v44-mon", date: "2026-10-26", weekday: "M\xE5ndag", meal_name: "Kycklingnuggets, ris, sweetchilis\xE5s", description: "Mjukt br\xF6d, ost" },
+  { id: "v44-tue", date: "2026-10-27", weekday: "Tisdag", meal_name: "Panerad fisk, potatis, kall s\xE5s", description: "Korv med br\xF6d" },
+  { id: "v44-wed", date: "2026-10-28", weekday: "Onsdag", meal_name: "Hamburgare \xE0 la foodtruck", description: "Yoghurt, m\xFCsli" },
+  { id: "v44-thu", date: "2026-10-29", weekday: "Torsdag", meal_name: "Tacobuff\xE9 (tortillabr\xF6d, salsa m.m.)", description: "Mjukt br\xF6d, smoothie" },
+  { id: "v44-fri", date: "2026-10-30", weekday: "Fredag", meal_name: "Kycklingkorv, pasta", description: "Pannkakor, sylt, vispgr\xE4dde" }
+];
+var selectMealSource = (now = /* @__PURE__ */ new Date()) => {
+  const date = schoolDateKey(now);
+  const [y, m, d] = date.split("-").map(Number);
+  const monday = new Date(Date.UTC(y, m - 1, d));
+  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+  const friday = new Date(monday);
+  friday.setUTCDate(friday.getUTCDate() + 4);
+  const thursday = new Date(monday);
+  thursday.setUTCDate(thursday.getUTCDate() + 3);
+  const year = thursday.getUTCFullYear();
+  const week = Math.ceil(((thursday.getTime() - Date.UTC(year, 0, 1)) / 864e5 + 1) / 7);
+  const manualMenu = year === 2026 && week === 44 && date >= "2026-10-26" && date < "2026-11-02" ? WEEK44_MENU : null;
+  return { date, year, week, manualMenu, key: `${year}-${week}`, startDate: monday.toISOString().split("T")[0], endDate: friday.toISOString().split("T")[0] };
+};
+var AUTO_MENU_APPROVED = true;
+var AUTO_MENU_START_DATE = "2026-08-17";
+var WEEK_OVERRIDES = {};
+var SWAP_TODAY_TOMORROW = false;
+var getTodayString = () => (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+var getTomorrowString = () => {
+  const d = /* @__PURE__ */ new Date();
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().split("T")[0];
+};
+var swapTodayTomorrow = (meals) => {
+  if (!SWAP_TODAY_TOMORROW) return meals;
+  const todayStr = getTodayString();
+  const tomorrowStr = getTomorrowString();
+  const todayMeal = meals.find((m) => m.date === todayStr);
+  const tomorrowMeal = meals.find((m) => m.date === tomorrowStr);
+  if (!todayMeal || !tomorrowMeal) return meals;
+  return meals.map((m) => {
+    if (m.date === todayStr) {
+      return { ...m, meal_name: tomorrowMeal.meal_name, description: tomorrowMeal.description };
+    }
+    if (m.date === tomorrowStr) {
+      return { ...m, meal_name: todayMeal.meal_name, description: todayMeal.description };
+    }
+    return m;
+  });
+};
+var applyTemporaryMealOverrides = (meals) => {
+  const dates = new Set(meals.map((m) => m.date));
+  const result = [];
+  for (const meal of meals) {
+    if (meal.date in WEEK_OVERRIDES) {
+      const override = WEEK_OVERRIDES[meal.date];
+      if (override === null) continue;
+      result.push({ ...meal, meal_name: override.meal_name, description: override.description });
+    } else {
+      if (!AUTO_MENU_APPROVED && meal.date >= AUTO_MENU_START_DATE) continue;
+      result.push(meal);
+    }
+  }
+  for (const [date, override] of Object.entries(WEEK_OVERRIDES)) {
+    if (override && !dates.has(date)) {
+      result.push({
+        id: `override-${date}`,
+        date,
+        meal_name: override.meal_name,
+        description: override.description
+      });
+    }
+  }
+  return swapTodayTomorrow(result);
+};
+
+// src/lib/readPublishedMeals.ts
+async function readPublishedMeals(from, to, readDatabase) {
+  const start = calendarDate(from), end = calendarDate(to);
+  const days = Math.round((end.getTime() - start.getTime()) / 864e5) + 1;
+  if (days < 1 || days > 366) throw Error("Datumintervallet m\xE5ste omfatta 1\u2013366 dagar.");
+  const result = [], ranges = [];
+  for (let date = from; date <= to; date = addCalendarDays(date, 1)) {
+    const source = selectMealSource(calendarDate(date));
+    if (source.manualMenu) {
+      result.push(...source.manualMenu.filter((m) => m.date === date).map((m) => ({ ...m })));
+    } else {
+      const last = ranges.at(-1);
+      if (last && addCalendarDays(last.to, 1) === date) last.to = date;
+      else ranges.push({ from: date, to: date });
+    }
+  }
+  for (const range of ranges) {
+    const rows = await readDatabase(range.from, range.to);
+    result.push(...applyTemporaryMealOverrides(rows.filter((m) => m.date >= range.from && m.date <= range.to)));
+  }
+  return result.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 200);
+}
+
+// src/lib/mealRequest.ts
+function mealRequest(request, parent, timeoutMs = 12e3) {
+  return new Promise((resolve, reject) => {
+    const controller = new AbortController();
+    let finished = false;
+    const finish = (error, result) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      parent?.removeEventListener("abort", cancel);
+      if (error) reject(error);
+      else resolve(result);
+    };
+    const cancel = () => {
+      controller.abort();
+      finish(new Error("Matsedelsh\xE4mtningen avbr\xF6ts"));
+    };
+    const timer = setTimeout(() => {
+      controller.abort();
+      finish(new Error("Matsedelsh\xE4mtningen tog f\xF6r l\xE5ng tid"));
+    }, timeoutMs);
+    if (parent?.aborted) {
+      cancel();
+      return;
+    }
+    parent?.addEventListener("abort", cancel, { once: true });
+    try {
+      Promise.resolve(request(controller.signal)).then((value) => finish(null, value), (error) => finish(error));
+    } catch (error) {
+      finish(error);
+    }
+  });
+}
 
 // src/lib/mcp/supabase.ts
 import { createClient } from "npm:@supabase/supabase-js@^2.80.0";
@@ -58,131 +213,95 @@ function supabaseAnon() {
   });
 }
 
+// src/lib/mcp/read-published-meals.ts
+var readToolMeals = (from, to) => readPublishedMeals(from, to, async (start, end) => {
+  const { data, error } = await mealRequest((signal) => supabaseAnon().from("meals").select("id,date,meal_name,vegetarian_name,description").gte("date", start).lte("date", end).order("date", { ascending: true }).limit(200).abortSignal(signal));
+  if (error) throw error;
+  return data ?? [];
+});
+
+// src/lib/mealAvailability.ts
+var CONFIRMED_SCHOOL_CLOSURES = {};
+function mealEmptyMessage(date, fetchFailed = false) {
+  if (!isCalendarDate(date)) return { state: "error", title: "Matsedeln \xE4r tillf\xE4lligt otillg\xE4nglig", detail: "Datumet kunde inte kontrolleras." };
+  const weekday = calendarDate(date).getUTCDay();
+  const reason = CONFIRMED_SCHOOL_CLOSURES[date] || (weekday === 0 || weekday === 6 ? "Helg" : null);
+  if (reason) return { state: "closed", title: "Skolan \xE4r st\xE4ngd", detail: reason === "Helg" ? "Ingen lunchservering idag." : reason };
+  return fetchFailed ? { state: "error", title: "Matsedeln \xE4r tillf\xE4lligt otillg\xE4nglig", detail: "Det gick inte att h\xE4mta matsedeln. Ett nytt f\xF6rs\xF6k g\xF6rs automatiskt." } : { state: "missing", title: "Matsedel saknas", detail: "Ingen matsedel \xE4r publicerad f\xF6r den h\xE4r veckan \xE4nnu." };
+}
+
 // src/lib/mcp/tools/get-display-status.ts
-function stockholmToday() {
-  return new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Europe/Stockholm",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).format(/* @__PURE__ */ new Date());
-}
-function isoWeek(date) {
-  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-  const day = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - day);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil(((d.getTime() - yearStart.getTime()) / 864e5 + 1) / 7);
-}
 var get_display_status_default = defineTool({
   name: "get_display_status",
   title: "Status f\xF6r infosk\xE4rmen",
-  description: "Get the current status of \xC5lstensskolan's information display: local date, ISO week number, and whether today's lunch is published.",
+  description: "Get the school-local date, week and published lunch using the same manual/database source selection as the screen.",
   inputSchema: {},
   annotations: { readOnlyHint: true, openWorldHint: false },
   handler: async () => {
-    const today = stockholmToday();
-    const week = isoWeek(/* @__PURE__ */ new Date(`${today}T12:00:00Z`));
-    const supabase = supabaseAnon();
-    const { data, error } = await supabase.from("meals").select("date, meal_name").eq("date", today).maybeSingle();
-    if (error) {
-      return { content: [{ type: "text", text: error.message }], isError: true };
+    const today = schoolDateKey(), source = selectMealSource(calendarDate(today));
+    try {
+      const rows = await readToolMeals(today, today), lunch = rows[0]?.meal_name ?? null;
+      const status = lunch ? "published" : mealEmptyMessage(today).state;
+      return {
+        content: [{ type: "text", text: `Skola: \xC5lstensskolan (infosk\xE4rm)
+Datum: ${today} (vecka ${source.week})
+Dagens lunch: ${lunch ?? mealEmptyMessage(today).title}` }],
+        structuredContent: { date: today, week: source.week, lunch, mealStatus: status, menuSource: source.manualMenu ? "manual" : "database" }
+      };
+    } catch (error) {
+      return { content: [{ type: "text", text: "Matsedeln kunde inte kontrolleras." }], isError: true, structuredContent: { date: today, week: source.week, lunch: null, mealStatus: "error" } };
     }
-    const lunch = data?.meal_name ?? null;
-    const text = [
-      `Skola: \xC5lstensskolan (infosk\xE4rm)`,
-      `Datum: ${today} (vecka ${week})`,
-      `Dagens lunch: ${lunch ?? "ej publicerad"}`
-    ].join("\n");
-    return {
-      content: [{ type: "text", text }],
-      structuredContent: { date: today, week, lunch }
-    };
   }
 });
 
 // src/lib/mcp/tools/get-lunch-for-date.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.26.3";
 import { z } from "npm:zod@^3.25.76";
-var DATE = /^\d{4}-\d{2}-\d{2}$/;
 var get_lunch_for_date_default = defineTool2({
   name: "get_lunch_for_date",
   title: "H\xE4mta lunch f\xF6r ett datum",
-  description: "Get the published school lunch for \xC5lstensskolan on a single date (YYYY-MM-DD).",
-  inputSchema: {
-    date: z.string().describe("Date in YYYY-MM-DD format, e.g. 2026-08-03.")
-  },
+  description: "Get the published school lunch for \xC5lstensskolan on a date (YYYY-MM-DD), including manual holiday menus.",
+  inputSchema: { date: z.string().describe("Date in YYYY-MM-DD format.") },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ date }) => {
-    if (!DATE.test(date)) {
-      return {
-        content: [{ type: "text", text: "Ogiltigt datum, anv\xE4nd YYYY-MM-DD." }],
-        isError: true
-      };
+    if (!isCalendarDate(date)) return { content: [{ type: "text", text: "Ogiltigt datum, anv\xE4nd YYYY-MM-DD." }], isError: true };
+    try {
+      const meal = (await readToolMeals(date, date))[0] ?? null;
+      if (!meal) return { content: [{ type: "text", text: `Ingen matsedel publicerad f\xF6r ${date}.` }], structuredContent: { date, meal: null } };
+      const parts = [meal.meal_name];
+      if (meal.vegetarian_name) parts.push(`Vegetariskt: ${meal.vegetarian_name}`);
+      if (meal.description) parts.push(meal.description);
+      return { content: [{ type: "text", text: `${date}: ${parts.join(" \u2014 ")}` }], structuredContent: { date, meal } };
+    } catch {
+      return { content: [{ type: "text", text: "Matsedeln kunde inte h\xE4mtas." }], isError: true };
     }
-    const supabase = supabaseAnon();
-    const { data, error } = await supabase.from("meals").select("date, meal_name, vegetarian_name, description").eq("date", date).maybeSingle();
-    if (error) {
-      return { content: [{ type: "text", text: error.message }], isError: true };
-    }
-    if (!data) {
-      return {
-        content: [{ type: "text", text: `Ingen matsedel publicerad f\xF6r ${date}.` }],
-        structuredContent: { date, meal: null }
-      };
-    }
-    const parts = [data.meal_name];
-    if (data.vegetarian_name) parts.push(`Vegetariskt: ${data.vegetarian_name}`);
-    if (data.description) parts.push(data.description);
-    return {
-      content: [{ type: "text", text: `${data.date}: ${parts.join(" \u2014 ")}` }],
-      structuredContent: { date: data.date, meal: data }
-    };
   }
 });
 
 // src/lib/mcp/tools/list-lunch-menu.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.26.3";
 import { z as z2 } from "npm:zod@^3.25.76";
-var DATE2 = /^\d{4}-\d{2}-\d{2}$/;
 var list_lunch_menu_default = defineTool3({
   name: "list_lunch_menu",
   title: "Lista matsedeln",
-  description: "List the published school lunch menu for \xC5lstensskolan between two dates (YYYY-MM-DD), sorted by date.",
-  inputSchema: {
-    from: z2.string().describe("Start date, YYYY-MM-DD (inclusive)."),
-    to: z2.string().describe("End date, YYYY-MM-DD (inclusive).")
-  },
+  description: "List the published school menu, including manual holiday menus, for a date range of up to 366 days.",
+  inputSchema: { from: z2.string().describe("Start date YYYY-MM-DD (inclusive)."), to: z2.string().describe("End date YYYY-MM-DD (inclusive).") },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ from, to }) => {
-    if (!DATE2.test(from) || !DATE2.test(to)) {
-      return {
-        content: [{ type: "text", text: "Ogiltiga datum, anv\xE4nd YYYY-MM-DD." }],
-        isError: true
-      };
+    if (!isCalendarDate(from) || !isCalendarDate(to) || from > to || calendarDate(to).getTime() - calendarDate(from).getTime() > 365 * 864e5)
+      return { content: [{ type: "text", text: "Ange giltiga datum i ordning, h\xF6gst 366 dagar." }], isError: true };
+    try {
+      const rows = await readToolMeals(from, to);
+      const text = rows.length ? rows.map((row) => {
+        const parts = [row.meal_name];
+        if (row.vegetarian_name) parts.push(`Veg: ${row.vegetarian_name}`);
+        if (row.description) parts.push(row.description);
+        return `${row.date}: ${parts.join(" \u2014 ")}`;
+      }).join("\n") : `Ingen matsedel publicerad mellan ${from} och ${to}.`;
+      return { content: [{ type: "text", text }], structuredContent: { from, to, count: rows.length, meals: rows } };
+    } catch {
+      return { content: [{ type: "text", text: "Matsedeln kunde inte h\xE4mtas f\xF6r intervallet." }], isError: true };
     }
-    if (from > to) {
-      return {
-        content: [{ type: "text", text: "'from' m\xE5ste vara f\xF6re eller lika med 'to'." }],
-        isError: true
-      };
-    }
-    const supabase = supabaseAnon();
-    const { data, error } = await supabase.from("meals").select("date, meal_name, vegetarian_name, description").gte("date", from).lte("date", to).order("date", { ascending: true }).limit(200);
-    if (error) {
-      return { content: [{ type: "text", text: error.message }], isError: true };
-    }
-    const rows = data ?? [];
-    const text = rows.length ? rows.map((row) => {
-      const parts = [row.meal_name];
-      if (row.vegetarian_name) parts.push(`Veg: ${row.vegetarian_name}`);
-      if (row.description) parts.push(row.description);
-      return `${row.date}: ${parts.join(" \u2014 ")}`;
-    }).join("\n") : `Ingen matsedel publicerad mellan ${from} och ${to}.`;
-    return {
-      content: [{ type: "text", text }],
-      structuredContent: { from, to, count: rows.length, meals: rows }
-    };
   }
 });
 
@@ -196,5 +315,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.26.1/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.26.3/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));

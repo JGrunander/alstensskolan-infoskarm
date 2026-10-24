@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 
 import { UtensilsCrossed, Snowflake } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/hooks/use-toast";
+import { mealEmptyMessage } from "@/lib/mealAvailability";
+import {mealRequest} from "@/lib/mealRequest";
+import {calendarDate} from "@/lib/schoolTime";
 import { applyTemporaryMealOverrides, getStockholmDate, selectMealSource } from "@/lib/mealOverrides";
 import { createMealSourceLoader } from "@/lib/mealSourceLoader";
 import ScheduledMealMenu from './ScheduledMealMenu';
@@ -23,7 +25,8 @@ const MealSchedule = () => {
   const [loading, setLoading] = useState(true);
   const [todayDate, setTodayDate] = useState(() => getStockholmDate());
   const source = selectMealSource();
-  const { toast } = useToast();
+  const [mealError, setMealError] = useState(false);
+  const [refreshFailed, setRefreshFailed] = useState(false);
 
   useEffect(() => {
     const checkDate = () => setTodayDate(getStockholmDate());
@@ -39,44 +42,46 @@ const MealSchedule = () => {
 
   useEffect(() => {
     let active = true;
+    const lifecycle = new AbortController();
     const loader = createMealSourceLoader({
       now: () => new Date(),
       refresh: async current => {
-        const { error } = await supabase.functions.invoke('fetch-meals', { body: { week: current.week, year: current.year } });
-        if (error) console.warn('Could not refresh meals from API, showing existing database data:', error);
+        try {
+          const { error } = await mealRequest(signal => supabase.functions.invoke('fetch-meals', { body: { week: current.week, year: current.year }, signal }),lifecycle.signal);
+          return !error;
+        } catch { return false; }
       },
       read: async current => {
-        const { data, error } = await supabase.from('meals').select('*')
-          .gte('date', current.startDate).lte('date', current.endDate).order('date', { ascending: true });
+        const { data, error } = await mealRequest(signal => supabase.from('meals').select('*')
+          .gte('date', current.startDate).lte('date', current.endDate).order('date', { ascending: true }).abortSignal(signal),lifecycle.signal);
         if (error) throw error;
         return applyTemporaryMealOverrides(data || []);
       },
     });
     setLoading(!source.manualMenu);
     setMeals([]);
+    setMealError(false);
+    setRefreshFailed(false);
+    let busy=false, needsRetry=false;
     const fetchMeals = async () => {
+      if(busy||!active)return;
+      busy=true;
       try {
         const result = await loader.load();
-        if (active && result) { setMeals(result.meals); setLoading(false); }
+        if (active && result) { setMeals(result.meals); setMealError(false); setRefreshFailed(result.refreshFailed); needsRetry=result.refreshFailed; setLoading(false); }
       } catch (error) {
         if (!active) return;
         console.error('Error fetching meals:', error);
-        toast({ title: 'Fel', description: 'Kunde inte hämta matsedeln', variant: 'destructive' });
+        setMealError(true);
+        needsRetry=true;
         setLoading(false);
-      }
+      } finally { busy=false; }
     };
     void fetchMeals();
     const interval = setInterval(() => { void fetchMeals(); }, 30 * 60 * 1000);
-    return () => { active = false; loader.cancel(); clearInterval(interval); };
+    const retryTimer = setInterval(() => { if (needsRetry && document.visibilityState === "visible") void fetchMeals(); }, 5 * 60 * 1000);
+    return () => { active = false; lifecycle.abort(); loader.cancel(); clearInterval(interval); clearInterval(retryTimer); };
   }, [source.key]);
-
-  const getWeekNumber = (date: Date): number => {
-    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-    const dayNum = d.getUTCDay() || 7;
-    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-    return Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
-  };
 
   const isToday = (dateString: string) => {
     return dateString === todayDate;
@@ -141,6 +146,7 @@ const MealSchedule = () => {
   }
 
   const { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals } = getOrganizedMeals();
+  const emptyMessage=mealEmptyMessage(todayDate,mealError||refreshFailed);
 
   const easter = isEasterDay();
 
@@ -154,7 +160,7 @@ const MealSchedule = () => {
           <h2 className={`text-[2.3rem] 2xl:text-[2.9rem] font-extrabold tracking-tight whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
           <p className="text-foreground/90 text-lg 2xl:text-xl font-medium" style={{ marginTop: '-3mm', marginLeft: '1mm' }}>Måndagar till Fredagar</p>
         </div>
-        {getWeekNumber(new Date()) === 9 && (
+        {source.week === 9 && (
           <div className="absolute left-1/2 -translate-x-1/2" style={{ marginTop: '-3mm' }}>
             <span className="text-7xl 2xl:text-8xl font-bold" style={{ fontFamily: "'Caveat', cursive", color: 'hsl(340, 75%, 55%)' }}>
               Sportlov
@@ -181,10 +187,11 @@ const MealSchedule = () => {
         </>
       )}
 
+      {meals.length > 0 && (mealError || refreshFailed) && <p role="status" className="text-center text-sm text-muted-foreground">Matsedeln kunde inte uppdateras. Visar senast tillgängliga meny för denna vecka.</p>}
       {meals.length === 0 ? (
         <div className="text-center py-6">
-          <p className="text-lg font-semibold text-foreground mb-1">🎄 Skolan är stängd</p>
-          <p className="text-muted-foreground text-sm">Ingen matsedel denna vecka</p>
+          <p className="text-lg font-semibold text-foreground mb-1">{emptyMessage.title}</p>
+          <p className="text-muted-foreground text-sm">{emptyMessage.detail}</p>
         </div>
       ) : isMonday() ? (
         /* Monday: Today big, rest of the week smaller below */
@@ -240,7 +247,7 @@ const MealSchedule = () => {
         /* Other days: Show today first, tomorrow, then others */
         (() => {
           const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
-          const fridayCompact = isFridayCompactMeals(new Date().getDay(), Boolean(todayMeal), pastMeals.length, !noUpcoming);
+          const fridayCompact = isFridayCompactMeals(calendarDate(todayDate).getUTCDay(), Boolean(todayMeal), pastMeals.length, !noUpcoming);
           return (
         <div className="space-y-2 pb-0" style={{ marginTop: '2mm' }}>
           {/* Today's meal - same size as normal weeks */}

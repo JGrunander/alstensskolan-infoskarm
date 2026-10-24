@@ -1,3 +1,4 @@
+import {schoolMondayKey,schoolDateKey,schoolParts,addCalendarDays} from './schoolTime';
 // Skolhändelser VT 2026 från kalendariet (personalinterna möten exkluderade).
 // Format: YYYY-MM-DD. Vid behov kommenteras enskilda rader bort inför aktuell måndag.
 
@@ -63,32 +64,11 @@ export const APPROVED_WEEKS: string[] = [
   // "2026-02-02",
 ];
 
-const formatYMD = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-
-const getMondayOfThisWeek = (): Date => {
-  const now = new Date();
-  const day = now.getDay();
-  const diff = day === 0 ? -6 : 1 - day;
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+// Approved school dates remain authoritative; compare calendar keys, never browser-local dates.
+export const getThisWeekEvents = (now=new Date()): WeeklyEvent[] => {
+  const monday=schoolMondayKey(now);
+  if(!APPROVED_WEEKS.includes(monday))return [];
+  const today=schoolDateKey(now),friday=addCalendarDays(monday,4);
+  return WEEKLY_EVENTS.filter(ev=>ev.date>=today&&ev.date>=monday&&ev.date<=friday);
 };
-
-// Returnera veckans händelser endast om veckan är godkänd.
-export const getThisWeekEvents = (): WeeklyEvent[] => {
-  const monday = getMondayOfThisWeek();
-  const mondayKey = formatYMD(monday);
-  if (!APPROVED_WEEKS.includes(mondayKey)) return [];
-
-  const friday = new Date(monday);
-  friday.setDate(monday.getDate() + 4);
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-  return WEEKLY_EVENTS.filter(ev => {
-    const [y, m, d] = ev.date.split("-").map(Number);
-    const evDate = new Date(y, m - 1, d);
-    return evDate >= today && evDate <= friday && evDate >= monday;
-  });
-};
-
-export const isMonday = (): boolean => new Date().getDay() === 1;
+export const isMonday = (now=new Date()): boolean => schoolParts(now).weekday===1;

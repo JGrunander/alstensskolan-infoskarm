@@ -3,7 +3,7 @@ import { selectMealSource, type MealOverrideItem } from './mealOverrides';
 type Source = ReturnType<typeof selectMealSource>;
 type Dependencies = {
   now: () => Date;
-  refresh: (source: Source) => Promise<void>;
+  refresh: (source: Source) => Promise<void | boolean>;
   read: (source: Source) => Promise<MealOverrideItem[]>;
 };
 
@@ -17,12 +17,12 @@ export const createMealSourceLoader = ({ now, refresh, read }: Dependencies) => 
       const request = ++generation;
       const source = selectMealSource(now());
       const current = () => request === generation && selectMealSource(now()).key === source.key;
-      if (source.manualMenu) return { source, meals: source.manualMenu.map(meal => ({ ...meal })) };
+      if (source.manualMenu) return { source, meals: source.manualMenu.map(meal => ({ ...meal })), refreshFailed: false };
       try {
-        await refresh(source);
+        const refreshFailed = await refresh(source) === false;
         if (!current()) return null;
         const meals = await read(source);
-        return current() ? { source, meals } : null;
+        return current() ? { source, meals, refreshFailed } : null;
       } catch (error) {
         if (!current()) return null;
         throw error;

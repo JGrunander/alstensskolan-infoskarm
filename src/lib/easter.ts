@@ -1,3 +1,4 @@
+import {schoolParts} from './schoolTime';
 // Calculate Easter Sunday using the Anonymous Gregorian algorithm (Computus)
 const getEasterSunday = (year: number): Date => {
   const a = year % 19;
@@ -14,27 +15,19 @@ const getEasterSunday = (year: number): Date => {
   const m = Math.floor((a + 11 * h + 22 * l) / 451);
   const month = Math.floor((h + l - 7 * m + 114) / 31) - 1; // 0-indexed
   const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(year, month, day);
+  return new Date(Date.UTC(year, month, day,12));
 };
 
 // Skärtorsdag = Easter Sunday - 3 days (last school day before påsklov)
 const getSkartorsdag = (year: number): Date => {
   const easter = getEasterSunday(year);
   const skartorsdag = new Date(easter);
-  skartorsdag.setDate(easter.getDate() - 3);
+  skartorsdag.setUTCDate(easter.getUTCDate() - 3);
   return skartorsdag;
 };
 
 // Easter theme active on Skärtorsdag from 01:00 to 23:59
-export const isEasterDay = (): boolean => {
-  const now = new Date();
-  const year = now.getFullYear();
-  const skartorsdag = getSkartorsdag(year);
-
-  return (
-    now.getFullYear() === skartorsdag.getFullYear() &&
-    now.getMonth() === skartorsdag.getMonth() &&
-    now.getDate() === skartorsdag.getDate() &&
-    now.getHours() >= 1
-  );
+export const isEasterDay = (now=new Date()): boolean => {
+  const p=schoolParts(now),skartorsdag=getSkartorsdag(p.year);
+  return p.month===skartorsdag.getUTCMonth()+1 && p.day===skartorsdag.getUTCDate() && p.hour>=1;
 };

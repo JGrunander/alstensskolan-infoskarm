@@ -1,3 +1,4 @@
+import {schoolParts,schoolDateKey,schoolMondayKey,calendarDate,rotationIndex} from '@/lib/schoolTime';
 import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
@@ -22,12 +23,8 @@ const MATCH_DAY = { y: 2026, m: 5, d: 29 };
 // Skolavslutning (torsdag 11 juni 2026) — visas hela sista skolveckan, döljs fredag
 const SKOLAVSLUTNING_DAY = { y: 2026, m: 6, d: 11 };
 
-const daysUntil = (y: number, m: number, d: number): number => {
-  const t = new Date();
-  const todayStart = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-  const target = new Date(y, m - 1, d);
-  return Math.round((target.getTime() - todayStart.getTime()) / 86400000);
-};
+const daysUntil = (y: number, m: number, d: number): number =>
+  Math.round((Date.UTC(y,m-1,d,12)-calendarDate(schoolDateKey()).getTime())/86400000);
 
 const isVikingaWindow = (): boolean => {
   const diff = daysUntil(VIKINGA_DAY.y, VIKINGA_DAY.m, VIKINGA_DAY.d);
@@ -41,7 +38,7 @@ const isSkolavslutningWindow = (): boolean => {
   const diff = daysUntil(SKOLAVSLUTNING_DAY.y, SKOLAVSLUTNING_DAY.m, SKOLAVSLUTNING_DAY.d);
   if (diff < 0 || diff > 7) return false;
   // Från torsdag 04:00 tar bildspels-overlayen över — dölj kortet då.
-  if (diff === 0 && new Date().getHours() >= 4) return false;
+  if (diff === 0 && schoolParts().hour >= 4) return false;
   return true;
 };
 const getVikingaLabel = (): string => {
@@ -115,7 +112,7 @@ const getEasterDate = (year: number): Date => {
   const m = Math.floor((a + 11 * h + 22 * l) / 451);
   const month = Math.floor((h + l - 7 * m + 114) / 31);
   const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(year, month - 1, day);
+  return new Date(Date.UTC(year, month - 1, day,12));
 };
 
 const themeDayIcons: Record<string, string> = {
@@ -126,11 +123,11 @@ const themeDayIcons: Record<string, string> = {
 const getSwedishThemeDays = (year: number): { month: number; day: number; name: string }[] => {
   const easter = getEasterDate(year);
   const fettisdagen = new Date(easter);
-  fettisdagen.setDate(easter.getDate() - 47);
+  fettisdagen.setUTCDate(easter.getUTCDate() - 47);
 
   return [
     { month: 1, day: 13, name: "Tjugondag Knut" },
-    { month: fettisdagen.getMonth() + 1, day: fettisdagen.getDate(), name: "Semmeldagen (Fettisdagen)" },
+    { month: fettisdagen.getUTCMonth() + 1, day: fettisdagen.getUTCDate(), name: "Semmeldagen (Fettisdagen)" },
     { month: 2, day: 14, name: "Alla hjärtans dag" },
     { month: 3, day: 8, name: "Internationella kvinnodagen" },
     { month: 3, day: 25, name: "Våffeldagen" },
@@ -149,34 +146,26 @@ const getSwedishThemeDays = (year: number): { month: number; day: number; name: 
 };
 
 // Get Monday 00:00 of current school week (resets Sunday 23:59 -> Monday 00:00)
-const getSchoolWeekStart = (): Date => {
-  const now = new Date();
-  const day = now.getDay(); // 0 = Sunday, 1 = Monday, etc.
-  const diff = day === 0 ? -6 : 1 - day; // If Sunday, go back to last Monday
-  const monday = new Date(now);
-  monday.setDate(now.getDate() + diff);
-  monday.setHours(0, 0, 0, 0);
-  return monday;
-};
+const getSchoolWeekStart = (): Date => calendarDate(schoolMondayKey());
 
 // Check if current school week contains the first Thursday of the month
 // Only show APT card up to and including the APT day (not after)
 const isFirstThursdayWeek = (): { isAptWeek: boolean; aptDate: Date | null } => {
   // Pausat över sommaren – återupptas första veckan i september 2026 (APT torsdag 3 sep).
-  const resumeDate = new Date(2026, 7, 31); // 31 aug 2026 (måndag, första skolveckan i sep)
-  if (new Date().getTime() < resumeDate.getTime()) {
+  const resumeDate = calendarDate('2026-08-31'); // 31 aug 2026 (måndag, första skolveckan i sep)
+  if (calendarDate(schoolDateKey()).getTime() < resumeDate.getTime()) {
     return { isAptWeek: false, aptDate: null };
   }
   const monday = getSchoolWeekStart();
-  const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const today = calendarDate(schoolDateKey());
+  const todayStart = today;
   
   for (let i = 0; i < 5; i++) {
     const d = new Date(monday);
-    d.setDate(monday.getDate() + i);
+    d.setUTCDate(monday.getUTCDate() + i);
     // Thursday (getDay() === 4) and date 1-7 means it's the first Thursday
-    if (d.getDay() === 4 && d.getDate() <= 7) {
-      const aptStart = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (d.getUTCDay() === 4 && d.getUTCDate() <= 7) {
+      const aptStart = d;
       // Only show if today is on or before the APT day
       if (todayStart.getTime() <= aptStart.getTime()) {
         return { isAptWeek: true, aptDate: d };
@@ -188,9 +177,9 @@ const isFirstThursdayWeek = (): { isAptWeek: boolean; aptDate: Date | null } => 
 };
 
 const getAptDayLabel = (aptDate: Date): string => {
-  const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const aptStart = new Date(aptDate.getFullYear(), aptDate.getMonth(), aptDate.getDate());
+  const today = calendarDate(schoolDateKey());
+  const todayStart = today;
+  const aptStart = aptDate;
   const diff = (aptStart.getTime() - todayStart.getTime()) / (1000 * 60 * 60 * 24);
   if (diff === 0) return "IDAG";
   if (diff === 1) return "IMORGON";
@@ -210,11 +199,16 @@ const InfoCardsGrid = () => {
   const [upcomingDays, setUpcomingDays] = useState<UpcomingDay[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [weekKey, setWeekKey] = useState<string>(getSchoolWeekStart().toISOString());
-  const [showApt, setShowApt] = useState(true); // Start with APT card visible
-  const [showWeeklyEvents, setShowWeeklyEvents] = useState(false); // Mon: alternate with Visste du
-  const [showVikinga, setShowVikinga] = useState(true);
-  // Rotation index for the three special cards during viking week: 0=Visste du, 1=Vikinga, 2=Matchtröjan
-  const [vikingaRotation, setVikingaRotation] = useState(0);
+  const [rotationTick,setRotationTick]=useState(()=>Math.floor(Date.now()/15000));
+  useEffect(()=>{
+    const tick=()=>setRotationTick(Math.floor(Date.now()/15000));
+    const timer=setInterval(tick,1000);
+    document.addEventListener('visibilitychange',tick);
+    window.addEventListener('focus',tick);
+    return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',tick);window.removeEventListener('focus',tick);};
+  },[]);
+  const showApt=rotationIndex(rotationTick*15000,600000,2)===0;
+  const showWeeklyEvents=rotationIndex(rotationTick*15000,600000,2)===1;
 
   const { isAptWeek, aptDate } = isFirstThursdayWeek();
   const weeklyEvents = getThisWeekEvents();
@@ -224,38 +218,13 @@ const InfoCardsGrid = () => {
   const showMatchCardBase = isMatchWindow();
   const isVikinga = showVikingaCardBase || showMatchCardBase;
 
-  // Alternate between APT and Visste du every 10 minutes
-  useEffect(() => {
-    if (!isAptWeek) return;
-    const interval = setInterval(() => {
-      setShowApt(prev => !prev);
-    }, 10 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, [isAptWeek]);
-
-  // On Mondays, alternate between "Denna vecka!" and "Visste du?" every 10 min
-  useEffect(() => {
-    if (!hasWeeklyEvents) return;
-    const interval = setInterval(() => {
-      setShowWeeklyEvents(prev => !prev);
-    }, 10 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, [hasWeeklyEvents]);
-
   // Build dynamic rotation list (0=Visste du, 1=Vikinga, 2=Matchtröjan)
   const rotationSlots: number[] = [0];
   if (showVikingaCardBase) rotationSlots.push(1);
   if (showMatchCardBase) rotationSlots.push(2);
 
-  // Rotate between active special cards every 15 sec
-  useEffect(() => {
-    if (rotationSlots.length <= 1) return;
-    const interval = setInterval(() => {
-      setVikingaRotation(prev => (prev + 1) % rotationSlots.length);
-    }, 15 * 1000);
-    return () => clearInterval(interval);
-  }, [rotationSlots.length]);
-  const currentSlot = rotationSlots[vikingaRotation % rotationSlots.length] ?? 0;
+  // Stable elapsed-time phase: a reload cannot restart a card's turn.
+  const currentSlot = rotationSlots[rotationIndex(rotationTick*15000,15000,rotationSlots.length)] ?? 0;
 
 
 
@@ -279,12 +248,14 @@ const InfoCardsGrid = () => {
 
   // Fetch special days for current school week (Mon-Fri)
   useEffect(() => {
+    let active=true;
+    const controller=new AbortController();
     const fetchWeekSpecialDays = async () => {
       try {
-        const today = new Date();
-        const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const today = calendarDate(schoolDateKey());
+        const todayStart = today;
         const upcoming: UpcomingDay[] = [];
-        const themeDays = getSwedishThemeDays(today.getFullYear());
+        const themeDays = getSwedishThemeDays(today.getUTCFullYear());
         
         // Start from Monday of the current school week
         const monday = getSchoolWeekStart();
@@ -292,18 +263,19 @@ const InfoCardsGrid = () => {
         // Loop Mon-Fri (5 days)
         for (let i = 0; i < 5; i++) {
           const checkDate = new Date(monday);
-          checkDate.setDate(monday.getDate() + i);
+          checkDate.setUTCDate(monday.getUTCDate() + i);
           
-          const fYear = checkDate.getFullYear();
-          const fMonth = checkDate.getMonth() + 1;
-          const fDay = checkDate.getDate();
-          const checkDateStart = new Date(fYear, fMonth - 1, fDay);
+          const fYear = checkDate.getUTCFullYear();
+          const fMonth = checkDate.getUTCMonth() + 1;
+          const fDay = checkDate.getUTCDate();
+          const checkDateStart = checkDate;
           
           // Official days from API — only show today and future (hide past)
           if (checkDateStart.getTime() >= todayStart.getTime()) {
             const response = await fetch(
-              `https://sholiday.faboul.se/dagar/v2.1/${fYear}/${fMonth}/${fDay}`
+              `https://sholiday.faboul.se/dagar/v2.1/${fYear}/${fMonth}/${fDay}`, {signal:controller.signal}
             );
+            if(!response.ok)throw new Error("Kalenderkälla otillgänglig");
             const data = await response.json();
             
             if (data.dagar && data.dagar[0]) {
@@ -327,7 +299,7 @@ const InfoCardsGrid = () => {
               const weekdays = ["Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"];
               upcoming.push({
                 name: themeMatch.name,
-                weekday: weekdays[checkDate.getDay()],
+                weekday: weekdays[checkDate.getUTCDay()],
                 date: `${fDay}/${fMonth}`,
                 isThemeDay: true,
               });
@@ -335,16 +307,17 @@ const InfoCardsGrid = () => {
           }
         }
         
-        setUpcomingDays(upcoming);
+        if(active)setUpcomingDays(upcoming);
       } catch (error) {
-        console.error("Failed to fetch upcoming special days:", error);
+        if(active)console.error("Failed to fetch upcoming special days:", error);
       } finally {
-        setIsLoading(false);
+        if(active)setIsLoading(false);
       }
     };
 
     fetchWeekSpecialDays();
-  }, [weekKey]);
+    return()=>{active=false;controller.abort();};
+  }, [weekKey,stockholmDayKey]);
 
   // DEMO: Temporary fake event for 5 minutes - REMOVE AFTER
   const DEMO_MODE = false;
