@@ -32,7 +32,7 @@ describe('Wind compass direction and calm', () => {
 
 import {parseWeatherResponse} from './weatherQuality.mjs';
 const now=Date.parse('2026-10-23T07:00:00Z');
-const weather=(speed,direction)=>({current:{time:'2026-10-23T09:00',temperature_2m:10,apparent_temperature:8,weather_code:3,wind_speed_10m:speed,wind_direction_10m:direction,relative_humidity_2m:70},hourly:{time:['2026-10-24T12:00'],temperature_2m:[11],apparent_temperature:[9],weather_code:[3]}});
+const weather=(speed,direction)=>({current:{time:now/1000,temperature_2m:10,apparent_temperature:8,weather_code:3,wind_speed_10m:speed,wind_direction_10m:direction,relative_humidity_2m:70},hourly:{time:[Date.parse('2026-10-24T10:00:00Z')/1000],temperature_2m:[11],apparent_temperature:[9],weather_code:[3]}});
 test('coordinated Open-Meteo retains unrounded 0.4 and original FROM 90',()=>{
  const ex=parseWeatherResponse(weather(.4,90),now).extras;
  expect(ex.wind).toBe(0);expect(ex.windRaw).toBe(.4);expect(ex.windDir).toBe(90);

@@ -4,10 +4,10 @@ import {parseWeatherResponse,reconcileCurrentCode,isWeatherFresh,weatherForecast
 import {parseRisk,describeRisk,kindFor,riskUrl} from './precipRisk.mjs';
 const H=3600000;
 const now=Date.parse('2026-10-22T13:52:00Z'); // 15:52 Stockholm
-function weather(){return {current:{time:'2026-10-22T15:45',temperature_2m:12.4,apparent_temperature:10.2,weather_code:3,precipitation:.12,rain:.12,showers:0,snowfall:0,wind_speed_10m:3.4,wind_direction_10m:215,relative_humidity_2m:82},hourly:{time:['2026-10-23T12:00'],temperature_2m:[13.6],apparent_temperature:[11.9],weather_code:[61]}};}
-test('current cloud-only model code is corrected by SAME model current measurable light rain',()=>{
+function weather(){return {current:{time:Date.parse('2026-10-22T13:45:00Z')/1000,temperature_2m:12.4,apparent_temperature:10.2,weather_code:3,precipitation:.12,rain:.12,showers:0,snowfall:0,wind_speed_10m:3.4,wind_direction_10m:215,relative_humidity_2m:82},hourly:{time:[Date.parse('2026-10-23T10:00:00Z')/1000],temperature_2m:[13.6],apparent_temperature:[11.9],weather_code:[61]}};}
+test('current cloud-only source code remains unchanged despite current precipitation',()=>{
  const d=parseWeatherResponse(weather(),now);
- assert.equal(d.today.weatherCode,51);assert.equal(d.tomorrow.weatherCode,61);
+ assert.equal(d.today.weatherCode,3);assert.equal(d.tomorrow.weatherCode,61);
  assert.equal(d.today.temperature,12);assert.equal(d.extras.wind,3);assert.equal(d.extras.windDir,215);
 });
 test('no false rain when current model is dry and missing info',()=>{
@@ -17,17 +17,17 @@ test('no false rain when current model is dry and missing info',()=>{
  assert.equal(reconcileCurrentCode(3,.2,0,0,0),3);
  assert.equal(reconcileCurrentCode(80,.5,.5,0,0),80);
 });
-test('recent completed quarter may reconcile cloud, future quarter may not',()=>{
+test('neither recent nor future precipitation quarters overwrite current weather',()=>{
  const j=weather();j.current.precipitation=0;j.current.rain=0;
- j.minutely_15={time:['2026-10-22T15:45','2026-10-22T16:00'],precipitation:[.15,1.5],rain:[.15,1.5],snowfall:[0,0]};
- assert.equal(parseWeatherResponse(j,now).today.weatherCode,51);
- j.minutely_15.time=['2026-10-22T16:00']; j.minutely_15.precipitation=[1.5];j.minutely_15.rain=[1.5];j.minutely_15.snowfall=[0];
+ j.minutely_15={time:[Date.parse('2026-10-22T13:45:00Z')/1000,Date.parse('2026-10-22T14:00:00Z')/1000],precipitation:[.15,1.5],rain:[.15,1.5],snowfall:[0,0]};
+ assert.equal(parseWeatherResponse(j,now).today.weatherCode,3);
+ j.minutely_15.time=[Date.parse('2026-10-22T14:00:00Z')/1000]; j.minutely_15.precipitation=[1.5];j.minutely_15.rain=[1.5];j.minutely_15.snowfall=[0];
  assert.equal(parseWeatherResponse(j,now).today.weatherCode,3);
 });
 test('invalid/stale/partial upstream data rejected and cache ages out',()=>{
  const j=weather();j.current.time='2026-10-22T12:00';assert.throws(()=>parseWeatherResponse(j,now));
  const k=weather();k.hourly.time=[];assert.throws(()=>parseWeatherResponse(k,now));
- assert.equal(isWeatherFresh(now-19*60000,now),true);assert.equal(isWeatherFresh(now-21*60000,now),false);
+ assert.equal(isWeatherFresh(now-19*60000,now,now-19*60000),true);assert.equal(isWeatherFresh(now-21*60000,now,now-21*60000),false);
  assert.equal(isWeatherFresh(undefined,now),false);
 });
 test('Stockholm date rollover, consistent coordinate for main and risk',()=>{
