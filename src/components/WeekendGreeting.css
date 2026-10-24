@@ -1,4 +1,4 @@
-/* Fixed header slot, all 16 originals. No painted outer side panels. */
+/* Option 2 frame is drawn around the picture inside SVG; keep the header slot unchanged. */
 .alsten-weekend {
   box-sizing: border-box;
   position: relative;
@@ -35,6 +35,7 @@
   height: 100%;
   opacity: 0;
   background: transparent;
+  filter: drop-shadow(0 2px 2px rgb(40 28 12 / 18%));
   transition: opacity 1250ms ease-in-out;
 }
 .alsten-weekend__banner--active { opacity: 1; }
@@ -44,9 +45,10 @@
   justify-content: center;
   align-items: center;
   gap: 3px;
-  border-radius: clamp(12px, 1.4vw, 28px);
+  border: clamp(1px, .12vw, 2px) solid #b17c2b;
+  border-radius: clamp(12px, 1.5vw, 30px);
   background: #fbf4e6;
-  box-shadow: 0 4px 14px rgb(18 45 33 / 12%);
+  box-shadow: inset 0 0 0 clamp(2px, .2vw, 4px) #fff4df, 0 2px 5px rgb(40 28 12 / 18%);
 }
 .alsten-weekend__easter-title {
   white-space: nowrap;
