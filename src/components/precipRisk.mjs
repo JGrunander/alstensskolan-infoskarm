@@ -8,7 +8,7 @@ const probability=n=>num(n)&&n>=0&&n<=100;
 export function riskUrl(location=SCHOOL_LOCATION){
   const {latitude,longitude}=location;
   if(!num(latitude)||Math.abs(latitude)>90||!num(longitude)||Math.abs(longitude)>180)throw Error('Ogiltig position');
-  return `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=precipitation_probability,precipitation,rain,showers,snowfall,weather_code&timeformat=unixtime&timezone=UTC&past_hours=1&forecast_hours=6`;
+  return `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=precipitation_probability,precipitation,rain,showers,snowfall,weather_code,temperature_2m&temperature_unit=celsius&timeformat=unixtime&timezone=UTC&past_hours=1&forecast_hours=6`;
 }
 export function parseRisk(json,receivedAtMs,location=SCHOOL_LOCATION){
   const h=json?.hourly;
@@ -16,14 +16,14 @@ export function parseRisk(json,receivedAtMs,location=SCHOOL_LOCATION){
   if(json.hourly_units?.precipitation_probability!=='%'||json.hourly_units?.time!=='unixtime')throw Error('Fel enhet');
   if(!Array.isArray(h.precipitation_probability)||h.precipitation_probability.length!==h.time.length)throw Error('Risk saknas');
   const field=(k,u)=>Array.isArray(h[k])&&h[k].length===h.time.length&&json.hourly_units?.[k]===u?h[k]:[];
-  const rain=field('rain','mm'),showers=field('showers','mm'),snow=field('snowfall','cm'),codes=field('weather_code','wmo code');
+  const rain=field('rain','mm'),showers=field('showers','mm'),snow=field('snowfall','cm'),codes=field('weather_code','wmo code'),temperatures=field('temperature_2m','°C');
   const slots=h.time.map((t,i)=>{
     if(!num(t))throw Error('Ogiltig tid');
     // Open-Meteo hourly precipitation probability belongs to the PRECEDING hour.
-    return {startMs:t*1000-HOUR_MS,endMs:t*1000,probability:h.precipitation_probability[i],rain:rain[i],showers:showers[i],snow:snow[i],code:codes[i]};
+    return {startMs:t*1000-HOUR_MS,endMs:t*1000,probability:h.precipitation_probability[i],rain:rain[i],showers:showers[i],snow:snow[i],code:codes[i],temperature:temperatures[i]};
   });
   for(let i=1;i<slots.length;i++) if(slots[i].startMs!==slots[i-1].endMs)throw Error('Prognoslucka');
-  return {version:3,source:'open-meteo-hourly',receivedAtMs,location:{...location},slots};
+  return {version:4,source:'open-meteo-hourly',receivedAtMs,location:{...location},slots};
 }
 export function kindFor(s){
   if([96,99].includes(s.code))return 'hail';
@@ -33,6 +33,11 @@ export function kindFor(s){
   if([71,73,75,77,85,86].includes(s.code))return 'snow';
   if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(s.code))return 'rain';
   return 'generic';
+}
+// User-approved fallback only; this does not turn temperature into an explicit weather-service type.
+export function temperatureKind(value){
+  if(!num(value)||value < -90 || value > 60)return 'generic';
+  return value>1?'rain':value < -1?'snow':'mixed';
 }
 const labels={rain:'regn',hail:'hagel',snow:'snö',mixed:'regn/snö'};
 // The risk percentage remains Open-Meteo's; optional SMHI data only resolves type.
@@ -60,7 +65,7 @@ export function supplementRiskTypes(data,json,nowMs,location=SCHOOL_LOCATION) {
 const missing=(s='Prognos saknas')=>({percent:null,level:'unknown',kind:'unknown',text:s,basis:'',detail:s});
 export function describeRisk(data,nowMs,location=SCHOOL_LOCATION){
   if(!data||!num(nowMs))return missing();
-  if(data.version!==3||data.source!=='open-meteo-hourly'||data.location?.latitude!==location.latitude||data.location?.longitude!==location.longitude)return missing();
+  if(data.version!==4||data.source!=='open-meteo-hourly'||data.location?.latitude!==location.latitude||data.location?.longitude!==location.longitude)return missing();
   if(!num(data.receivedAtMs)||data.receivedAtMs>nowMs+60000||nowMs-data.receivedAtMs>MAX_AGE_MS)return missing('Prognos inaktuell');
   if(!Array.isArray(data.slots))return missing();
   const until=nowMs+HOUR_MS;
@@ -74,14 +79,19 @@ export function describeRisk(data,nowMs,location=SCHOOL_LOCATION){
   const maximum=Math.max(...slots.map(s=>s.probability));
   const support=data.typeSupport;
   const supportFresh=support?.source==='SMHI SNOW'&&[support.createdAtMs,support.referenceAtMs].every(t=>num(t)&&t<=nowMs+60000&&nowMs-t<=120*60000);
-  const kinds=new Set(slots.filter(s=>s.probability>0).map(s=>{
+  const resolved=slots.filter(s=>s.probability>0).map(s=>{
     const primary=kindFor(s);
-    return primary==='generic'&&supportFresh&&['rain','snow','mixed'].includes(s.typeKind)?s.typeKind:primary;
-  }));
+    if(primary!=='generic')return {kind:primary,estimated:false};
+    if(supportFresh&&['rain','snow','mixed'].includes(s.typeKind))return {kind:s.typeKind,estimated:false};
+    const inferred=maximum>5?temperatureKind(s.temperature):'generic';
+    return {kind:inferred,estimated:inferred!=='generic'};
+  });
+  const kinds=new Set(resolved.map(s=>s.kind));
   const kind=maximum<=5?'generic':kinds.has('hail')?'hail':kinds.has('mixed')||(kinds.has('rain')&&kinds.has('snow'))?'mixed':kinds.has('snow')?'snow':kinds.has('rain')?'rain':'generic';
+  const estimated=maximum>5&&kind!=='hail'&&resolved.some(s=>s.estimated);
   const level=maximum<30?'low':maximum<60?'medium':'high';
   const prefix={low:'Låg risk',medium:'Medel risk',high:'Hög risk'}[level];
   const text=`${prefix} för ${labels[kind] || 'nederbörd'}`;
-  return {percent: maximum>0&&maximum<1?'<1':Math.round(maximum),level,kind,text,basis:'',
-    detail:`Bedömning för närmaste timmen. Klassning från högsta sannolikheten i de hela prognostimmar som överlappar kommande 60 minuter. Det är INTE en uppmätt lokal nederbörd, en exakt sannolikhet för ett rullande 60-minutersintervall eller en observation. Modelltrösklar: under 30 % låg, 30 till under 60 % medel, från 60 % hög. Vid 0–5 % visas nederbörd; över 5 % visas prognosens typ när den finns, annars nederbörd. Prognosvärde: ${maximum} %. Sannolikheten avser all nederbörd, inte en separat sannolikhet för varje typ eller hagel. ${supportFresh?'Kompletterande typstöd från SMHI SNOW för samma prognostimmar.':'Typ från Open-Meteos mängder/väderkoder; typ osäker när stöd saknas.'} Lokala skurar och lätt duggregn kan missas.`};
+  return {percent: maximum>0&&maximum<1?'<1':Math.round(maximum),level,kind,text,estimated,basis:'',
+    detail:`Bedömning för närmaste timmen. Klassning från högsta sannolikheten i de hela prognostimmar som överlappar kommande 60 minuter. Det är INTE en uppmätt lokal nederbörd, en exakt sannolikhet för ett rullande 60-minutersintervall eller en observation. Modelltrösklar: under 30 % låg, 30 till under 60 % medel, från 60 % hög. Vid 0–5 % visas nederbörd; över 5 % används prognosens typ i första hand; annars en temperaturbaserad reservbedömning för samma prognostimme (−1/+1 °C-gränser). Saknas giltig temperatur visas nederbörd. Prognosvärde: ${maximum} %. Sannolikheten avser all nederbörd, inte en separat sannolikhet för varje typ eller hagel. ${estimated?'Temperaturbaserad reservbedömning: över +1 °C regn, −1 till +1 °C regn/snö, under −1 °C snö. Detta är en uppskattning, inte vädertjänstens uttryckliga typangivelse.':''} ${supportFresh?'Kompletterande typstöd från SMHI SNOW för samma prognostimmar.':'Typ från Open-Meteos mängder/väderkoder när tillgänglig.'} Lokala skurar och lätt duggregn kan missas.`};
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { smhiForecastUrl } from './smhiSnow.mjs';
 import { describeRisk, parseRisk, riskUrl, supplementRiskTypes, SCHOOL_LOCATION } from './precipRisk.mjs';
 
-const CACHE_KEY = `precip_risk_v3_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const CACHE_KEY = `precip_risk_v4_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 const TEN_MINUTES = 600000;
 
 export function usePrecipForecast() {
@@ -42,12 +42,12 @@ export function usePrecipForecast() {
         if(view.kind==='unknown')return;
         // Show valid risk immediately; an optional type lookup never blocks it.
         publish(next);
-        if(view.kind==='generic' && !stopped) {
+        if((view.kind==='generic'||view.estimated) && typeof view.percent==='number' && view.percent>5 && !stopped) {
           try {
             const types=await get(smhiForecastUrl());
             next=supplementRiskTypes(next,types,Date.now());
             publish(next);
-          }catch{/* Preserve the risk; never guess a precipitation type. */}
+          }catch{/* Keep the approved temperature fallback if explicit type support is unavailable. */}
         }
       } catch {/* Preserve the original receivedAtMs on failure. */}
       finally {busy=false;if(!stopped)setClock(Date.now());}
