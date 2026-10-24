@@ -78,10 +78,10 @@ export function describeRisk(data,nowMs,location=SCHOOL_LOCATION){
     const primary=kindFor(s);
     return primary==='generic'&&supportFresh&&['rain','snow','mixed'].includes(s.typeKind)?s.typeKind:primary;
   }));
-  const kind=maximum===0?'none':kinds.has('hail')?'hail':kinds.has('mixed')||(kinds.has('rain')&&kinds.has('snow'))?'mixed':kinds.has('snow')?'snow':kinds.has('rain')?'rain':'generic';
-  const level=maximum===0?'verylow':maximum<30?'low':maximum<60?'medium':'high';
-  const prefix={verylow:'Mycket låg risk',low:'Låg risk',medium:'Medelhög risk',high:'Hög risk'}[level];
-  const text=kind==='none'?prefix:kind==='generic'?`${prefix} – typ osäker`:`${prefix} för ${labels[kind]}`;
+  const kind=maximum<=5?'generic':kinds.has('hail')?'hail':kinds.has('mixed')||(kinds.has('rain')&&kinds.has('snow'))?'mixed':kinds.has('snow')?'snow':kinds.has('rain')?'rain':'generic';
+  const level=maximum<30?'low':maximum<60?'medium':'high';
+  const prefix={low:'Låg risk',medium:'Medel risk',high:'Hög risk'}[level];
+  const text=`${prefix} för ${labels[kind] || 'nederbörd'}`;
   return {percent: maximum>0&&maximum<1?'<1':Math.round(maximum),level,kind,text,basis:'',
-    detail:`Bedömning för närmaste timmen. Klassning från högsta sannolikheten i de hela prognostimmar som överlappar kommande 60 minuter. Det är INTE en uppmätt lokal nederbörd, en exakt sannolikhet för ett rullande 60-minutersintervall eller en observation. Modelltrösklar: 0 % mycket låg, över 0 till under 30 % låg, 30 till under 60 % medelhög, från 60 % hög. Prognosvärde: ${maximum} %. Sannolikheten avser all nederbörd, inte en separat sannolikhet för varje typ eller hagel. ${supportFresh?'Kompletterande typstöd från SMHI SNOW för samma prognostimmar.':'Typ från Open-Meteos mängder/väderkoder; typ osäker när stöd saknas.'} Lokala skurar och lätt duggregn kan missas.`};
+    detail:`Bedömning för närmaste timmen. Klassning från högsta sannolikheten i de hela prognostimmar som överlappar kommande 60 minuter. Det är INTE en uppmätt lokal nederbörd, en exakt sannolikhet för ett rullande 60-minutersintervall eller en observation. Modelltrösklar: under 30 % låg, 30 till under 60 % medel, från 60 % hög. Vid 0–5 % visas nederbörd; över 5 % visas prognosens typ när den finns, annars nederbörd. Prognosvärde: ${maximum} %. Sannolikheten avser all nederbörd, inte en separat sannolikhet för varje typ eller hagel. ${supportFresh?'Kompletterande typstöd från SMHI SNOW för samma prognostimmar.':'Typ från Open-Meteos mängder/väderkoder; typ osäker när stöd saknas.'} Lokala skurar och lätt duggregn kan missas.`};
 }

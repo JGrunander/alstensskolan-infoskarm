@@ -42,11 +42,11 @@ test('tier high / medium / low / zero, never show Högsta timrisk',()=>{
  let v=describeRisk(parseRisk(risk(),at),at);assert.equal(v.level,'high');assert.equal(v.text,'Hög risk för regn');assert.equal(v.basis,'');
  v=describeRisk(parseRisk(risk([0,20,45,0]),at),at);assert.equal(v.level,'medium');
  v=describeRisk(parseRisk(risk([0,1,25,0]),at),at);assert.equal(v.level,'low');
- v=describeRisk(parseRisk(risk([0,0,0,0]),at),at);assert.equal(v.level,'verylow');assert.equal(v.text,'Mycket låg risk');
+ v=describeRisk(parseRisk(risk([0,0,0,0]),at),at);assert.equal(v.level,'low');assert.equal(v.text,'Låg risk för nederbörd');
 });
 test('no invented rain if positive risk but no weather type; do not show old cache',()=>{
  let j=risk();j.hourly.rain=[0,0,0,0];j.hourly.weather_code=[3,3,3,3];let d=parseRisk(j,at);
- assert.equal(describeRisk(d,at).text,'Hög risk – typ osäker');
+ assert.equal(describeRisk(d,at).text,'Hög risk för nederbörd');
  assert.equal(describeRisk(d,at+21*60000).kind,'unknown');
 });
 test('mixed snow and rain, strict validation and bounds',()=>{
@@ -95,7 +95,7 @@ test('no rain in radar forecast leaves model risk classification unchanged',()=>
  assert.deepEqual(reconcileRadarRisk(baseline,r),baseline);
 });
 test('risk display thresholds preserve exact user-selected boundaries',()=>{
- for(const [percent,level] of [[0,'verylow'],[.1,'low'],[29.99,'low'],[30,'medium'],[59.99,'medium'],[60,'high'],[100,'high']]) {
+ for(const [percent,level] of [[0,'low'],[.1,'low'],[29.99,'low'],[30,'medium'],[59.99,'medium'],[60,'high'],[100,'high']]) {
   const d=parseRisk(risk([0,percent,percent,0]),at);
   assert.equal(describeRisk(d,at).level,level);
  }
