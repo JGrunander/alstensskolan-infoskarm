@@ -3,6 +3,8 @@ import {supabase} from '@/integrations/supabase/client';
 import {describeNowcast} from './nowcastRadar.mjs';
 import {SCHOOL_LOCATION} from './weatherQuality.mjs';
 
+// Enable only after the deployed endpoint passes scripts/check-weather-live.mjs.
+const RADAR_ENABLED=import.meta.env.VITE_ENABLE_WEATHER_RADAR === 'true';
 const REFRESH_MS=5*60_000;
 const CACHE_KEY=`alstensskolan_met_nowcast_v2_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 /** A single shared browser-visible UI view. MET itself is called only by Edge Function. */
@@ -10,6 +12,7 @@ export function useRadarNowcast(){
   const [raw,setRaw]=useState<any>(null);
   const [now,setNow]=useState(Date.now());
   useEffect(()=>{
+    if(!RADAR_ENABLED)return; // No request, cached data, or timer while the server is not deployed.
     try {const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(c?.json&&Date.now()-c.fetchedAtMs<12*60_000)setRaw(c);}catch{}
     let active=true,fetching=false;
     const controller=new AbortController();
@@ -37,5 +40,6 @@ export function useRadarNowcast(){
     document.addEventListener('visibilitychange',visible);
     return()=>{active=false;controller.abort();clearInterval(t);clearInterval(minute);document.removeEventListener('visibilitychange',visible);};
   },[]);
-  return describeNowcast(raw?.json,raw?.fetchedAtMs,now);
+  const view=describeNowcast(raw?.json,raw?.fetchedAtMs,now);
+  return RADAR_ENABLED?view:{...view,text:'Radar pausad',detail:'Radarhämtningen är pausad i väntan på verifierad driftsättning.'};
 }

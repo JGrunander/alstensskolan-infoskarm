@@ -7,8 +7,8 @@ export interface MealOverrideItem {
 
 type Override = { meal_name: string; description: string | null } | null;
 
-export const getStockholmDate = (now = new Date()): string =>
-  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+export { schoolDateKey as getStockholmDate } from './schoolTime';
+import { schoolDateKey as getStockholmDate } from './schoolTime';
 
 const WEEK44_MENU = [
   { id: 'v44-mon', date: '2026-10-26', weekday: 'Måndag', meal_name: 'Kycklingnuggets, ris, sweetchilisås', description: 'Mjukt bröd, ost' },
