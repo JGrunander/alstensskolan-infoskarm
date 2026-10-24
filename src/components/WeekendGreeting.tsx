@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { isEasterDay } from "@/lib/easter";
 import { getWeekendScene } from "@/lib/weekendSchedule";
 import { weekendArt } from "./weekendArt";
+import { WeekendBanner } from "./WeekendBanner";
 import "./WeekendGreeting.css";
 import easterEgg1 from "@/assets/easter-egg-1.png";
 import easterEgg2 from "@/assets/easter-egg-2.png";
@@ -41,23 +42,13 @@ export default function WeekendGreeting() {
     <div className={`alsten-weekend ${loaded.has(selected.id) ? "alsten-weekend--ready" : ""}`} role="img" aria-label="Trevlig helg!">
       <span className="alsten-weekend__fallback" aria-hidden="true">Trevlig helg!</span>
       {art.map((item) => (
-        <svg
-          key={item.id}
-          className={`alsten-weekend__banner ${item.id === selected.id && loaded.has(item.id) ? "alsten-weekend__banner--active" : ""}`}
-          viewBox={item.viewBox}
-          preserveAspectRatio="xMidYMid meet"
-          aria-hidden="true"
-          focusable="false"
-        >
-          {/* ViewBox tar endast bort originalfilens tomma yttermarginaler.
-              Motivet beskärs inte. Samtliga fyra filer förladdas i samma säsong. */}
-          <image href={item.src} x="0" y="0" width={item.width} height={item.height}
-            onLoad={() => setLoaded((previous) => new Set(previous).add(item.id))}
-            onError={() => setLoaded((previous) => {
-              const next = new Set(previous); next.delete(item.id); return next;
-            })}
-          />
-        </svg>
+        <WeekendBanner key={item.id} item={item} season={scene.season}
+          active={item.id === selected.id && loaded.has(item.id)}
+          onLoad={() => setLoaded((previous) => new Set(previous).add(item.id))}
+          onError={() => setLoaded((previous) => {
+            const next = new Set(previous); next.delete(item.id); return next;
+          })}
+        />
       ))}
     </div>
   );
