@@ -1,4 +1,4 @@
-export type RiskView={percent:number|string|null;level:string;kind:string;text:string;basis:string;detail:string};
+export type RiskView={percent:number|string|null;level:string;kind:string;text:string;estimated?:boolean;basis:string;detail:string};
 export declare const SCHOOL_LOCATION:Readonly<{latitude:number;longitude:number}>;
 export declare const HOUR_MS:number; export declare const MAX_AGE_MS:number;
 export declare function riskUrl(location?:{latitude:number;longitude:number}):string;
@@ -7,3 +7,5 @@ export declare function describeRisk(data:unknown,nowMs:number,location?:{latitu
 export declare function kindFor(slot:{code?:number;rain?:number;showers?:number;snow?:number}):string;
 
 export declare function supplementRiskTypes(data:any,json:unknown,nowMs:number,location?:{latitude:number;longitude:number}):any;
+
+export declare function temperatureKind(value:unknown):string;
