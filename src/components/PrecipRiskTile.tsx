@@ -36,8 +36,8 @@ export function PrecipRiskTile({forecast,radar}: {forecast: RiskView;radar?: Rad
   const parts = forecast.text.includes(' för ') ? forecast.text.split(/ (för .+)/).filter(Boolean) : forecast.text.split(' – ');
   const sourceDetail = `${forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}. ${radar?.detail ?? 'Radar ej tillgänglig'}`;
   return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail} ${sourceDetail}`}
-    aria-label={`Risk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
-    <div className="precip-risk__title">Risk<br/>närmaste timmen</div>
+    aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
+    <div className="precip-risk__title">Nederbördsrisk<br/>närmaste timmen</div>
     <div ref={bodyRef} className="precip-risk__body">
       <img className="precip-risk__icon" src={`/weather-icons/precip-risk/${forecast.kind}.svg`} alt=""/>
       <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`${scale}em`}}>

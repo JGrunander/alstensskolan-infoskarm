@@ -6,7 +6,6 @@ import { summaryIconUrl } from "./weather-summary/summaryIcons.mjs";
 import "./weather-summary/summaryIcons.css";
 import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh } from './weatherQuality.mjs';
 import { useRadarNowcast } from './useRadarNowcast';
-import { reconcileRadarRisk } from './nowcastRadar.mjs';
 import { PrecipRiskTile } from "./PrecipRiskTile";
 import { useEffect, useState, useRef } from "react";
 import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
@@ -455,7 +454,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   const forecast = usePrecipForecast();
   const radar = useRadarNowcast();
-  const effectiveForecast = reconcileRadarRisk(forecast, radar);
+  // Keep the approved probability-based risk text; radar remains source detail only.
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
   if (loading) {
@@ -468,7 +467,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   if (!weather || !isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source)) {
     return <Card data-weather-card style={{fontSize: baseSize}} className="h-full bg-card/90 border-border/50 shadow-lg flex items-center justify-center p-4" aria-live="polite">
-      <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile forecast={effectiveForecast} radar={radar} /><Tile title="Vind"><WindDisplay wind={null} fromDegrees={null} iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
+      <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile forecast={forecast} radar={radar} /><Tile title="Vind"><WindDisplay wind={null} fromDegrees={null} iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
     </Card>;
   }
 
@@ -505,7 +504,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
-          <PrecipRiskTile forecast={effectiveForecast} radar={radar} />
+          <PrecipRiskTile forecast={forecast} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>
