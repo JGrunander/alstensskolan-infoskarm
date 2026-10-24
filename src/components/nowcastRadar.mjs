@@ -15,7 +15,7 @@ export function classifyRadarSymbol(symbol='') {
   if(code.includes('rain') || code.includes('drizzle')) return 'rain';
   return 'generic';
 }
-const pretty={rain:'Regn',snow:'Snö',mixed:'Regn/snö',generic:'Nederbörd'};
+const pretty={rain:'Regn',snow:'Snö',mixed:'Regn/snö',generic:'Typ osäker'};
 /** Accept the raw JSON from the *server-side* MET proxy; no browser MET requests. */
 export function describeNowcast(json, fetchedAtMs, nowMs) {
   if(!numeric(nowMs)||!numeric(fetchedAtMs)||fetchedAtMs>nowMs+60_000||nowMs-fetchedAtMs>NOWCAST_MAX_AGE_MS)return unavailable('Radarprognos inaktuell');
