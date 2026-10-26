@@ -441,7 +441,7 @@ const InfoCardsGrid = () => {
           ) : null}
         </div>
       )}
-      <Nameday large={isThreeCardLayout} compact={showSpecialCard} />
+      <Nameday compact />
     </div>
   );
 };
