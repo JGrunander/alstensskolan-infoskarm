@@ -18,7 +18,7 @@
 .scheduled-meals__heading svg { width: 32px; height: 32px; color: hsl(var(--primary)); }
 .scheduled-meals h2 { font-size: 34px; line-height: 1; font-weight: 800; }
 .scheduled-meals__columns, .scheduled-meals__row { display: grid; grid-template-columns: 200px minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 24px; align-items: center; }
-.scheduled-meals__columns { font-size: 20px; font-weight: 800; color: hsl(var(--muted-foreground)); padding: 0 18px; }
+.scheduled-meals__columns { font-size: 25px; font-weight: 800; color: hsl(var(--muted-foreground)); padding: 0 18px; }
 .scheduled-meals__columns span:last-child { color: hsl(var(--foreground)); }
 .scheduled-meals__rows { display: flex; flex-direction: column; gap: 5px; min-height: 0; }
 .scheduled-meals__row { flex: 1 1 0; padding: 2px 18px; min-height: 0; border-radius: 6px; background: hsl(var(--muted) / .45); border: 1px solid hsl(var(--border)); border-left: 4px solid transparent; }
