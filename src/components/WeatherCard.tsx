@@ -296,7 +296,8 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
   return { ref, scale };
 };
 
-const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
+const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large = false }: { large?: boolean; label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
+  const feelsEm = 2.099 * (large ? 1.15 : 1);
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   const rowRef = useRef<HTMLDivElement | null>(null);
@@ -322,7 +323,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs }: { la
         });
         // Reset horizontal fitting too, so it cannot feed back into height.
         (copy.children[1] as HTMLElement).style.fontSize = "2.222em";
-        (copy.children[2] as HTMLElement).style.fontSize = "2.099em";
+        (copy.children[2] as HTMLElement).style.fontSize = `${feelsEm}em`;
         row.appendChild(copy);
         const need = copy.getBoundingClientRect().height;
         copy.remove();
@@ -336,7 +337,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs }: { la
     measure();
     document.fonts.ready.then(() => { if (!disposed) measure(); });
     return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); };
-  }, [day.temperature, day.feelsLike, day.description]);
+  }, [day.temperature, day.feelsLike, day.description, feelsEm]);
   // Utrymmet från textkolumnens vänsterkant till kolonnens högerkant.
   const room = () => {
     const txt = textRef.current;
@@ -345,7 +346,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs }: { la
   const description = weatherDisplayText(day.description);
   const feelsText = `Känns som ${day.feelsLike}°`;
   const desc = useFitScale(2.222, description, room);
-  const feels = useFitScale(2.099, feelsText, room);
+  const feels = useFitScale(feelsEm, feelsText, room);
   return (
     <div ref={colRef} className="weather-summary-v2 relative flex-1 min-w-0 flex flex-col items-center">
       {label === "Idag" && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
@@ -355,7 +356,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs }: { la
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
           <span className="text-[4.485em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
           <span ref={desc.ref} title={day.description} style={{ fontSize: `${2.222 * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description}</span>
-          <span ref={feels.ref} style={{ fontSize: `${2.099 * feels.scale}em` }} className={`mt-[0.1em] rounded-full px-[0.55em] py-[0.1em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
+          <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`mt-[0.1em] rounded-full px-[0.55em] py-[0.1em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
         </div>
       </div>
     </div>
@@ -505,7 +506,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 
   if (!weather || !isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source)) {
     return <Card data-weather-card style={{fontSize: baseSize}} className="h-full bg-card/90 border-border/50 shadow-lg flex items-center justify-center p-4" aria-live="polite">
-      <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile forecast={forecast} radar={radar} /><Tile title="Vind"><WindDisplay wind={null} fromDegrees={null} iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
+      <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} /><Tile title="Vind"><WindDisplay wind={null} fromDegrees={null} iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
     </Card>;
   }
 
@@ -522,9 +523,9 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
       title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Idag avser aktuell modellprognos; Imorgon avser prognos kl 12. Dagens ikon följer huvudkällans väderkod. Radar och risk visas separat. Ingen lokal markobservation.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
-          <DayColumn label="Idag" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />
+          <DayColumn large={large && !compact} label="Idag" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />
           <div className="w-px bg-border shrink-0" />
-          <DayColumn label="Imorgon" day={weather.tomorrow} icon={tomorrowIcon} />
+          <DayColumn large={large && !compact} label="Imorgon" day={weather.tomorrow} icon={tomorrowIcon} />
         </div>
 
         {sunTime && (
@@ -542,7 +543,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
-          <PrecipRiskTile forecast={forecast} radar={radar} />
+          <PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>
