@@ -3,21 +3,9 @@
 .info-special-slot { min-width: 0; min-height: 0; display: flex; align-self: stretch; }
 .info-special-slot > * { min-width: 0; width: 100%; min-height: 0; }
 
-/* Three-card TV layout shares the compact nameday rail; other sizes stay unchanged. */
+/* Normal 3 cards: existing md:grid-cols-3 remains in effect, no changes. */
 /* Four cards on the actual school TV (1920px, Tailwind 2xl): 31/29/24/16. */
 @media (min-width: 1536px) {
-  .info-cards-grid:not(.info-cards-grid--four) {
-    grid-template-columns: minmax(0, 45fr) minmax(0, 42fr) minmax(0, 13fr);
-    /* Wider date artwork must not determine the row height and steal meal space. */
-    height: 340px;
-    grid-template-rows: minmax(0, 1fr);
-    flex-shrink: 0;
-    align-items: stretch;
-  }
-  .info-cards-grid:not(.info-cards-grid--four) > * {
-    min-height: 0;
-    max-height: 100%;
-  }
   .info-cards-grid.info-cards-grid--four {
     grid-template-columns: minmax(0, 31fr) minmax(0, 29fr) minmax(0, 27fr) minmax(0, 13fr);
     align-items: stretch;
