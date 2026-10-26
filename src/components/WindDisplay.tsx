@@ -31,14 +31,17 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs, iconSrc }: {
         const need = text.getBoundingClientRect().width;
         const textHeight = text.getBoundingClientRect().height;
         const inset = 0.15 * em;
-        const minimumCompass = Math.min(width * 0.43, height - 2 * inset);
         const inlineIcon = getComputedStyle(el).getPropertyValue('--wind-inline-icon').trim() === '1';
+        // The approved wide tile gives the original compass up to half the row,
+        // using its full available height (including the external letters).
+        const minimumCompass = Math.max(0, Math.min(width * (inlineIcon ? 0.48 : 0.43), height - 2 * inset));
         const picture = el.querySelector('.school-wind-picture');
-        const iconRoom = inlineIcon ? (picture?.getBoundingClientRect().width ?? 0) + 0.3 * em : 0;
+        const pictureWidth = picture?.getBoundingClientRect().width ?? 0;
+        const iconRoom = inlineIcon && pictureWidth > 0 ? pictureWidth + 0.3 * em : 0;
         const room = Math.max(0, width - minimumCompass - 2 * inset - iconRoom);
         const scale = need > 0 ? Math.min(1, room / need, Math.max(0, height - (inlineIcon ? 0.3 : 3) * em) / textHeight) : 1;
         const remainder = Math.max(0, width - need * scale - iconRoom);
-        const size = Math.max(0, Math.min(8 * em, remainder - 2 * inset, height - 2 * inset));
+        const size = inlineIcon ? minimumCompass : Math.max(0, Math.min(8 * em, remainder - 2 * inset, height - 2 * inset));
         const next = { scale, size, overflow: need * scale + iconRoom > width || size < minimumCompass - 1 };
         setLayout(old => Math.abs(old.scale - scale) < 0.001 && Math.abs(old.size - size) < 0.25 && old.overflow === next.overflow ? old : next);
       });

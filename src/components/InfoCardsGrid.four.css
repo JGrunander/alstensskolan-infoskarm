@@ -20,7 +20,7 @@
     min-height: 0;
   }
   .info-cards-grid:not(.info-cards-grid--four) .school-wind-direction {
-    font-size: 2.2275em;
+    font-size: 2.45em;
     margin-top: 0.25em;
   }
   /* One centred text group beside the compass; no competing decorative wind icon. */
@@ -35,7 +35,7 @@
     display: none;
   }
   .info-cards-grid:not(.info-cards-grid--four) .school-wind-speed {
-    font-size: 3.400375em;
+    font-size: 3.91em;
   }
   .info-cards-grid.info-cards-grid--four {
     grid-template-columns: minmax(0, 31fr) minmax(0, 29fr) minmax(0, 27fr) minmax(0, 13fr);
