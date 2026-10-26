@@ -24,15 +24,16 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
         const next=Math.min(1,body.clientWidth/Math.max(1,probe.getBoundingClientRect().width));
         probe.remove();setTitleScale(prev=>Math.abs(prev-next)<.005?prev:next);
       }
+      const valuesBase=base*(parseFloat(tileStyle.getPropertyValue('--precip-values-boost')) || 1);
       const img=body.querySelector('img');
       const room=body.clientWidth-(img?.getBoundingClientRect().width??0)-parseFloat(getComputedStyle(body).columnGap)-2;
       if(room<=0||body.clientHeight<=2)return;
       const probe=values.cloneNode(true) as HTMLDivElement;
-      probe.style.cssText=`position:fixed;visibility:hidden;left:0;top:0;width:${room}px;font-size:${base}px`;
+      probe.style.cssText=`position:fixed;visibility:hidden;left:0;top:0;width:${room}px;font-size:${valuesBase}px`;
       document.body.appendChild(probe);
       let next=1;
       for(let i=0;i<12;i++){
-        probe.style.fontSize=`${base*next}px`;
+        probe.style.fontSize=`${valuesBase*next}px`;
         const width=Math.max(...Array.from(probe.children).map(x=>x.scrollWidth));
         const height=probe.getBoundingClientRect().height;
         if(width<=room&&height<=body.clientHeight-2)break;
@@ -51,7 +52,7 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
     <div className="precip-risk__title" style={{fontSize:`calc(${1.38*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>Nederbördsrisk<br/>närmaste timmen</div>
     <div ref={bodyRef} className="precip-risk__body">
       <img className="precip-risk__icon" src={`/weather-icons/precip-risk/${forecast.kind}.svg`} alt=""/>
-      <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`calc(${scale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>
+      <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`calc(${scale}em * var(--precip-text-boost, ${large?1.1:1}) * var(--precip-values-boost, 1))`}}>
         <div className="precip-risk__status">{parts.map((part,index)=><span key={index} style={{display:"block"}}>{part}</span>)}</div>
       </div>
     </div>
