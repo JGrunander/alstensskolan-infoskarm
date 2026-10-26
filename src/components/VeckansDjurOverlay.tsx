@@ -62,6 +62,12 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
   if (getTvId() !== 3) return null;
 
   const isFritidsSchema = !isVeckansDjurActive(now);
+  // Höstlov vecka 44, endast 2026. Återgå automatiskt vecka 45.
+  // Svenska midnätter anges uttryckligen så skärmens tidszon inte flyttar pausen.
+  const fritidsPaused = now.getTime() >= Date.parse("2026-10-26T00:00:00+01:00")
+    && now.getTime() < Date.parse("2026-11-02T00:00:00+01:00");
+  // Huvudskärmen ligger kvar bakom; veckans djur behåller sin ordinarie visning.
+  if (isFritidsSchema && fritidsPaused) return null;
 
   return (
     <div
