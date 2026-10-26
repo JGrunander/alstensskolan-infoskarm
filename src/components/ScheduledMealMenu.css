@@ -28,7 +28,7 @@
 .scheduled-meals__lunch { font-size: 25px; font-weight: 750; line-height: 1.15; }
 .scheduled-meals__snack { font-size: 24px; font-weight: 600; line-height: 1.15; }
 .scheduled-meals__lunch, .scheduled-meals__snack { min-width: 0; overflow-wrap: break-word; }
-/* Give today's lunch and snack more room within the same fixed menu area. */
-.scheduled-meals__row[data-today='true'] .scheduled-meals__lunch { font-size: 32px; font-weight: 800; }
-.scheduled-meals__row[data-today='true'] .scheduled-meals__snack { font-size: 30px; font-weight: 750; }
+/* Today's row, lunch and snack share the same 1.5 size ratio. */
+.scheduled-meals__row[data-today='true'] .scheduled-meals__lunch { font-size: 37.5px; font-weight: 800; }
+.scheduled-meals__row[data-today='true'] .scheduled-meals__snack { font-size: 36px; font-weight: 750; }
 .scheduled-meals__row[data-today='true'] .scheduled-meals__day { color: hsl(var(--primary)); }
