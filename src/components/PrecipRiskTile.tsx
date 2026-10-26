@@ -3,16 +3,25 @@ import type { RadarView } from './nowcastRadar.mjs';
 import { useLayoutEffect, useRef, useState } from 'react';
 import './PrecipRiskTile.css';
 
-export function PrecipRiskTile({forecast,radar}: {forecast: RiskView;radar?: RadarView}) {
+export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;forecast: RiskView;radar?: RadarView}) {
   const bodyRef=useRef<HTMLDivElement>(null);
   const valuesRef=useRef<HTMLDivElement>(null);
   const [scale,setScale]=useState(1);
+  const [titleScale,setTitleScale]=useState(1);
   useLayoutEffect(()=>{
     const body=bodyRef.current,values=valuesRef.current;
     if(!body||!values)return;
     const measure=()=>{
       const tile=body.parentElement;if(!tile)return;
-      const base=parseFloat(getComputedStyle(tile).fontSize);
+      const base=parseFloat(getComputedStyle(tile).fontSize)*(large?1.1:1);
+      const title=tile.querySelector('.precip-risk__title') as HTMLElement;
+      if(title){
+        const probe=title.cloneNode(true) as HTMLElement;
+        probe.style.cssText=`position:fixed;visibility:hidden;width:max-content;font-size:${base*1.38}px;white-space:nowrap`;
+        document.body.appendChild(probe);
+        const next=Math.min(1,body.clientWidth/Math.max(1,probe.getBoundingClientRect().width));
+        probe.remove();setTitleScale(prev=>Math.abs(prev-next)<.005?prev:next);
+      }
       const img=body.querySelector('img');
       const room=body.clientWidth-(img?.getBoundingClientRect().width??0)-parseFloat(getComputedStyle(body).columnGap)-2;
       if(room<=0||body.clientHeight<=2)return;
@@ -32,15 +41,15 @@ export function PrecipRiskTile({forecast,radar}: {forecast: RiskView;radar?: Rad
     measure();const observer=new ResizeObserver(measure);observer.observe(body);
     let disposed=false;document.fonts.ready.then(()=>{if(!disposed)measure();});
     return()=>{disposed=true;observer.disconnect();};
-  },[forecast.text,forecast.kind]);
+  },[forecast.text,forecast.kind,large]);
   const parts = forecast.text.includes(' för ') ? forecast.text.split(/ (för .+)/).filter(Boolean) : forecast.text.split(' – ');
   const sourceDetail = `${forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}. ${radar?.detail ?? 'Radar ej tillgänglig'}`;
   return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail} ${sourceDetail}`}
     aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
-    <div className="precip-risk__title">Nederbördsrisk<br/>närmaste timmen</div>
+    <div className="precip-risk__title" style={{fontSize:`${1.38*(large?1.1:1)*titleScale}em`}}>Nederbördsrisk<br/>närmaste timmen</div>
     <div ref={bodyRef} className="precip-risk__body">
       <img className="precip-risk__icon" src={`/weather-icons/precip-risk/${forecast.kind}.svg`} alt=""/>
-      <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`${scale}em`}}>
+      <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`${scale*(large?1.1:1)}em`}}>
         <div className="precip-risk__status">{parts.map((part,index)=><span key={index} style={{display:"block"}}>{part}</span>)}</div>
       </div>
     </div>
