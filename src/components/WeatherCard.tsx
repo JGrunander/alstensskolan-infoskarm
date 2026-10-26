@@ -297,8 +297,8 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
 };
 
 const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large = false }: { large?: boolean; label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
-  const descriptionEm = 2.4442 * (large ? 1.15 : 1);
-  const feelsEm = 2.3089 * (large ? 1.3225 : 1);
+  const descriptionEm = 2.56641 * (large ? 1.15 : 1);
+  const feelsEm = 2.424345 * (large ? 1.3225 : 1);
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   const rowRef = useRef<HTMLDivElement | null>(null);
@@ -351,11 +351,11 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
   return (
     <div ref={colRef} className="weather-summary-v2 relative flex-1 min-w-0 flex flex-col items-center">
       {label === "Idag" && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
-      <span className="shrink-0 rounded-full px-[0.8em] py-[0.15em] text-[2.321em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
+      <span className="shrink-0 rounded-full px-[0.8em] py-[0.15em] text-[2.43705em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
       <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
-          <span className="text-[4.9335em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
+          <span className="text-[5.180175em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
           <span ref={desc.ref} title={day.description} style={{ fontSize: `${descriptionEm * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description}</span>
           <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`mt-[0.1em] rounded-full px-[0.55em] py-[0.1em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
         </div>
@@ -368,7 +368,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
 // och nederbördstatus 1.62→1.863→2.142em. Rubrik och status mäts i sin avsedda
 // storlek och krymps bara om de inte ryms på en rad — aldrig under FIT_FLOOR —
 // så "Väder 1h framåt" varken radbryts eller klipps.
-const TILE_TITLE_EM = 2.0746;
+const TILE_TITLE_EM = 2.17833;
 // Presentation only: retain the original forecast/status in data and accessible titles.
 export const weatherDisplayText = (text: string): string => text
   .replace('Åska med snöblandat regn', 'Åska, regn/snö')
@@ -393,7 +393,7 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
   const fit = useFitScale(TILE_TITLE_EM, title, room);
   return (
     <div ref={tileRef} data-weather-tile data-weather-fit-area className="min-w-0 rounded-[0.5em] bg-[hsl(var(--weather-tile))] px-[0.5em] py-[0.2em] flex flex-col items-center">
-      <div className="w-full h-[2.255em] shrink-0 flex justify-center items-start">
+      <div className="w-full h-[2.36775em] shrink-0 flex justify-center items-start">
         <span ref={fit.ref} style={{ fontSize: `${TILE_TITLE_EM * fit.scale}em` }} className="text-[1.886em] font-semibold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap shrink-0">{title}</span>
       </div>
       <div data-weather-tile-content className="w-full flex items-center justify-center gap-[0.4em] flex-1 min-w-0 mt-[0.15em]">{children}</div>
@@ -403,7 +403,7 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
 
 // Mäter nederbördstexten mot den fria bredden efter ikonen så t.ex.
 // "Regn börjar om ca 15 min" krymps i stället för att radbrytas eller klippas.
-const NOWCAST_EM = 2.3562;
+const NOWCAST_EM = 2.47401;
 const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const room = () => {
@@ -550,7 +550,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
           </Tile>
           <Tile title="Luftfuktighet">
             <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
-            <span className="text-[2.7203em] font-extrabold text-[hsl(var(--weather-ink))] whitespace-nowrap">{extras ? `${extras.humidity}%` : '–'}</span>
+            <span className="text-[2.856315em] font-extrabold text-[hsl(var(--weather-ink))] whitespace-nowrap">{extras ? `${extras.humidity}%` : '–'}</span>
           </Tile>
         </div>
       </div>
