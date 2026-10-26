@@ -8,6 +8,15 @@
 @media (min-width: 1536px) {
   .info-cards-grid:not(.info-cards-grid--four) {
     grid-template-columns: minmax(0, 45fr) minmax(0, 42fr) minmax(0, 13fr);
+    /* Wider date artwork must not determine the row height and steal meal space. */
+    height: 340px;
+    grid-template-rows: minmax(0, 1fr);
+    flex-shrink: 0;
+    align-items: stretch;
+  }
+  .info-cards-grid:not(.info-cards-grid--four) > * {
+    min-height: 0;
+    max-height: 100%;
   }
   .info-cards-grid.info-cards-grid--four {
     grid-template-columns: minmax(0, 31fr) minmax(0, 29fr) minmax(0, 27fr) minmax(0, 13fr);
