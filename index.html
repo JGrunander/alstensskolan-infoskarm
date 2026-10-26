@@ -44,12 +44,22 @@
       (function () {
         var ERROR_PATTERNS = /Internal Server Error|Bad Gateway|Service Unavailable|Gateway Timeout|Application Error|Not Found/i;
         var reloading = false;
+        var reloadTimer = null;
+        var earliestReload = Date.now() + 5 * 60 * 1000;
 
         // Ladda bara om när servern faktiskt svarar. En vanlig reload under
         // ett nätverksavbrott ger webbläsarens egen felsida, där ingen kod
         // finns kvar som kan ladda om igen – då står skärmen still för alltid.
         function safeReload(reason) {
           if (reloading) return;
+          var remaining = earliestReload - Date.now();
+          if (remaining > 0) {
+            if (!reloadTimer) reloadTimer = setTimeout(function () {
+              reloadTimer = null; safeReload(reason);
+            }, remaining);
+            return;
+          }
+          if (reloadTimer) { clearTimeout(reloadTimer); reloadTimer = null; }
           reloading = true;
           console.warn('[watchdog] ' + reason + ' – kontrollerar servern innan omladdning');
           var done = false;
@@ -101,10 +111,11 @@
         setInterval(function () {
           var now = Date.now();
           // Datorn har sovit/strypt sidan i över 2 minuter – ladda om färskt.
-          if (now - lastTick > 2 * 60 * 1000) { lastTick = now; safeReload('sidan har stått still'); return; }
+          if (now - lastTick > 2 * 60 * 1000) { lastTick = now; lastClock = null; stuckChecks = 0; return; }
           lastTick = now;
           var root = document.getElementById('root');
-          var m = root && root.innerText.match(/\b\d{2}:\d{2}:\d{2}\b/);
+          var clock = root && root.querySelector('header time[datetime]');
+          var m = clock && [clock.getAttribute('datetime')];
           if (!m) return;
           if (m[0] === lastClock) {
             stuckChecks++;
