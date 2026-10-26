@@ -22,13 +22,13 @@
 .scheduled-meals__columns span:last-child { color: hsl(var(--foreground)); }
 .scheduled-meals__rows { display: flex; flex-direction: column; gap: 5px; min-height: 0; }
 .scheduled-meals__row { flex: 1 1 0; padding: 2px 18px; min-height: 0; border-radius: 6px; background: hsl(var(--muted) / .45); border: 1px solid hsl(var(--border)); border-left: 4px solid transparent; }
-.scheduled-meals__row[data-today='true'] { flex-grow: 1.5; background: hsl(var(--primary) / .10); border-left-color: hsl(var(--primary)); }
+.scheduled-meals__row[data-today='true'] { flex-grow: 1.7; background: hsl(var(--primary) / .10); border-left-color: hsl(var(--primary)); }
 .scheduled-meals__day { display: flex; align-items: baseline; gap: 10px; font-size: 23px; font-weight: 800; white-space: nowrap; }
 .scheduled-meals__date { font-size: 18px; color: hsl(var(--muted-foreground)); font-weight: 600; }
 .scheduled-meals__lunch { font-size: 25px; font-weight: 750; line-height: 1.15; }
 .scheduled-meals__snack { font-size: 24px; font-weight: 600; line-height: 1.15; }
 .scheduled-meals__lunch, .scheduled-meals__snack { min-width: 0; overflow-wrap: break-word; }
-/* Today's row, lunch and snack share the same 1.5 size ratio. */
-.scheduled-meals__row[data-today='true'] .scheduled-meals__lunch { font-size: 37.5px; font-weight: 800; }
-.scheduled-meals__row[data-today='true'] .scheduled-meals__snack { font-size: 36px; font-weight: 750; }
+/* Today's row, lunch and snack share the same 1.7 size ratio. */
+.scheduled-meals__row[data-today='true'] .scheduled-meals__lunch { font-size: 42.5px; font-weight: 800; }
+.scheduled-meals__row[data-today='true'] .scheduled-meals__snack { font-size: 40.8px; font-weight: 750; }
 .scheduled-meals__row[data-today='true'] .scheduled-meals__day { color: hsl(var(--primary)); }
