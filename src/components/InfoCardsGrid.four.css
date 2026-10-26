@@ -3,9 +3,23 @@
 .info-special-slot { min-width: 0; min-height: 0; display: flex; align-self: stretch; }
 .info-special-slot > * { min-width: 0; width: 100%; min-height: 0; }
 
-/* Normal 3 cards: existing md:grid-cols-3 remains in effect, no changes. */
+/* On TVs, keep the date column at its original one third of available width.
+   Its intrinsic height still sizes the row; wider neighbours cannot increase it. */
 /* Four cards on the actual school TV (1920px, Tailwind 2xl): 31/29/24/16. */
 @media (min-width: 1536px) {
+  .info-cards-grid:not(.info-cards-grid--four) {
+    grid-template-columns: minmax(0, 161fr) minmax(0, 100fr) minmax(0, 39fr);
+    align-items: stretch;
+    --precip-text-boost: 1.375;
+  }
+  .info-cards-grid:not(.info-cards-grid--four) > :first-child,
+  .info-cards-grid:not(.info-cards-grid--four) > :last-child {
+    contain: size;
+    min-height: 0;
+  }
+  .info-cards-grid:not(.info-cards-grid--four) .school-wind-direction {
+    font-size: 1.6875em;
+  }
   .info-cards-grid.info-cards-grid--four {
     grid-template-columns: minmax(0, 31fr) minmax(0, 29fr) minmax(0, 27fr) minmax(0, 13fr);
     align-items: stretch;
