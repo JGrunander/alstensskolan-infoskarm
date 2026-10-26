@@ -20,11 +20,15 @@
 .scheduled-meals__columns, .scheduled-meals__row { display: grid; grid-template-columns: 200px minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 24px; align-items: center; }
 .scheduled-meals__columns { font-size: 20px; font-weight: 800; color: hsl(var(--muted-foreground)); padding: 0 18px; }
 .scheduled-meals__columns span:last-child { color: hsl(var(--foreground)); }
-.scheduled-meals__rows { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 5px; min-height: 0; }
-.scheduled-meals__row { padding: 2px 18px; min-height: 0; border-radius: 6px; background: hsl(var(--muted) / .45); border: 1px solid hsl(var(--border)); border-left: 4px solid transparent; }
-.scheduled-meals__row[data-today='true'] { background: hsl(var(--primary) / .10); border-left-color: hsl(var(--primary)); }
+.scheduled-meals__rows { display: flex; flex-direction: column; gap: 5px; min-height: 0; }
+.scheduled-meals__row { flex: 1 1 0; padding: 2px 18px; min-height: 0; border-radius: 6px; background: hsl(var(--muted) / .45); border: 1px solid hsl(var(--border)); border-left: 4px solid transparent; }
+.scheduled-meals__row[data-today='true'] { flex-grow: 1.5; background: hsl(var(--primary) / .10); border-left-color: hsl(var(--primary)); }
 .scheduled-meals__day { display: flex; align-items: baseline; gap: 10px; font-size: 23px; font-weight: 800; white-space: nowrap; }
 .scheduled-meals__date { font-size: 18px; color: hsl(var(--muted-foreground)); font-weight: 600; }
 .scheduled-meals__lunch { font-size: 25px; font-weight: 750; line-height: 1.15; }
 .scheduled-meals__snack { font-size: 24px; font-weight: 600; line-height: 1.15; }
 .scheduled-meals__lunch, .scheduled-meals__snack { min-width: 0; overflow-wrap: break-word; }
+/* Give today's lunch and snack more room within the same fixed menu area. */
+.scheduled-meals__row[data-today='true'] .scheduled-meals__lunch { font-size: 32px; font-weight: 800; }
+.scheduled-meals__row[data-today='true'] .scheduled-meals__snack { font-size: 30px; font-weight: 750; }
+.scheduled-meals__row[data-today='true'] .scheduled-meals__day { color: hsl(var(--primary)); }
