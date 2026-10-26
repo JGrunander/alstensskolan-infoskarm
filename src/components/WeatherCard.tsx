@@ -299,6 +299,44 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
 const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs }: { label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const [heightScale, setHeightScale] = useState(1);
+  // Measure an unfitted copy against the stable remaining row. The day label
+  // and sun row keep their space; the full text stack, including chip padding,
+  // must fit above the divider without changing the outer card geometry.
+  useEffect(() => {
+    const row = rowRef.current;
+    const text = textRef.current;
+    if (!row || !text) return;
+    let frame = 0;
+    let disposed = false;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const base = parseFloat(getComputedStyle(row).fontSize);
+        const copy = text.cloneNode(true) as HTMLDivElement;
+        Object.assign(copy.style, {
+          position: "absolute", visibility: "hidden", pointerEvents: "none",
+          width: `${text.clientWidth}px`, fontSize: `${base}px`,
+          height: "auto", flex: "none",
+        });
+        // Reset horizontal fitting too, so it cannot feed back into height.
+        (copy.children[1] as HTMLElement).style.fontSize = "2.222em";
+        (copy.children[2] as HTMLElement).style.fontSize = "2.099em";
+        row.appendChild(copy);
+        const need = copy.getBoundingClientRect().height;
+        copy.remove();
+        const room = row.clientHeight - base * 0.35;
+        const next = need > 0 && room > 0 ? Math.min(1, room / need) : 1;
+        setHeightScale(previous => Math.abs(previous - next) < 0.002 ? previous : next);
+      });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    measure();
+    document.fonts.ready.then(() => { if (!disposed) measure(); });
+    return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); };
+  }, [day.temperature, day.feelsLike, day.description]);
   // Utrymmet från textkolumnens vänsterkant till kolonnens högerkant.
   const room = () => {
     const txt = textRef.current;
@@ -311,10 +349,10 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs }: { la
   return (
     <div ref={colRef} className="weather-summary-v2 relative flex-1 min-w-0 flex flex-col items-center">
       {label === "Idag" && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
-      <span className="rounded-full px-[0.8em] py-[0.15em] text-[2.11em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
-      <div className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 mt-[0.05em] flex-1">
+      <span className="shrink-0 rounded-full px-[0.8em] py-[0.15em] text-[2.11em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}</span>
+      <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
-        <div ref={textRef} data-weather-fit-area className="min-w-0 flex-1 flex flex-col items-center text-center">
+        <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
           <span className="text-[4.485em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
           <span ref={desc.ref} title={day.description} style={{ fontSize: `${2.222 * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description}</span>
           <span ref={feels.ref} style={{ fontSize: `${2.099 * feels.scale}em` }} className={`mt-[0.1em] rounded-full px-[0.55em] py-[0.1em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
@@ -490,7 +528,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         </div>
 
         {sunTime && (
-          <div data-weather-suntimes className="flex items-center justify-center gap-[0.5em] rounded-[0.5em] bg-[hsl(var(--weather-tile))] border-y border-border/70 my-[0.12em] py-[0.14em]">
+          <div data-weather-suntimes className="shrink-0 flex items-center justify-center gap-[0.5em] rounded-[0.5em] bg-[hsl(var(--weather-tile))] border-y border-border/70 my-[0.12em] py-[0.14em]">
             {/* Solnedgång = den gamla bilden (solen över havet), soluppgång = den nya ikonen; ikon, pil och tid växlar i synk via sunUp. */}
             <img src={sunUp ? sunriseIcon : sunsetIcon} alt={sunUp ? "Soluppgång" : "Solnedgång"} className="w-[2.99em] h-[2.07em] shrink-0 object-contain rounded-[0.4em]" />
             <span onClick={handleSunClick} className="text-[2.473em] font-bold text-[hsl(var(--weather-ink))] whitespace-nowrap flex items-center gap-[0.3em] cursor-pointer">
