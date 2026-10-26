@@ -1,4 +1,4 @@
-/* Compact nameday ONLY when the extra fourth card is rendered. */
+/* Compact nameday shared by the three- and four-card layouts. */
 .nameday-four {
   box-sizing: border-box;
   container-type: inline-size;
@@ -24,13 +24,13 @@
   text-align: center;
   gap: 0;
 }
-/* Heart and heading are 15 % larger than before (34→39.1px, 10.53→12.11cqw). */
+/* Keep the heart size; text targets are enlarged by 25%. */
 .nameday-four__heart { width: clamp(39.1px, 14.95cqw, 56.35px); height: auto; flex: none; }
 .nameday-four__label {
   flex: none;
   color: #496e59;
   font-weight: 750;
-  font-size: clamp(23.92px, 12.11cqw, 37.38px);
+  font-size: clamp(29.9px, 15.1375cqw, 46.725px);
   line-height: 1.2;
   margin-top: 7px;
   white-space: nowrap;
@@ -53,7 +53,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
-  font-size: clamp(20px, 19cqw, 40px);
+  font-size: clamp(25px, 23.75cqw, 50px);
   line-height: 1.15;
   font-weight: 700;
 }
@@ -76,5 +76,5 @@
 /* On tablet/two-column layouts the box has more width: preserve its centered design. */
 @container (min-width: 410px) {
   .nameday-four__heart { width: 62.1px; }
-  .nameday-four__label { font-size: 44.85px; }
+  .nameday-four__label { font-size: 56.0625px; }
 }
