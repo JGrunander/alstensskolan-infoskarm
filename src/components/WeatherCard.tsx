@@ -239,17 +239,8 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
 
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
 
-// All text i väderrutan är 15 % större än tidigare, men graderna i Idag/Imorgon är
-// orörda: temperaturen 4.485em står kvar. Dagchip 1.6675→1.918em och därefter
-// 2.11em (+10 %), vädertext 1.932→2.222em och känns-som-chip 1.825→2.099em. Chipens
-// sidomarginal och ikongapet har minskats så att den större texten får plats.
-//
-// Långa ord som "Mestadels klart" eller "Åska med hagel" får inte byta rad, för då
-// växer rutan ~34 px och knuffar ner matsedeln. Texten mäts därför i sin avsedda
-// storlek och krymps bara så mycket som behövs för att få plats på en rad — aldrig
-// under FIT_FLOOR, som motsvarar den gamla storleken. Eftersom mätningen alltid
-// görs i den avsedda storleken blir faktorn oförändrad vid omräkning, så
-// ResizeObserver kan inte svänga fram och tillbaka.
+// Measure intended text sizes against stable space so long weather labels do
+// not increase the dashboard row height or push the meal menu off screen.
 export const FIT_FLOOR = 0.68; // Räcker för "Åskväder med hagel"; ännu längre ord får radbryta i stället för att klippas
 
 // Krympningen görs alltid i den avsedda storleken: bara så mycket som behövs för
@@ -297,8 +288,10 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
 };
 
 const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large = false }: { large?: boolean; label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
-  const descriptionEm = 3.6956304 * (large ? 1.15 : 1);
-  const feelsEm = 3.4910568 * (large ? 1.3225 : 1);
+  // Use realistic, independent targets. Oversized nested em values previously
+  // forced the height fitter to shrink the entire stack, including temperature.
+  const descriptionEm = large ? 2.25 : 1.9;
+  const feelsEm = large ? 1.8 : 1.55;
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   const rowRef = useRef<HTMLDivElement | null>(null);
@@ -323,6 +316,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
           height: "auto", flex: "none",
         });
         // Reset horizontal fitting too, so it cannot feed back into height.
+        (copy.children[0] as HTMLElement).style.fontSize = '4.7em';
         (copy.children[1] as HTMLElement).style.fontSize = `${descriptionEm}em`;
         (copy.children[2] as HTMLElement).style.fontSize = `${feelsEm}em`;
         row.appendChild(copy);
@@ -345,7 +339,9 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
     return txt ? txt.clientWidth - 2 : 0;
   };
   const description = weatherDisplayText(day.description);
+  const temperatureText = `${day.temperature}°C`;
   const feelsText = `Känns som ${day.feelsLike}°`;
+  const temperature = useFitScale(4.7, temperatureText, room);
   const desc = useFitScale(descriptionEm, description, room);
   const feels = useFitScale(feelsEm, feelsText, room);
   return (
@@ -355,7 +351,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
       <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
-          <span className="text-[4.70em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
+          <span ref={temperature.ref} style={{ fontSize: `${4.7 * temperature.scale}em` }} className="font-extrabold leading-none tracking-tight whitespace-nowrap text-[hsl(var(--weather-ink))]">{temperatureText}</span>
           <span ref={desc.ref} title={day.description} style={{ fontSize: `${descriptionEm * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description}</span>
           <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`mt-[0.03em] rounded-full px-[0.35em] py-[0.04em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
         </div>
@@ -392,11 +388,11 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
   };
   const fit = useFitScale(TILE_TITLE_EM, title, room);
   return (
-    <div ref={tileRef} data-weather-tile data-weather-fit-area className="min-w-0 rounded-[0.5em] bg-[hsl(var(--weather-tile))] px-[0.5em] py-[0.2em] flex flex-col items-center">
+    <div ref={tileRef} data-weather-tile data-weather-fit-area className="min-w-0 min-h-0 rounded-[0.5em] bg-[hsl(var(--weather-tile))] px-[0.5em] py-[0.2em] flex flex-col items-center">
       <div className="w-full h-[2.36775em] shrink-0 flex justify-center items-start">
         <span ref={fit.ref} style={{ fontSize: `${TILE_TITLE_EM * fit.scale}em` }} className="text-[1.886em] font-semibold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap shrink-0">{title}</span>
       </div>
-      <div data-weather-tile-content className="w-full flex items-center justify-center gap-[0.4em] flex-1 min-w-0 mt-[0.15em]">{children}</div>
+      <div data-weather-tile-content className="w-full flex items-center justify-center gap-[0.4em] flex-1 min-w-0 min-h-0 mt-[0.15em]">{children}</div>
     </div>
   );
 };
@@ -543,7 +539,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
           </div>
         )}
 
-        <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
+        <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[29%]">
           <PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
@@ -559,3 +555,4 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
 };
 
 export default WeatherCard;
+
