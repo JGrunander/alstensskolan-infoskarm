@@ -239,17 +239,8 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
 
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
 
-// All text i väderrutan är 15 % större än tidigare, men graderna i Idag/Imorgon är
-// orörda: temperaturen 4.485em står kvar. Dagchip 1.6675→1.918em och därefter
-// 2.11em (+10 %), vädertext 1.932→2.222em och känns-som-chip 1.825→2.099em. Chipens
-// sidomarginal och ikongapet har minskats så att den större texten får plats.
-//
-// Långa ord som "Mestadels klart" eller "Åska med hagel" får inte byta rad, för då
-// växer rutan ~34 px och knuffar ner matsedeln. Texten mäts därför i sin avsedda
-// storlek och krymps bara så mycket som behövs för att få plats på en rad — aldrig
-// under FIT_FLOOR, som motsvarar den gamla storleken. Eftersom mätningen alltid
-// görs i den avsedda storleken blir faktorn oförändrad vid omräkning, så
-// ResizeObserver kan inte svänga fram och tillbaka.
+// Measure intended text sizes against stable space so long weather labels do
+// not increase the dashboard row height or push the meal menu off screen.
 export const FIT_FLOOR = 0.68; // Räcker för "Åskväder med hagel"; ännu längre ord får radbryta i stället för att klippas
 
 // Krympningen görs alltid i den avsedda storleken: bara så mycket som behövs för
@@ -325,6 +316,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
           height: "auto", flex: "none",
         });
         // Reset horizontal fitting too, so it cannot feed back into height.
+        (copy.children[0] as HTMLElement).style.fontSize = '4.7em';
         (copy.children[1] as HTMLElement).style.fontSize = `${descriptionEm}em`;
         (copy.children[2] as HTMLElement).style.fontSize = `${feelsEm}em`;
         row.appendChild(copy);
@@ -347,7 +339,9 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
     return txt ? txt.clientWidth - 2 : 0;
   };
   const description = weatherDisplayText(day.description);
+  const temperatureText = `${day.temperature}°C`;
   const feelsText = `Känns som ${day.feelsLike}°`;
+  const temperature = useFitScale(4.7, temperatureText, room);
   const desc = useFitScale(descriptionEm, description, room);
   const feels = useFitScale(feelsEm, feelsText, room);
   return (
@@ -357,7 +351,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
       <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
-          <span className="text-[4.7em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
+          <span ref={temperature.ref} style={{ fontSize: `${4.7 * temperature.scale}em` }} className="font-extrabold leading-none tracking-tight whitespace-nowrap text-[hsl(var(--weather-ink))]">{temperatureText}</span>
           <span ref={desc.ref} title={day.description} style={{ fontSize: `${descriptionEm * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description}</span>
           <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`mt-[0.03em] rounded-full px-[0.35em] py-[0.04em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
         </div>
