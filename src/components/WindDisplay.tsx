@@ -30,7 +30,7 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs }: {
         if (!(em > 0 && width > 0 && height > 0)) return;
         const need = text.getBoundingClientRect().width;
         const textHeight = text.getBoundingClientRect().height;
-        const inset = 0.15 * em;
+        const inset = 0.10 * em;
         const inlineIcon = getComputedStyle(el).getPropertyValue('--wind-inline-icon').trim() === '1';
         // The approved wide tile gives the original compass up to half the row,
         // using its full available height (including the external letters).
@@ -61,3 +61,4 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs }: {
     </div>
   </div>;
 }
+
