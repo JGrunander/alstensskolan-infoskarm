@@ -51,11 +51,11 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
   const sourceDetail = `${forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}. ${radar?.detail ?? 'Radar ej tillgänglig'}`;
   return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail} ${sourceDetail}`}
     aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
-    <div className="precip-risk__title" style={{fontSize:`calc(${0.860706*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>Nederbördsrisk{large ? ' ' : <br/>}närmaste timmen</div>
+    <div className="precip-risk__title" style={{whiteSpace:large?'nowrap':'normal',fontSize:`calc(${0.860706*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>Nederbördsrisk{large ? ' ' : <br/>}närmaste timmen</div>
     <div ref={bodyRef} className="precip-risk__body">
       <img className="precip-risk__icon" src={`/weather-icons/precip-risk/${forecast.kind}.svg`} alt=""/>
       <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`${scale*(large ? 2.35 : 1.85)}em`}}>
-        <div className="precip-risk__status">{parts.map((part,index)=><span key={index} style={{display:"block"}}>{part}</span>)}</div>
+        <div className="precip-risk__status">{parts.map((part,index)=><span key={index} style={{display:"block",whiteSpace:"nowrap"}}>{part}</span>)}</div>
       </div>
     </div>
   </div>;
