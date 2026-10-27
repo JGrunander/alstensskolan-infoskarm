@@ -34,7 +34,7 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs }: {
         const inlineIcon = getComputedStyle(el).getPropertyValue('--wind-inline-icon').trim() === '1';
         // The approved wide tile gives the original compass up to half the row,
         // using its full available height (including the external letters).
-        const minimumCompass = Math.max(0, Math.min(width * (inlineIcon ? 0.48 : 0.43), height - 2 * inset));
+        const minimumCompass = Math.max(0, Math.min(width * (inlineIcon ? 0.52 : 0.50), height - 2 * inset));
         const room = Math.max(0, width - minimumCompass - 2 * inset);
         const scale = need > 0 ? Math.min(1, room / need, Math.max(0, height - 0.3 * em) / textHeight) : 1;
         const remainder = Math.max(0, width - need * scale);
