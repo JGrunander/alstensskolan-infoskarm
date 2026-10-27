@@ -19,12 +19,12 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
       const title=tile.querySelector('.precip-risk__title') as HTMLElement;
       if(title){
         const probe=title.cloneNode(true) as HTMLElement;
-        probe.style.cssText=`position:fixed;visibility:hidden;width:max-content;font-size:${base*1.5939}px;white-space:nowrap`;
+        probe.style.cssText=`position:fixed;visibility:hidden;width:max-content;font-size:${base*1.43451}px;white-space:nowrap`;
         document.body.appendChild(probe);
         const next=Math.min(1,body.clientWidth/Math.max(1,probe.getBoundingClientRect().width));
         probe.remove();setTitleScale(prev=>Math.abs(prev-next)<.005?prev:next);
       }
-      const valuesBase=base*(parseFloat(tileStyle.getPropertyValue('--precip-values-boost')) || 1);
+      const valuesBase=base*1.2*(parseFloat(tileStyle.getPropertyValue('--precip-values-boost')) || 1);
       const img=body.querySelector('img');
       const room=body.clientWidth-(img?.getBoundingClientRect().width??0)-parseFloat(getComputedStyle(body).columnGap)-2;
       if(room<=0||body.clientHeight<=2)return;
@@ -49,10 +49,10 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
   const sourceDetail = `${forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}. ${radar?.detail ?? 'Radar ej tillgänglig'}`;
   return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail} ${sourceDetail}`}
     aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
-    <div className="precip-risk__title" style={{fontSize:`calc(${1.5939*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>Nederbördsrisk<br/>närmaste timmen</div>
+    <div className="precip-risk__title" style={{fontSize:`calc(${1.43451*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>Nederbördsrisk<br/>närmaste timmen</div>
     <div ref={bodyRef} className="precip-risk__body">
       <img className="precip-risk__icon" src={`/weather-icons/precip-risk/${forecast.kind}.svg`} alt=""/>
-      <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`calc(${scale}em * var(--precip-text-boost, ${large?1.1:1}) * var(--precip-values-boost, 1))`}}>
+      <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`calc(${scale*1.2}em * var(--precip-text-boost, ${large?1.1:1}) * var(--precip-values-boost, 1))`}}>
         <div className="precip-risk__status">{parts.map((part,index)=><span key={index} style={{display:"block"}}>{part}</span>)}</div>
       </div>
     </div>
