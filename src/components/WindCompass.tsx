@@ -45,7 +45,7 @@ export function WindCompass({ fromDegrees, speedMs, className = '', stale = fals
     rotation.current = next;
   }, [target, visible]);
   const label = calm ? 'Vindstilla' : to === null ? 'Vindriktning saknas' : `Vinden blåser mot ${Math.round(to)} grader`;
-  return <svg className={`school-wind-compass ${className}`} viewBox="-128 -128 656 656" role="img" data-screen-bearing={screenTopBearingDeg} aria-label={`${label}${stale ? ', sparad väderdata' : ''}`}>
+  return <svg className={`school-wind-compass ${className}`} viewBox="-110 -110 620 620" role="img" data-screen-bearing={screenTopBearingDeg} aria-label={`${label}${stale ? ', sparad väderdata' : ''}`}>
     <defs><filter id={`${id}-glow`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" /></filter></defs>
     <circle cx="200" cy="200" r="193" fill="var(--wind-compass-face)" />
     <circle cx="200" cy="200" r="187" fill="none" stroke="var(--wind-compass-glow)" strokeWidth="4" filter={`url(#${id}-glow)`} />
@@ -55,7 +55,7 @@ export function WindCompass({ fromDegrees, speedMs, className = '', stale = fals
     <circle cx="200" cy="200" r="92.5" fill="none" stroke="var(--wind-compass-ring)" strokeWidth="0.75" />
     {Array.from({length:8},(_,i)=><path key={i} d="M197.5 200L200 80L202.5 200Z" transform={`rotate(${i*45} 200 200)`} fill="var(--wind-compass-rose)" />)}
     </g>
-    <g fill="var(--wind-compass-letters)" fontFamily="system-ui,sans-serif" fontSize="92" fontWeight="900" textAnchor="middle" dominantBaseline="central">
+    <g fill="var(--wind-compass-letters)" stroke="var(--wind-compass-letters)" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" fontFamily="system-ui,sans-serif" fontSize="100" fontWeight="900" textAnchor="middle" dominantBaseline="central">
       {['N','Ö','S','V'].map((letter, i) => {
         const angle = (i * 90 - screenTopBearingDeg) * Math.PI / 180;
         return <text key={letter} x={200 + 248 * Math.sin(angle)} y={200 - 248 * Math.cos(angle)}>{letter}</text>;
@@ -67,3 +67,4 @@ export function WindCompass({ fromDegrees, speedMs, className = '', stale = fals
     {!visible && <circle cx="200" cy="200" r={calm?6.5:2.5} fill="var(--wind-compass-muted)" />}
   </svg>;
 }
+
