@@ -297,8 +297,8 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
 };
 
 const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large = false }: { large?: boolean; label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
-  const descriptionEm = 3.079692 * (large ? 1.15 : 1);
-  const feelsEm = 2.909214 * (large ? 1.3225 : 1);
+  const descriptionEm = 3.6956304 * (large ? 1.15 : 1);
+  const feelsEm = 3.4910568 * (large ? 1.3225 : 1);
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   const rowRef = useRef<HTMLDivElement | null>(null);
@@ -355,9 +355,9 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
       <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
-          <span className="text-[5.180175em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
+          <span className="text-[4.70em] font-extrabold leading-none tracking-tight text-[hsl(var(--weather-ink))]">{day.temperature}°C</span>
           <span ref={desc.ref} title={day.description} style={{ fontSize: `${descriptionEm * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description}</span>
-          <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`mt-[0.1em] rounded-full px-[0.55em] py-[0.1em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
+          <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`mt-[0.03em] rounded-full px-[0.35em] py-[0.04em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
         </div>
       </div>
     </div>
