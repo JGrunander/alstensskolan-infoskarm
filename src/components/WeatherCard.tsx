@@ -379,6 +379,8 @@ export const nowcastDisplayText = (text: string): string => text
   .replace(' väntas inom ca ', ' inom ca ')
   .replace(' i timprognosen', ' (timprognos)');
 const Tile = ({ title, children }: { title: string; children: React.ReactNode }) => {
+  const isWind = title === 'Vind';
+  const titleEm = isWind ? 1.65 : TILE_TITLE_EM;
   const tileRef = useRef<HTMLDivElement | null>(null);
   const room = () => {
     const el = tileRef.current;
@@ -386,11 +388,11 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
     const style = getComputedStyle(el);
     return el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 2;
   };
-  const fit = useFitScale(TILE_TITLE_EM, title, room);
+  const fit = useFitScale(titleEm, title, room);
   return (
     <div ref={tileRef} data-weather-tile data-weather-fit-area className="min-w-0 min-h-0 rounded-[0.5em] bg-[hsl(var(--weather-tile))] px-[0.5em] py-[0.2em] flex flex-col items-center">
-      <div className="w-full h-[2.36775em] shrink-0 flex justify-center items-start">
-        <span ref={fit.ref} style={{ fontSize: `${TILE_TITLE_EM * fit.scale}em` }} className="text-[1.886em] font-semibold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap shrink-0">{title}</span>
+      <div style={{ height: isWind ? '1.9em' : '2.36775em' }} className="w-full shrink-0 flex justify-center items-start">
+        <span ref={fit.ref} style={{ fontSize: `${titleEm * fit.scale}em` }} className="text-[1.886em] font-semibold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap shrink-0">{title}</span>
       </div>
       <div data-weather-tile-content className="w-full flex items-center justify-center gap-[0.4em] flex-1 min-w-0 min-h-0 mt-[0.15em]">{children}</div>
     </div>
