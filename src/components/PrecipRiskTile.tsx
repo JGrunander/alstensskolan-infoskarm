@@ -3,6 +3,8 @@ import type { RadarView } from './nowcastRadar.mjs';
 import { useLayoutEffect, useRef, useState } from 'react';
 import './PrecipRiskTile.css';
 
+const TITLE_EM = 0.9898119; // 15% above the previous target; fitting still protects tile bounds.
+
 export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;forecast: RiskView;radar?: RadarView}) {
   const bodyRef=useRef<HTMLDivElement>(null);
   const valuesRef=useRef<HTMLDivElement>(null);
@@ -19,7 +21,7 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
       const title=tile.querySelector('.precip-risk__title') as HTMLElement;
       if(title){
         const probe=title.cloneNode(true) as HTMLElement;
-        probe.style.cssText=`position:fixed;visibility:hidden;width:max-content;font-size:${base*0.860706}px;white-space:nowrap`;
+        probe.style.cssText=`position:fixed;visibility:hidden;width:max-content;font-size:${base*TITLE_EM}px;white-space:nowrap`;
         document.body.appendChild(probe);
         const next=Math.min(1,body.clientWidth/Math.max(1,probe.getBoundingClientRect().width));
         probe.remove();setTitleScale(prev=>Math.abs(prev-next)<.005?prev:next);
@@ -51,7 +53,7 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
   const sourceDetail = `${forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}. ${radar?.detail ?? 'Radar ej tillgänglig'}`;
   return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail} ${sourceDetail}`}
     aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
-    <div className="precip-risk__title" style={{whiteSpace:large?'nowrap':'normal',fontSize:`calc(${0.860706*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>Nederbördsrisk{large ? ' ' : <br/>}närmaste timmen</div>
+    <div className="precip-risk__title" style={{whiteSpace:large?'nowrap':'normal',fontSize:`calc(${TITLE_EM*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>Nederbördsrisk{large ? ' ' : <br/>}närmaste 60min</div>
     <div ref={bodyRef} className="precip-risk__body">
       <img className="precip-risk__icon" src={`/weather-icons/precip-risk/${forecast.kind}.svg`} alt=""/>
       <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`${scale*(large ? 2.35 : 1.85)}em`}}>
