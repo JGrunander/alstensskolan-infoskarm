@@ -36,7 +36,7 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs }: {
         // using its full available height (including the external letters).
         const minimumCompass = Math.max(0, Math.min(width * (inlineIcon ? 0.52 : 0.50), height - 2 * inset));
         const room = Math.max(0, width - minimumCompass - 2 * inset);
-        const textRoomHeight = Math.max(0, height - 1.9 * em);
+        const textRoomHeight = Math.max(0, height - 2.35 * em);
         const scale = need > 0 ? Math.min(1, room / need, textRoomHeight / textHeight) : 1;
         const remainder = Math.max(0, width - need * scale);
         const size = inlineIcon ? minimumCompass : Math.max(0, Math.min(8 * em, remainder - 2 * inset, height - 2 * inset));
