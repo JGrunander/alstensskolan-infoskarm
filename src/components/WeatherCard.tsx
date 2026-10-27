@@ -388,11 +388,11 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
   };
   const fit = useFitScale(TILE_TITLE_EM, title, room);
   return (
-    <div ref={tileRef} data-weather-tile data-weather-fit-area className="min-w-0 rounded-[0.5em] bg-[hsl(var(--weather-tile))] px-[0.5em] py-[0.2em] flex flex-col items-center">
+    <div ref={tileRef} data-weather-tile data-weather-fit-area className="min-w-0 min-h-0 rounded-[0.5em] bg-[hsl(var(--weather-tile))] px-[0.5em] py-[0.2em] flex flex-col items-center">
       <div className="w-full h-[2.36775em] shrink-0 flex justify-center items-start">
         <span ref={fit.ref} style={{ fontSize: `${TILE_TITLE_EM * fit.scale}em` }} className="text-[1.886em] font-semibold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap shrink-0">{title}</span>
       </div>
-      <div data-weather-tile-content className="w-full flex items-center justify-center gap-[0.4em] flex-1 min-w-0 mt-[0.15em]">{children}</div>
+      <div data-weather-tile-content className="w-full flex items-center justify-center gap-[0.4em] flex-1 min-w-0 min-h-0 mt-[0.15em]">{children}</div>
     </div>
   );
 };
@@ -539,7 +539,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
           </div>
         )}
 
-        <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[36%]">
+        <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[29%]">
           <PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
