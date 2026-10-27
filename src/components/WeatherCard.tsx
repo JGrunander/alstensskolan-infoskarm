@@ -297,8 +297,8 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
 };
 
 const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large = false }: { large?: boolean; label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
-  const descriptionEm = 2.56641 * (large ? 1.15 : 1);
-  const feelsEm = 2.424345 * (large ? 1.3225 : 1);
+  const descriptionEm = 3.079692 * (large ? 1.15 : 1);
+  const feelsEm = 2.909214 * (large ? 1.3225 : 1);
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   const rowRef = useRef<HTMLDivElement | null>(null);
