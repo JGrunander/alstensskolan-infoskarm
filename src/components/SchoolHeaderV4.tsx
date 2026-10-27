@@ -53,8 +53,14 @@ export default function SchoolHeaderV4() {
       <img src={schoolImage} alt="Ålstensskolan - skolbyggnad med klocka"
         className="w-full h-56 md:h-64 2xl:h-72 object-cover object-[center_60%]" />
       <HeaderClock />
-      <img src={schoolMap} alt="Karta över Ålstensskolan"
-        className="absolute top-0 right-0 bottom-0 w-auto max-w-[60%] h-full object-cover object-center rounded-2xl shadow-xl" />
+      <svg viewBox="0 0 1024 1536" role="img" aria-label="Karta över Ålstensskolan. Expedition, markplan."
+        className="absolute top-0 right-0 bottom-0 w-auto max-w-[60%] h-full rounded-2xl shadow-xl overflow-hidden">
+        <image href={schoolMap} width="1024" height="1536" />
+        {/* Ersätt endast kartans tryckta text; resten av kartbilden är oförändrad. */}
+        <rect x="40" y="505" width="520" height="150" fill="black" />
+        <text x="50" y="580" fill="#ff8a00" fontFamily="Arial, sans-serif" fontWeight="900" fontSize="84" textLength="480" lengthAdjust="spacingAndGlyphs">EXPEDITION</text>
+        <text x="52" y="646" fill="white" fontFamily="Arial, sans-serif" fontWeight="900" fontSize="65" textLength="390" lengthAdjust="spacingAndGlyphs">(MARKPLAN)</text>
+      </svg>
       <div className="absolute left-0 right-0 pt-4 md:pt-6 2xl:pt-8 pb-0 px-4 md:px-6 2xl:px-8 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end" style={{ bottom: "-5mm" }}>
         <div className="flex-1" />
         <div className="school-header-v4__greeting-slot"><WeekendGreeting /></div>
