@@ -207,7 +207,6 @@ const InfoCardsGrid = () => {
     window.addEventListener('focus',tick);
     return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',tick);window.removeEventListener('focus',tick);};
   },[]);
-  const showApt=rotationIndex(rotationTick*15000,600000,2)===0;
   const showWeeklyEvents=rotationIndex(rotationTick*15000,600000,2)===1;
 
   const { isAptWeek, aptDate } = isFirstThursdayWeek();
@@ -337,8 +336,10 @@ const InfoCardsGrid = () => {
 
   // Skolavslutning tar över hela slot:en under sista skolveckan
   const shouldShowSkolavslutningCard = showSkolavslutningBase;
-  // Priority on Monday: APT (if active and toggle on) > Denna vecka (toggle on) > Visste du
-  const shouldShowAptCard = !shouldShowSkolavslutningCard && isAptWeek && (showApt || (!hasSpecialDaysData && !hasWeeklyEvents && !isVikinga));
+  // Early closing stays visible throughout its active window. Never rotate an important
+  // notice away to a calendar entry that has no renderable card.
+  // Priority: Skolavslutning > APT > Denna vecka > Visste du.
+  const shouldShowAptCard = !shouldShowSkolavslutningCard && isAptWeek;
   const shouldShowWeeklyCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && hasWeeklyEvents && (showWeeklyEvents || (!hasSpecialDaysData && !isVikinga));
   // Slot-based rotation: 1 = Vikinga, 2 = Matchtröjan, 0 = Visste du
   const shouldShowMatchCard = !shouldShowSkolavslutningCard && !shouldShowAptCard && !shouldShowWeeklyCard && showMatchCardBase && currentSlot === 2;
