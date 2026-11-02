@@ -85,12 +85,15 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
         />
         <DigitalClock
           size="large"
-          // Fritidsschema: oförändrat uppe till vänster.
+          // Fritidsschema: 20 % större, förankrad uppe till vänster.
           // Älg: uppe till höger i den mörkgröna toppremsan, utan att täcka fakta.
           className={isFritidsSchema ? "top-4 left-4" : "top-2 right-4"}
           // DigitalClock använder inline transform; skala därför via style,
           // INTE med Tailwind-klassen scale-*, som annars skulle skrivas över.
-          style={isFritidsSchema ? undefined : {
+          style={isFritidsSchema ? {
+            transform: "scale(1.2)",
+            transformOrigin: "top left",
+          } : {
             transform: "scale(0.84)",
             transformOrigin: "top right",
           }}
