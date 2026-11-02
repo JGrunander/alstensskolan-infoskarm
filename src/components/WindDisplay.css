@@ -10,3 +10,6 @@
 .school-wind-slot { display:grid; place-items:center end; flex:1 1 0%; height:100%; min-width:0; min-height:0; }
 .school-wind-size { display:block; flex-shrink:0; }
 
+
+/* Four-card view: move only the compass; keep the wind heading and text fixed. */
+.info-cards-grid--four .school-wind-size { transform:translateX(1em); }
