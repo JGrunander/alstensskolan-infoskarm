@@ -2,7 +2,6 @@ import {schoolParts,schoolDateKey,schoolMondayKey,calendarDate,rotationIndex} fr
 import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
 import Nameday from "@/components/Nameday";
-import { FourCardEarlyClosing } from "@/components/FourCardSpecials";
 import VissteDuCard, { getVissteDuEvent, stockholmDateKey } from "@/components/VissteDuCard";
 import "./InfoCardsGrid.four.css";
 import WeatherCard from "@/components/WeatherCard";
@@ -362,7 +361,37 @@ const InfoCardsGrid = () => {
               />
             </Card>
           ) : shouldShowAptCard && aptDate ? (
-            <FourCardEarlyClosing dayLabel={getAptDayLabel(aptDate)} time="15:15" />
+            <Card className="p-0 border-0 overflow-hidden relative shadow-xl" style={{ background: 'linear-gradient(145deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%)' }}>
+              {/* Decorative circles */}
+              <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #fbbf24 0%, transparent 70%)' }} />
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }} />
+              
+              {/* Top banner */}
+              <div className="px-5 pt-3 pb-2 2xl:px-7 2xl:pt-4 flex items-center justify-center gap-3" style={{ background: 'rgba(0,0,0,0.15)' }}>
+                <img src={aptAlertIcon} alt="" className="w-[53px] h-[53px] 2xl:w-[63px] 2xl:h-[63px] object-contain drop-shadow-md" />
+                <p className="text-xl 2xl:text-2xl font-black text-white uppercase tracking-[0.15em] text-center leading-tight">
+                  Viktigt<br />meddelande
+                </p>
+                <img src={aptAlertIcon} alt="" className="w-[53px] h-[53px] 2xl:w-[63px] 2xl:h-[63px] object-contain drop-shadow-md scale-x-[-1]" />
+              </div>
+
+              <div className="px-5 pb-4 2xl:px-7 2xl:pb-5 relative z-10 flex flex-col items-center gap-3 2xl:gap-4" style={{ paddingTop: '0mm' }}>
+                <div className="flex flex-col gap-1 items-center">
+                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md text-center">
+                    Tidig stängning
+                  </p>
+                  <p className="text-[2rem] 2xl:text-[2.5rem] font-black text-white leading-tight drop-shadow-md text-center">
+                    <span className="underline">{getAptDayLabel(aptDate)}</span>
+                  </p>
+                  <p className="text-[2.5rem] 2xl:text-[3rem] font-black leading-none drop-shadow-md text-center" style={{ color: '#fde68a' }}>
+                    KL. 15:15
+                  </p>
+                  <p className="text-xl 2xl:text-2xl text-white font-semibold mt-1 italic text-center">
+                    APT för personalen
+                  </p>
+                </div>
+              </div>
+            </Card>
           ) : shouldShowWeeklyCard ? (
             <Card className="legacy-special-card p-6 2xl:p-10 bg-gradient-to-br from-primary/15 to-primary/5 border-primary/30">
               <div className="flex items-start gap-3 2xl:gap-5">
