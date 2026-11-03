@@ -16,6 +16,9 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs }: {
   const valid = typeof wind === 'number' && Number.isFinite(wind) && wind >= 0;
   const value = valid ? `${wind} m/s` : '–';
   const direction = windToLabel(fromDegrees, rawSpeedMs);
+  const directionText = direction.startsWith('Blåser mot ')
+    ? <>Blåser mot<br />{direction.slice('Blåser mot '.length)}</>
+    : direction;
   const screen = getWindScreenId();
   useLayoutEffect(() => {
     const el = row.current, text = measureText.current;
@@ -51,9 +54,9 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs }: {
     return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); };
   }, [value, direction]);
   return <div ref={row} className="school-wind-row" data-wind-screen={screen} data-wind-layout-overflow={layout.overflow || undefined}>
-    <span ref={measureText} className="school-wind-measure" aria-hidden="true"><span className="school-wind-speed">{value}</span><span className="school-wind-direction">{direction}</span></span>
+    <span ref={measureText} className="school-wind-measure" aria-hidden="true"><span className="school-wind-speed">{value}</span><span className="school-wind-direction">{directionText}</span></span>
     <div className="school-wind-left">
-      <div className="school-wind-value" style={{ fontSize: `${layout.scale}em` }}><span className="school-wind-speed">{value}</span><span className="school-wind-direction">{direction}</span></div>
+      <div className="school-wind-value" style={{ fontSize: `${layout.scale}em` }}><span className="school-wind-speed">{value}</span><span className="school-wind-direction">{directionText}</span></div>
     </div>
     <div className="school-wind-slot">
       {layout.size > 0 && <span className="school-wind-size" style={{ width: layout.size, height: layout.size }}>
