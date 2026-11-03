@@ -3,7 +3,7 @@
 .school-wind-left { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; flex-shrink:0; min-width:0; }
 .weather-wind-tile .school-wind-left { align-self:stretch; padding-top:2.35em; box-sizing:border-box; }
 .school-wind-speed { display:block; font-size:2.856315em; }
-.school-wind-direction { display:block; font-size:1.55925em; line-height:1.2; margin-top:0.28em; }
+.school-wind-direction { display:block; font-size:1.9490625em; line-height:1.2; margin-top:0.28em; }
 .school-wind-value,.school-wind-measure { white-space:nowrap; font-weight:800; line-height:1; letter-spacing:normal; }
 .school-wind-value { flex-shrink:0; }
 .school-wind-measure { position:absolute; visibility:hidden; pointer-events:none; font-size:1em; width:max-content; }
