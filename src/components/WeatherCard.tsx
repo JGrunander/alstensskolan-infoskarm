@@ -291,7 +291,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
   // Use realistic, independent targets. Oversized nested em values previously
   // forced the height fitter to shrink the entire stack, including temperature.
   const descriptionEm = large ? 2.25 : 1.9;
-  const feelsEm = large ? 2.16 : 1.86; // 20% larger; existing width and height fitting stays unchanged.
+  const feelsEm = large ? 2.268 : 1.953; // Further 5% increase; existing width and height fitting stays unchanged.
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   const rowRef = useRef<HTMLDivElement | null>(null);
