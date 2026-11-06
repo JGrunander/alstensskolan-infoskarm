@@ -1,7 +1,7 @@
 import DateCardLayout from "./DateCardLayout";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useEffect, useId, useState } from "react";
-import year2025Asset from "@/assets/year-2025.png.asset.json";
+import year2026Frost from "@/assets/year-2026-frost.webp";
 import blaklockaAsset from "@/assets/vecka39-blaklocka.png.asset.json";
 import maskrosAsset from "@/assets/vecka40-maskros.png.asset.json";
 import ljungAsset from "@/assets/vecka41-ljung.png.asset.json";
@@ -284,7 +284,7 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
       <DateCardLayout
         dateLabel={dateLabel}
         year={today.getFullYear()}
-        yearImageUrl={year2025Asset.url}
+        yearImageUrl={today.getFullYear() === 2026 ? year2026Frost : null}
         weekContent={renderWeekContent()}
       />
     </div>
