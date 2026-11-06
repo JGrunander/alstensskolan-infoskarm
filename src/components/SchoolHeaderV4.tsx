@@ -6,6 +6,29 @@ import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import "./SchoolHeaderV4.css";
+import { getTvId, type TvId } from "@/lib/tvId";
+
+// Approved positions in the original map’s 1024 × 1536 coordinate system.
+const TV_MAP_POSITIONS: Record<TvId, { x: number; y: number }> = {
+  1: { x: 100, y: 1238 },
+  2: { x: 322, y: 212 },
+  3: { x: 908, y: 525 },
+};
+
+function YouAreHereMarker() {
+  const { x, y } = TV_MAP_POSITIONS[getTvId()];
+  return (
+    <g aria-label="Du är här">
+      {/* 79 × 126: 70% of the original orange pin, with its tip at x/y. */}
+      <svg x={x - 39.5} y={y - 126} width="79" height="126" viewBox="0 0 113 180" overflow="visible">
+        <path fill="#ef2525" fillRule="evenodd"
+          d="M56.5 0C25.3 0 0 25.3 0 56.5C0 85 56.5 180 56.5 180S113 85 113 56.5C113 25.3 87.7 0 56.5 0ZM56.5 22A33 33 0 1 1 56.5 88A33 33 0 1 1 56.5 22Z" />
+      </svg>
+      <text x={x} y={y + 29} textAnchor="middle" fill="white"
+        fontFamily="Arial, sans-serif" fontWeight="700" fontSize="26">Du är här</text>
+    </g>
+  );
+}
 
 const schoolTime = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Stockholm", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
@@ -60,6 +83,7 @@ export default function SchoolHeaderV4() {
         <rect x="40" y="505" width="520" height="150" fill="black" />
         <text x="50" y="580" fill="#ff8a00" fontFamily="Arial, sans-serif" fontWeight="900" fontSize="84" textLength="480" lengthAdjust="spacingAndGlyphs">EXPEDITION</text>
         <text x="52" y="646" fill="white" fontFamily="Arial, sans-serif" fontWeight="900" fontSize="65" textLength="390" lengthAdjust="spacingAndGlyphs">(MARKPLAN)</text>
+        <YouAreHereMarker />
       </svg>
       <div className="absolute left-0 right-0 pt-4 md:pt-6 2xl:pt-8 pb-0 px-4 md:px-6 2xl:px-8 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end" style={{ bottom: "-5mm" }}>
         <div className="flex-1" />
