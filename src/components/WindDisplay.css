@@ -17,3 +17,5 @@
 /* Three-card view: two text lines in total leave more height for readable type.
    Apply equally to the unfitted measurement copy and the visible value. */
 .info-cards-grid:not(.info-cards-grid--four) .school-wind-direction-break { display:none; }
+
+.info-cards-grid:not(.info-cards-grid--four) .weather-wind-tile .school-wind-left { padding-top:0; }
