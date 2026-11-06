@@ -15,7 +15,7 @@
       {
         "name": "get_display_status",
         "title": "Status för infoskärmen",
-        "description": "Get the current status of Ålstensskolan's information display: local date, ISO week number, and whether today's lunch is published.",
+        "description": "Get the school-local date, week and published lunch using the same manual/database source selection as the screen.",
         "annotations": {
           "readOnlyHint": true,
           "openWorldHint": false
@@ -30,7 +30,7 @@
       {
         "name": "get_lunch_for_date",
         "title": "Hämta lunch för ett datum",
-        "description": "Get the published school lunch for Ålstensskolan on a single date (YYYY-MM-DD).",
+        "description": "Get the published school lunch for Ålstensskolan on a date (YYYY-MM-DD), including manual holiday menus.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -41,7 +41,7 @@
           "properties": {
             "date": {
               "type": "string",
-              "description": "Date in YYYY-MM-DD format, e.g. 2026-08-03."
+              "description": "Date in YYYY-MM-DD format."
             }
           },
           "required": [
@@ -55,7 +55,7 @@
       {
         "name": "list_lunch_menu",
         "title": "Lista matsedeln",
-        "description": "List the published school lunch menu for Ålstensskolan between two dates (YYYY-MM-DD), sorted by date.",
+        "description": "List the published school menu, including manual holiday menus, for a date range of up to 366 days.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -66,11 +66,11 @@
           "properties": {
             "from": {
               "type": "string",
-              "description": "Start date, YYYY-MM-DD (inclusive)."
+              "description": "Start date YYYY-MM-DD (inclusive)."
             },
             "to": {
               "type": "string",
-              "description": "End date, YYYY-MM-DD (inclusive)."
+              "description": "End date YYYY-MM-DD (inclusive)."
             }
           },
           "required": [

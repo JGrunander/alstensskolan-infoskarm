@@ -3,10 +3,10 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.26.3";
+import { defineMcp } from "npm:@lovable.dev/mcp-js@0.26.1";
 
 // src/lib/mcp/tools/get-display-status.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.26.3";
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.26.1";
 
 // src/lib/schoolTime.ts
 var calendar = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
@@ -117,7 +117,7 @@ async function readPublishedMeals(from, to, readDatabase) {
     if (source.manualMenu) {
       result.push(...source.manualMenu.filter((m) => m.date === date).map((m) => ({ ...m })));
     } else {
-      const last = ranges.at(-1);
+      const last = ranges[ranges.length - 1];
       if (last && addCalendarDays(last.to, 1) === date) last.to = date;
       else ranges.push({ from: date, to: date });
     }
@@ -255,7 +255,7 @@ Dagens lunch: ${lunch ?? mealEmptyMessage(today).title}` }],
 });
 
 // src/lib/mcp/tools/get-lunch-for-date.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.26.3";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.26.1";
 import { z } from "npm:zod@^3.25.76";
 var get_lunch_for_date_default = defineTool2({
   name: "get_lunch_for_date",
@@ -279,7 +279,7 @@ var get_lunch_for_date_default = defineTool2({
 });
 
 // src/lib/mcp/tools/list-lunch-menu.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.26.3";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.26.1";
 import { z as z2 } from "npm:zod@^3.25.76";
 var list_lunch_menu_default = defineTool3({
   name: "list_lunch_menu",
@@ -315,5 +315,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.26.3/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.26.1/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));

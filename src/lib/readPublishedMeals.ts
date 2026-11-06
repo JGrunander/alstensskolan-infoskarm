@@ -12,7 +12,7 @@ export async function readPublishedMeals(from:string,to:string,readDatabase:(fro
     if(source.manualMenu){
       result.push(...source.manualMenu.filter(m=>m.date===date).map(m=>({...m})));
     }else{
-      const last=ranges.at(-1);
+      const last=ranges[ranges.length-1];
       if(last&&addCalendarDays(last.to,1)===date)last.to=date;
       else ranges.push({from:date,to:date});
     }

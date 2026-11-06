@@ -9,6 +9,7 @@ import rodkloverConfig from "@/assets/vecka42-rodklover.config.json";
 import karleksortImage from "@/assets/vecka43-karleksort.png";
 import krysantemumImage from "@/assets/vecka45-krysantemum.webp";
 import rollekaAsset from "@/assets/vecka44-rolleka.png.asset.json";
+import blaklintAsset from "@/assets/vecka46-blaklint.png.asset.json";
 
 // Tidpunkterna är angivna i Stockholms sommartid (UTC+02:00).
 // Rödklöver behåller sin befintliga starttid.
@@ -18,6 +19,9 @@ export const KARLEKSORT_START = Date.parse('2026-10-18T23:59:00+02:00');
 export const ROLLEKA_START = Date.parse('2026-10-25T23:59:00+01:00');
 export const KRYSANTEMUM_START = Date.parse('2026-11-02T00:00:00+01:00');
 export const KRYSANTEMUM_END = Date.parse('2026-11-09T00:00:00+01:00');
+// Vecka 46: 9 nov 00:00 till 16 nov 00:00 (exklusivt), svensk vintertid.
+export const BLAKLINT_START = KRYSANTEMUM_END;
+export const BLAKLINT_END = Date.parse('2026-11-16T00:00:00+01:00');
 const LJUNG_START = Date.parse('2026-10-04T23:59:00+02:00');
 
 // Optional pointer: no missing import or invented image while awaiting upload.
@@ -33,10 +37,14 @@ export const getScheduledFlower = (
   readyRodkloverUrl?: string | null,
   readyKarleksortUrl?: string | null,
   readyRollekaUrl?: string | null,
-  readyKrysantemumUrl?: string | null
+  readyKrysantemumUrl?: string | null,
+  readyBlaklintUrl?: string | null
 ) => {
   const time = date.getTime();
-  if (time < LJUNG_START || time >= KRYSANTEMUM_END) return null;
+  if (time < LJUNG_START || time >= BLAKLINT_END) return null;
+  if (time >= BLAKLINT_START && readyBlaklintUrl) {
+    return { src: readyBlaklintUrl, alt: 'Vecka 46 – Blåklint' };
+  }
   if (time >= KRYSANTEMUM_START && readyKrysantemumUrl) {
     return { src: readyKrysantemumUrl, alt: 'Vecka 45 – Krysantemum' };
   }
@@ -136,12 +144,13 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
   const [readyKarleksortUrl, setReadyKarleksortUrl] = useState<string | null>(null);
   const [readyKrysantemumUrl, setReadyKrysantemumUrl] = useState<string | null>(null);
   const [readyRollekaUrl, setReadyRollekaUrl] = useState<string | null>(null);
+  const [readyBlaklintUrl, setReadyBlaklintUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const update = () => setToday(new Date());
     const interval = setInterval(update, 60_000);
     // Uppdatera också exakt vid bildbytena, utan att invänta minutintervallet.
-    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START, ROLLEKA_START, KRYSANTEMUM_START, KRYSANTEMUM_END]
+    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START, ROLLEKA_START, KRYSANTEMUM_START, KRYSANTEMUM_END, BLAKLINT_END]
       .map(cutoff => cutoff - Date.now())
       .filter(remaining => remaining > 0 && remaining <= 2_147_483_647)
       .map(remaining => setTimeout(update, remaining));
@@ -190,7 +199,15 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
     return () => { image.onload = null; image.onerror = null; };
   }, []);
 
-  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl, readyRollekaUrl, readyKrysantemumUrl);
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setReadyBlaklintUrl(blaklintAsset.url);
+    image.onerror = () => setReadyBlaklintUrl(null);
+    image.src = blaklintAsset.url;
+    return () => { image.onload = null; image.onerror = null; };
+  }, []);
+
+  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl, readyRollekaUrl, readyKrysantemumUrl, readyBlaklintUrl);
 
   const formatDate = (date: Date) => {
     return date.toLocaleDateString("sv-SE", {
@@ -228,7 +245,9 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
           src={scheduledFlower.src}
           alt={scheduledFlower.alt}
           onError={() => {
-            if (scheduledFlower.alt === 'Vecka 45 – Krysantemum') {
+            if (scheduledFlower.alt === 'Vecka 46 – Blåklint') {
+              setReadyBlaklintUrl(null);
+            } else if (scheduledFlower.alt === 'Vecka 45 – Krysantemum') {
               setReadyKrysantemumUrl(null);
             } else if (scheduledFlower.alt === 'Vecka 44 – Rölleka') {
               setReadyRollekaUrl(null);
