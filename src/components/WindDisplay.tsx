@@ -17,7 +17,7 @@ export function WindDisplay({ wind, fromDegrees, rawSpeedMs }: {
   const value = valid ? `${wind} m/s` : '–';
   const direction = windToLabel(fromDegrees, rawSpeedMs);
   const directionText = direction.startsWith('Blåser mot ')
-    ? <>Blåser mot<br />{direction.slice('Blåser mot '.length)}</>
+    ? <>Blåser mot<br className="school-wind-direction-break" /> {direction.slice('Blåser mot '.length)}</>
     : direction;
   const screen = getWindScreenId();
   useLayoutEffect(() => {
