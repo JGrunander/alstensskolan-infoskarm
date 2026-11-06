@@ -19,13 +19,11 @@ function YouAreHereMarker() {
   const { x, y } = TV_MAP_POSITIONS[getTvId()];
   return (
     <g aria-label="Du är här">
-      {/* 79 × 126: 70% of the original orange pin, with its tip at x/y. */}
-      <svg x={x - 39.5} y={y - 126} width="79" height="126" viewBox="0 0 113 180" overflow="visible">
+      {/* Enlarged 10%, keeping the approved pin tip fixed at x/y. */}
+      <svg x={x - 43.45} y={y - 138.6} width="86.9" height="138.6" viewBox="0 0 113 180" overflow="visible">
         <path fill="#ef2525" fillRule="evenodd"
           d="M56.5 0C25.3 0 0 25.3 0 56.5C0 85 56.5 180 56.5 180S113 85 113 56.5C113 25.3 87.7 0 56.5 0ZM56.5 22A33 33 0 1 1 56.5 88A33 33 0 1 1 56.5 22Z" />
       </svg>
-      <text x={x} y={y + 29} textAnchor="middle" fill="white"
-        fontFamily="Arial, sans-serif" fontWeight="700" fontSize="26">Du är här</text>
     </g>
   );
 }
