@@ -14,7 +14,7 @@ interface VeckansDjurOverlayProps {
 
 // Ligger i public/ och kräver därför ingen genererad .asset.json-fil.
 // Behåll äldre djurbilder (inklusive renen) i bildarkivet.
-const alg = { url: "/veckans-djur-insekt/veckans-djur-alg.png" } as const;
+const ringduva = { url: "/veckans-djur-insekt/veckans-djur-ringduva.png" } as const;
 
 const DAY_IMAGES = {
   1: { image: fritidsMandag, alt: "Fritidsschema – måndag" },
@@ -40,7 +40,7 @@ const getDayImage = (now: Date) => {
   const day = now.getDay();
   const beforeSwitch = now.getHours() < 6;
 
-  if (isVeckansDjurActive(now)) return { image: alg, alt: "Veckans djur/insekt – Älg" };
+  if (isVeckansDjurActive(now)) return { image: ringduva, alt: "Veckans djur/insekt – Ringduva" };
   if (day === 0 || day === 6) return DAY_IMAGES[1];
   if (day === 1 && beforeSwitch) return DAY_IMAGES[5];
   if (beforeSwitch) return DAY_IMAGES[(day - 1) as 1 | 2 | 3 | 4];
@@ -86,7 +86,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
         <DigitalClock
           size="large"
           // Fritidsschema: 20 % större, förankrad uppe till vänster.
-          // Älg: uppe till höger i den mörkgröna toppremsan, utan att täcka fakta.
+          // Ringduva: uppe till höger i den mörkgröna toppremsan, utan att täcka fakta.
           className={isFritidsSchema ? "top-4 left-4" : "top-2 right-4"}
           // DigitalClock använder inline transform; skala därför via style,
           // INTE med Tailwind-klassen scale-*, som annars skulle skrivas över.
