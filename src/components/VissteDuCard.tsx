@@ -167,7 +167,7 @@ export function isSchoolObservanceToday(event: VissteDuEvent, date: Date): boole
 function Lightbulb() {
   return (
     <svg className="visste-bulb" viewBox="0 0 32 40" fill="none" aria-hidden="true">
-      <path d="M16 8a10 10 0 0 0-6.2 17.9c1.5 1.2 2.1 2.4 2.2 4.1h8c.1-1.7.7-2.9 2.2-4.1A10 10 0 0 0 16 8Z" fill="#DBE9D8" stroke="#709785" strokeWidth="1.6" />
+      <path d="M16 8a10 10 0 0 0-6.2 17.9c1.5 1.2 2.1 2.4 2.2 4.1h8c.1-1.7.7-2.9 2.2-4.1A10 10 0 0 0 16 8Z" fill="#ffdf32" stroke="#254d3f" strokeWidth="1.6" />
       <path d="M12 32h8M13 35h6M14.5 38h3" stroke="#527665" strokeWidth="1.7" strokeLinecap="round" />
       <path d="M16 1v4M4 8l3 3M28 8l-3 3M1 20h4M27 20h4" stroke="#709785" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
@@ -196,11 +196,16 @@ function ThemeIcon({ icon }: { icon: string }) {
       );
     case "🔬":
       return (
-        <svg {...common}>
-          <path d="M20 6h8M24 6v10" stroke={g} strokeWidth="3" strokeLinecap="round" />
-          <path d="M24 16l-8 14a4 4 0 0 0 4 5h8a4 4 0 0 0 4-5l-8-14z" fill="#DBE9D8" stroke={g} strokeWidth="2" />
-          <path d="M14 40h20" stroke={g} strokeWidth="3" strokeLinecap="round" />
-          <circle cx="24" cy="28" r="3" fill={b} />
+        <svg {...common} viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="48" fill="#e2f2df" />
+          <path d="M30 21v24L14 77q-3 7 6 7h42q8 0 5-7L51 45V21" fill="#f5fcfc" stroke={g} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M24 58L15 77q-2 5 5 5h42q6 0 4-5L56 58z" fill="#72c9b7" />
+          <rect x="27" y="17" width="27" height="6" rx="3" fill="#f5fcfc" stroke={g} strokeWidth="2.5" />
+          <path d="M73 33v43a8 8 0 0 0 16 0V33" fill="#f5fcfc" stroke={g} strokeWidth="2.5" />
+          <path d="M75 49h12v27a6 6 0 0 1-12 0z" fill="#67c3e5" />
+          <rect x="70" y="28" width="22" height="6" rx="3" fill="#f5fcfc" stroke={g} strokeWidth="2.5" />
+          <circle cx="30" cy="70" r="3" fill="#cfefdf" /><circle cx="48" cy="65" r="2" fill="#cfefdf" />
+          <circle cx="81" cy="60" r="2.5" fill="#d8f5fb" /><circle cx="80" cy="70" r="1.8" fill="#d8f5fb" />
         </svg>
       );
     case "🤝":
@@ -399,7 +404,7 @@ function useStockholmDateKey(date?: Date): string {
   return key;
 }
 
-// Keep the existing Lightbulb and ThemeIcon SVG components unchanged.
+// All artwork stays local and works without network requests.
 // Use SVG rather than emoji because the school kiosk browser may lack emoji fonts.
 function SchoolCalendarIcon() {
   return (
@@ -477,7 +482,10 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
       <header className="visste-top"><Lightbulb /><h3>Visste du?</h3></header>
       <div className="visste-main" ref={bodyRef}>
         <div className="visste-theme">{eventHeading(event, now)}</div>
-        <p className="visste-fact">{event.fact}</p>
+        <div className="visste-story">
+          <p className="visste-fact">{event.fact}</p>
+          <div className="visste-decor" role="img" aria-label={`Symbol för ${event.title}`}><ThemeIcon icon={event.icon} /></div>
+        </div>
       </div>
       {schoolDate && event.showSchoolBanner !== false && (
         <div className="visste-school-banner" aria-label={`${observedLine(event)}${isSchoolToday ? ". Idag." : ""}`}>
@@ -489,7 +497,7 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
           </div>
         </div>
       )}
-      <div className="visste-decor" role="img" aria-label={`Symbol för ${event.title}`}><ThemeIcon icon={event.icon} /></div>
+      <div className="visste-category">{event.icon === "🔬" ? "Natur & vetenskap" : event.category}</div>
     </section>
   );
 }

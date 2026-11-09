@@ -39,3 +39,39 @@
   .visste-school-banner {border-left-width:3px;gap:5px;border-radius:8px;padding:5px 6px;}
   .visste-school-text{gap:1px;}
 }
+
+/* Approved illustrated card design, 9 November 2026. Scoped to this card. */
+.visste-card {
+  border:2px solid #91b286; border-radius:18px;
+  background:linear-gradient(180deg,#fffdf5 0%,#fffdf5 93%,#e3f2df 100%);
+  color:#123e2b; padding:clamp(10px,2.6cqw,15px); gap:6px;
+}
+.visste-top {padding-right:0;gap:9px;}
+.visste-top h3 {color:#123e2b;}
+.visste-bulb {width:clamp(25px,6cqw,34px);height:clamp(31px,7.4cqw,42px);}
+.visste-main {display:flex;flex-direction:column;gap:8px;padding-top:4px;}
+.visste-theme {
+  color:#123e2b;font-size:calc(clamp(23px,6.4cqw,34px)*var(--visste-fit));
+  line-height:1.1;padding-right:0;flex:none;
+}
+.visste-story {
+  display:grid;grid-template-columns:minmax(0,1fr) 25%;gap:10px;
+  align-items:center;min-height:0;flex:1;
+}
+.visste-fact {margin:0;font-weight:550;line-height:1.18;align-self:start;}
+.visste-decor {
+  position:static;width:100%;max-height:100%;align-self:center;
+  aspect-ratio:1;background:#e7f3e2;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.visste-theme-icon {width:100%;max-height:100%;object-fit:contain;}
+.visste-category {
+  flex:none;align-self:flex-start;max-width:100%;box-sizing:border-box;
+  padding:4px 10px;border-radius:999px;background:#124b2b;color:#fff;
+  font-size:clamp(10px,2.7cqw,14px);font-weight:800;line-height:1.15;
+  text-transform:uppercase;letter-spacing:.035em;
+}
+@container (max-width:380px) {
+  .visste-main{gap:5px;}
+  .visste-story{grid-template-columns:minmax(0,1fr) 23%;gap:6px;}
+}
