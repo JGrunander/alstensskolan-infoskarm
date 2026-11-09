@@ -497,7 +497,6 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
           </div>
         </div>
       )}
-      <div className="visste-category">{event.icon === "🔬" ? "Natur & vetenskap" : event.category}</div>
     </section>
   );
 }
