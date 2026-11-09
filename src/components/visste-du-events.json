@@ -41,7 +41,8 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 78
+    "schoolPriority": 78,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2026-11-16",
