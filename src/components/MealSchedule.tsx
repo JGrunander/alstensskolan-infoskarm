@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 
 import { UtensilsCrossed, Snowflake } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { readMealFeed } from "@/lib/mealFeed";
 import { mealEmptyMessage } from "@/lib/mealAvailability";
-import {mealRequest} from "@/lib/mealRequest";
 import {calendarDate} from "@/lib/schoolTime";
 import { applyTemporaryMealOverrides, getStockholmDate, selectMealSource } from "@/lib/mealOverrides";
 import { createMealSourceLoader } from "@/lib/mealSourceLoader";
@@ -45,17 +44,9 @@ const MealSchedule = () => {
     const lifecycle = new AbortController();
     const loader = createMealSourceLoader({
       now: () => new Date(),
-      refresh: async current => {
-        try {
-          const { data, error } = await mealRequest(signal => supabase.functions.invoke('fetch-meals', { body: { week: current.week, year: current.year }, signal }),lifecycle.signal);
-          return !error && data?.success !== false;
-        } catch { return false; }
-      },
       read: async current => {
-        const { data, error } = await mealRequest(signal => supabase.from('meals').select('*')
-          .gte('date', current.startDate).lte('date', current.endDate).order('date', { ascending: true }).abortSignal(signal),lifecycle.signal);
-        if (error) throw error;
-        return applyTemporaryMealOverrides(data || []);
+        const result = await readMealFeed(current, lifecycle.signal);
+        return { ...result, meals: applyTemporaryMealOverrides(result.meals) };
       },
     });
     setLoading(!source.manualMenu);

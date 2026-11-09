@@ -40,8 +40,8 @@ const fallbackFor = (source: ReturnType<typeof selectMealSource>) =>
 type Source = ReturnType<typeof selectMealSource>;
 type Dependencies = {
   now: () => Date;
-  refresh: (source: Source) => Promise<void | boolean>;
-  read: (source: Source) => Promise<MealOverrideItem[]>;
+  refresh?: (source: Source) => Promise<void | boolean>;
+  read: (source: Source) => Promise<MealOverrideItem[] | { meals: MealOverrideItem[]; refreshFailed: boolean }>;
 };
 
 // No network operation can begin while the local source is selected.
@@ -56,13 +56,15 @@ export const createMealSourceLoader = ({ now, refresh, read }: Dependencies) => 
       const current = () => request === generation && selectMealSource(now()).key === source.key;
       if (source.manualMenu) return { source, meals: source.manualMenu.map(meal => ({ ...meal })), refreshFailed: false };
       try {
-        const refreshFailed = await refresh(source) === false;
+        const refreshFailed = refresh ? await refresh(source) === false : false;
         if (!current()) return null;
-        const storedMeals = await read(source);
+        const result = await read(source);
+        const storedMeals = Array.isArray(result) ? result : result.meals;
+        const readFailed = !Array.isArray(result) && result.refreshFailed;
         const fallback = fallbackFor(source);
         const meals = storedMeals.length ? storedMeals : fallback;
         const usingFallback = !storedMeals.length && fallback.length > 0;
-        return current() ? { source, meals, refreshFailed: refreshFailed || usingFallback } : null;
+        return current() ? { source, meals, refreshFailed: refreshFailed || readFailed || usingFallback } : null;
       } catch (error) {
         if (!current()) return null;
         const meals = fallbackFor(source);
