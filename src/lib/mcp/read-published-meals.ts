@@ -1,10 +1,15 @@
 import {readPublishedMeals} from '../readPublishedMeals';
-import {mealRequest} from '../mealRequest';
-import {supabaseAnon} from './supabase';
+import {readMealFeed} from '../mealFeed';
+import {selectMealSource} from '../mealOverrides';
+import {addCalendarDays,calendarDate} from '../schoolTime';
+
 export const readToolMeals=(from:string,to:string)=>readPublishedMeals(from,to,async(start,end)=>{
-  // Lazy creation also lets a manual menu work without a database connection.
-  const {data,error}=await mealRequest(signal=>supabaseAnon().from('meals')
-    .select('id,date,meal_name,vegetarian_name,description').gte('date',start).lte('date',end).order('date',{ascending:true}).limit(200).abortSignal(signal));
-  if(error)throw error;
-  return data??[];
+  const meals=[];
+  for(let date=start;date<=end;){
+    const source=selectMealSource(calendarDate(date));
+    const result=await readMealFeed(source);
+    meals.push(...result.meals.filter(meal=>meal.date>=start&&meal.date<=end));
+    date=addCalendarDays(source.endDate,3);
+  }
+  return meals;
 });
