@@ -260,7 +260,7 @@ const Index = () => {
     }
   }, [displayMode, isPaused, scheduleMode]);
 
-  // Auto-refresh page every 10 minutes
+  // Auto-refresh page every 5 minutes
   useEffect(() => {
     // Via vakthunden i index.html: laddar bara om när servern svarar, så ett
     // kort nätverksavbrott inte lämnar skärmen på webbläsarens felsida.
@@ -268,7 +268,7 @@ const Index = () => {
       const safeReload = (window as unknown as { kioskSafeReload?: (reason: string) => void }).kioskSafeReload;
       if (safeReload) safeReload('schemalagd omladdning');
       else window.location.reload();
-    }, 10 * 60 * 1000);
+    }, 5 * 60 * 1000);
     return () => clearInterval(interval);
   }, []);
 
