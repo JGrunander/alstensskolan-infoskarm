@@ -47,8 +47,8 @@ const MealSchedule = () => {
       now: () => new Date(),
       refresh: async current => {
         try {
-          const { error } = await mealRequest(signal => supabase.functions.invoke('fetch-meals', { body: { week: current.week, year: current.year }, signal }),lifecycle.signal);
-          return !error;
+          const { data, error } = await mealRequest(signal => supabase.functions.invoke('fetch-meals', { body: { week: current.week, year: current.year }, signal }),lifecycle.signal);
+          return !error && data?.success !== false;
         } catch { return false; }
       },
       read: async current => {
