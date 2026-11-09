@@ -1,0 +1,34 @@
+import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const script=new URL('./preserve-lovable-assets.mjs',import.meta.url).pathname;
+const root=await mkdtemp(join(tmpdir(),'asset-migration-test-'));
+try {
+ await mkdir(join(root,'src/assets'),{recursive:true});
+ const png=Buffer.from([137,80,78,71,13,10,26,10,0,1,2,3]);
+ const pointer={asset_id:'1234-abcd',url:'/__l5e/assets-v1/1234-abcd/test.png',size:png.length};
+ const file=join(root,'src/assets/test.png.asset.json');
+ await writeFile(file,JSON.stringify(pointer));
+ await writeFile(join(root,'src/assets/local.png.asset.json'),JSON.stringify({url:'/images/already-local.png'}));
+ const preload=join(root,'mock.mjs');
+ await writeFile(preload,'globalThis.fetch=async()=>new Response(Buffer.from('+JSON.stringify([...png])+'),{headers:{"content-type":"image/png"}});');
+ let run=spawnSync(process.execPath,['--import',preload,script,root],{encoding:'utf8'});
+ assert.equal(run.status,0,run.stderr);
+ const saved=JSON.parse(await readFile(file,'utf8'));
+ assert.equal(saved.url,'/preserved-assets/1234-abcd/test.png');
+ assert.equal(saved.source_url,'https://alstensskolan-infoskarm.lovable.app/__l5e/assets-v1/1234-abcd/test.png');
+ assert.equal(saved.sha256.length,64);
+ assert.deepEqual(await readFile(join(root,'public',saved.url)),png);
+ run=spawnSync(process.execPath,[script,root,'--verify'],{encoding:'utf8'});
+ assert.equal(run.status,0,run.stderr);
+ run=spawnSync(process.execPath,['--import',preload,script,root],{encoding:'utf8'});
+ assert.equal(run.status,0,run.stderr);
+ assert.equal(JSON.parse(await readFile(file,'utf8')).sha256,saved.sha256);
+ await writeFile(file,JSON.stringify({...pointer,size:png.length+1}));
+ run=spawnSync(process.execPath,['--import',preload,script,root],{encoding:'utf8'});
+ assert.notEqual(run.status,0);
+ assert.deepEqual(JSON.parse(await readFile(file,'utf8')),{...pointer,size:png.length+1});
+ console.log('PASS: copy, original provenance, checksum, local-asset preservation, repeat run, verification, failure leaves pointer unchanged');
+} finally {await rm(root,{recursive:true,force:true});}

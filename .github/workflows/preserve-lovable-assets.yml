@@ -1,0 +1,43 @@
+name: Preserve Lovable image originals
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/preserve-lovable-assets.mjs
+      - .github/workflows/preserve-lovable-assets.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: preserve-lovable-assets
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Copy and validate all original images
+        run: |
+          node scripts/preserve-lovable-assets.test.mjs
+          node scripts/preserve-lovable-assets.mjs .
+          node scripts/preserve-lovable-assets.mjs . --verify
+      - run: npm ci --no-audit --no-fund
+      - name: Build using the preserved assets
+        run: npm run build
+      - name: Save verified originals without overwriting concurrent work
+        env:
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$EXPECTED_HEAD" || { echo "main changed; refusing to overwrite"; exit 1; }
+          git add public/preserved-assets src/assets
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Preserve original school images locally for Cloudflare"
+          git push origin HEAD:main
