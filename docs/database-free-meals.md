@@ -7,8 +7,8 @@ API: https://alstensskolan-matsedel-api.joakimgrunander.chatgpt.site/api/meals?y
 
 Tjänstens source repository är separat och hör till Sites-projekt
 appgprj_6af186b4ac04819196c01284e67d8fbd. Återanvänd detta projekt vid ändringar.
-Tjänsten är byggd och publicerad med privat åtkomst som standard. Anonym läsåtkomst
-måste aktiveras innan skärmens kod tas i drift; TV-apparaterna ska inte behöva logga in.
+Tjänsten är publicerad med anonym läsåtkomst, aktiverad på användarens begäran
+2026-11-09. Vecka 46 verifierades i webbläsare med fem daterade rätter.
 Tjänsten lämnar bara ut den offentliga matsedeln för den fasta skolan.
 
 Flöde: Skolmaten -> databasfri Worker med veckocache -> infoskärm.
@@ -20,6 +20,8 @@ API och klient validerar skola, vecka och varje datum. Klienten sparar en egen
 veckonycklad reserv när lagring är tillåten. En gammal veckas mat visas aldrig för
 nästa vecka. Nya försök sker automatiskt, och reservvisning märks i befintlig statusrad.
 
-Supabase används fortfarande av andra delar och de gamla MCP-verktygen. Den här
-ändringen gör enbart skärmens matsedel oberoende. Lovables koppling kan fortfarande
-blockera publiceringen av hela sidan medan Supabase-projektet är pausat.
+MCP-läsningen använder samma nya matsedelskälla. Supabase-pluginen är borttagen
+ur Vite och den sedan tidigare avstängda radarhooken konstruerar inte längre en
+Supabase-klient. Arkiverade klientfiler och funktionskällor behålls för historik.
+Lovables projektkoppling är separat från koden och kan fortfarande blockera
+publiceringen tills anslutningen kopplas bort i Lovables inställningar.
