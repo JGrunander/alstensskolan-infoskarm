@@ -178,7 +178,6 @@ const MealSchedule = () => {
         </>
       )}
 
-      {meals.length > 0 && (mealError || refreshFailed) && <p role="status" className="text-center text-sm text-muted-foreground">Matsedeln kunde inte uppdateras. Visar senast tillgängliga meny för denna vecka.</p>}
       {meals.length === 0 ? (
         <div className="text-center py-6">
           <p className="text-lg font-semibold text-foreground mb-1">{emptyMessage.title}</p>
