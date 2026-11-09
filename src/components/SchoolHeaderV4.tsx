@@ -6,7 +6,7 @@ import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import "./SchoolHeaderV4.css";
-import { getTvId, type TvId } from "@/lib/tvId";
+import { type TvId } from "@/lib/tvId";
 
 // Approved positions in the original map’s 1024 × 1536 coordinate system.
 const TV_MAP_POSITIONS: Record<TvId, { x: number; y: number }> = {
@@ -16,12 +16,15 @@ const TV_MAP_POSITIONS: Record<TvId, { x: number; y: number }> = {
 };
 
 function YouAreHereMarker() {
-  const { x, y } = TV_MAP_POSITIONS[getTvId()];
+  // A marker belongs only to an explicitly selected TV, never the main screen.
+  const tv = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("tv");
+  if (tv !== "1" && tv !== "2" && tv !== "3") return null;
+  const { x, y } = TV_MAP_POSITIONS[Number(tv) as TvId];
   return (
     <g aria-label="Du är här">
-      {/* Enlarged 10%, keeping the approved pin tip fixed at x/y. */}
-      <svg x={x - 43.45} y={y - 138.6} width="86.9" height="138.6" viewBox="0 0 113 180" overflow="visible">
-        <path fill="#ef2525" fillRule="evenodd"
+      {/* Match the orange pin size; keep the approved location at the pin tip. */}
+      <svg x={x - 56.5} y={y - 180} width="113" height="180" viewBox="0 0 113 180" overflow="visible" style={{ filter: "drop-shadow(0 0 8px #ff1428) drop-shadow(0 0 15px #ff1428)" }}>
+        <path fill="#ff1428" fillRule="evenodd"
           d="M56.5 0C25.3 0 0 25.3 0 56.5C0 85 56.5 180 56.5 180S113 85 113 56.5C113 25.3 87.7 0 56.5 0ZM56.5 22A33 33 0 1 1 56.5 88A33 33 0 1 1 56.5 22Z" />
       </svg>
     </g>
