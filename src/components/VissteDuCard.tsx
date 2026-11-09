@@ -23,6 +23,7 @@ export interface VissteDuEvent {
   enabled?: boolean;
   schoolDateOverride?: string | null;
   schoolMessage?: string | null;
+  showSchoolBanner?: boolean;
   schoolPriority?: number;
 }
 
@@ -478,7 +479,7 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
         <div className="visste-theme">{eventHeading(event, now)}</div>
         <p className="visste-fact">{event.fact}</p>
       </div>
-      {schoolDate && (
+      {schoolDate && event.showSchoolBanner !== false && (
         <div className="visste-school-banner" aria-label={`${observedLine(event)}${isSchoolToday ? ". Idag." : ""}`}>
           <SchoolCalendarIcon />
           <div className="visste-school-text">
