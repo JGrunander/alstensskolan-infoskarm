@@ -1,7 +1,7 @@
 import DateCardLayout from "./DateCardLayout";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useEffect, useId, useState } from "react";
-import year2026Frost from "@/assets/year-2026-frost.webp";
+import year2026Frost from "@/assets/year-2026-winter-sun.png";
 import blaklockaAsset from "@/assets/vecka39-blaklocka.png.asset.json";
 import maskrosAsset from "@/assets/vecka40-maskros.png.asset.json";
 import ljungAsset from "@/assets/vecka41-ljung.png.asset.json";

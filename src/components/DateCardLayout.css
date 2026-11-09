@@ -78,20 +78,8 @@
   .alsten-date__divider { height: 67%; }
 }
 
-/* Slightly enlarge the year only; a static warm light enters from the upper right. */
-.alsten-date__year { position: relative; isolation: isolate; }
+/* Slightly enlarge only the approved year artwork, without a lighting overlay. */
 .alsten-date__year img,
 .alsten-date__year .alsten-date__year-fallback {
   transform: scale(0.9);
-  filter: brightness(1.07) drop-shadow(2px 3px 5px rgb(244 188 88 / 18%));
-}
-.alsten-date__year::after {
-  content: "";
-  position: absolute;
-  inset: 8% 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 95% 5%, rgb(255 230 161 / 65%), transparent 52%),
-    linear-gradient(135deg, transparent 34%, rgb(255 244 204 / 36%) 47%, transparent 65%);
-  mix-blend-mode: screen;
 }
