@@ -28,3 +28,10 @@
 - Kontrollera Cloudflare-bygget och den faktiska Cloudflare-adressen för huvudvyn, ?tv=1, ?tv=2, ?tv=3 och /oversikt före påstående om att ändringar är live. Skilj mellan sparat i GitHub, byggt och verifierat publicerat.
 - Aktuella beställda ändringar ska levereras till Cloudflare: återställd matsedelslayout, C flyttad upp på kartan utan att flytta den röda nålen, fungerande fritidsschema på TV3 samt kontroll av Öppen scen i fredagsrotationen på alla tre TV-apparater. Denna lista anger omfattning, inte verifierad färdigstatus.
 - Användaren har begärt möjlighet till förhandsvisning i Cloudflare före publicering.
+
+## Visste du – godkänd bildstandard och datumlogik (2026-11-09)
+- Alla 30 teman använder illustrationIndex som stabil koppling till public/visste-du/illustrations.webp (6 kolumner × 5 rader). Behåll inbyggd SVG som reserv vid bildfel; text och datum är fortfarande vanlig dynamisk text, aldrig inbakade i bilden.
+- Ingen kategorietikett längst ned. Behåll glödlampa, Visste du?-rubrik, ljus bakgrund, grön ram och ämnesillustration.
+- Rubriken visar Imorgon när det är en kalenderdag kvar till observedDate och Idag på observedDate, enligt Europe/Stockholm. Övriga framtida dagar använder veckodag. Skolans uppmärksammandedatum är separat.
+- Kalenderremsan är explicit opt-in (showSchoolBanner === true), för utvalda skolrelevanta helgteman som uppmärksammas fredag. Vardagsteman är faktainformation och annonserar inte automatiskt en skolaktivitet. Behåll manuellt schoolDateOverride.
+- Ordinarie prioritering per skolvecka och undantaget vardag + helgtema ändras inte av illustrationerna. Konflikter ska inte rotera; alla 30 bilder är inte ett krav på att alla 30 teman visas.

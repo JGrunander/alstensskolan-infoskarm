@@ -51,7 +51,7 @@ describe('Automatic school observance dates', () => {
     expect(getVissteDuEvent(d('2026-10-23'),true)).toBeNull();
   });
   test('Official date stays in the title, the shifted school date stays in banner', () => {
-    expect(eventHeading(byTitle('FN-dagen'),d('2026-10-23'))).toBe('På lördag är det FN-dagen!');
+    expect(eventHeading(byTitle('FN-dagen'),d('2026-10-23'))).toBe('Imorgon är det FN-dagen!');
     expect(schoolDateForEvent(byTitle('FN-dagen'))).toBe('2026-10-23');
   });
 });

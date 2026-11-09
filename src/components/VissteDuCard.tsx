@@ -24,6 +24,7 @@ export interface VissteDuEvent {
   schoolDateOverride?: string | null;
   schoolMessage?: string | null;
   showSchoolBanner?: boolean;
+  illustrationIndex?: number;
   schoolPriority?: number;
 }
 
@@ -149,6 +150,7 @@ export function eventHeading(event: VissteDuEvent, date: Date): string {
   const key = stockholmDateKey(date);
   const theme = event.title.startsWith('Rocka sockorna') ? 'Rocka sockorna' : event.title;
   if (key === event.observedDate) return `Idag är det ${theme}!`;
+  if (shiftDays(key, 1) === event.observedDate) return `Imorgon är det ${theme}!`;
   if (key > event.observedDate) return `Tidigare i veckan var det ${theme}!`;
   return `På ${swedishWeekday(event.observedDate)} är det ${theme}!`;
 }
@@ -392,6 +394,28 @@ function ThemeIcon({ icon }: { icon: string }) {
   }
 }
 
+/** Stable event-to-art mapping; the native text and dates stay automatic. */
+function ThemeIllustration({ event }: { event: VissteDuEvent }) {
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const index = event.illustrationIndex;
+  if (index === undefined || index < 0 || index > 29 || failed) return <ThemeIcon icon={event.icon} />;
+  const src = "/visste-du/illustrations.webp";
+  const column = index % 6;
+  const row = Math.floor(index / 6);
+  return (
+    <span className="visste-illustration">
+      {!ready && <ThemeIcon icon={event.icon} />}
+      <span className="visste-illustration-sprite" style={{
+        backgroundImage: ready ? `url("${src}")` : undefined,
+        backgroundPosition: `${column * 20}% ${row * 25}%`,
+      }} />
+      <img className="visste-illustration-loader" src={src} alt="" aria-hidden="true"
+        onLoad={() => setReady(true)} onError={() => setFailed(true)} />
+    </span>
+  );
+}
+
 // Refreshes even if the information screen is left open over midnight.
 function useStockholmDateKey(date?: Date): string {
   const [key, setKey] = useState(() => stockholmDateKey(date ?? new Date()));
@@ -484,10 +508,10 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
         <div className="visste-theme">{eventHeading(event, now)}</div>
         <div className="visste-story">
           <p className="visste-fact">{event.fact}</p>
-          <div className="visste-decor" role="img" aria-label={`Symbol för ${event.title}`}><ThemeIcon icon={event.icon} /></div>
+          <div className="visste-decor" role="img" aria-label={`Symbol för ${event.title}`}><ThemeIllustration event={event} /></div>
         </div>
       </div>
-      {schoolDate && event.showSchoolBanner !== false && (
+      {schoolDate && event.showSchoolBanner === true && (
         <div className="visste-school-banner" aria-label={`${observedLine(event)}${isSchoolToday ? ". Idag." : ""}`}>
           <SchoolCalendarIcon />
           <div className="visste-school-text">

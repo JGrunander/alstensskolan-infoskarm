@@ -19,7 +19,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 100
+    "schoolPriority": 100,
+    "illustrationIndex": 0,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2026-11-10",
@@ -42,7 +44,8 @@
     "schoolDateOverride": null,
     "schoolMessage": null,
     "schoolPriority": 78,
-    "showSchoolBanner": false
+    "showSchoolBanner": false,
+    "illustrationIndex": 1
   },
   {
     "displayDate": "2026-11-16",
@@ -64,7 +67,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 86
+    "schoolPriority": 86,
+    "illustrationIndex": 2,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2026-11-19",
@@ -86,7 +91,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 60
+    "schoolPriority": 60,
+    "illustrationIndex": 3,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2026-11-20",
@@ -108,7 +115,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 99
+    "schoolPriority": 99,
+    "illustrationIndex": 4,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2026-12-03",
@@ -130,7 +139,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 98
+    "schoolPriority": 98,
+    "illustrationIndex": 5,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2026-12-10",
@@ -152,7 +163,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 96
+    "schoolPriority": 96,
+    "illustrationIndex": 6,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2026-12-10",
@@ -174,7 +187,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 95
+    "schoolPriority": 95,
+    "illustrationIndex": 7,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2026-12-11",
@@ -196,7 +211,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 100
+    "schoolPriority": 100,
+    "illustrationIndex": 8,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-01-27",
@@ -218,7 +235,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 99
+    "schoolPriority": 99,
+    "illustrationIndex": 9,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-02-05",
@@ -240,7 +259,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 96
+    "schoolPriority": 96,
+    "illustrationIndex": 10,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-02-09",
@@ -262,7 +283,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 91
+    "schoolPriority": 91,
+    "illustrationIndex": 11,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-02-11",
@@ -284,7 +307,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 93
+    "schoolPriority": 93,
+    "illustrationIndex": 12,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-02-12",
@@ -306,7 +331,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 88
+    "schoolPriority": 88,
+    "illustrationIndex": 13,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-02-19",
@@ -328,7 +355,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 97
+    "schoolPriority": 97,
+    "illustrationIndex": 14,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-03-08",
@@ -350,7 +379,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 93
+    "schoolPriority": 93,
+    "illustrationIndex": 15,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-03-12",
@@ -372,7 +403,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 95
+    "schoolPriority": 95,
+    "illustrationIndex": 16,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-03-19",
@@ -394,7 +427,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 100
+    "schoolPriority": 100,
+    "illustrationIndex": 17,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-03-22",
@@ -416,7 +451,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 94
+    "schoolPriority": 94,
+    "illustrationIndex": 18,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-03-25",
@@ -438,7 +475,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 80
+    "schoolPriority": 80,
+    "illustrationIndex": 19,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-04-02",
@@ -460,7 +499,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 98
+    "schoolPriority": 98,
+    "illustrationIndex": 20,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-04-07",
@@ -482,7 +523,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 90
+    "schoolPriority": 90,
+    "illustrationIndex": 21,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-04-22",
@@ -504,7 +547,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 95
+    "schoolPriority": 95,
+    "illustrationIndex": 22,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-04-23",
@@ -526,7 +571,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 99
+    "schoolPriority": 99,
+    "illustrationIndex": 23,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-04-30",
@@ -548,7 +595,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 86
+    "schoolPriority": 86,
+    "illustrationIndex": 24,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-05-21",
@@ -570,7 +619,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 99
+    "schoolPriority": 99,
+    "illustrationIndex": 25,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-05-21",
@@ -592,7 +643,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 96
+    "schoolPriority": 96,
+    "illustrationIndex": 26,
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-06-04",
@@ -614,7 +667,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 100
+    "schoolPriority": 100,
+    "illustrationIndex": 27,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-06-04",
@@ -636,7 +691,9 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 97
+    "schoolPriority": 97,
+    "illustrationIndex": 28,
+    "showSchoolBanner": true
   },
   {
     "displayDate": "2027-06-08",
@@ -658,6 +715,8 @@
     "enabled": true,
     "schoolDateOverride": null,
     "schoolMessage": null,
-    "schoolPriority": 85
+    "schoolPriority": 85,
+    "illustrationIndex": 29,
+    "showSchoolBanner": false
   }
 ]

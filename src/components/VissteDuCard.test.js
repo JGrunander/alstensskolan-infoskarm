@@ -44,7 +44,7 @@ describe('Automatic school observance dates', () => {
     expect(getVissteDuEvent(d('2026-10-23'),true)).toBeNull();
   });
   test('Official date stays in the title, the shifted school date stays in banner', () => {
-    expect(eventHeading(byTitle('FN-dagen'),d('2026-10-23'))).toBe('På lördag är det FN-dagen!');
+    expect(eventHeading(byTitle('FN-dagen'),d('2026-10-23'))).toBe('Imorgon är det FN-dagen!');
     expect(schoolDateForEvent(byTitle('FN-dagen'))).toBe('2026-10-23');
   });
 });
@@ -109,5 +109,32 @@ describe('A maximum of one weekday event per week; weekend Friday exception', ()
         expect(new Date(`${selections[1].schoolDate}T12:00:00Z`).getUTCDay()).toBe(5);
       }
     }
+  });
+});
+
+describe('Relative headlines and approved illustrations', () => {
+  test('Science changes from weekday to tomorrow to today and disappears afterwards', () => {
+    const event=byTitle('Världsdagen för vetenskap');
+    expect(eventHeading(event,d('2026-11-08'))).toBe('På tisdag är det Världsdagen för vetenskap!');
+    expect(eventHeading(event,d('2026-11-09'))).toBe('Imorgon är det Världsdagen för vetenskap!');
+    expect(eventHeading(event,d('2026-11-10'))).toBe('Idag är det Världsdagen för vetenskap!');
+    expect(getVissteDuEvent(d('2026-11-11'))).toBeNull();
+  });
+  test('Tomorrow and today switch at Stockholm midnight in winter', () => {
+    const event=byTitle('Världsdagen för vetenskap');
+    expect(eventHeading(event,new Date('2026-11-09T22:59:59Z'))).toBe('Imorgon är det Världsdagen för vetenskap!');
+    expect(eventHeading(event,new Date('2026-11-09T23:00:00Z'))).toBe('Idag är det Världsdagen för vetenskap!');
+  });
+  test('Only weekend themes announce school observance; each event has its own artwork', () => {
+    expect(events.length).toBe(30);
+    expect(new Set(events.map(e=>e.illustrationIndex)).size).toBe(30);
+    for(const event of events) {
+      const dow=d(event.observedDate).getUTCDay();
+      expect(event.showSchoolBanner).toBe(dow===0||dow===6);
+    }
+    expect(byTitle('FN-dagen').illustrationIndex).toBe(0);
+    expect(byTitle('Världsdagen för vetenskap').illustrationIndex).toBe(1);
+    expect(byTitle('Rocka sockorna – Världsdagen för Downs syndrom').illustrationIndex).toBe(17);
+    expect(byTitle('Världshavsdagen').illustrationIndex).toBe(29);
   });
 });
