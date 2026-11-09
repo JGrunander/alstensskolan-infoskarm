@@ -84,6 +84,9 @@ export default function SchoolHeaderV4() {
         <rect x="40" y="505" width="520" height="150" fill="black" />
         <text x="50" y="580" fill="#ff8a00" fontFamily="Arial, sans-serif" fontWeight="900" fontSize="84" textLength="480" lengthAdjust="spacingAndGlyphs">EXPEDITION</text>
         <text x="52" y="646" fill="white" fontFamily="Arial, sans-serif" fontWeight="900" fontSize="65" textLength="390" lengthAdjust="spacingAndGlyphs">(MARKPLAN)</text>
+        {/* Flytta C ovanför TV3-nålen; behåll nålens godkända koordinater. */}
+        <rect x="870" y="280" width="80" height="100" fill="black" />
+        <text x="908" y="300" textAnchor="middle" fill="white" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="84">C</text>
         <YouAreHereMarker />
       </svg>
       <div className="absolute left-0 right-0 pt-4 md:pt-6 2xl:pt-8 pb-0 px-4 md:px-6 2xl:px-8 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end" style={{ bottom: "-5mm" }}>
