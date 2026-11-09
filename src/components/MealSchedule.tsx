@@ -196,7 +196,7 @@ const MealSchedule = () => {
                   IDAG
                 </span>
               </div>
-              <h3 className="text-[1.815rem] 2xl:text-[2.255rem] font-bold text-foreground leading-[1.15] line-clamp-2">
+              <h3 className="text-[2.65rem] 2xl:text-[3.2rem] font-bold text-foreground leading-[1.15] line-clamp-2">
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
@@ -207,11 +207,11 @@ const MealSchedule = () => {
 
           <div className="flex flex-col gap-2 flex-1">
             {[...(tomorrowMeal ? [tomorrowMeal] : []), ...futureMeals].map((meal) => (
-              <div key={meal.id} className="flex-1 py-2.5 2xl:py-3 px-3.5 rounded-lg border bg-muted/30 border-border flex flex-col justify-center">
+              <div key={meal.id} className="py-1.5 2xl:py-2 px-3.5 rounded-lg border bg-muted/30 border-border flex flex-col justify-center">
                 <span className="text-base 2xl:text-lg font-semibold uppercase text-muted-foreground block">
                   {formatDate(meal.date)}
                 </span>
-                <h3 className="text-[1.3125rem] 2xl:text-[1.575rem] font-semibold text-foreground leading-snug line-clamp-1">
+                <h3 className="text-[1.1rem] 2xl:text-[1.25rem] font-semibold text-foreground leading-snug line-clamp-1">
                   {meal.meal_name}
                 </h3>
               </div>
@@ -251,7 +251,7 @@ const MealSchedule = () => {
                   IDAG
                 </span>
               </div>
-              <h3 className={`${fridayCompact ? 'text-[2.072rem] 2xl:text-[2.576rem]' : 'text-[1.85rem] 2xl:text-[2.3rem] line-clamp-2'} font-bold text-foreground leading-[1.1] break-words`}>
+              <h3 className={`${fridayCompact ? 'text-[2.8rem] 2xl:text-[3.4rem]' : 'text-[2.65rem] 2xl:text-[3.2rem] line-clamp-2'} font-bold text-foreground leading-[1.1] break-words`}>
                 {todayMeal.meal_name}
               </h3>
               {todayMeal.description && (
@@ -262,7 +262,7 @@ const MealSchedule = () => {
 
           {/* Tomorrow's meal - same compact size as future days */}
           {tomorrowMeal && (
-            <div className="py-3 2xl:py-4 px-2 2xl:px-3 rounded-lg border bg-muted/40 border-border">
+            <div className="py-1.5 2xl:py-2 px-2 2xl:px-3 rounded-lg border bg-muted/40 border-border">
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-xs 2xl:text-sm font-semibold uppercase text-muted-foreground">
                   {formatDate(tomorrowMeal.date)}
@@ -271,7 +271,7 @@ const MealSchedule = () => {
                   IMORGON
                 </span>
               </div>
-              <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
+              <h3 className="text-lg 2xl:text-xl font-semibold text-foreground leading-snug">
                 {tomorrowMeal.meal_name}
               </h3>
               {tomorrowMeal.description && (
@@ -282,11 +282,11 @@ const MealSchedule = () => {
 
           {/* Future meals - same compact style */}
           {futureMeals.map((meal) => (
-            <div key={meal.id} className="py-3 2xl:py-4 px-2 2xl:px-3 rounded-lg border bg-muted/30 border-border">
+            <div key={meal.id} className="py-1.5 2xl:py-2 px-2 2xl:px-3 rounded-lg border bg-muted/30 border-border">
               <span className="text-xs font-semibold uppercase text-muted-foreground block mb-1">
                 {formatDate(meal.date)}
               </span>
-              <h3 className="text-xl 2xl:text-2xl font-semibold text-foreground">
+              <h3 className="text-lg 2xl:text-xl font-semibold text-foreground leading-snug">
                 {meal.meal_name}
               </h3>
               {meal.description && (
@@ -306,7 +306,7 @@ const MealSchedule = () => {
                   <span className="text-xs mb-0.5 font-semibold uppercase text-muted-foreground block">
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <p className={`${fridayCompact ? 'text-[0.98rem] leading-[1.4286] break-words' : 'text-sm line-clamp-2'} font-medium text-foreground`}>
+                  <p className={`${fridayCompact ? 'text-sm leading-snug break-words' : 'text-xs 2xl:text-sm line-clamp-2'} font-medium text-foreground`}>
                     {meal.meal_name}
                   </p>
                 </div>
