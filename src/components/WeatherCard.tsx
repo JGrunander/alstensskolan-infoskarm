@@ -355,7 +355,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
   const feels = useFitScale(feelsEm, feelsText, room);
   return (
     <div ref={colRef} className="weather-summary-v2 relative flex-1 min-w-0 flex flex-col items-center">
-      {label === "Idag" && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
+      {label === "Nu" && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
       <span className="shrink-0 rounded-full px-[0.8em] py-[0.15em] text-[2.43705em] font-bold leading-tight text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}{day.period && <span className="ml-[0.4em] text-[0.65em] whitespace-nowrap">{day.period}</span>}</span>
       <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
@@ -528,10 +528,10 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}
-      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Idag avser aktuell modellprognos; Imorgon avser kl 08–17 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. Dagens ikon följer huvudkällans väderkod. Radar och risk visas separat. Ingen lokal markobservation.`}>
+      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Nu avser aktuell modellprognos; Imorgon avser kl 08–17 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. Dagens ikon följer huvudkällans väderkod. Radar och risk visas separat. Ingen lokal markobservation.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
-          <DayColumn large={large && !compact} label="Idag" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />
+          <DayColumn large={large && !compact} label="Nu" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />
           <div className="w-px bg-border shrink-0" />
           <DayColumn large={large && !compact} label="Imorgon" day={{...weather.tomorrow, description:weather.tomorrow.periodDescription ?? weather.tomorrow.description}} icon={tomorrowIcon} />
         </div>
