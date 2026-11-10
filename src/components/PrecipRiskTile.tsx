@@ -3,7 +3,7 @@ import type { RadarView } from './nowcastRadar.mjs';
 import { useLayoutEffect, useRef, useState } from 'react';
 import './PrecipRiskTile.css';
 
-const TITLE_EM = 1.38573666; // 40% larger for the short heading; fitting still protects tile bounds.
+const TITLE_EM = 1.524310326; // Short heading enlarged by another 10%; fitting still protects tile bounds.
 
 export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;forecast: RiskView;radar?: RadarView}) {
   const bodyRef=useRef<HTMLDivElement>(null);
