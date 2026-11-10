@@ -142,14 +142,14 @@ const MealSchedule = () => {
   const easter = isEasterDay();
 
   return (
-    <div className={`px-6 2xl:px-8 pt-[calc(0.25rem-0.75mm)] pb-2 2xl:pb-2 w-full h-full border-t relative z-20 flex flex-col overflow-hidden ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
+    <div className={`px-6 2xl:px-8 pt-[calc(0.125rem-0.375mm)] pb-2 2xl:pb-2 w-full h-full border-t relative z-20 flex flex-col overflow-hidden ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
       <div className="flex items-center gap-4 relative">
         <div className={`p-[0.6rem] rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
           <UtensilsCrossed className={`w-8 h-8 2xl:w-[2.4rem] 2xl:h-[2.4rem] ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
         <div>
-          <h2 className={`text-[1.84rem] 2xl:text-[2.32rem] font-extrabold tracking-tight whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
-          <p className="text-foreground/90 text-[1.08rem] leading-[1.68rem] 2xl:text-[1.2rem] 2xl:leading-[1.68rem] font-medium" style={{ marginTop: '-2.4mm', marginLeft: '0.8mm' }}>Måndagar till Fredagar</p>
+          <h2 className={`text-[1.84rem] 2xl:text-[2.32rem] font-extrabold tracking-tight leading-[1.3] whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
+          <p className="text-foreground/90 text-[1.08rem] leading-[1.5rem] 2xl:text-[1.2rem] 2xl:leading-[1.5rem] font-medium" style={{ marginTop: '-2.4mm', marginLeft: '0.8mm' }}>Måndagar till Fredagar</p>
         </div>
         {source.week === 9 && (
           <div className="absolute left-1/2 -translate-x-1/2" style={{ marginTop: '-3mm' }}>
@@ -185,7 +185,7 @@ const MealSchedule = () => {
         </div>
       ) : isMonday() ? (
         /* Monday: Today big, rest of the week smaller below */
-        <div className="flex flex-col gap-3 flex-1 pb-2" style={{ marginTop: '0.5mm' }}>
+        <div className="flex flex-col gap-3 flex-1 pb-2" style={{ marginTop: '0.25mm' }}>
           {todayMeal && (
             <div className={`py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
               <div className="flex items-center gap-2 mb-1">
@@ -239,7 +239,7 @@ const MealSchedule = () => {
           const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
           const fridayCompact = isFridayCompactMeals(calendarDate(todayDate).getUTCDay(), Boolean(todayMeal), pastMeals.length, !noUpcoming);
           return (
-        <div className="space-y-2 pb-0" style={{ marginTop: '0.5mm' }}>
+        <div className="space-y-2 pb-0" style={{ marginTop: '0.25mm' }}>
           {/* Today's meal - same size as normal weeks */}
           {todayMeal && (
             <div className={`${fridayCompact ? 'py-[1.125rem] 2xl:py-6 px-2 2xl:px-3' : noUpcoming ? 'py-3 2xl:py-4 px-2 2xl:px-3' : 'py-2 2xl:py-3 px-2 2xl:px-3'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
