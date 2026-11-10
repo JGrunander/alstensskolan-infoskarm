@@ -142,8 +142,8 @@ const MealSchedule = () => {
   const easter = isEasterDay();
 
   return (
-    <div className={`px-6 2xl:px-8 pt-4 2xl:pt-4 pb-2 2xl:pb-2 w-full h-full border-t relative z-20 flex flex-col overflow-hidden ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
-      <div className="flex items-center gap-4 relative" style={{ marginTop: '-3mm' }}>
+    <div className={`px-6 2xl:px-8 pt-[calc(0.5rem-1.5mm)] pb-2 2xl:pb-2 w-full h-full border-t relative z-20 flex flex-col overflow-hidden ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
+      <div className="flex items-center gap-4 relative">
         <div className={`p-[0.6rem] rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
           <UtensilsCrossed className={`w-8 h-8 2xl:w-[2.4rem] 2xl:h-[2.4rem] ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
@@ -185,7 +185,7 @@ const MealSchedule = () => {
         </div>
       ) : isMonday() ? (
         /* Monday: Today big, rest of the week smaller below */
-        <div className="flex flex-col gap-3 flex-1 pb-2" style={{ marginTop: '2mm' }}>
+        <div className="flex flex-col gap-3 flex-1 pb-2" style={{ marginTop: '1mm' }}>
           {todayMeal && (
             <div className={`py-3 2xl:py-4 px-3 2xl:px-4 rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
               <div className="flex items-center gap-2 mb-1">
@@ -239,7 +239,7 @@ const MealSchedule = () => {
           const noUpcoming = !tomorrowMeal && futureMeals.length === 0;
           const fridayCompact = isFridayCompactMeals(calendarDate(todayDate).getUTCDay(), Boolean(todayMeal), pastMeals.length, !noUpcoming);
           return (
-        <div className="space-y-2 pb-0" style={{ marginTop: '2mm' }}>
+        <div className="space-y-2 pb-0" style={{ marginTop: '1mm' }}>
           {/* Today's meal - same size as normal weeks */}
           {todayMeal && (
             <div className={`${fridayCompact ? 'py-[1.125rem] 2xl:py-6 px-2 2xl:px-3' : noUpcoming ? 'py-3 2xl:py-4 px-2 2xl:px-3' : 'py-2 2xl:py-3 px-2 2xl:px-3'} rounded-xl border-2 shadow-md ${easter ? 'bg-yellow-100/60 border-yellow-400' : 'bg-primary/10 border-primary'}`}>
