@@ -144,12 +144,12 @@ const MealSchedule = () => {
   return (
     <div className={`px-6 2xl:px-8 pt-4 2xl:pt-4 pb-2 2xl:pb-2 w-full h-full border-t relative z-20 flex flex-col overflow-hidden ${easter ? 'bg-yellow-50/80 border-yellow-300' : 'bg-card border-border'}`}>
       <div className="flex items-center gap-4 relative" style={{ marginTop: '-3mm' }}>
-        <div className={`p-3 rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
-          <UtensilsCrossed className={`w-10 h-10 2xl:w-12 2xl:h-12 ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
+        <div className={`p-[0.6rem] rounded-2xl shadow-sm ${easter ? 'bg-yellow-400/20' : 'bg-primary/15'}`}>
+          <UtensilsCrossed className={`w-8 h-8 2xl:w-[2.4rem] 2xl:h-[2.4rem] ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
         <div>
-          <h2 className={`text-[2.3rem] 2xl:text-[2.9rem] font-extrabold tracking-tight whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
-          <p className="text-foreground/90 text-lg 2xl:text-xl font-medium" style={{ marginTop: '-3mm', marginLeft: '1mm' }}>Måndagar till Fredagar</p>
+          <h2 className={`text-[1.84rem] 2xl:text-[2.32rem] font-extrabold tracking-tight whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
+          <p className="text-foreground/90 text-[0.9rem] leading-[1.4rem] 2xl:text-base 2xl:leading-[1.4rem] font-medium" style={{ marginTop: '-2.4mm', marginLeft: '0.8mm' }}>Måndagar till Fredagar</p>
         </div>
         {source.week === 9 && (
           <div className="absolute left-1/2 -translate-x-1/2" style={{ marginTop: '-3mm' }}>
