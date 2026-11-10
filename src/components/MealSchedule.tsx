@@ -149,7 +149,7 @@ const MealSchedule = () => {
         </div>
         <div>
           <h2 className={`text-[1.84rem] 2xl:text-[2.32rem] font-extrabold tracking-tight whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
-          <p className="text-foreground/90 text-[0.9rem] leading-[1.4rem] 2xl:text-base 2xl:leading-[1.4rem] font-medium" style={{ marginTop: '-2.4mm', marginLeft: '0.8mm' }}>Måndagar till Fredagar</p>
+          <p className="text-foreground/90 text-[1.08rem] leading-[1.68rem] 2xl:text-[1.2rem] 2xl:leading-[1.68rem] font-medium" style={{ marginTop: '-2.4mm', marginLeft: '0.8mm' }}>Måndagar till Fredagar</p>
         </div>
         {source.week === 9 && (
           <div className="absolute left-1/2 -translate-x-1/2" style={{ marginTop: '-3mm' }}>
