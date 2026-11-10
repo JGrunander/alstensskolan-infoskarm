@@ -9,7 +9,7 @@ export declare function isWeatherFresh(updatedAtMs:number|undefined,nowMs:number
 export declare function parseWeatherResponse(json:unknown,receivedAtMs:number):{
   precipitationToday?:import('./todayPrecip.mjs').TodayPrecip|null;
   today:{temperature:number;feelsLike:number;weatherCode:number};
-  tomorrow:{temperature:number;feelsLike:number;weatherCode:number};
+  tomorrow:import('./schoolDayForecast.mjs').SchoolDayForecast;
   extras?:{wind:number|null;windRaw?:number;windDir:number;humidity:number};
   source:string;forecastTime:string;forecastAtMs:number;receivedAtMs:number;
 };

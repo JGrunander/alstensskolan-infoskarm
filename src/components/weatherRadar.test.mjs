@@ -4,7 +4,7 @@ import {parseWeatherResponse,reconcileCurrentCode,isWeatherFresh,weatherForecast
 import {parseRisk,describeRisk,kindFor,riskUrl} from './precipRisk.mjs';
 const H=3600000;
 const now=Date.parse('2026-10-22T13:52:00Z'); // 15:52 Stockholm
-function weather(){return {current:{time:Date.parse('2026-10-22T13:45:00Z')/1000,temperature_2m:12.4,apparent_temperature:10.2,weather_code:3,precipitation:.12,rain:.12,showers:0,snowfall:0,wind_speed_10m:3.4,wind_direction_10m:215,relative_humidity_2m:82},hourly:{time:[Date.parse('2026-10-23T10:00:00Z')/1000],temperature_2m:[13.6],apparent_temperature:[11.9],weather_code:[61]}};}
+function weather(){return {current:{time:Date.parse('2026-10-22T13:45:00Z')/1000,temperature_2m:12.4,apparent_temperature:10.2,weather_code:3,precipitation:.12,rain:.12,showers:0,snowfall:0,wind_speed_10m:3.4,wind_direction_10m:215,relative_humidity_2m:82},hourly:{time:Array.from({length:10},(_,i)=>Date.parse('2026-10-23T06:00:00Z')/1000+i*3600),temperature_2m:Array(10).fill(13.6),apparent_temperature:Array(10).fill(11.9),weather_code:Array(10).fill(61)}};}
 test('current cloud-only source code remains unchanged despite current precipitation',()=>{
  const d=parseWeatherResponse(weather(),now);
  assert.equal(d.today.weatherCode,3);assert.equal(d.tomorrow.weatherCode,61);

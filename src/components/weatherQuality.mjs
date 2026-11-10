@@ -1,3 +1,4 @@
+import { summarizeSchoolDay } from './schoolDayForecast.mjs';
 import { sumTodayPrecip, normalizeUnixWeather } from './todayPrecip.mjs';
 /* Ålstensskolan — coordinated *model forecast*, not a rain gauge or radar measurement. */
 export const SCHOOL_LOCATION = Object.freeze({ latitude: 59.32578, longitude: 17.957518 });
@@ -53,11 +54,8 @@ export function parseWeatherResponse(json, receivedAtMs) {
   const stamp=c.time.slice(0,16);
   const currCode=reconcileCurrentCode(c.weather_code);
   if (!hasNumber(c.temperature_2m) || !hasNumber(c.apparent_temperature) || currCode===null) throw Error('Ofullständigt nuväder');
-  const target=`${tomorrowLocalDate(receivedAtMs)}T12:00`;
-  const ix=h.time.findIndex(s=>s===target || s?.slice(0,16)===target);
-  if (ix===-1 || ![h.temperature_2m?.[ix],h.apparent_temperature?.[ix]].every(hasNumber) || !VALID_WMO.has(h.weather_code?.[ix])) throw Error('Ingen giltig morgonprognos kl 12');
   const today={temperature:Math.round(c.temperature_2m),feelsLike:Math.round(c.apparent_temperature),weatherCode:currCode};
-  const tomorrow={temperature:Math.round(h.temperature_2m[ix]),feelsLike:Math.round(h.apparent_temperature[ix]),weatherCode:h.weather_code[ix]};
+  const tomorrow=summarizeSchoolDay(h.time.map((time,i)=>({time,temperature:h.temperature_2m?.[i],feelsLike:h.apparent_temperature?.[i],weatherCode:h.weather_code?.[i]})),tomorrowLocalDate(receivedAtMs));
   const wind=hasNumber(c.wind_speed_10m)&&c.wind_speed_10m>=0?Math.round(c.wind_speed_10m):null;
   const extras=hasNumber(c.wind_direction_10m) && c.wind_direction_10m>=0 && c.wind_direction_10m<=360 && hasNumber(c.relative_humidity_2m) && c.relative_humidity_2m>=0 && c.relative_humidity_2m<=100 ?
     {wind,windRaw:wind===null?undefined:c.wind_speed_10m,windDir:c.wind_direction_10m,humidity:Math.round(c.relative_humidity_2m)} : undefined;
