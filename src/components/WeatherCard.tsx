@@ -158,7 +158,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
 type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number };
 // Legacy: getNowcast above is kept for older tests only; "Väder 1h framåt" uses usePrecipForecast.
 
-const WEATHER_CACHE_KEY = `weather_v6_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const WEATHER_CACHE_KEY = `weather_v7_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 
 const saveWeatherCache = (data: WeatherData) => {
   try {
@@ -220,7 +220,7 @@ const fetchFromOpenMeteo = async (): Promise<WeatherData> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
-    const response = await fetch(weatherForecastUrl(), {signal: controller.signal});
+    const response = await fetch(weatherForecastUrl(), {signal: controller.signal, cache: 'no-store'});
     if (!response.ok) throw new Error('Open-Meteo HTTP ' + response.status);
     const parsed = parseWeatherResponse(await response.json(), Date.now());
     return {
@@ -235,7 +235,7 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
-    const response = await fetch(smhiForecastUrl(), {signal: controller.signal});
+    const response = await fetch(smhiForecastUrl(), {signal: controller.signal, cache: 'no-store'});
     if (!response.ok) throw new Error(`SMHI HTTP ${response.status}`);
     const parsed = parseSmhiSnow(await response.json(), Date.now());
     return {...parsed,

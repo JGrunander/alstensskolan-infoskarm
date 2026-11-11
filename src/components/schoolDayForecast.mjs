@@ -28,5 +28,5 @@ export function summarizeSchoolDay(rows, date) {
     temperatureMin:Math.round(Math.min(...temps)),temperatureMax:Math.round(Math.max(...temps)),
     feelsLikeMin:Math.round(Math.min(...feels)),feelsLikeMax:Math.round(Math.max(...feels)),
     period:'08–17',periodDate:date,
-    periodDescription:wetRows.length && wetRows.length<selected.length?'Tidvis '+labels[code].toLocaleLowerCase('sv-SE'):labels[code]};
+    periodDescription:wetRows.length && wetRows.length<selected.length?labels[code]+' och uppehåll':labels[code]};
 }

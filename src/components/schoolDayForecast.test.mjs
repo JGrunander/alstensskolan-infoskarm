@@ -10,7 +10,7 @@ test('only 08 through 17 determine ranges, including both endpoints',()=>{
  assert.equal(d.temperatureMin,3);assert.equal(d.temperatureMax,12);
  assert.equal(d.feelsLikeMin,1);assert.equal(d.feelsLikeMax,10);
  assert.equal(d.period,'08–17');assert.equal(d.periodDate,date);
- assert.equal(d.weatherCode,61);assert.equal(d.periodDescription,'Tidvis regn');
+ assert.equal(d.weatherCode,61);assert.equal(d.periodDescription,'Regn och uppehåll');
 });
 test('all dry hours preserve most common source symbol; equal ranges collapse in display',()=>{
  const r=rows().map(x=>({...x,temperature:4,feelsLike:2,weatherCode:2}));
