@@ -16,11 +16,11 @@ export function parseRisk(json,receivedAtMs,location=SCHOOL_LOCATION){
   if(json.hourly_units?.precipitation_probability!=='%'||json.hourly_units?.time!=='unixtime')throw Error('Fel enhet');
   if(!Array.isArray(h.precipitation_probability)||h.precipitation_probability.length!==h.time.length)throw Error('Risk saknas');
   const field=(k,u)=>Array.isArray(h[k])&&h[k].length===h.time.length&&json.hourly_units?.[k]===u?h[k]:[];
-  const rain=field('rain','mm'),showers=field('showers','mm'),snow=field('snowfall','cm'),codes=field('weather_code','wmo code'),temperatures=field('temperature_2m','°C');
+  const total=field('precipitation','mm'),rain=field('rain','mm'),showers=field('showers','mm'),snow=field('snowfall','cm'),codes=field('weather_code','wmo code'),temperatures=field('temperature_2m','°C');
   const slots=h.time.map((t,i)=>{
     if(!num(t))throw Error('Ogiltig tid');
     // Open-Meteo hourly precipitation probability belongs to the PRECEDING hour.
-    return {startMs:t*1000-HOUR_MS,endMs:t*1000,probability:h.precipitation_probability[i],rain:rain[i],showers:showers[i],snow:snow[i],code:codes[i],temperature:temperatures[i]};
+    return {startMs:t*1000-HOUR_MS,endMs:t*1000,probability:h.precipitation_probability[i],precipitation:total[i],rain:rain[i],showers:showers[i],snow:snow[i],code:codes[i],temperature:temperatures[i]};
   });
   for(let i=1;i<slots.length;i++) if(slots[i].startMs!==slots[i-1].endMs)throw Error('Prognoslucka');
   return {version:4,source:'open-meteo-hourly',receivedAtMs,location:{...location},slots};
@@ -90,8 +90,21 @@ export function describeRisk(data,nowMs,location=SCHOOL_LOCATION){
   const kind=maximum<=5?'generic':kinds.has('hail')?'hail':kinds.has('mixed')||(kinds.has('rain')&&kinds.has('snow'))?'mixed':kinds.has('snow')?'snow':kinds.has('rain')?'rain':'generic';
   const estimated=maximum>5&&kind!=='hail'&&resolved.some(s=>s.estimated);
   const level=maximum<30?'low':maximum<60?'medium':'high';
-  const prefix={low:'Låg risk',medium:'Medel risk',high:'Hög risk'}[level];
+  const prefix={low:'Liten risk',medium:'Medel risk',high:'Hög risk'}[level];
   const text=`${prefix} för ${labels[kind] || 'nederbörd'}`;
-  return {percent: maximum>0&&maximum<1?'<1':Math.round(maximum),level,kind,text,estimated,basis:'',
+  const amounts=slots.map(s=>s.precipitation);
+  const outlook=amounts.every(amount)?amounts.every(n=>n>=0.1)?'wet':amounts.every(n=>n<0.1)?'dry':'mixed':'unknown';
+  return {outlook,percent: maximum>0&&maximum<1?'<1':Math.round(maximum),level,kind,text,estimated,basis:'',
     detail:`Bedömning för närmaste timmen. Klassning från högsta sannolikheten i de hela prognostimmar som överlappar kommande 60 minuter. Det är INTE en uppmätt lokal nederbörd, en exakt sannolikhet för ett rullande 60-minutersintervall eller en observation. Modelltrösklar: under 30 % låg, 30 till under 60 % medel, från 60 % hög. Vid 0–5 % visas nederbörd; över 5 % används prognosens typ i första hand; annars en temperaturbaserad reservbedömning för samma prognostimme (−1/+1 °C-gränser). Saknas giltig temperatur visas nederbörd. Prognosvärde: ${maximum} %. Sannolikheten avser all nederbörd, inte en separat sannolikhet för varje typ eller hagel. ${estimated?'Temperaturbaserad reservbedömning: över +1 °C regn, −1 till +1 °C regn/snö, under −1 °C snö. Detta är en uppskattning, inte vädertjänstens uttryckliga typangivelse.':''} ${supportFresh?'Kompletterande typstöd från SMHI SNOW för samma prognostimmar.':'Typ från Open-Meteos mängder/väderkoder när tillgänglig.'} Lokala skurar och lätt duggregn kan missas.`};
+}
+
+/** Describe ongoing precipitation using the main current-weather code.
+ * Hourly amounts cannot establish an exact stopping minute. */
+export function describeOngoingPrecip(risk, code) {
+  const kind=[71,73,75,77,85,86,1003].includes(code)?'snow':[1001,1002].includes(code)?'mixed':[96,99].includes(code)?'hail':[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)?'rain':null;
+  if(!kind)return risk;
+  const label=[51,53,55,56,57].includes(code)?'Duggregn':kind==='rain'?'Regn':kind==='snow'?'Snö':kind==='hail'?'Hagel':'Regn/snö';
+  const text=risk.outlook==='wet'?`${label} fortsätter`:risk.outlook==='dry'?`${label} nu – väntas avta`:risk.outlook==='mixed'?`${label} och uppehåll`:`${label} nu – fortsättning osäker`;
+  return {...risk,kind,percent:null,level:'ongoing',text,
+    detail:`Aktuell modellprognos anger ${label.toLowerCase()}. Fortsättningen bedöms från nederbördsmängder i prognostimmarna som överlappar kommande 60 minuter; ingen exakt sluttid eller lokal mätning. ${risk.detail}`};
 }
