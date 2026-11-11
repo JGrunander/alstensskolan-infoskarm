@@ -104,7 +104,7 @@ export function describeOngoingPrecip(risk, code) {
   const kind=[71,73,75,77,85,86,1003].includes(code)?'snow':[1001,1002].includes(code)?'mixed':[96,99].includes(code)?'hail':[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)?'rain':null;
   if(!kind)return risk;
   const label=[51,53,55,56,57].includes(code)?'Duggregn':kind==='rain'?'Regn':kind==='snow'?'Snö':kind==='hail'?'Hagel':'Regn/snö';
-  const text=risk.outlook==='wet'?`${label} fortsätter`:risk.outlook==='dry'?`${label} nu – väntas avta`:risk.outlook==='mixed'?`${label} och uppehåll`:`${label} nu – fortsättning osäker`;
+  const text=risk.outlook==='wet'?`${label} fortsätter`:risk.outlook==='dry'?`${label} väntas sluta`:risk.outlook==='mixed'?`${label} och uppehåll`:`${label} nu – fortsättning osäker`;
   return {...risk,kind,percent:null,level:'ongoing',text,
     detail:`Aktuell modellprognos anger ${label.toLowerCase()}. Fortsättningen bedöms från nederbördsmängder i prognostimmarna som överlappar kommande 60 minuter; ingen exakt sluttid eller lokal mätning. ${risk.detail}`};
 }
