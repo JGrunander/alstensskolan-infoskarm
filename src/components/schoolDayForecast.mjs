@@ -22,11 +22,24 @@ export function summarizeSchoolDay(rows, date) {
   const thunder = wetRows.filter(row=>[95,96,99].includes(row.weatherCode));
   const icy = wetRows.filter(row=>[56,57,66,67].includes(row.weatherCode));
   const code=mode(thunder.length?thunder:icy.length?icy:wetRows.length?wetRows:selected);
+  // Split at local noon. Only name a transition when each half has a consistent description.
+  const consistentLabel = hours => {
+    const descriptions = new Set(hours.map(row => labels[row.weatherCode]));
+    return descriptions.size === 1 ? [...descriptions][0] : null;
+  };
+  const morning = consistentLabel(selected.slice(0, 4));
+  const afternoon = consistentLabel(selected.slice(4));
+  let periodDescription = labels[code];
+  if (morning && afternoon && morning !== afternoon) {
+    periodDescription = morning + ' fm, ' + afternoon.toLocaleLowerCase('sv-SE') + ' em';
+  } else if (wetRows.length && wetRows.length < selected.length) {
+    periodDescription += ' och uppehåll';
+  }
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
     temperatureMin:Math.round(Math.min(...temps)),temperatureMax:Math.round(Math.max(...temps)),
     feelsLikeMin:Math.round(Math.min(...feels)),feelsLikeMax:Math.round(Math.max(...feels)),
     period:'08–17',periodDate:date,
-    periodDescription:wetRows.length && wetRows.length<selected.length?labels[code]+' och uppehåll':labels[code]};
+    periodDescription};
 }

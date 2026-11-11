@@ -39,3 +39,10 @@ test('Open-Meteo and SMHI summarize the same Stockholm period in summer, winter 
   assert.equal(main.today.weatherCode,0);assert.equal(fallback.today.weatherCode,0);
  }
 });
+
+test('school day changes at noon in either direction',()=>{
+ for (const [fm,em,expected] of [[63,0,'Regn fm, soligt em'],[0,61,'Soligt fm, regn em'],[3,0,'Mulet fm, soligt em']]) {
+   const forecast=rows().map((row,h)=>({...row,weatherCode:h<12?fm:em}));
+   assert.equal(summarizeSchoolDay(forecast,date).periodDescription,expected);
+ }
+});
