@@ -1,3 +1,4 @@
+import { describeOngoingPrecip } from './precipRisk.mjs';
 import { smhiForecastUrl, parseSmhiSnow } from './smhiSnow.mjs';
 import { TodayPrecipGauge } from "./TodayPrecipGauge";
 import type { TodayPrecip } from "./todayPrecip.mjs";
@@ -551,7 +552,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[29%]">
-          <PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} />
+          <PrecipRiskTile large={large && !compact} forecast={describeOngoingPrecip(forecast, today.weatherCode)} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>
