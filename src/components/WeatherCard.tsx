@@ -2,6 +2,7 @@ import { smhiForecastUrl, parseSmhiSnow } from './smhiSnow.mjs';
 import { TodayPrecipGauge } from "./TodayPrecipGauge";
 import type { TodayPrecip } from "./todayPrecip.mjs";
 import { usePrecipForecast } from "./usePrecipForecast";
+import { tomorrowIconUrl } from './weather-summary/precipIcons.mjs';
 import { summaryIconUrl } from "./weather-summary/summaryIcons.mjs";
 import "./weather-summary/summaryIcons.css";
 import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh } from './weatherQuality.mjs';
@@ -541,7 +542,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   const today: DayWeather = {...weather.today, description:getWeatherDescription(weather.today.weatherCode)};
   const sun = sunDaily ? getSunState(sunDaily, nowMs) : null;
   const todayIcon = summaryIconUrl(today.weatherCode, !!sun?.isNight);
-  const tomorrowIcon = summaryIconUrl(weather.tomorrow.weatherCode, false);
+  const tomorrowIcon = tomorrowIconUrl(weather.tomorrow.weatherCode);
   const sunUp = sun?.next === 'sunrise';
   const sunTime = sun?.time ?? null;
 
