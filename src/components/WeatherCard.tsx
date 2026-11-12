@@ -298,7 +298,7 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
 const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large = false }: { large?: boolean; label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
   // Use realistic, independent targets. Oversized nested em values previously
   // forced the height fitter to shrink the entire stack, including temperature.
-  const descriptionEm = large ? 2.25 : 1.9;
+  const descriptionEm = day.period ? (large ? 2.5875 : 2.185) : (large ? 2.25 : 1.9);
   const feelsEm = large ? 2.268 : 1.953; // Further 5% increase; existing width and height fitting stays unchanged.
   const colRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
