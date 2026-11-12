@@ -1,6 +1,6 @@
 // One complete school-day forecast, in Stockholm wall-clock time.
 // Temperature samples include both endpoints; no nighttime hours enter the range.
-const labels = {0:'Soligt',1:'Mestadels klart',2:'Delvis molnigt',3:'Mulet',45:'Dimma',48:'Frostdimma',51:'Duggregn',53:'Duggregn',55:'Duggregn',56:'Underkylt regn',57:'Underkylt regn',61:'Regn',63:'Regn',65:'Regn',66:'Underkylt regn',67:'Underkylt regn',71:'Lätt snö',73:'Snöfall',75:'Snöfall',77:'Snökorn',80:'Regnskurar',81:'Regnskurar',82:'Regnskurar',85:'Snöbyar',86:'Snöbyar',95:'Åska',96:'Åska med hagel',99:'Åska med hagel',1001:'Regn/snö'};
+const labels = {0:'Soligt',1:'Mestadels klart',2:'Delvis molnigt',3:'Mulet',45:'Dimma',48:'Frostdimma',51:'Duggregn',53:'Duggregn',55:'Duggregn',56:'Underkylt regn',57:'Underkylt regn',61:'Regn',63:'Regn',65:'Regn',66:'Underkylt regn',67:'Underkylt regn',71:'Lätt snö',73:'Snöfall',75:'Snöfall',77:'Snökorn',80:'Regnskurar',81:'Regnskurar',82:'Regnskurar',85:'Snöbyar',86:'Snöbyar',95:'Åska',96:'Åska med hagel',99:'Åska med hagel',1001:'Snöblandat regn'};
 const rainCodes = new Set([51,53,55,61,63,65,80,81,82]);
 const summaryLabel = code => rainCodes.has(code) ? 'Regn' : labels[code];
 const dryPeriodLabel = (rows, period) => {
@@ -75,6 +75,9 @@ export function summarizeSchoolDay(rows, date) {
     if (morning.size === 1 && afternoon.size === 1 && !morning.has([...afternoon][0])) {
       lines.push([...morning][0]+' fm', [...afternoon][0]+' em');
     } else lines.push(labels[code]);
+    // Clothing planning: explicitly confirm a dry school day before sky conditions.
+    const sky = lines.join(', ');
+    lines.splice(0, lines.length, 'Uppehåll hela skoldagen', sky);
   }
   const periodDescription = lines.join('\n');
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
