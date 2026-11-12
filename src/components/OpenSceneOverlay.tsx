@@ -27,7 +27,7 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
           className="absolute inset-0 w-full h-full object-cover"
         />
         {(getTvId() === 1 || getTvId() === 2) && (
-          <DigitalClock size="large" className="bottom-4 right-4" />
+          <DigitalClock poster className="flex items-center justify-center" style={{ left: "63%", right: "2%", top: "89%", bottom: "1%", fontSize: "4.8vw", lineHeight: 1 }} />
         )}
       </div>
     </div>

@@ -4,9 +4,10 @@ interface DigitalClockProps {
   className?: string;
   size?: "default" | "large";
   style?: React.CSSProperties;
+  poster?: boolean;
 }
 
-const DigitalClock = ({ className = "", size = "default", style }: DigitalClockProps) => {
+const DigitalClock = ({ className = "", size = "default", style, poster = false }: DigitalClockProps) => {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
@@ -17,7 +18,8 @@ const DigitalClock = ({ className = "", size = "default", style }: DigitalClockP
   const formatted = time.toLocaleTimeString("sv-SE", {
     hour: "2-digit",
     minute: "2-digit",
-    second: "2-digit",
+    ...(poster ? {} : { second: "2-digit" as const }),
+    timeZone: "Europe/Stockholm",
   });
 
   const sizeClasses = {
@@ -28,15 +30,15 @@ const DigitalClock = ({ className = "", size = "default", style }: DigitalClockP
 
   return (
     <div
-      className={`absolute z-10 rounded-lg bg-black/70 border border-white/20 ${sizeClasses[size]} ${className}`}
+      className={`absolute z-10 ${poster ? "" : "rounded-lg bg-black/70 border border-white/20"} ${poster ? "" : sizeClasses[size]} ${className}`}
       style={{ ...style, transform: `translateZ(0) ${style?.transform ?? ""}`.trim() }}
     >
       <p
         className="font-bold text-white tabular-nums tracking-wider"
         style={{
-          fontFamily: '"Segment7", "DS-Digital", "DSEG7 Classic", monospace',
+          fontFamily: poster ? "Arial, sans-serif" : '"Segment7", "DS-Digital", "DSEG7 Classic", monospace',
           textShadow:
-            "0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.3)",
+            poster ? "none" : "0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.3)",
         }}
       >
         {formatted}
