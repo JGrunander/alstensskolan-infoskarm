@@ -352,7 +352,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
   const tomorrowFeelsValue = day.feelsLikeMin !== undefined && day.feelsLikeMax !== undefined
     ? (day.feelsLikeMin === day.feelsLikeMax ? String(day.feelsLikeMin) : `${day.feelsLikeMin} till ${day.feelsLikeMax}`)
     : String(day.feelsLike);
-  const feelsText = day.period ? `${tomorrowFeelsValue} °C` : `Känns som ${day.feelsLike}°`;
+  const feelsText = day.period ? `Känns som ${tomorrowFeelsValue}°` : `Känns som ${day.feelsLike}°`;
   const temperatureEm = day.period ? 3.5 : 4.7;
   const temperature = useFitScale(temperatureEm, temperatureText, room);
   const desc = useFitScale(descriptionEm, description, room);
@@ -366,7 +366,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
           <span ref={temperature.ref} style={{ fontSize: `${temperatureEm * temperature.scale}em` }} className="font-extrabold leading-none tracking-tight whitespace-nowrap text-[hsl(var(--weather-ink))]">{temperatureText}</span>
           <span ref={desc.ref} title={day.description} style={{ fontSize: `${descriptionEm * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description.split("\n").map((line, index) => <span key={index} className="block">{line}</span>)}</span>
-          <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`${day.period ? "w-full rounded-[0.4em] px-[0.15em] py-[0.1em] font-extrabold leading-tight" : "rounded-full px-[0.35em] py-[0.04em] font-semibold"} mt-[0.03em] text-[2.099em] whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{day.period ? <><span className="block text-[0.7em] font-bold">Känns som</span><span className="block">{feelsText}</span></> : feelsText}</span>
+          <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`rounded-full px-[0.35em] py-[0.04em] font-semibold mt-[0.03em] text-[2.099em] whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
         </div>
       </div>
     </div>
