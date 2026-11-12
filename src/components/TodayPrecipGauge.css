@@ -7,13 +7,13 @@
   z-index:1;font-size:1.15em;
 }
 .today-precip__item{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.05em;min-width:0;width:100%}
-.today-precip__icon{width:1.8125em;height:2.3125em;display:block;flex:none}
+.today-precip__icon{width:2.084375em;height:2.659375em;display:block;flex:none}
 .today-precip__amount{font-size:.83em;font-weight:750;text-align:center;line-height:1.05;display:flex;flex-direction:column;align-items:center;min-width:0;gap:.04em}
 .today-precip__kind{font-size:.88em;white-space:nowrap}
 .today-precip__value{white-space:nowrap;font-variant-numeric:tabular-nums}
 .today-precip--mixed{width:42%;flex-direction:column;align-items:stretch;gap:.04em;font-size:1.08em}
 .today-precip--mixed .today-precip__item{flex-direction:row;justify-content:flex-start;gap:.1em}
-.today-precip--mixed .today-precip__icon{height:1.525em;width:1.15em}
+.today-precip--mixed .today-precip__icon{height:1.75375em;width:1.3225em}
 .today-precip--mixed .today-precip__amount{font-size:.77em;flex-direction:row;white-space:nowrap}
 .today-precip__test{position:absolute;top:0;left:calc(50% + .75em);font-size:.62em;font-weight:800;color:#7a4800;background:#fff1c7;border-radius:.2em;padding:.05em .25em;line-height:1.05}
 @container (max-width:25em){
