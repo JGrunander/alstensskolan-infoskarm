@@ -3,6 +3,17 @@ import type { RadarView } from './nowcastRadar.mjs';
 import { useLayoutEffect, useRef, useState } from 'react';
 import './PrecipRiskTile.css';
 
+
+const drop = '<path d="M32 6C26 17 15 28 15 40a17 17 0 0 0 34 0C49 28 38 17 32 6Z" fill="#209ded"/>';
+const snow = '<g stroke="#209ded" stroke-width="4" stroke-linecap="round"><path d="M32 8v48M11 20l42 24M11 44l42-24M24 13l8 8 8-8M24 51l8-8 8 8M12 29l11-3-3-11M52 35l-11 3 3 11M12 35l11 3-3 11M52 29l-11-3 3-11"/></g>';
+const hail = '<circle cx="32" cy="32" r="19" fill="#e6f5ff" stroke="#209ded" stroke-width="4"/>';
+function riskIconUrl(kind: string) {
+  const shape = kind === 'rain' ? drop : kind === 'snow' ? snow : kind === 'hail' ? hail
+    : kind === 'mixed' ? '<g transform="translate(0 8) scale(.65)">'+drop+'</g><g transform="translate(23 19) scale(.6)">'+snow+'</g>'
+    : '<text x="32" y="45" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#209ded">?</text>';
+  return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+shape+'</svg>');
+}
+
 const TITLE_EM = 1.524310326; // Short heading enlarged by another 10%; fitting still protects tile bounds.
 
 export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;forecast: RiskView;radar?: RadarView}) {
@@ -55,7 +66,7 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
     aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
     <div className="precip-risk__title" style={{whiteSpace:large?'nowrap':'normal',fontSize:`calc(${TITLE_EM*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>NÄRMASTE 60MIN</div>
     <div ref={bodyRef} className="precip-risk__body">
-      <img className="precip-risk__icon" src={`/weather-icons/precip-risk/${forecast.kind}.svg`} alt=""/>
+      <img className="precip-risk__icon" src={riskIconUrl(forecast.kind)} alt=""/>
       <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`${scale*(large ? 2.35 : 1.85)}em`}}>
         <div className="precip-risk__status">{parts.map((part,index)=><span key={index} style={{display:"block",whiteSpace:"nowrap"}}>{part}</span>)}</div>
       </div>
