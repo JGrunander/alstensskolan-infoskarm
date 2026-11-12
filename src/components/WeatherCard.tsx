@@ -8,7 +8,7 @@ import "./weather-summary/summaryIcons.css";
 import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh } from './weatherQuality.mjs';
 import { useRadarNowcast } from './useRadarNowcast';
 import { PrecipRiskTile } from "./PrecipRiskTile";
-import { useEffect, useState, useRef, useId } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Cloud, ArrowDown, ArrowUp } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
@@ -434,23 +434,34 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
 };
 
 
-// Petrol/turquoise humidity meter: filled proportionally to the real forecast value.
+// Outdoor relative humidity: neutral blue 0–100 scale, with a genuinely data-driven needle.
+// Deliberately no indoor comfort or good/bad humidity labels.
 const HumidityIcon = ({ value }: { value?: number }) => {
-  const clipId = useId();
   const valid = typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
   const percent = valid ? value : 0;
-  const segments = Array.from({ length: 10 }, (_, i) => 47 + i * 10.1);
-  return <svg viewBox="0 0 154 52" className="w-[4.7em] h-[2.6em] shrink-0" role="img" aria-label={valid ? `Luftfuktighetsmätare ${Math.round(percent)} procent` : "Luftfuktighet saknas"}>
-    <defs>
-      <clipPath id={clipId}><rect x="45" y="12" width={percent * 1.01} height="28" /></clipPath>
-    </defs>
-    <rect x="3" y="5" width="148" height="42" rx="21" fill="#f5fbfc" stroke="#00616b" strokeWidth="3.5" />
-    <circle cx="25" cy="26" r="21" fill="#007f89" />
-    <path d="M25 12C21 19 15 25 15 31a10 10 0 0 0 20 0c0-6-6-12-10-19z" fill="white" />
-    {segments.map((x, i) => <rect key={i} x={x} y="14" width="7" height="24" rx="2.5" fill="#dce5e8" />)}
-    <g clipPath={`url(#${clipId})`}>
-      {segments.map((x, i) => <rect key={i} x={x} y="14" width="7" height="24" rx="2.5" fill="#009fa8" />)}
-    </g>
+  const position = (v: number, radius: number) => {
+    const a = Math.PI * (1 - v / 100);
+    return { x: 80 + radius * Math.cos(a), y: 78 - radius * Math.sin(a) };
+  };
+  const needle = position(percent, 55);
+  const ticks = Array.from({ length: 11 }, (_, i) => {
+    const v = i * 10;
+    const a = position(v, 66), b = position(v, 72);
+    const label = position(v, 80);
+    return <g key={v}>
+      <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#f8fdff" strokeWidth="2.3" strokeLinecap="round" />
+      {v % 20 === 0 && <text x={label.x} y={label.y + 3} textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#073f36">{v}</text>}
+    </g>;
+  });
+  return <svg viewBox="0 0 160 100" className="w-[9em] h-[5.6em] max-w-[58%] shrink min-w-0" role="img"
+    aria-label={valid ? `Luftfuktighet utomhus ${Math.round(percent)} procent` : 'Luftfuktighet saknas'}>
+    <defs><linearGradient id="humidity-blue-scale" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stopColor="#bcecff" /><stop offset="55%" stopColor="#159fec" /><stop offset="100%" stopColor="#0653ac" />
+    </linearGradient></defs>
+    <path d="M 12 78 A 68 68 0 0 1 148 78" stroke="url(#humidity-blue-scale)" strokeWidth="19" fill="none" strokeLinecap="round" />
+    {ticks}
+    {valid && <><line x1="80" y1="78" x2={needle.x} y2={needle.y} stroke="#d81922" strokeWidth="4.5" strokeLinecap="round" />
+      <circle cx="80" cy="78" r="8.5" fill="#34434b" stroke="#f4fafb" strokeWidth="2" /></>}
   </svg>;
 };
 
