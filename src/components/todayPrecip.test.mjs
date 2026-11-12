@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {sumTodayPrecip,isTodayPrecipFresh,gaugeItems,normalizeUnixWeather,gaugeScale} from './todayPrecip.mjs';
+import {sumTodayPrecip,isTodayPrecipFresh,gaugeItems,normalizeUnixWeather,gaugeScale,rectanglesOverlap} from './todayPrecip.mjs';
 import {parseWeatherResponse,weatherForecastUrl} from './weatherQuality.mjs';
 function fixture(start, count){
  const time=Array.from({length:count},(_,i)=>(Date.parse(start)+i*3600000)/1000);
@@ -86,4 +86,16 @@ test('main Unix batch preserves wind, tomorrow and optional daily accumulation',
 });
 test('large totals use an honest higher scale',()=>{
  assert.equal(gaugeScale(4),20);assert.equal(gaugeScale(20),20);assert.equal(gaugeScale(75),100);
+});
+
+test('corner gauge remains visible beside icon or label unless their actual rectangles intersect',()=>{
+ const gauge={left:0,right:85,top:0,bottom:34};
+ const badge={left:120,right:165,top:0,bottom:35};
+ const icon={left:0,right:90,top:43,bottom:130};
+ assert.equal(rectanglesOverlap(gauge,badge),false);
+ assert.equal(rectanglesOverlap(gauge,icon),false);
+ // Previously this geometry was treated as a collision despite no overlap.
+ assert.equal(rectanglesOverlap({...gauge,bottom:50},{...icon,left:100,right:190}),false);
+ assert.equal(rectanglesOverlap({...gauge,bottom:50},icon),true);
+ assert.equal(rectanglesOverlap({...gauge,right:130},badge),true);
 });

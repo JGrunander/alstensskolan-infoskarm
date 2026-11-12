@@ -1,16 +1,24 @@
-/* Local only: absolute corner group never contributes height to DayColumn. */
-.today-precip{position:absolute;top:.08em;left:0;width:32%;display:flex;flex-direction:column;align-items:center;gap:.06em;pointer-events:auto;color:var(--today-precip-ink);line-height:1.05;z-index:1}
-.today-precip__item{display:flex;flex-direction:column;align-items:center;width:100%;gap:.08em}
-.today-precip__icon{width:1.65em;height:2.2em;display:block;flex:none}
-.today-precip__amount{font-size:1.05em;font-weight:750;text-align:center;white-space:normal;line-height:1.1;overflow-wrap:normal}
-.today-precip--mixed .today-precip__icon{height:1.35em;width:1.05em}
-.today-precip--mixed{padding-top:.8em;gap:.02em;width:29%}
-.today-precip--mixed .today-precip__item{flex-direction:row;justify-content:center;gap:.1em}
-.today-precip--mixed .today-precip__icon{height:1.1em}
-.today-precip--mixed .today-precip__amount{font-size:.78em}
-@container (max-width:25em){.today-precip{width:26%}.today-precip__amount{font-size:.95em}.today-precip--mixed{width:29%}.today-precip--mixed .today-precip__amount{font-size:.78em}}
-
-
-/* Final size: +25% from the original, applied once to both icon and text. */
-.today-precip{font-size:1.25em}
+/* Compact corner group: the daily accumulation remains outside the column's
+   normal flow, but now fits ABOVE the weather icon at TV resolutions. */
+.today-precip{
+  position:absolute;top:.06em;left:0;width:36%;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+  gap:.04em;pointer-events:auto;color:var(--today-precip-ink);line-height:1.05;
+  z-index:1;font-size:1.15em;
+}
+.today-precip__item{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.05em;min-width:0;width:100%}
+.today-precip__icon{width:1.45em;height:1.85em;display:block;flex:none}
+.today-precip__amount{font-size:.83em;font-weight:750;text-align:center;line-height:1.05;display:flex;flex-direction:column;align-items:center;min-width:0;gap:.04em}
+.today-precip__kind{font-size:.88em;white-space:nowrap}
+.today-precip__value{white-space:nowrap;font-variant-numeric:tabular-nums}
+.today-precip--mixed{width:42%;flex-direction:column;align-items:stretch;gap:.04em;font-size:1.08em}
+.today-precip--mixed .today-precip__item{flex-direction:row;justify-content:flex-start;gap:.1em}
+.today-precip--mixed .today-precip__icon{height:1.22em;width:.92em}
+.today-precip--mixed .today-precip__amount{font-size:.77em;flex-direction:row;white-space:nowrap}
 .today-precip__test{position:absolute;top:0;left:calc(50% + .75em);font-size:.62em;font-weight:800;color:#7a4800;background:#fff1c7;border-radius:.2em;padding:.05em .25em;line-height:1.05}
+@container (max-width:25em){
+  .today-precip{width:35%}
+  .today-precip__amount{font-size:.78em}
+  .today-precip--mixed{width:44%}
+  .today-precip--mixed .today-precip__amount{font-size:.72em}
+}

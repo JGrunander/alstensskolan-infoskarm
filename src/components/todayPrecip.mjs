@@ -41,6 +41,12 @@ export function sumTodayPrecip(json, nowMs) {
  }
  return {date,rainMm,snowCm,throughMs:through,receivedAtMs:nowMs,kind:'model',source:'Open-Meteo'};
 }
+// Two actual rectangles collide only if their horizontal AND vertical ranges overlap.
+// The previous check rejected a valid side-by-side gauge whenever its bottom
+// extended below the weather icon's top, even without a visual intersection.
+export function rectanglesOverlap(a,b,gap=2){
+ return a.left < b.right+gap && a.right+gap > b.left && a.top < b.bottom+gap && a.bottom+gap > b.top;
+}
 export function isTodayPrecipFresh(d,nowMs){
  return valid(nowMs)&&!!d&&d.kind==='model'&&d.source==='Open-Meteo'&&d.date===localStamp(nowMs).slice(0,10)&&valid(d.rainMm)&&valid(d.snowCm)&&valid(d.receivedAtMs)&&nowMs>=d.receivedAtMs-60000&&nowMs-d.receivedAtMs<=MAX_AGE&&valid(d.throughMs)&&localStamp(d.throughMs).slice(0,10)===d.date&&d.throughMs%HOUR===0&&d.throughMs<=nowMs&&nowMs-d.throughMs<=80*60000;
 }
