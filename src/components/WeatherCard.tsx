@@ -405,7 +405,7 @@ const Tile = ({ title, children }: { title: string; children: React.ReactNode })
   return (
     <div ref={tileRef} data-weather-tile data-weather-fit-area className={`${isWind ? 'weather-wind-tile relative' : ''} min-w-0 min-h-0 rounded-[0.5em] bg-[hsl(var(--weather-tile))] px-[0.5em] py-[0.2em] flex flex-col items-center`}>
       <div style={isWind ? {height:'2.55em',width:'100%',position:'absolute',top:'0.2em',left:0,pointerEvents:'none'} : {height:'2.36775em'}} className="w-full shrink-0 flex justify-center items-start">
-        <span ref={fit.ref} style={{ fontSize: `${titleEm * fit.scale}em`, fontFamily: 'inherit', ...(isWind ? { color: 'var(--wind-compass-arrow)' } : {}) }} className={`text-[1.886em] font-extrabold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap shrink-0`}>{title}</span>
+        <span ref={fit.ref} style={{ fontSize: `${titleEm * fit.scale}em`, fontFamily: 'inherit' }} className={`text-[1.886em] font-extrabold leading-tight text-[hsl(var(--weather-ink))] block text-center whitespace-nowrap shrink-0`}>{title}</span>
       </div>
       <div data-weather-tile-content className={`w-full flex items-center justify-center gap-[0.4em] flex-1 min-w-0 min-h-0 ${isWind ? '' : 'mt-[0.15em]'}`}>{children}</div>
     </div>
