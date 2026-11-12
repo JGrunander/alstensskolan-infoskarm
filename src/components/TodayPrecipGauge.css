@@ -1,27 +1,27 @@
-/* The new garden rain gauge is deliberately larger and drawn with SVG, rather
-   than enlarging a raster image. Keep all positioning inside this optional
-   corner overlay; the main weather day-column geometry remains untouched. */
+/* The approved garden gauge stays at the OLD top-left anchor in the
+   "NU" weather column. Only the rain SVG grows by 15% versus the original
+   2.084375×2.659375em gauge. Never change the outer weather grid. */
 .today-precip{
-  position:absolute;top:-.02em;left:0;width:43%;
+  position:absolute;top:.06em;left:0;width:36%;
   display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
-  gap:.04em;pointer-events:auto;color:var(--today-precip-ink);line-height:1.04;
-  z-index:1;font-size:1.2em;
+  gap:.04em;pointer-events:auto;color:var(--today-precip-ink);line-height:1.05;
+  z-index:1;font-size:1.15em;
 }
-.today-precip__item{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.06em;min-width:0;width:100%}
-.today-precip__icon{display:block;flex:none;width:2.47em;height:3.17em;overflow:visible}
-.today-precip__icon--snow{height:2.63em;width:1.97em}
-.today-precip__amount{font-size:.92em;font-weight:800;text-align:center;line-height:1.04;display:flex;flex-direction:column;align-items:center;min-width:0;gap:.08em}
-.today-precip__kind{font-size:.9em;white-space:nowrap}
+.today-precip__item{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.05em;min-width:0;width:100%}
+.today-precip__icon{display:block;flex:none;width:2.397031em;height:3.058281em;overflow:visible}
+.today-precip__icon--snow{width:2.084375em;height:2.659375em}
+.today-precip__amount{font-size:.92em;font-weight:800;text-align:center;line-height:1.05;display:flex;flex-direction:column;align-items:center;min-width:0;gap:.04em}
+.today-precip__kind{font-size:.88em;white-space:nowrap}
 .today-precip__value{font-size:1.08em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.today-precip--mixed{width:46%;flex-direction:column;align-items:stretch;gap:.04em;font-size:1.07em}
-.today-precip--mixed .today-precip__item{flex-direction:row;justify-content:flex-start;gap:.08em}
-.today-precip--mixed .today-precip__icon{height:1.92em;width:1.5em}
-.today-precip--mixed .today-precip__icon--snow{height:1.9em;width:1.43em}
-.today-precip--mixed .today-precip__amount{font-size:.79em;flex-direction:row;white-space:nowrap}
+.today-precip--mixed{width:42%;flex-direction:column;align-items:stretch;gap:.04em;font-size:1.08em}
+.today-precip--mixed .today-precip__item{flex-direction:row;justify-content:flex-start;gap:.1em}
+.today-precip--mixed .today-precip__icon{height:2.016813em;width:1.520875em}
+.today-precip--mixed .today-precip__icon--snow{height:1.75375em;width:1.3225em}
+.today-precip--mixed .today-precip__amount{font-size:.77em;flex-direction:row;white-space:nowrap}
 .today-precip__test{position:absolute;top:0;left:calc(50% + .75em);font-size:.62em;font-weight:800;color:#7a4800;background:#fff1c7;border-radius:.2em;padding:.05em .25em;line-height:1.05}
 @container (max-width:25em){
- .today-precip{width:44%}
- .today-precip__amount{font-size:.88em}
- .today-precip--mixed{width:47%}
- .today-precip--mixed .today-precip__amount{font-size:.72em}
+  .today-precip{width:35%}
+  .today-precip__amount{font-size:.78em}
+  .today-precip--mixed{width:44%}
+  .today-precip--mixed .today-precip__amount{font-size:.72em}
 }
