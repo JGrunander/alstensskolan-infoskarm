@@ -10,7 +10,7 @@ const hail = '<circle cx="32" cy="32" r="19" fill="#e6f5ff" stroke="#209ded" str
 function riskIconUrl(kind: string) {
   const shape = kind === 'rain' ? drop : kind === 'snow' ? snow : kind === 'hail' ? hail
     : kind === 'mixed' ? '<g transform="translate(0 8) scale(.65)">'+drop+'</g><g transform="translate(23 19) scale(.6)">'+snow+'</g>'
-    : kind === 'generic' ? '<path d="M16 48h34a11 11 0 0 0 1-22 15 15 0 0 0-28-5 12 12 0 0 0-17 11A9 9 0 0 0 16 48Z" fill="#edf8fc" stroke="#205b49" stroke-width="2.5" stroke-linejoin="round"/>'
+    : kind === 'generic' ? '<g fill="none" stroke="#209ded" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="9" rx="21" ry="5"/><path d="M11 9l12 16v33h18V25L53 9M23 25h18M35 34h6M35 42h6M35 50h6M19 58h26"/></g>'
     : '<text x="32" y="45" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#209ded">?</text>';
   return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+shape+'</svg>');
 }
