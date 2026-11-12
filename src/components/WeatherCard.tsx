@@ -444,11 +444,6 @@ const HumidityIcon = ({ value }: { value?: number }) => {
   const angle = Math.PI * (1 - percent / 100);
   const cx = 60, cy = 67;
   const tipX = cx + 40 * Math.cos(angle), tipY = cy - 40 * Math.sin(angle);
-  const ux = Math.cos(angle), uy = -Math.sin(angle);
-  // A broad arrowhead points precisely to the value without compass directions.
-  const bx = tipX - 10 * ux, by = tipY - 10 * uy;
-  const px = -uy * 4.5, py = ux * 4.5;
-  const arrow = `${tipX},${tipY} ${bx + px},${by + py} ${bx - px},${by - py}`;
   const ticks = Array.from({ length: 9 }, (_, i) => {
     const a = Math.PI * (1 - i / 8);
     const x1 = cx + 46 * Math.cos(a), y1 = cy - 46 * Math.sin(a);
@@ -466,8 +461,7 @@ const HumidityIcon = ({ value }: { value?: number }) => {
     <path d="M 12 67 A 48 48 0 0 1 108 67" stroke="url(#humidity-blue-scale)" strokeWidth="16" fill="none" strokeLinecap="round" />
     {ticks}
     {valid && <>
-      <line x1={cx} y1={cy} x2={bx} y2={by} stroke="#ff7600" strokeWidth="5" strokeLinecap="round" />
-      <polygon points={arrow} fill="#ff7600" stroke="#ffffff" strokeWidth="1.1" strokeLinejoin="round" />
+      <line x1={cx} y1={cy} x2={tipX} y2={tipY} stroke="#df2634" strokeWidth="4.5" strokeLinecap="round" />
       <circle cx={cx} cy={cy} r="6.5" fill="#34434b" stroke="#f4fafb" strokeWidth="1.7" />
     </>}
   </svg>;
