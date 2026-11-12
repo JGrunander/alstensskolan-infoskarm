@@ -1,6 +1,15 @@
 // One complete school-day forecast, in Stockholm wall-clock time.
 // Temperature samples include both endpoints; no nighttime hours enter the range.
 const labels = {0:'Soligt',1:'Mestadels klart',2:'Delvis molnigt',3:'Mulet',45:'Dimma',48:'Frostdimma',51:'Duggregn',53:'Duggregn',55:'Duggregn',56:'Underkylt regn',57:'Underkylt regn',61:'Regn',63:'Regn',65:'Regn',66:'Underkylt regn',67:'Underkylt regn',71:'Lätt snö',73:'Snöfall',75:'Snöfall',77:'Snökorn',80:'Regnskurar',81:'Regnskurar',82:'Regnskurar',85:'Snöbyar',86:'Snöbyar',95:'Åska',96:'Åska med hagel',99:'Åska med hagel',1001:'Regn/snö'};
+const rainCodes = new Set([51,53,55,61,63,65,80,81,82]);
+const summaryLabel = code => rainCodes.has(code) ? 'Regn' : labels[code];
+const dryPeriodLabel = (rows, period) => {
+  if (!rows.length || rows.some(row => wet(row.weatherCode))) return null;
+  if (rows.every(row => [0,1].includes(row.weatherCode))) return `Klart på ${period}`;
+  // Clearing requires an actual change from cloudier weather to clear skies.
+  if ([0,1].includes(rows.at(-1).weatherCode) && rows.some(row => [2,3,45,48].includes(row.weatherCode))) return `Klarnar upp på ${period}`;
+  return `Uppehåll på ${period}`;
+};
 const wet = code => code >= 51;
 const mode = rows => {
   const counts = new Map();
@@ -21,7 +30,7 @@ export function summarizeSchoolDay(rows, date) {
   const groups = new Map();
   for (const [index, row] of selected.entries()) {
     if (!wet(row.weatherCode)) continue;
-    const label = labels[row.weatherCode];
+    const label = summaryLabel(row.weatherCode);
     if (!groups.has(label)) groups.set(label, []);
     groups.get(label).push({...row, hour: index + 8});
   }
@@ -33,7 +42,8 @@ export function summarizeSchoolDay(rows, date) {
     return 1;
   };
   const ranked = [...groups.values()].sort((a,b) => priority(b)-priority(a) || b.length-a.length);
-  const code = mode(ranked[0] ?? selected);
+  const representative = mode(ranked[0] ?? selected);
+  const code = rainCodes.has(representative) ? 63 : representative;
   const lines = [];
   if (ranked.length) {
     const shown = ranked.slice(0,2).sort((a,b) => a[0].hour-b[0].hour);
@@ -49,11 +59,15 @@ export function summarizeSchoolDay(rows, date) {
         else if (first >= 12) timing = 'på eftermiddagen';
         else timing = 'kl. '+first+'–'+last;
       }
-      lines.push([labels[group[0].weatherCode], timing].filter(Boolean).join(' '));
+      lines.push([summaryLabel(group[0].weatherCode), timing].filter(Boolean).join(' '));
     }
     if (ranked.length === 1 && wetRows.length < selected.length) {
-      const last = wetRows.at(-1);
-      lines.push(last === selected[3] && wetRows.length === 4 ? 'Uppehåll efter lunch' : 'Annars uppehåll');
+      const morning = selected.slice(0,4), afternoon = selected.slice(4);
+      const dryMorning = dryPeriodLabel(morning, 'förmiddagen');
+      const dryAfternoon = dryPeriodLabel(afternoon, 'eftermiddagen');
+      if (dryAfternoon) lines.push(dryAfternoon);
+      else if (dryMorning) lines.push(dryMorning);
+      else lines.push('Annars uppehåll');
     }
   } else {
     const morning = new Set(selected.slice(0,4).map(row => labels[row.weatherCode]));
