@@ -11,7 +11,6 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
  const id=useId().replace(/:/g,'');
  const max=gaugeScale(value);
  const fraction=Math.min(1,Math.max(0,value/max));
- const waterY=76-48*fraction;
  if(kind==='snow'){
   const height=44*fraction, y=53-height;
   return <svg viewBox="0 0 48 64" aria-hidden="true" className="today-precip__icon today-precip__icon--snow">
@@ -23,39 +22,56 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
    <text x="43" y="9" textAnchor="end" fill="var(--today-precip-scale-ink)" fontSize="6">{max}</text>
   </svg>;
  }
- return <svg viewBox="0 0 70 90" className="today-precip__icon today-precip__icon--rain" aria-hidden="true">
+ // Vector version of the approved garden rain collector (clear funnel,
+ // graduated cylinder, dark mounting clamp and stake on the right).
+ // Only the waterline is dynamic; it uses the existing daily total and scale.
+ const waterTop=152-76*fraction;
+ return <svg viewBox="0 0 120 180" className="today-precip__icon today-precip__icon--rain" aria-hidden="true">
   <defs>
    <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="1" y2="0">
-    <stop stopColor="#e6f8ff" stopOpacity=".97"/>
-    <stop offset=".48" stopColor="#f6fcff" stopOpacity=".72"/>
-    <stop offset="1" stopColor="#a5daf4" stopOpacity=".85"/>
+    <stop stopColor="#a8dbf7" stopOpacity=".88"/>
+    <stop offset=".32" stopColor="#effbff" stopOpacity=".95"/>
+    <stop offset=".68" stopColor="#d6f1ff" stopOpacity=".78"/>
+    <stop offset="1" stopColor="#81c6ed" stopOpacity=".9"/>
    </linearGradient>
    <linearGradient id={`${id}-water`} x1="0" y1="0" x2="0" y2="1">
-    <stop stopColor="#2dc5fa"/><stop offset="1" stopColor="#086bd2"/>
+    <stop stopColor="#64d5ff"/><stop offset=".3" stopColor="#1baded"/><stop offset="1" stopColor="#0878d8"/>
    </linearGradient>
-   <linearGradient id={`${id}-funnel`} x1="0" y1="0" x2="0" y2="1">
-    <stop stopColor="#81d5fb"/><stop offset="1" stopColor="#4486bb"/>
+   <linearGradient id={`${id}-funnel`} x1="0" y1="0" x2=".65" y2="1">
+    <stop stopColor="#b8e6ff" stopOpacity=".98"/>
+    <stop offset=".55" stopColor="#88c9f5" stopOpacity=".9"/>
+    <stop offset="1" stopColor="#4297cf" stopOpacity=".96"/>
    </linearGradient>
-   <clipPath id={`${id}-tube`}><rect x="23" y="21" width="27" height="56" rx="4"/></clipPath>
+   <linearGradient id={`${id}-post`} x1="0" y1="0" x2="1" y2="0">
+    <stop stopColor="#092d4b"/><stop offset=".5" stopColor="#2d6388"/><stop offset="1" stopColor="#072e51"/>
+   </linearGradient>
+   <clipPath id={`${id}-tube`}><rect x="39" y="60" width="41" height="96" rx="12"/></clipPath>
   </defs>
-  {/* Dark mounting stake distinguishes this from a drink or laboratory glass. */}
-  <rect x="8" y="29" width="7" height="57" rx="3" fill="#304d63"/>
-  <rect x="7" y="34" width="17" height="14" rx="3" fill="#36556b" stroke="#173750" strokeWidth="2"/>
-  <circle cx="13" cy="41" r="2.15" fill="#d9e9f3" stroke="#19354e" strokeWidth=".8"/>
-  <rect x="20" y="17" width="33" height="64" rx="6" fill={`url(#${id}-glass)`} stroke="#123b61" strokeWidth="3"/>
+  {/* The right-hand stake and screw mount match the approved garden design. */}
+  <path d="M90 48q0-5 6-5h3q6 0 6 6v108l-8 17-7-17Z" fill={`url(#${id}-post)`} stroke="#06365c" strokeWidth="2.6"/>
+  <path d="M95 51v103" fill="none" stroke="#7ab8db" strokeOpacity=".45" strokeWidth="2.5"/>
+  <rect x="77" y="71" width="27" height="20" rx="5" fill="#376f99" stroke="#0a416d" strokeWidth="3"/>
+  <circle cx="94" cy="81" r="7" fill="#e5f5ff" stroke="#164b71" strokeWidth="2.2"/>
+  <path d="M90 81h8" stroke="#47769c" strokeWidth="1.8" strokeLinecap="round"/>
+  {/* The graduated transparent collector. */}
+  <rect x="35" y="55" width="49" height="106" rx="17" fill={`url(#${id}-glass)`} stroke="#074477" strokeWidth="4.8"/>
   <g clipPath={`url(#${id}-tube)`}>
    {fraction>0&&<>
-    <rect x="21" y={waterY} width="31" height={79-waterY} fill={`url(#${id}-water)`}/>
-    <path d={`M22 ${waterY+1}q7 -3 14 0t16 0`} fill="none" stroke="#8fe7ff" strokeWidth="2"/>
+    <rect x="36" y={waterTop} width="49" height={158-waterTop} fill={`url(#${id}-water)`}/>
+    <path d={`M37 ${waterTop+1}q11 -4 22 0t24 0`} fill="none" stroke="#91e6ff" strokeWidth="2.6"/>
    </>}
-   <path d="M27 24v46" stroke="white" opacity=".7" strokeWidth="3.2" strokeLinecap="round"/>
+   <path d="M44 64v80" stroke="#fff" strokeWidth="4" strokeOpacity=".72" strokeLinecap="round"/>
+   <path d="M75 64v80" stroke="#76c7f2" strokeWidth="2" strokeOpacity=".48" strokeLinecap="round"/>
   </g>
-  {[0,1,2,3,4].map(n=><path key={n} d={`M${n%2===0?40:44} ${75-n*12}h7`} stroke="#16446e" strokeWidth="2.2" strokeLinecap="round"/>)}
-  <text x="37" y="77.5" fontSize="6.4" fontWeight="800" textAnchor="end" fill="#173f65">0</text>
-  <text x="37" y="29.5" fontSize="6.4" fontWeight="800" textAnchor="end" fill="#173f65">{max}</text>
-  <path d="M6 9Q35 2 64 9L53 23H19Z" fill={`url(#${id}-funnel)`} stroke="#153f62" strokeWidth="2.8" strokeLinejoin="round"/>
-  <path d="M9 9Q35 4 61 9" fill="none" stroke="#d5f4ff" strokeWidth="2.5" strokeLinecap="round"/>
-  <path d="M19 23H53" stroke="#153f62" strokeWidth="3.3" strokeLinecap="round"/>
+  {[0,1,2,3,4,5].map(n=><path key={n} d={`M${n%2===0?57:62} ${148-n*14}h15`} stroke="#0a4979" strokeWidth="3.2" strokeLinecap="round"/>)}
+  <path d="M35 149v1q0 11 24 11t24-11" fill="none" stroke="#a6e1ff" strokeWidth="2" opacity=".85"/>
+  {/* Wide flared rain funnel with a bright rim. */}
+  <path d="M8 26Q60 16 112 26L82 62Q60 70 38 62Z" fill={`url(#${id}-funnel)`} stroke="#074478" strokeWidth="5" strokeLinejoin="round"/>
+  <path d="M25 29L49 61" stroke="white" strokeOpacity=".54" strokeWidth="8" strokeLinecap="round"/>
+  <path d="M82 31L70 59" stroke="#e9f8ff" strokeOpacity=".46" strokeWidth="6" strokeLinecap="round"/>
+  <ellipse cx="60" cy="25" rx="52" ry="11" fill="#8cd3fc" stroke="#054777" strokeWidth="5"/>
+  <path d="M22 23Q60 12 98 23" stroke="white" strokeOpacity=".85" strokeWidth="4.2" fill="none" strokeLinecap="round"/>
+  <path d="M39 63Q60 67 81 63" stroke="#0a4777" strokeWidth="5" fill="none" strokeLinecap="round"/>
  </svg>;
 }
 
