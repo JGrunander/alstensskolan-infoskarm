@@ -52,21 +52,24 @@ export function summarizeSchoolDay(rows, date) {
       const last = group.at(-1).hour;
       let timing = '';
       if (group.length !== selected.length) {
-        if (last-first+1 !== group.length) timing = 'tidvis';
+        if (last-first+1 !== group.length) timing = rainCodes.has(group[0].weatherCode) ? '' : 'under delar av dagen';
         else if (first >= 11 && last <= 13) timing = 'kring lunch';
         else if (last <= 9) timing = 'på morgonen';
-        else if (last < 12) timing = 'på förmiddagen';
-        else if (first >= 12) timing = 'på eftermiddagen';
+        else if (last < 12) timing = 'på fm';
+        else if (first >= 12) timing = 'på em';
         else timing = 'kl. '+first+'–'+last;
       }
-      lines.push([summaryLabel(group[0].weatherCode), timing].filter(Boolean).join(' '));
+      const scatteredRain = rainCodes.has(group[0].weatherCode) && last-first+1 !== group.length;
+      const majorityRain = rainCodes.has(group[0].weatherCode) && group.length >= 7 && group.length < selected.length;
+      lines.push(scatteredRain && !majorityRain ? 'Skurar' : majorityRain ? 'Regn större delen av dagen' : [summaryLabel(group[0].weatherCode), timing].filter(Boolean).join(' '));
     }
     if (ranked.length === 1 && wetRows.length < selected.length) {
       const morning = selected.slice(0,4), afternoon = selected.slice(4);
-      const dryMorning = dryPeriodLabel(morning, 'förmiddagen');
-      const dryAfternoon = dryPeriodLabel(afternoon, 'eftermiddagen');
+      const dryMorning = dryPeriodLabel(morning, 'fm');
+      const dryAfternoon = dryPeriodLabel(afternoon, 'em');
       if (dryAfternoon) lines.push(dryAfternoon);
       else if (dryMorning) lines.push(dryMorning);
+      else if (lines[0] === 'Skurar') lines.splice(0, 1, 'Skurar, annars uppehåll');
       else lines.push('Annars uppehåll');
     }
   } else {
