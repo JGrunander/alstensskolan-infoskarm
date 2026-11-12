@@ -1,7 +1,11 @@
 name: Verify infoscreen
 
 on:
-  # Run explicitly from Actions when needed; avoid repeated automatic startup-failure emails.
+  # Build and test every change pushed to the Cloudflare source branch.
+  push:
+    branches:
+      - main
+  # Permit a manual verification run when troubleshooting a deployment.
   workflow_dispatch:
 
 permissions:
