@@ -14,19 +14,19 @@ export function riskIconUrl(kind) {
 // Tomorrow's weather summary: the symbol sits INSIDE the outlined cloud.
 // Codes come from the existing WMO-like forecast mapping; do not infer
 // weather from descriptive text and never change the forecast classification.
-const tomorrowCloud = '<path d="M16 43h64a16 16 0 0 0 0-32 20 20 0 0 0-37-3 17 17 0 0 0-28 11 12 12 0 0 0 1 24Z" fill="#edf8fc" stroke="#205b49" stroke-width="2.5" stroke-linejoin="round"/>';
+const tomorrowCloud = '<path d="M18 59H81C92 59 97 52 97 43C97 32 90 25 80 25C78 13 69 9 60 11C54 12 49 17 46 23C38 17 28 20 25 29C24 31 24 34 24 36C14 34 6 41 6 48C6 55 11 59 18 59Z" fill="#edf8fc" stroke="#205b49" stroke-width="2.5" stroke-linejoin="round"/>';
 const blue = '#137bd2';
 const tomorrowDrop = '<path d="M0-13C-4-6-9 0-9 6a9 9 0 0 0 18 0C9 0 4-6 0-13Z" fill="'+blue+'"/>';
 const tomorrowSnow = '<g stroke="'+blue+'" stroke-width="3.4" stroke-linecap="round"><path d="M0-14v28M-12-7l24 14M-12 7l24-14"/><path d="M-5-9l5 5 5-5M-5 9l5-5 5 5"/></g>';
-const centered = (shape, x=50, y=27, scale=1) => '<g transform="translate('+x+' '+y+') scale('+scale+')">'+shape+'</g>';
+const centered = (shape, x=50, y=40, scale=1) => '<g transform="translate('+x+' '+y+') scale('+scale+')">'+shape+'</g>';
 const rain = centered(tomorrowDrop);
-const drizzle = centered(tomorrowDrop,50,22,.85)+centered(tomorrowDrop,36,33,.47)+centered(tomorrowDrop,64,33,.47);
-const showers = '<g stroke="'+blue+'" stroke-width="5" stroke-linecap="round"><path d="M36 18l-8 15M53 18l-8 15M70 18l-8 15"/></g>';
-const snowSymbol = centered(tomorrowSnow,50,27,1.1);
-const mixed = centered(tomorrowSnow,39,27,.82)+centered(tomorrowDrop,64,28,.83);
-const hailSymbol = '<g fill="#e7f6ff" stroke="'+blue+'" stroke-width="2.5"><circle cx="37" cy="32" r="5"/><circle cx="51" cy="19" r="5"/><circle cx="64" cy="32" r="5"/></g>';
-const lightning = '<path d="M46 12L35 29h12l-4 14 20-23H51l6-8Z" fill="#ffc400"/>';
-const thunder = lightning+'<g stroke="'+blue+'" stroke-width="4.5" stroke-linecap="round"><path d="M69 26l-5 10M79 26l-5 10"/></g>';
+const drizzle = centered(tomorrowDrop,50,34,.7)+centered(tomorrowDrop,35,44,.42)+centered(tomorrowDrop,65,44,.42);
+const showers = '<g stroke="'+blue+'" stroke-width="5" stroke-linecap="round"><path d="M36 34l-8 14M53 34l-8 14M70 34l-8 14"/></g>';
+const snowSymbol = centered(tomorrowSnow,50,40,1.0);
+const mixed = centered(tomorrowSnow,38,40,.75)+centered(tomorrowDrop,64,40,.75);
+const hailSymbol = '<g fill="#e7f6ff" stroke="'+blue+'" stroke-width="2.5"><circle cx="37" cy="45" r="5"/><circle cx="51" cy="32" r="5"/><circle cx="64" cy="45" r="5"/></g>';
+const lightning = '<path d="M46 27L35 44h12l-4 13 20-23H51l6-7Z" fill="#ffc400"/>';
+const thunder = lightning+'<g stroke="'+blue+'" stroke-width="4.5" stroke-linecap="round"><path d="M69 39l-5 10M79 39l-5 10"/></g>';
 const sun = '<g fill="none" stroke="#ffc400" stroke-width="3" stroke-linecap="round"><path d="M50 8v4M50 42v4M29 27h4M67 27h4M35 12l4 4M61 38l4 4M65 12l-4 4M39 38l-4 4"/></g><circle cx="50" cy="27" r="12" fill="#ffc400"/>';
 const tomorrowSymbol = code => {
   if ([51,53,55,56,57].includes(code)) return drizzle;
@@ -45,6 +45,6 @@ export function tomorrowIconUrl(code) {
   const symbol = tomorrowSymbol(code);
   if (!symbol) return summaryIconUrl(code, false);
   return 'data:image/svg+xml,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 52">'+tomorrowCloud+symbol+'</svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">'+tomorrowCloud+symbol+'</svg>'
   );
 }
