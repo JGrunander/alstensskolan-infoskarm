@@ -46,7 +46,12 @@ export function summarizeSchoolDay(rows, date) {
       kinds.sort((a,b) => priority(wetPeriod.filter(row => summaryLabel(row.weatherCode) === b))
         - priority(wetPeriod.filter(row => summaryLabel(row.weatherCode) === a)));
       const showersOnly = wetPeriod.every(row => [80,81,82].includes(row.weatherCode));
-      const weather = showersOnly ? 'Skurar' : kinds.join(' och ');
+      // Intermittent ordinary rain is summarized within this period only.
+      // WMO rain codes can alternate with dry hours without explicit shower codes.
+      const intermittentRain = wetPeriod.length < periodRows.length
+        && wetPeriod.every(row => rainCodes.has(row.weatherCode));
+      if (showersOnly || intermittentRain) return 'Skurar';
+      const weather = kinds.join(' och ');
       return wetPeriod.length < periodRows.length ? weather + ', annars uppehåll' : weather;
     }
     // Once precipitation ends, dryness takes precedence over cloud cover.
