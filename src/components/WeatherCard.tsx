@@ -7,8 +7,8 @@ import "./weather-summary/summaryIcons.css";
 import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh } from './weatherQuality.mjs';
 import { useRadarNowcast } from './useRadarNowcast';
 import { PrecipRiskTile } from "./PrecipRiskTile";
-import { useEffect, useState, useRef } from "react";
-import { Cloud, ArrowDown, ArrowUp, Droplet } from "lucide-react";
+import { useEffect, useState, useRef, useId } from "react";
+import { Cloud, ArrowDown, ArrowUp } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { WindDisplay } from "./WindDisplay";
@@ -432,6 +432,23 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
   );
 };
 
+
+const HumidityIcon = ({ value }: { value?: number }) => {
+  const clipId = useId();
+  const valid = typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+  const height = valid ? 42 * value / 100 : 0;
+  return <svg viewBox="0 0 64 64" className="w-[2.6em] h-[2.6em] shrink-0" aria-hidden="true">
+    <defs><clipPath id={clipId}><rect x="17" y="16" width="30" height="42" rx="8" /></clipPath></defs>
+    <rect x="14" y="4" width="36" height="56" rx="11" fill="#f4fbff" />
+    <g clipPath={`url(#${clipId})`}>
+      <rect x="17" y={58-height} width="30" height={height} fill="#08c9e6" />
+    </g>
+    <rect x="14" y="4" width="36" height="56" rx="11" fill="none" stroke="#0757c8" strokeWidth="4" />
+    <circle cx="32" cy="12" r="3" fill="#0757c8" />
+    <path d="M22 30h8M22 46h8" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
+  </svg>;
+};
+
 const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => {
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
@@ -559,7 +576,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>
           <Tile title="Luftfuktighet">
-            <Droplet className="w-[2.6em] h-[2.6em] shrink-0 text-[hsl(var(--weather-precip))]" strokeWidth={2.5} />
+            <HumidityIcon value={extras?.humidity} />
             <span className="text-[2.856315em] font-extrabold text-[hsl(var(--weather-ink))] whitespace-nowrap">{extras ? `${extras.humidity}%` : '–'}</span>
           </Tile>
         </div>
