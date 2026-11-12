@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import DigitalClock from "@/components/DigitalClock";
+import kanin from "@/assets/veckans-djur-insekt/veckans-djur-kanin.svg.asset.json";
 import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
 import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
 import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
@@ -12,9 +13,8 @@ interface VeckansDjurOverlayProps {
   visible: boolean;
 }
 
-// Ligger i public/ och kräver därför ingen genererad .asset.json-fil.
-// Behåll äldre djurbilder (inklusive renen) i bildarkivet.
-const ringduva = { url: "/veckans-djur-insekt/veckans-djur-ringduva.png" } as const;
+// Aktiv djurbild hämtas från den gemensamma bildsamlingen.
+// Behåll äldre djurbilder (inklusive ringduvan och renen) i bildarkivet.
 
 const DAY_IMAGES = {
   1: { image: fritidsMandag, alt: "Fritidsschema – måndag" },
@@ -40,7 +40,7 @@ const getDayImage = (now: Date) => {
   const day = now.getDay();
   const beforeSwitch = now.getHours() < 6;
 
-  if (isVeckansDjurActive(now)) return { image: ringduva, alt: "Veckans djur/insekt – Ringduva" };
+  if (isVeckansDjurActive(now)) return { image: kanin, alt: "Dagens djur/insekt – Kanin" };
   if (day === 0 || day === 6) return DAY_IMAGES[1];
   if (day === 1 && beforeSwitch) return DAY_IMAGES[5];
   if (beforeSwitch) return DAY_IMAGES[(day - 1) as 1 | 2 | 3 | 4];
@@ -86,7 +86,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
         <DigitalClock
           size="large"
           // Fritidsschema: 20 % större, förankrad uppe till vänster.
-          // Ringduva: uppe till höger i den mörkgröna toppremsan, utan att täcka fakta.
+          // Kanin: uppe till höger i den mörkgröna toppremsan, utan att täcka fakta.
           className={isFritidsSchema ? "top-4 left-4" : "top-2 right-4"}
           // DigitalClock använder inline transform; skala därför via style,
           // INTE med Tailwind-klassen scale-*, som annars skulle skrivas över.
