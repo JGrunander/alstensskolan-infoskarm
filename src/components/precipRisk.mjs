@@ -89,13 +89,13 @@ export function describeRisk(data,nowMs,location=SCHOOL_LOCATION){
   const kinds=new Set(resolved.map(s=>s.kind));
   const kind=maximum<=5?'generic':kinds.has('hail')?'hail':kinds.has('mixed')||(kinds.has('rain')&&kinds.has('snow'))?'mixed':kinds.has('snow')?'snow':kinds.has('rain')?'rain':'generic';
   const estimated=maximum>5&&kind!=='hail'&&resolved.some(s=>s.estimated);
-  const level=maximum<30?'low':maximum<60?'medium':'high';
-  const prefix={low:'Liten risk',medium:'Medel risk',high:'Hög risk'}[level];
+  const level=maximum<=5?'minimal':maximum<30?'low':maximum<60?'medium':'high';
+  const prefix={minimal:'Liten risk',low:'Låg risk',medium:'Mellan risk',high:'Hög risk'}[level];
   const text=`${prefix} för ${labels[kind] || 'nederbörd'}`;
   const amounts=slots.map(s=>s.precipitation);
   const outlook=amounts.every(amount)?amounts.every(n=>n>=0.1)?'wet':amounts.every(n=>n<0.1)?'dry':'mixed':'unknown';
   return {outlook,percent: maximum>0&&maximum<1?'<1':Math.round(maximum),level,kind,text,estimated,basis:'',
-    detail:`Bedömning för närmaste timmen. Klassning från högsta sannolikheten i de hela prognostimmar som överlappar kommande 60 minuter. Det är INTE en uppmätt lokal nederbörd, en exakt sannolikhet för ett rullande 60-minutersintervall eller en observation. Modelltrösklar: under 30 % låg, 30 till under 60 % medel, från 60 % hög. Vid 0–5 % visas nederbörd; över 5 % används prognosens typ i första hand; annars en temperaturbaserad reservbedömning för samma prognostimme (−1/+1 °C-gränser). Saknas giltig temperatur visas nederbörd. Prognosvärde: ${maximum} %. Sannolikheten avser all nederbörd, inte en separat sannolikhet för varje typ eller hagel. ${estimated?'Temperaturbaserad reservbedömning: över +1 °C regn, −1 till +1 °C regn/snö, under −1 °C snö. Detta är en uppskattning, inte vädertjänstens uttryckliga typangivelse.':''} ${supportFresh?'Kompletterande typstöd från SMHI SNOW för samma prognostimmar.':'Typ från Open-Meteos mängder/väderkoder när tillgänglig.'} Lokala skurar och lätt duggregn kan missas.`};
+    detail:`Bedömning för närmaste timmen. Klassning från högsta sannolikheten i de hela prognostimmar som överlappar kommande 60 minuter. Det är INTE en uppmätt lokal nederbörd, en exakt sannolikhet för ett rullande 60-minutersintervall eller en observation. Modelltrösklar: 0–5 % liten, över 5 till under 30 % låg, 30 till under 60 % mellan, från 60 % hög. Vid 0–5 % visas nederbörd; över 5 % används prognosens typ i första hand; annars en temperaturbaserad reservbedömning för samma prognostimme (−1/+1 °C-gränser). Saknas giltig temperatur visas nederbörd. Prognosvärde: ${maximum} %. Sannolikheten avser all nederbörd, inte en separat sannolikhet för varje typ eller hagel. ${estimated?'Temperaturbaserad reservbedömning: över +1 °C regn, −1 till +1 °C regn/snö, under −1 °C snö. Detta är en uppskattning, inte vädertjänstens uttryckliga typangivelse.':''} ${supportFresh?'Kompletterande typstöd från SMHI SNOW för samma prognostimmar.':'Typ från Open-Meteos mängder/väderkoder när tillgänglig.'} Lokala skurar och lätt duggregn kan missas.`};
 }
 
 /** Describe ongoing precipitation using the main current-weather code.
