@@ -441,7 +441,7 @@ const HumidityIcon = ({ value }: { value?: number }) => {
     <defs><clipPath id={clipId}><rect x="17" y="16" width="30" height="42" rx="8" /></clipPath></defs>
     <rect x="14" y="4" width="36" height="56" rx="11" fill="#f4fbff" />
     <g clipPath={`url(#${clipId})`}>
-      <rect x="17" y={58-height} width="30" height={height} fill="#08c9e6" />
+      <rect x="17" y={58-height} width="30" height={height} fill="#2457a7" />
     </g>
     <rect x="14" y="4" width="36" height="56" rx="11" fill="none" stroke="#0757c8" strokeWidth="4" />
     <circle cx="32" cy="12" r="3" fill="#0757c8" />
