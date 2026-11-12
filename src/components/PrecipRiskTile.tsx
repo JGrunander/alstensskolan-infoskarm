@@ -4,16 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import './PrecipRiskTile.css';
 
 
-const drop = '<path d="M32 6C26 17 15 28 15 40a17 17 0 0 0 34 0C49 28 38 17 32 6Z" fill="#209ded"/>';
-const snow = '<g stroke="#209ded" stroke-width="4" stroke-linecap="round"><path d="M32 8v48M11 20l42 24M11 44l42-24M24 13l8 8 8-8M24 51l8-8 8 8M12 29l11-3-3-11M52 35l-11 3 3 11M12 35l11 3-3 11M52 29l-11-3 3-11"/></g>';
-const hail = '<circle cx="32" cy="32" r="19" fill="#e6f5ff" stroke="#209ded" stroke-width="4"/>';
-function riskIconUrl(kind: string) {
-  const shape = kind === 'rain' ? drop : kind === 'snow' ? snow : kind === 'hail' ? hail
-    : kind === 'mixed' ? '<g transform="translate(0 8) scale(.65)">'+drop+'</g><g transform="translate(23 19) scale(.6)">'+snow+'</g>'
-    : kind === 'generic' ? '<g fill="none" stroke="#209ded" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="9" rx="21" ry="5"/><path d="M11 9l12 16v33h18V25L53 9M23 25h18M35 34h6M35 42h6M35 50h6M19 58h26"/></g>'
-    : '<text x="32" y="45" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#209ded">?</text>';
-  return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+shape+'</svg>');
-}
+import { riskIconUrl } from './weather-summary/precipIcons.mjs';
 
 const TITLE_EM = 1.524310326; // Short heading enlarged by another 10%; fitting still protects tile bounds.
 
