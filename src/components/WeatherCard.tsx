@@ -436,32 +436,40 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
 
 // Outdoor relative humidity: neutral blue 0–100 scale, with a genuinely data-driven needle.
 // Deliberately no indoor comfort or good/bad humidity labels.
+// A compact outdoor-humidity semicircle, visually distinct from the wind compass.
+// Its scale is 0–100%; omit outside labels and keep the numeric value alongside.
 const HumidityIcon = ({ value }: { value?: number }) => {
   const valid = typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
   const percent = valid ? value : 0;
-  const position = (v: number, radius: number) => {
-    const a = Math.PI * (1 - v / 100);
-    return { x: 80 + radius * Math.cos(a), y: 78 - radius * Math.sin(a) };
-  };
-  const needle = position(percent, 55);
-  const ticks = Array.from({ length: 11 }, (_, i) => {
-    const v = i * 10;
-    const a = position(v, 66), b = position(v, 72);
-    const label = position(v, 80);
-    return <g key={v}>
-      <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#f8fdff" strokeWidth="2.3" strokeLinecap="round" />
-      {v % 20 === 0 && <text x={label.x} y={label.y + 3} textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#073f36">{v}</text>}
-    </g>;
+  const angle = Math.PI * (1 - percent / 100);
+  const cx = 60, cy = 67;
+  const tipX = cx + 40 * Math.cos(angle), tipY = cy - 40 * Math.sin(angle);
+  const ux = Math.cos(angle), uy = -Math.sin(angle);
+  // A broad arrowhead points precisely to the value without compass directions.
+  const bx = tipX - 10 * ux, by = tipY - 10 * uy;
+  const px = -uy * 4.5, py = ux * 4.5;
+  const arrow = `${tipX},${tipY} ${bx + px},${by + py} ${bx - px},${by - py}`;
+  const ticks = Array.from({ length: 9 }, (_, i) => {
+    const a = Math.PI * (1 - i / 8);
+    const x1 = cx + 46 * Math.cos(a), y1 = cy - 46 * Math.sin(a);
+    const x2 = cx + 52 * Math.cos(a), y2 = cy - 52 * Math.sin(a);
+    return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f5fcff" strokeWidth="2.3" strokeLinecap="round" />;
   });
-  return <svg viewBox="0 0 160 100" className="w-[9em] h-[5.6em] max-w-[58%] shrink min-w-0" role="img"
+  return <svg viewBox="0 0 120 82" className="w-[7em] h-[4.78em] max-w-[45%] shrink min-w-0" role="img"
     aria-label={valid ? `Luftfuktighet utomhus ${Math.round(percent)} procent` : 'Luftfuktighet saknas'}>
     <defs><linearGradient id="humidity-blue-scale" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0%" stopColor="#bcecff" /><stop offset="55%" stopColor="#159fec" /><stop offset="100%" stopColor="#0653ac" />
+      <stop offset="0%" stopColor="#bcecff" />
+      <stop offset="55%" stopColor="#159fec" />
+      <stop offset="100%" stopColor="#0653ac" />
     </linearGradient></defs>
-    <path d="M 12 78 A 68 68 0 0 1 148 78" stroke="url(#humidity-blue-scale)" strokeWidth="19" fill="none" strokeLinecap="round" />
+    <path d="M 12 67 A 48 48 0 0 1 108 67" stroke="#d5e7df" strokeWidth="19" fill="none" strokeLinecap="round" />
+    <path d="M 12 67 A 48 48 0 0 1 108 67" stroke="url(#humidity-blue-scale)" strokeWidth="16" fill="none" strokeLinecap="round" />
     {ticks}
-    {valid && <><line x1="80" y1="78" x2={needle.x} y2={needle.y} stroke="#d81922" strokeWidth="4.5" strokeLinecap="round" />
-      <circle cx="80" cy="78" r="8.5" fill="#34434b" stroke="#f4fafb" strokeWidth="2" /></>}
+    {valid && <>
+      <line x1={cx} y1={cy} x2={bx} y2={by} stroke="#ff7600" strokeWidth="5" strokeLinecap="round" />
+      <polygon points={arrow} fill="#ff7600" stroke="#ffffff" strokeWidth="1.1" strokeLinejoin="round" />
+      <circle cx={cx} cy={cy} r="6.5" fill="#34434b" stroke="#f4fafb" strokeWidth="1.7" />
+    </>}
   </svg>;
 };
 
