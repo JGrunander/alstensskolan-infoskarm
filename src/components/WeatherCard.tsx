@@ -159,7 +159,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
 type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number };
 // Legacy: getNowcast above is kept for older tests only; "Väder 1h framåt" uses usePrecipForecast.
 
-const WEATHER_CACHE_KEY = `weather_v7_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const WEATHER_CACHE_KEY = `weather_v8_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 
 const saveWeatherCache = (data: WeatherData) => {
   try {
@@ -346,7 +346,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
     const txt = textRef.current;
     return txt ? txt.clientWidth - 2 : 0;
   };
-  const description = weatherDisplayText(day.periodDescription ?? day.description);
+  const description = day.periodDescription ?? weatherDisplayText(day.description);
   const range = (min: number, max: number) => min === max ? String(min) : `${min}–${max}`;
   const temperatureText = `${day.temperatureMin !== undefined && day.temperatureMax !== undefined ? range(day.temperatureMin, day.temperatureMax) : day.temperature}°C`;
   const feelsText = `Känns som ${day.feelsLikeMin !== undefined && day.feelsLikeMax !== undefined ? range(day.feelsLikeMin, day.feelsLikeMax) : day.feelsLike}°`;
@@ -362,7 +362,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
           <span ref={temperature.ref} style={{ fontSize: `${temperatureEm * temperature.scale}em` }} className="font-extrabold leading-none tracking-tight whitespace-nowrap text-[hsl(var(--weather-ink))]">{temperatureText}</span>
-          <span ref={desc.ref} title={day.description} style={{ fontSize: `${descriptionEm * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description}</span>
+          <span ref={desc.ref} title={day.description} style={{ fontSize: `${descriptionEm * desc.scale}em` }} className="text-[2.222em] font-bold leading-tight text-[hsl(var(--weather-ink))] mt-[0.05em] whitespace-nowrap">{description.split("\n").map((line, index) => <span key={index} className="block">{line}</span>)}</span>
           <span ref={feels.ref} style={{ fontSize: `${feelsEm * feels.scale}em` }} className={`mt-[0.03em] rounded-full px-[0.35em] py-[0.04em] text-[2.099em] font-semibold whitespace-nowrap text-[hsl(var(--weather-ink))] ${feelsLikeChipTone(day.feelsLike, day.temperature) === 'colder' ? 'bg-[hsl(var(--weather-chip-colder))]' : feelsLikeChipTone(day.feelsLike, day.temperature) === 'warmer' ? 'bg-[hsl(var(--weather-chip-warmer))]' : 'bg-[hsl(var(--weather-chip))]'}`}>{feelsText}</span>
         </div>
       </div>

@@ -10,7 +10,7 @@ test('only 08 through 17 determine ranges, including both endpoints',()=>{
  assert.equal(d.temperatureMin,3);assert.equal(d.temperatureMax,12);
  assert.equal(d.feelsLikeMin,1);assert.equal(d.feelsLikeMax,10);
  assert.equal(d.period,'08–17');assert.equal(d.periodDate,date);
- assert.equal(d.weatherCode,61);assert.equal(d.periodDescription,'Regn och uppehåll');
+ assert.equal(d.weatherCode,61);assert.equal(d.periodDescription,'Regn kring lunch\nAnnars uppehåll');
 });
 test('all dry hours preserve most common source symbol; equal ranges collapse in display',()=>{
  const r=rows().map(x=>({...x,temperature:4,feelsLike:2,weatherCode:2}));
@@ -41,8 +41,15 @@ test('Open-Meteo and SMHI summarize the same Stockholm period in summer, winter 
 });
 
 test('school day changes at noon in either direction',()=>{
- for (const [fm,em,expected] of [[63,0,'Regn fm, soligt em'],[0,61,'Soligt fm, regn em'],[3,0,'Mulet fm, soligt em']]) {
+ for (const [fm,em,expected] of [[63,0,'Regn på förmiddagen\nUppehåll efter lunch'],[0,61,'Regn på eftermiddagen\nAnnars uppehåll'],[3,0,'Mulet fm\nSoligt em']]) {
    const forecast=rows().map((row,h)=>({...row,weatherCode:h<12?fm:em}));
    assert.equal(summarizeSchoolDay(forecast,date).periodDescription,expected);
  }
+});
+
+test('snow around lunch remains visible alongside morning drizzle',()=>{
+  const sample=rows().map((row,h)=>({...row,weatherCode:h===12?71:h===8||h===9?51:3}));
+  const result=summarizeSchoolDay(sample,date);
+  assert.equal(result.periodDescription,'Duggregn på morgonen\nLätt snö kring lunch');
+  assert.equal(result.weatherCode,71);
 });

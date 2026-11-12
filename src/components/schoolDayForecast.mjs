@@ -1,6 +1,6 @@
 // One complete school-day forecast, in Stockholm wall-clock time.
 // Temperature samples include both endpoints; no nighttime hours enter the range.
-const labels = {0:'Soligt',1:'Mestadels klart',2:'Delvis molnigt',3:'Mulet',45:'Dimma',48:'Frostdimma',51:'Duggregn',53:'Duggregn',55:'Duggregn',56:'Underkylt regn',57:'Underkylt regn',61:'Regn',63:'Regn',65:'Regn',66:'Underkylt regn',67:'Underkylt regn',71:'Snöfall',73:'Snöfall',75:'Snöfall',77:'Snökorn',80:'Regnskurar',81:'Regnskurar',82:'Regnskurar',85:'Snöbyar',86:'Snöbyar',95:'Åska',96:'Åska med hagel',99:'Åska med hagel',1001:'Regn/snö'};
+const labels = {0:'Soligt',1:'Mestadels klart',2:'Delvis molnigt',3:'Mulet',45:'Dimma',48:'Frostdimma',51:'Duggregn',53:'Duggregn',55:'Duggregn',56:'Underkylt regn',57:'Underkylt regn',61:'Regn',63:'Regn',65:'Regn',66:'Underkylt regn',67:'Underkylt regn',71:'Lätt snö',73:'Snöfall',75:'Snöfall',77:'Snökorn',80:'Regnskurar',81:'Regnskurar',82:'Regnskurar',85:'Snöbyar',86:'Snöbyar',95:'Åska',96:'Åska med hagel',99:'Åska med hagel',1001:'Regn/snö'};
 const wet = code => code >= 51;
 const mode = rows => {
   const counts = new Map();
@@ -17,24 +17,52 @@ export function summarizeSchoolDay(rows, date) {
       throw Error('Ogiltig prognos för imorgon 08–17');
     return row;
   });
-  const wetRows = selected.filter(row=>wet(row.weatherCode));
-  // Do not hide a wet part of the school day behind a dry majority symbol.
-  const thunder = wetRows.filter(row=>[95,96,99].includes(row.weatherCode));
-  const icy = wetRows.filter(row=>[56,57,66,67].includes(row.weatherCode));
-  const code=mode(thunder.length?thunder:icy.length?icy:wetRows.length?wetRows:selected);
-  // Split at local noon. Only name a transition when each half has a consistent description.
-  const consistentLabel = hours => {
-    const descriptions = new Set(hours.map(row => labels[row.weatherCode]));
-    return descriptions.size === 1 ? [...descriptions][0] : null;
-  };
-  const morning = consistentLabel(selected.slice(0, 4));
-  const afternoon = consistentLabel(selected.slice(4));
-  let periodDescription = labels[code];
-  if (morning && afternoon && morning !== afternoon) {
-    periodDescription = morning + ' fm, ' + afternoon.toLocaleLowerCase('sv-SE') + ' em';
-  } else if (wetRows.length && wetRows.length < selected.length) {
-    periodDescription += ' och uppehåll';
+  const wetRows = selected.filter(row => wet(row.weatherCode));
+  const groups = new Map();
+  for (const [index, row] of selected.entries()) {
+    if (!wet(row.weatherCode)) continue;
+    const label = labels[row.weatherCode];
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push({...row, hour: index + 8});
   }
+  const priority = rows => {
+    const code = rows[0].weatherCode;
+    if ([95,96,99].includes(code)) return 4;
+    if ([56,57,66,67].includes(code)) return 3;
+    if ([71,73,75,77,85,86,1001].includes(code)) return 2;
+    return 1;
+  };
+  const ranked = [...groups.values()].sort((a,b) => priority(b)-priority(a) || b.length-a.length);
+  const code = mode(ranked[0] ?? selected);
+  const lines = [];
+  if (ranked.length) {
+    const shown = ranked.slice(0,2).sort((a,b) => a[0].hour-b[0].hour);
+    for (const group of shown) {
+      const first = group[0].hour;
+      const last = group.at(-1).hour;
+      let timing = '';
+      if (group.length !== selected.length) {
+        if (last-first+1 !== group.length) timing = 'tidvis';
+        else if (first >= 11 && last <= 13) timing = 'kring lunch';
+        else if (last <= 9) timing = 'på morgonen';
+        else if (last < 12) timing = 'på förmiddagen';
+        else if (first >= 12) timing = 'på eftermiddagen';
+        else timing = 'kl. '+first+'–'+last;
+      }
+      lines.push([labels[group[0].weatherCode], timing].filter(Boolean).join(' '));
+    }
+    if (ranked.length === 1 && wetRows.length < selected.length) {
+      const last = wetRows.at(-1);
+      lines.push(last === selected[3] && wetRows.length === 4 ? 'Uppehåll efter lunch' : 'Annars uppehåll');
+    }
+  } else {
+    const morning = new Set(selected.slice(0,4).map(row => labels[row.weatherCode]));
+    const afternoon = new Set(selected.slice(4).map(row => labels[row.weatherCode]));
+    if (morning.size === 1 && afternoon.size === 1 && !morning.has([...afternoon][0])) {
+      lines.push([...morning][0]+' fm', [...afternoon][0]+' em');
+    } else lines.push(labels[code]);
+  }
+  const periodDescription = lines.join('\n');
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
