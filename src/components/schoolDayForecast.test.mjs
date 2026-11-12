@@ -15,7 +15,7 @@ test('only 08 through 17 determine ranges, including both endpoints',()=>{
 test('all dry hours preserve most common source symbol; equal ranges collapse in display',()=>{
  const r=rows().map(x=>({...x,temperature:4,feelsLike:2,weatherCode:2}));
  const d=summarizeSchoolDay(r,date);assert.equal(d.weatherCode,2);assert.equal(d.temperatureMin,d.temperatureMax);
- assert.equal(d.periodDescription,'Delvis molnigt');
+ assert.equal(d.periodDescription,'Uppehåll hela skoldagen\nDelvis molnigt');
 });
 test('missing, duplicate, null or invalid hour cannot be presented as full school-day forecast',()=>{
  for(const change of [r=>r.filter(x=>!x.time.endsWith('T17:00')),r=>[...r,r[8]],r=>r.map((x,i)=>i===8?{...x,temperature:null}:x),r=>r.map((x,i)=>i===9?{...x,weatherCode:999}:x)])
@@ -41,7 +41,7 @@ test('Open-Meteo and SMHI summarize the same Stockholm period in summer, winter 
 });
 
 test('school day changes at noon in either direction',()=>{
- for (const [fm,em,expected] of [[63,0,'Regn på förmiddagen\nKlart på eftermiddagen'],[0,61,'Regn på eftermiddagen\nKlart på förmiddagen'],[3,0,'Mulet fm\nSoligt em']]) {
+ for (const [fm,em,expected] of [[63,0,'Regn på förmiddagen\nKlart på eftermiddagen'],[0,61,'Regn på eftermiddagen\nKlart på förmiddagen'],[3,0,'Uppehåll hela skoldagen\nMulet fm, Soligt em']]) {
    const forecast=rows().map((row,h)=>({...row,weatherCode:h<12?fm:em}));
    assert.equal(summarizeSchoolDay(forecast,date).periodDescription,expected);
  }
