@@ -82,7 +82,13 @@ export function summarizeSchoolDay(rows, date) {
     const sky = lines.join(', ');
     lines.splice(0, lines.length, 'Uppehåll hela skoldagen', sky);
   }
-  const periodDescription = lines.join('\n');
+  // Present timed periods chronologically, even when precipitation was selected first.
+  const periodOrder = line => /\bfm\b|på morgonen/.test(line) ? 0
+    : /kring lunch/.test(line) ? 1 : /\bem\b/.test(line) ? 2 : 1;
+  lines.sort((a, b) => periodOrder(a) - periodOrder(b));
+  const periodDescription = lines.map(line => line
+    .replace(/\bfm\b/g, 'förmiddagen')
+    .replace(/\bem\b/g, 'eftermiddagen')).join('\n');
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
