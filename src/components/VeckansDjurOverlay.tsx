@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import DigitalClock from "@/components/DigitalClock";
 import kanin from "@/assets/veckans-djur-insekt/veckans-djur-kanin.svg.asset.json";
-import fritidsMandag from "@/assets/fritids-mandag.png.asset.json";
-import fritidsTisdag from "@/assets/fritids-tisdag.png.asset.json";
-import fritidsOnsdag from "@/assets/fritids-onsdag.png.asset.json";
-import fritidsTorsdag from "@/assets/fritids-torsdag.png.asset.json";
-import fritidsFredag from "@/assets/fritids-fredag.png.asset.json";
+import fritidsMandag from "@/assets/fritids-mandag.webp";
+import fritidsTisdag from "@/assets/fritids-tisdag.webp";
+import fritidsOnsdag from "@/assets/fritids-onsdag.webp";
+import fritidsTorsdag from "@/assets/fritids-torsdag.webp";
+import fritidsFredag from "@/assets/fritids-fredag.webp";
 import { getTvId } from "@/lib/tvId";
 import { useImageReady } from "@/hooks/use-image-ready";
 
@@ -17,11 +17,11 @@ interface VeckansDjurOverlayProps {
 // Behåll äldre djurbilder (inklusive ringduvan och renen) i bildarkivet.
 
 const DAY_IMAGES = {
-  1: { image: fritidsMandag, alt: "Fritidsschema – måndag" },
-  2: { image: fritidsTisdag, alt: "Fritidsschema – tisdag" },
-  3: { image: fritidsOnsdag, alt: "Fritidsschema – onsdag" },
-  4: { image: fritidsTorsdag, alt: "Fritidsschema – torsdag" },
-  5: { image: fritidsFredag, alt: "Fritidsschema – fredag" },
+  1: { image: { url: fritidsMandag }, alt: "Fritidsschema – måndag" },
+  2: { image: { url: fritidsTisdag }, alt: "Fritidsschema – tisdag" },
+  3: { image: { url: fritidsOnsdag }, alt: "Fritidsschema – onsdag" },
+  4: { image: { url: fritidsTorsdag }, alt: "Fritidsschema – torsdag" },
+  5: { image: { url: fritidsFredag }, alt: "Fritidsschema – fredag" },
 } as const;
 
 // Samma veckoschema som före uppdateringen: fre 13:00 till sön 23:59
