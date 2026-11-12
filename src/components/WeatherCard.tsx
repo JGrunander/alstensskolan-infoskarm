@@ -434,19 +434,23 @@ const NowcastText = ({ text, active }: { text: string; active: boolean }) => {
 };
 
 
+// Petrol/turquoise humidity meter: filled proportionally to the real forecast value.
 const HumidityIcon = ({ value }: { value?: number }) => {
   const clipId = useId();
   const valid = typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
-  const height = valid ? 42 * value / 100 : 0;
-  return <svg viewBox="0 0 64 64" className="w-[2.6em] h-[2.6em] shrink-0" aria-hidden="true">
-    <defs><clipPath id={clipId}><rect x="17" y="16" width="30" height="42" rx="8" /></clipPath></defs>
-    <rect x="14" y="4" width="36" height="56" rx="11" fill="#f4fbff" />
+  const percent = valid ? value : 0;
+  const segments = Array.from({ length: 10 }, (_, i) => 47 + i * 10.1);
+  return <svg viewBox="0 0 154 52" className="w-[4.7em] h-[2.6em] shrink-0" role="img" aria-label={valid ? `Luftfuktighetsmätare ${Math.round(percent)} procent` : "Luftfuktighet saknas"}>
+    <defs>
+      <clipPath id={clipId}><rect x="45" y="12" width={percent * 1.01} height="28" /></clipPath>
+    </defs>
+    <rect x="3" y="5" width="148" height="42" rx="21" fill="#f5fbfc" stroke="#00616b" strokeWidth="3.5" />
+    <circle cx="25" cy="26" r="21" fill="#007f89" />
+    <path d="M25 12C21 19 15 25 15 31a10 10 0 0 0 20 0c0-6-6-12-10-19z" fill="white" />
+    {segments.map((x, i) => <rect key={i} x={x} y="14" width="7" height="24" rx="2.5" fill="#dce5e8" />)}
     <g clipPath={`url(#${clipId})`}>
-      <rect x="17" y={58-height} width="30" height={height} fill="#2457a7" />
+      {segments.map((x, i) => <rect key={i} x={x} y="14" width="7" height="24" rx="2.5" fill="#009fa8" />)}
     </g>
-    <rect x="14" y="4" width="36" height="56" rx="11" fill="none" stroke="#0757c8" strokeWidth="4" />
-    <circle cx="32" cy="12" r="3" fill="#0757c8" />
-    <path d="M22 30h8M22 46h8" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
   </svg>;
 };
 
