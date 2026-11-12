@@ -87,8 +87,9 @@ export function summarizeSchoolDay(rows, date) {
     : /kring lunch/.test(line) ? 1 : /\bem\b/.test(line) ? 2 : 1;
   lines.sort((a, b) => periodOrder(a) - periodOrder(b));
   const periodDescription = lines.map(line => line
-    .replace(/\bfm\b/g, 'förmiddagen')
-    .replace(/\bem\b/g, 'eftermiddagen')).join('\n');
+    .split(', ').map(part => part.replace(/^(.+?)(?: på)? (fm|em)$/, (_, weather, period) =>
+      (period === 'fm' ? 'Förmiddag' : 'Eftermiddag') + ': ' + weather))
+    .join(', ')).join('\n');
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
