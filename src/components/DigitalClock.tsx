@@ -18,7 +18,7 @@ const DigitalClock = ({ className = "", size = "default", style, poster = false 
   const formatted = time.toLocaleTimeString("sv-SE", {
     hour: "2-digit",
     minute: "2-digit",
-    ...(poster ? {} : { second: "2-digit" as const }),
+    second: "2-digit",
     timeZone: "Europe/Stockholm",
   });
 
