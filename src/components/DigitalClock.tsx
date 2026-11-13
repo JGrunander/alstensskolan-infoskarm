@@ -36,6 +36,7 @@ const DigitalClock = ({ className = "", size = "default", style, poster = false 
       <p
         className="font-bold text-white tabular-nums tracking-wider"
         style={{
+          color: poster ? "#FFE45C" : undefined,
           fontFamily: poster ? "Arial, sans-serif" : '"Segment7", "DS-Digital", "DSEG7 Classic", monospace',
           textShadow:
             poster ? "none" : "0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.3)",
