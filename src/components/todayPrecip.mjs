@@ -52,7 +52,7 @@ export function isTodayPrecipFresh(d,nowMs){
 }
 const number = n => new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}).format(n);
 export function amountText(n,unit){return n>0&&n<0.1?`<0,1 ${unit}`:`${number(n)} ${unit}`;}
-export const RAIN_THRESHOLD_MM = 1;
+export const RAIN_THRESHOLD_MM = 2;
 export const SNOW_THRESHOLD_CM = 0.5;
 export function gaugeItems(d){
  const rain={kind:'rain',value:d.rainMm,label:`Regnat ≈ ${amountText(d.rainMm,'mm')}`};

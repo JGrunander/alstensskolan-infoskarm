@@ -38,9 +38,9 @@ test('Unix normalization preserves legacy local current/tomorrow parsing',()=>{
  assert.equal(f.current.time,'2026-10-23T12:00');assert.equal(f.hourly.time[0],'2026-10-23T12:00');
 });
 
-test('rain threshold is exactly 1 mm before rounding',()=>{
- assert.equal(gaugeItems({rainMm:.999,snowCm:0}).length,0);
- assert.deepEqual(gaugeItems({rainMm:1,snowCm:0}).map(i=>i.kind),['rain']);
+test('rain threshold is exactly 2 mm before rounding',()=>{
+ assert.equal(gaugeItems({rainMm:1.999,snowCm:0}).length,0);
+ assert.deepEqual(gaugeItems({rainMm:2,snowCm:0}).map(i=>i.kind),['rain']);
 });
 test('snow threshold is exactly 0.5 cm before rounding',()=>{
  assert.equal(gaugeItems({rainMm:0,snowCm:.499}).length,0);
@@ -48,7 +48,7 @@ test('snow threshold is exactly 0.5 cm before rounding',()=>{
 });
 test('dry totals show nothing and qualifying mixed totals show both',()=>{
  assert.equal(gaugeItems({rainMm:0,snowCm:0}).length,0);
- assert.equal(gaugeItems({rainMm:1,snowCm:.5}).length,2);
+ assert.equal(gaugeItems({rainMm:2,snowCm:.5}).length,2);
 });
 test('invalid units, arrays, duplicate hours and negative amounts are unavailable',()=>{
  const now=Date.parse('2026-10-23T10:30Z');
@@ -98,4 +98,11 @@ test('corner gauge remains visible beside icon or label unless their actual rect
  assert.equal(rectanglesOverlap({...gauge,bottom:50},{...icon,left:100,right:190}),false);
  assert.equal(rectanglesOverlap({...gauge,bottom:50},icon),true);
  assert.equal(rectanglesOverlap({...gauge,right:130},badge),true);
+});
+
+test('small daily rain totals stay hidden, including alongside qualifying snow',()=>{
+ for(const rainMm of [0,.4,1,1.95,1.999]) {
+  assert.deepEqual(gaugeItems({rainMm,snowCm:0}),[]);
+  assert.deepEqual(gaugeItems({rainMm,snowCm:.5}).map(i=>i.kind),['snow']);
+ }
 });

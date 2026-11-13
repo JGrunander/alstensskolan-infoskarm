@@ -90,10 +90,8 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  const ref=useRef<HTMLDivElement>(null);
  const [fits,setFits]=useState(true);
  const fresh=!!shown&&(!!demo||isTodayPrecipFresh(shown,Math.max(nowMs,clock)));
- const qualifying=shown&&fresh?gaugeItems(shown):[];
- // Keep the empty garden gauge visible on dry days, too, rather than
- // disappearing for totals below 1 mm. No fabricated rain is introduced.
- const items=qualifying.length?qualifying:(shown&&fresh?[{kind:'rain' as const,value:shown.rainMm,label:`Regnat ≈ ${amountText(shown.rainMm,'mm')}`}]:[]);
+ // Only show amounts that meet the daily threshold; dry days have no gauge.
+ const items=shown&&fresh?gaugeItems(shown):[];
  useLayoutEffect(()=>{
   const el=ref.current, col=el?.parentElement;if(!el||!col)return;
   const icon=col.querySelector('.weather-summary-v2__icon');
