@@ -23,7 +23,7 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
   </svg>;
  }
  // Vector version of the approved garden rain collector (clear funnel,
- // graduated cylinder, dark mounting clamp and stake on the right).
+ // graduated cylinder, dark mounting clamp and stake on the left).
  // Only the waterline is dynamic; it uses the existing daily total and scale.
  const waterTop=152-76*fraction;
  return <svg viewBox="0 0 120 180" className="today-precip__icon today-precip__icon--rain" aria-hidden="true">
@@ -47,12 +47,14 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
    </linearGradient>
    <clipPath id={`${id}-tube`}><rect x="39" y="60" width="41" height="96" rx="12"/></clipPath>
   </defs>
-  {/* The right-hand stake and screw mount match the approved garden design. */}
+  {/* Mirror only the stake and screw mount; keep the collector and scale unchanged. */}
+  <g transform="translate(120 0) scale(-1 1)">
   <path d="M90 48q0-5 6-5h3q6 0 6 6v108l-8 17-7-17Z" fill={`url(#${id}-post)`} stroke="#06365c" strokeWidth="2.6"/>
   <path d="M95 51v103" fill="none" stroke="#7ab8db" strokeOpacity=".45" strokeWidth="2.5"/>
   <rect x="77" y="71" width="27" height="20" rx="5" fill="#376f99" stroke="#0a416d" strokeWidth="3"/>
   <circle cx="94" cy="81" r="7" fill="#e5f5ff" stroke="#164b71" strokeWidth="2.2"/>
   <path d="M90 81h8" stroke="#47769c" strokeWidth="1.8" strokeLinecap="round"/>
+  </g>
   {/* The graduated transparent collector. */}
   <rect x="35" y="55" width="49" height="106" rx="17" fill={`url(#${id}-glass)`} stroke="#074477" strokeWidth="4.8"/>
   <g clipPath={`url(#${id}-tube)`}>
