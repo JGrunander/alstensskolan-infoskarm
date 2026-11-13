@@ -26,6 +26,23 @@ export default function WeekendGreeting() {
   const scene = getWeekendScene(now);
   const easter = isEasterDay();
   if (!easter && !scene.visible) return null;
+  // One-week artwork override in Stockholm time; existing visibility rules still apply.
+  const localDate = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(now);
+  if (!easter && localDate >= "2026-11-09" && localDate < "2026-11-16") {
+    const artworkId = "trevlig-helg-2026-v46";
+    return (
+      <div className={`alsten-weekend ${loaded.has(artworkId) ? "alsten-weekend--ready" : ""}`} role="img" aria-label="Trevlig helg!">
+        <span className="alsten-weekend__fallback" aria-hidden="true">Trevlig helg!</span>
+        <img src="/weekend/trevlig-helg-2026-v46.svg" alt=""
+          className={`alsten-weekend__banner ${loaded.has(artworkId) ? "alsten-weekend__banner--active" : ""}`}
+          onLoad={() => setLoaded(previous => new Set(previous).add(artworkId))}
+          onError={() => setLoaded(previous => { const next = new Set(previous); next.delete(artworkId); return next; })}
+        />
+      </div>
+    );
+  }
   if (easter) {
     return (
       <div className="alsten-weekend alsten-weekend--easter" role="img" aria-label="Trevligt påsklov!">
