@@ -47,6 +47,19 @@ export function sumTodayPrecip(json, nowMs) {
 export function rectanglesOverlap(a,b,gap=2){
  return a.left < b.right+gap && a.right+gap > b.left && a.top < b.bottom+gap && a.bottom+gap > b.top;
 }
+// Prefer a smaller gauge over hiding it. Keep collision checks independent of
+// CSS transforms so resizing does not create a feedback loop.
+export function gaugeFitScale(origin,size,obstacles,container){
+ if(!origin||!size||!container||![origin.left,origin.top,size.width,size.height,container.right,container.bottom].every(Number.isFinite))return null;
+ for(let tenth=10;tenth>=5;tenth--){
+  const scale=tenth/10;
+  const area={left:origin.left,top:origin.top,right:origin.left+size.width*scale,bottom:origin.top+size.height*scale};
+  if(area.right>container.right-2||area.bottom>container.bottom-2)continue;
+  if(obstacles.some(other=>rectanglesOverlap(area,other,2)))continue;
+  return scale;
+ }
+ return null;
+}
 export function isTodayPrecipFresh(d,nowMs){
  return valid(nowMs)&&!!d&&d.kind==='model'&&d.source==='Open-Meteo'&&d.date===localStamp(nowMs).slice(0,10)&&valid(d.rainMm)&&valid(d.snowCm)&&valid(d.receivedAtMs)&&nowMs>=d.receivedAtMs-60000&&nowMs-d.receivedAtMs<=MAX_AGE&&valid(d.throughMs)&&localStamp(d.throughMs).slice(0,10)===d.date&&d.throughMs%HOUR===0&&d.throughMs<=nowMs&&nowMs-d.throughMs<=80*60000;
 }
