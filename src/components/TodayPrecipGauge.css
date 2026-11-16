@@ -25,3 +25,22 @@
   .today-precip--mixed{width:44%}
   .today-precip--mixed .today-precip__amount{font-size:.72em}
 }
+
+/* The complete gauge scales down if it would touch the Nu badge or forecast.
+   When even that will not fit, use a small, readable value in the left slot. */
+.today-precip__updated{
+  font-size:.68em;font-weight:700;opacity:.84;white-space:nowrap;
+}
+.today-precip--mixed .today-precip__amount{
+  flex-direction:column;align-items:flex-start;gap:0;
+}
+.today-precip__compact{
+  position:absolute;top:.06em;left:0;width:33%;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:.04em;padding:.12em .08em;border-radius:.3em;
+  font-size:1.02em;line-height:1.02;font-weight:800;
+  background:hsl(var(--weather-chip));color:var(--today-precip-ink);
+  text-align:center;overflow-wrap:break-word;pointer-events:auto;
+}
+.today-precip__compact-time{font-size:.72em;font-weight:700;opacity:.85;white-space:nowrap}
+.today-precip__compact--missing{background:hsl(var(--weather-tile));opacity:.86}
