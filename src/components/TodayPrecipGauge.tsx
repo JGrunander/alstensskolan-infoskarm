@@ -1,6 +1,6 @@
 import { saturdayPrecipDemo, DEMO_END_MS } from './saturdayPrecipDemo.mjs';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { amountText, gaugeItems, gaugeScale, isTodayPrecipFresh, localStamp, rectanglesOverlap } from './todayPrecip.mjs';
+import { amountText, gaugeItems, gaugeScale, gaugeFitScale, isTodayPrecipFresh, localStamp } from './todayPrecip.mjs';
 import type { TodayPrecip } from './todayPrecip.mjs';
 import './TodayPrecipGauge.css';
 
@@ -90,36 +90,60 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  const demo=saturdayPrecipDemo(clock,typeof window==='undefined'?'':window.location.search);
  const shown=demo??data;
  const ref=useRef<HTMLDivElement>(null);
- const [fits,setFits]=useState(true);
+ const [fitScale,setFitScale]=useState<number|null>(1);
  const fresh=!!shown&&(!!demo||isTodayPrecipFresh(shown,Math.max(nowMs,clock)));
- // Only show amounts that meet the daily threshold; dry days have no gauge.
  const items=shown&&fresh?gaugeItems(shown):[];
+ // Missing or stale model data must never silently look like dry weather.
+ const updatedAt=shown&&fresh?localStamp(shown.receivedAtMs).slice(11):null;
+ const through=shown&&fresh?localStamp(shown.throughMs).slice(11):null;
+ const title=demo
+  ? 'TEST – påhittat exempel för placering lördag 24 oktober 2026.'
+  : fresh && shown
+  ? `Beräknad nederbörd från Open-Meteo sedan midnatt till kl ${through}, uppdaterad kl ${updatedAt}. Inte en lokal uppmätt mängd.`
+  : 'Nederbördsuppgift saknas eller har blivit inaktuell. Inget nollvärde antas.';
+
  useLayoutEffect(()=>{
-  const el=ref.current, col=el?.parentElement;if(!el||!col)return;
+  const el=ref.current,col=el?.parentElement;
+  if(!el||!col)return;
   const icon=col.querySelector('.weather-summary-v2__icon');
   const chip=col.querySelector(':scope > span');
-  if(!icon||!chip){setFits(false);return;}
+  if(!icon||!chip){setFitScale(null);return;}
   const measure=()=>{
-   const a=el.getBoundingClientRect(),b=icon.getBoundingClientRect(),c=chip.getBoundingClientRect();
-   setFits(!rectanglesOverlap(a,b)&&!rectanglesOverlap(a,c));
+   const a=el.getBoundingClientRect(),bounds=col.getBoundingClientRect();
+   const next=gaugeFitScale(
+    {left:a.left,top:a.top},
+    {width:Math.max(el.offsetWidth,el.scrollWidth),height:Math.max(el.offsetHeight,el.scrollHeight)},
+    [icon.getBoundingClientRect(),chip.getBoundingClientRect()],bounds);
+   setFitScale(current=>current===next?current:next);
   };
-  const ro=new ResizeObserver(measure);[col,el,icon,chip].forEach(target=>ro.observe(target));measure();
-  let stopped=false;document.fonts.ready.then(()=>{if(!stopped)measure();});
+  const ro=new ResizeObserver(measure);
+  [col,el,icon,chip].forEach(target=>ro.observe(target));
+  measure();
+  let stopped=false;
+  document.fonts.ready.then(()=>{if(!stopped)measure();});
   return ()=>{stopped=true;ro.disconnect();};
  },[shown?.date,shown?.rainMm,shown?.snowCm,items.length,!!demo]);
- if(!shown||items.length===0)return null;
- const through=localStamp(shown.throughMs).slice(11);
- const title=demo ? `TEST – påhittat exempel för placering lördag 24 oktober 2026. ${items.map(i=>i.label).join(" och ")}. Stängs automatiskt vid midnatt till söndag.` : `Beräknad nederbörd idag sedan midnatt till kl ${through}. ${items.map(i=>i.label).join(' och ')}. Vädermodell från ${shown.source}, ingen lokal mätning. Nysnö är dagens snöfall, inte snödjupet på marken.`;
- return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':''}`} style={{visibility:fits?'visible':'hidden'}} title={title} aria-label={title}>
-  {demo&&<span className="today-precip__test">TEST</span>}
-  {items.map(item=><div className="today-precip__item" key={item.kind}>
-   <PrecipGaugeIcon kind={item.kind} value={item.value}/>
-   <span className="today-precip__amount">
-    {items.length>1
+
+ const compactLabels=!shown||!fresh?['Nederbörd: –']:
+  items.length?items.map(item=>`${item.kind==='rain'?'Regn':'Snö'} ≈ ${amountText(item.value,item.kind==='rain'?'mm':'cm')}`):
+  shown.rainMm>0?[`Regn ≈ ${amountText(shown.rainMm,'mm')}`]:
+  shown.snowCm>0?[`Snö ≈ ${amountText(shown.snowCm,'cm')}`]:['Regn 0 mm'];
+ return <>
+  {items.length>0&&<div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={title}>
+   {demo&&<span className="today-precip__test">TEST</span>}
+   {items.map((item,index)=><div className="today-precip__item" key={item.kind}>
+    <PrecipGaugeIcon kind={item.kind} value={item.value}/>
+    <span className="today-precip__amount">
+     {items.length>1
       ? <span className="today-precip__mixed-label">{item.kind==='rain'?'Regn':'Snö'} ≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span>
       : <><span className="today-precip__kind">{item.kind==='rain'?'Regn idag':'Snö idag'}</span><span className="today-precip__value">≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span></>}
-   </span>
-  </div>)}
- </div>;
+     {index===0&&updatedAt&&<span className="today-precip__updated">Uppd. {updatedAt}</span>}
+    </span>
+   </div>)}
+  </div>}
+  {(items.length===0||fitScale===null)&&<div className={`today-precip__compact ${!fresh?'today-precip__compact--missing':''}`} title={title} aria-label={`${compactLabels.join(', ')}. ${title}`}>
+   {compactLabels.map((label,index)=><span key={index}>{label}</span>)}
+   {updatedAt&&<span className="today-precip__compact-time">Uppd. {updatedAt}</span>}
+  </div>}
+ </>;
 }
-
