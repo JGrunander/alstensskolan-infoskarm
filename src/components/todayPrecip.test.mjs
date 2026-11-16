@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {sumTodayPrecip,isTodayPrecipFresh,gaugeItems,normalizeUnixWeather,gaugeScale,rectanglesOverlap} from './todayPrecip.mjs';
+import {sumTodayPrecip,isTodayPrecipFresh,gaugeItems,normalizeUnixWeather,gaugeScale,rectanglesOverlap,gaugeFitScale} from './todayPrecip.mjs';
 import {parseWeatherResponse,weatherForecastUrl} from './weatherQuality.mjs';
 function fixture(start, count){
  const time=Array.from({length:count},(_,i)=>(Date.parse(start)+i*3600000)/1000);
@@ -105,4 +105,13 @@ test('small daily rain totals stay hidden, including alongside qualifying snow',
   assert.deepEqual(gaugeItems({rainMm,snowCm:0}),[]);
   assert.deepEqual(gaugeItems({rainMm,snowCm:.5}).map(i=>i.kind),['snow']);
  }
+});
+
+test('gauge chooses a readable scale instead of vanishing on overlap',()=>{
+ const origin={left:0,top:0}, size={width:100,height:50}, container={right:180,bottom:100};
+ assert.equal(gaugeFitScale(origin,size,[],container),1);
+ const chip={left:62,right:140,top:0,bottom:60};
+ assert.equal(gaugeFitScale(origin,size,[chip],container),.6);
+ assert.equal(gaugeFitScale(origin,size,[{left:10,right:140,top:0,bottom:60}],container),null);
+ assert.equal(gaugeFitScale(origin,size,[],{right:39,bottom:100}),null);
 });
