@@ -6,6 +6,7 @@ export function isTodayPrecipFresh(d:TodayPrecip|null|undefined,nowMs:number):bo
 export function amountText(n:number,unit:string):string;
 export function gaugeItems(d:TodayPrecip):Array<{kind:'rain'|'snow';value:number;label:string}>;
 export function gaugeScale(n:number):number;
+export function gaugeFitScale(origin:{left:number;top:number}, size:{width:number;height:number}, obstacles:Array<{left:number;top:number;right:number;bottom:number}>, container:{right:number;bottom:number}):number|null;
 
 export const RAIN_THRESHOLD_MM:number;
 export const SNOW_THRESHOLD_CM:number;
