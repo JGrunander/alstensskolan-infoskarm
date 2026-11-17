@@ -60,7 +60,7 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
 const MAIN_PREVIEW_START_MS = Date.parse('2026-11-17T13:15:00+01:00');
 const MAIN_PREVIEW_END_MS = Date.parse('2026-11-17T14:15:00+01:00');
 function mainScreenPrecipPreview(nowMs:number,search:string):TodayPrecip|null {
- if(new URLSearchParams(search).has('tv') || nowMs<MAIN_PREVIEW_START_MS || nowMs>=MAIN_PREVIEW_END_MS)return null;
+ if(['1','2','3'].includes(new URLSearchParams(search).get('tv') ?? '') || nowMs<MAIN_PREVIEW_START_MS || nowMs>=MAIN_PREVIEW_END_MS)return null;
  return {date:'2026-11-17',rainMm:3,snowCm:0,throughMs:Math.floor(nowMs/3600000)*3600000,receivedAtMs:nowMs,kind:'model',source:'Tillfälligt 3 mm-test på huvudskärmen'};
 }
 
