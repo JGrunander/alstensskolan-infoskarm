@@ -22,58 +22,36 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
    <text x="43" y="9" textAnchor="end" fill="var(--today-precip-scale-ink)" fontSize="6">{max}</text>
   </svg>;
  }
- // Vector version of the approved garden rain collector (clear funnel,
- // graduated cylinder, dark mounting clamp and stake on the left).
- // Only the waterline is dynamic; it uses the existing daily total and scale.
- const waterTop=152-76*fraction;
- return <svg viewBox="0 0 120 180" className="today-precip__icon today-precip__icon--rain" aria-hidden="true">
+ // Compact garden gauge with the plastic mounting stake on the left.
+ // Water fills the graduated tube using the real daily amount and scale.
+ const waterTop=99-72*fraction;
+ return <svg viewBox="0 0 90 120" className="today-precip__icon today-precip__icon--rain" aria-hidden="true">
   <defs>
-   <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="1" y2="0">
-    <stop stopColor="#a8dbf7" stopOpacity=".88"/>
-    <stop offset=".32" stopColor="#effbff" stopOpacity=".95"/>
-    <stop offset=".68" stopColor="#d6f1ff" stopOpacity=".78"/>
-    <stop offset="1" stopColor="#81c6ed" stopOpacity=".9"/>
-   </linearGradient>
-   <linearGradient id={`${id}-water`} x1="0" y1="0" x2="0" y2="1">
-    <stop stopColor="#64d5ff"/><stop offset=".3" stopColor="#1baded"/><stop offset="1" stopColor="#0878d8"/>
-   </linearGradient>
-   <linearGradient id={`${id}-funnel`} x1="0" y1="0" x2=".65" y2="1">
-    <stop stopColor="#b8e6ff" stopOpacity=".98"/>
-    <stop offset=".55" stopColor="#88c9f5" stopOpacity=".9"/>
-    <stop offset="1" stopColor="#4297cf" stopOpacity=".96"/>
-   </linearGradient>
-   <linearGradient id={`${id}-post`} x1="0" y1="0" x2="1" y2="0">
-    <stop stopColor="#092d4b"/><stop offset=".5" stopColor="#2d6388"/><stop offset="1" stopColor="#072e51"/>
-   </linearGradient>
-   <clipPath id={`${id}-tube`}><rect x="39" y="60" width="41" height="96" rx="12"/></clipPath>
+   <linearGradient id={`${id}-glass`} x1="0" x2="1"><stop stopColor="#c5eafb" stopOpacity=".8"/><stop offset=".4" stopColor="#f5fcff" stopOpacity=".65"/><stop offset="1" stopColor="#a3d8ed" stopOpacity=".8"/></linearGradient>
+   <linearGradient id={`${id}-water`} x2="0" y2="1"><stop stopColor="#45c9ff"/><stop offset="1" stopColor="#088cda"/></linearGradient>
+   <linearGradient id={`${id}-post`}><stop stopColor="#087540"/><stop offset=".5" stopColor="#29a65b"/><stop offset="1" stopColor="#075b36"/></linearGradient>
+   <clipPath id={`${id}-tube`}><path d="M38 25h31v68q0 9-15.5 9T38 93Z"/></clipPath>
   </defs>
-  {/* Mirror only the stake and screw mount; keep the collector and scale unchanged. */}
-  <g transform="translate(120 0) scale(-1 1)">
-  <path d="M90 48q0-5 6-5h3q6 0 6 6v108l-8 17-7-17Z" fill={`url(#${id}-post)`} stroke="#06365c" strokeWidth="2.6"/>
-  <path d="M95 51v103" fill="none" stroke="#7ab8db" strokeOpacity=".45" strokeWidth="2.5"/>
-  <rect x="77" y="71" width="27" height="20" rx="5" fill="#376f99" stroke="#0a416d" strokeWidth="3"/>
-  <circle cx="94" cy="81" r="7" fill="#e5f5ff" stroke="#164b71" strokeWidth="2.2"/>
-  <path d="M90 81h8" stroke="#47769c" strokeWidth="1.8" strokeLinecap="round"/>
-  </g>
-  {/* The graduated transparent collector. */}
-  <rect x="35" y="55" width="49" height="106" rx="17" fill={`url(#${id}-glass)`} stroke="#074477" strokeWidth="4.8"/>
+  {/* Ground and grass keep the stake visibly planted, on the collector's left. */}
+  <path d="M5 112q13-10 27-5q23-8 51 5Z" fill="#937045"/>
+  <path d="M4 111l-3-9 9 6-1-14 8 13 4-11 3 13 8-7 2 9m34-1 6-12 1 11 9-8-3 12" fill="#65ab35" stroke="#65ab35" strokeWidth="2" strokeLinejoin="round"/>
+  <rect x="14" y="29" width="11" height="80" rx="3" fill={`url(#${id}-post)`} stroke="#075237" strokeWidth="2.6"/>
+  <ellipse cx="19.5" cy="29" rx="5.5" ry="3" fill="#31b769" stroke="#075237" strokeWidth="2"/>
+  <rect x="19" y="48" width="24" height="14" rx="3" fill="#169252" stroke="#075237" strokeWidth="2.6"/>
+  <circle cx="27" cy="55" r="4" fill="#d4e7db" stroke="#075237" strokeWidth="1.8"/>
+  <path d="M25 55h4" stroke="#075237" strokeWidth="1.5"/>
+  {/* Clear flared collector, a few bold ticks, and the dynamic blue waterline. */}
+  <path d="M29 10h49L69 27v66q0 10-15.5 10T38 93V27Z" fill={`url(#${id}-glass)`} stroke="#075237" strokeWidth="3.2" strokeLinejoin="round"/>
   <g clipPath={`url(#${id}-tube)`}>
    {fraction>0&&<>
-    <rect x="36" y={waterTop} width="49" height={158-waterTop} fill={`url(#${id}-water)`}/>
-    <path d={`M37 ${waterTop+1}q11 -4 22 0t24 0`} fill="none" stroke="#91e6ff" strokeWidth="2.6"/>
+    <rect x="36" y={waterTop} width="36" height={105-waterTop} fill={`url(#${id}-water)`}/>
+    <ellipse cx="53.5" cy={waterTop} rx="16" ry="2.7" fill="#79ddff" stroke="#168dce" strokeWidth="1"/>
    </>}
-   <path d="M44 64v80" stroke="#fff" strokeWidth="4" strokeOpacity=".72" strokeLinecap="round"/>
-   <path d="M75 64v80" stroke="#76c7f2" strokeWidth="2" strokeOpacity=".48" strokeLinecap="round"/>
+   <path d="M43 30v60" stroke="white" strokeOpacity=".85" strokeWidth="3.4" strokeLinecap="round"/>
   </g>
-  {[0,1,2,3,4,5].map(n=><path key={n} d={`M${n%2===0?57:62} ${148-n*14}h15`} stroke="#0a4979" strokeWidth="3.2" strokeLinecap="round"/>)}
-  <path d="M35 149v1q0 11 24 11t24-11" fill="none" stroke="#a6e1ff" strokeWidth="2" opacity=".85"/>
-  {/* Wide flared rain funnel with a bright rim. */}
-  <path d="M8 26Q60 16 112 26L82 62Q60 70 38 62Z" fill={`url(#${id}-funnel)`} stroke="#074478" strokeWidth="5" strokeLinejoin="round"/>
-  <path d="M25 29L49 61" stroke="white" strokeOpacity=".54" strokeWidth="8" strokeLinecap="round"/>
-  <path d="M82 31L70 59" stroke="#e9f8ff" strokeOpacity=".46" strokeWidth="6" strokeLinecap="round"/>
-  <ellipse cx="60" cy="25" rx="52" ry="11" fill="#8cd3fc" stroke="#054777" strokeWidth="5"/>
-  <path d="M22 23Q60 12 98 23" stroke="white" strokeOpacity=".85" strokeWidth="4.2" fill="none" strokeLinecap="round"/>
-  <path d="M39 63Q60 67 81 63" stroke="#0a4777" strokeWidth="5" fill="none" strokeLinecap="round"/>
+  {[0,1,2,3,4].map(n=><path key={n} d={`M51 ${99-n*18}h10`} stroke="#075237" strokeWidth="2.6" strokeLinecap="round"/>)}
+  <ellipse cx="53.5" cy="10" rx="24.5" ry="5.2" fill="#e3f5ff" stroke="#075237" strokeWidth="3.2"/>
+  <path d="M35 9q18-5 37 0" fill="none" stroke="white" strokeWidth="2.2"/>
  </svg>;
 }
 
@@ -124,26 +102,16 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
   return ()=>{stopped=true;ro.disconnect();};
  },[shown?.date,shown?.rainMm,shown?.snowCm,items.length,!!demo]);
 
- const compactLabels=!shown||!fresh?['Nederbörd: –']:
-  items.length?items.map(item=>`${item.kind==='rain'?'Regn':'Snö'} ≈ ${amountText(item.value,item.kind==='rain'?'mm':'cm')}`):
-  shown.rainMm>0?[`Regn ≈ ${amountText(shown.rainMm,'mm')}`]:
-  shown.snowCm>0?[`Snö ≈ ${amountText(shown.snowCm,'cm')}`]:['Regn 0 mm'];
- return <>
-  {items.length>0&&<div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={title}>
+ // Under the threshold (or with stale data), the corner stays clear.
+ if(items.length===0)return null;
+ return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={`${items.map(item=>item.label).join(', ')}. ${title}`}>
    {demo&&<span className="today-precip__test">TEST</span>}
-   {items.map((item,index)=><div className="today-precip__item" key={item.kind}>
+   {items.map(item=><div className="today-precip__item" key={item.kind}>
     <PrecipGaugeIcon kind={item.kind} value={item.value}/>
     <span className="today-precip__amount">
-     {items.length>1
-      ? <span className="today-precip__mixed-label">{item.kind==='rain'?'Regn':'Snö'} ≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span>
-      : <><span className="today-precip__kind">{item.kind==='rain'?'Regn idag':'Snö idag'}</span><span className="today-precip__value">≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span></>}
-     {index===0&&updatedAt&&<span className="today-precip__updated">Uppd. {updatedAt}</span>}
+     {items.length>1&&<span className="today-precip__kind">{item.kind==='rain'?'Regn':'Snö'}</span>}
+     <span className="today-precip__value">≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span>
     </span>
    </div>)}
-  </div>}
-  {(items.length===0||fitScale===null)&&<div className={`today-precip__compact ${!fresh?'today-precip__compact--missing':''}`} title={title} aria-label={`${compactLabels.join(', ')}. ${title}`}>
-   {compactLabels.map((label,index)=><span key={index}>{label}</span>)}
-   {updatedAt&&<span className="today-precip__compact-time">Uppd. {updatedAt}</span>}
-  </div>}
- </>;
+  </div>;
 }
