@@ -1,46 +1,33 @@
-/* The approved garden gauge stays at the OLD top-left anchor in the
-   "NU" weather column. Only the rain SVG grows by 15% versus the original
-   2.084375×2.659375em gauge. Never change the outer weather grid. */
+/* Compact approved garden gauge in the NU column's upper-left corner.
+   One local font size controls the whole group; weather geometry stays fixed.
+   The collision fitter can shrink it without moving the NU badge or forecast. */
 .today-precip{
-  position:absolute;top:.06em;left:0;width:36%;
-  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
-  gap:.04em;pointer-events:auto;color:var(--today-precip-ink);line-height:1.05;
-  z-index:1;font-size:1.15em;
+  position:absolute;top:.06em;left:0;width:4.3em;
+  display:flex;align-items:flex-start;justify-content:center;
+  pointer-events:auto;color:#103d74;line-height:1.05;
+  z-index:1;font-size:1.4em;
 }
-.today-precip__item{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.05em;min-width:0;width:100%}
-.today-precip__icon{display:block;flex:none;width:2.397031em;height:3.058281em;overflow:visible}
-.today-precip__icon--snow{width:2.084375em;height:2.659375em}
-.today-precip__amount{font-size:.92em;font-weight:800;text-align:center;line-height:1.05;display:flex;flex-direction:column;align-items:center;min-width:0;gap:.04em}
-.today-precip__kind{font-size:.88em;white-space:nowrap}
-.today-precip__value{font-size:1.08em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.today-precip--mixed{width:42%;flex-direction:column;align-items:stretch;gap:.04em;font-size:1.08em}
-.today-precip--mixed .today-precip__item{flex-direction:row;justify-content:flex-start;gap:.1em}
-.today-precip--mixed .today-precip__icon{height:2.016813em;width:1.520875em}
-.today-precip--mixed .today-precip__icon--snow{height:1.75375em;width:1.3225em}
-.today-precip--mixed .today-precip__amount{font-size:.77em;flex-direction:row;white-space:nowrap}
-.today-precip__test{position:absolute;top:0;left:calc(50% + .75em);font-size:.62em;font-weight:800;color:#7a4800;background:#fff1c7;border-radius:.2em;padding:.05em .25em;line-height:1.05}
-@container (max-width:25em){
-  .today-precip{width:35%}
-  .today-precip__amount{font-size:.78em}
-  .today-precip--mixed{width:44%}
-  .today-precip--mixed .today-precip__amount{font-size:.72em}
+.today-precip__item{
+  display:flex;flex-direction:column;align-items:center;gap:.06em;
+  min-width:0;width:100%;
 }
-
-/* The complete gauge scales down if it would touch the Nu badge or forecast.
-   When even that will not fit, use a small, readable value in the left slot. */
-.today-precip__updated{
-  font-size:.68em;font-weight:700;opacity:.84;white-space:nowrap;
+.today-precip__icon{
+  display:block;flex:none;width:2.85em;height:3.8em;overflow:visible;
 }
-.today-precip--mixed .today-precip__amount{
-  flex-direction:column;align-items:flex-start;gap:0;
+.today-precip__icon--snow{width:2.85em;height:3.8em}
+.today-precip__amount{
+  display:flex;flex-direction:column;align-items:center;gap:.04em;
+  font-size:1em;font-weight:800;text-align:center;line-height:1.05;
 }
-.today-precip__compact{
-  position:absolute;top:.06em;left:0;width:33%;z-index:2;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  gap:.04em;padding:.12em .08em;border-radius:.3em;
-  font-size:1.02em;line-height:1.02;font-weight:800;
-  background:hsl(var(--weather-chip));color:var(--today-precip-ink);
-  text-align:center;overflow-wrap:break-word;pointer-events:auto;
+.today-precip__value{
+  font-size:1.08em;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.today-precip__compact-time{font-size:.72em;font-weight:700;opacity:.85;white-space:nowrap}
-.today-precip__compact--missing{background:hsl(var(--weather-tile));opacity:.86}
+.today-precip__kind{font-size:.78em;white-space:nowrap}
+.today-precip--mixed{width:7.7em;gap:.2em}
+.today-precip--mixed .today-precip__item{width:calc(50% - .1em)}
+.today-precip--mixed .today-precip__icon{width:2.25em;height:3em}
+.today-precip--mixed .today-precip__amount{font-size:.85em}
+.today-precip__test{
+  position:absolute;top:0;left:0;font-size:.62em;font-weight:800;
+  color:#7a4800;background:#fff1c7;border-radius:.2em;padding:.05em .25em;
+}
