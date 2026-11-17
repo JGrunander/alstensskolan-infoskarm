@@ -125,7 +125,7 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
    {items.map(item=><div className="today-precip__item" key={item.kind}>
     <PrecipGaugeIcon kind={item.kind} value={item.value}/>
     <span className="today-precip__amount">
-     {items.length>1&&<span className="today-precip__kind">{item.kind==='rain'?'Regn':'Snö'}</span>}
+     <span className="today-precip__kind">{item.kind==='rain'?'Regn':'Snö'}</span>
      <span className="today-precip__value">≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span>
     </span>
    </div>)}
