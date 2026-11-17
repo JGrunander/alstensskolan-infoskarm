@@ -29,8 +29,8 @@ test('midnight resets and stale model data is hidden',()=>{
  assert.equal(d.rainMm,0);assert.ok(isTodayPrecipFresh(d,now));assert.equal(isTodayPrecipFresh(d,now+21*60000),false);
  assert.equal(isTodayPrecipFresh({...d,date:'2026-10-22'},now),false);
 });
-test('mixed precipitation shows both true quantities, no snow-to-water conversion',()=>{
- assert.deepEqual(gaugeItems({rainMm:4,snowCm:3}).map(i=>i.label),['Regnat ≈ 4 mm','Snöat ≈ 3 cm']);
+test('rain takes priority over snow without converting either quantity',()=>{
+ assert.deepEqual(gaugeItems({rainMm:4,snowCm:3}).map(i=>i.label),['Regnat ≈ 4 mm']);
 });
 test('Unix normalization preserves legacy local current/tomorrow parsing',()=>{
  const t=Date.parse('2026-10-23T10:00Z')/1000;
@@ -46,9 +46,9 @@ test('snow threshold is exactly 0.5 cm before rounding',()=>{
  assert.equal(gaugeItems({rainMm:0,snowCm:.499}).length,0);
  assert.deepEqual(gaugeItems({rainMm:0,snowCm:.5}).map(i=>i.kind),['snow']);
 });
-test('dry totals show nothing and qualifying mixed totals show both',()=>{
+test('dry totals show nothing and qualifying mixed totals show only rain',()=>{
  assert.equal(gaugeItems({rainMm:0,snowCm:0}).length,0);
- assert.equal(gaugeItems({rainMm:2,snowCm:.5}).length,2);
+ assert.deepEqual(gaugeItems({rainMm:2,snowCm:.5}).map(i=>i.kind),['rain']);
 });
 test('invalid units, arrays, duplicate hours and negative amounts are unavailable',()=>{
  const now=Date.parse('2026-10-23T10:30Z');

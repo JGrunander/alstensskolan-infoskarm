@@ -70,7 +70,9 @@ export const SNOW_THRESHOLD_CM = 0.5;
 export function gaugeItems(d){
  const rain={kind:'rain',value:d.rainMm,label:`Regnat ≈ ${amountText(d.rainMm,'mm')}`};
  const snow={kind:'snow',value:d.snowCm,label:`Snöat ≈ ${amountText(d.snowCm,'cm')}`};
- return [rain,snow].filter(item=>item.value >= (item.kind==='rain'?RAIN_THRESHOLD_MM:SNOW_THRESHOLD_CM));
+ // Rain takes priority when both daily totals qualify; never convert snow to mm.
+ if(rain.value>=RAIN_THRESHOLD_MM)return [rain];
+ return snow.value>=SNOW_THRESHOLD_CM?[snow]:[];
 }
 // Fixed 20-unit scale. Larger amounts use a 50, 100, ... scale with visible max.
 export function gaugeScale(n){return n<=20?20:Math.ceil(n/50)*50;}

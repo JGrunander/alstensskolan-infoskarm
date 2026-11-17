@@ -12,14 +12,18 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
  const max=gaugeScale(value);
  const fraction=Math.min(1,Math.max(0,value/max));
  if(kind==='snow'){
-  const height=44*fraction, y=53-height;
-  return <svg viewBox="0 0 48 64" aria-hidden="true" className="today-precip__icon today-precip__icon--snow">
-   <defs><linearGradient id={id}><stop stopColor="var(--today-precip-snow-light)"/><stop offset="1" stopColor="var(--today-precip-snow-dark)"/></linearGradient></defs>
-   <path d="M29 6h9v51h-9Z" fill="var(--today-precip-ruler)" stroke="var(--today-precip-outline)" strokeWidth="1.4"/>
-   {[0,1,2,3,4].map(n=><path key={n} d={`M29 ${53-n*11}h${n%2?4:7}`} stroke="var(--today-precip-outline)" strokeWidth="1.2"/>)}
-   {height>0&&<path d={`M3 57V${y+4}Q9 ${y-3} 16 ${y+1}Q22 ${y-4} 29 ${y+1}V57Z`} fill={`url(#${id})`} stroke="var(--today-precip-snow-outline)" strokeWidth="1.2"/>}
-   <path d="M3 58h38" stroke="var(--today-precip-snow-outline)" strokeWidth="1.5"/>
-   <text x="43" y="9" textAnchor="end" fill="var(--today-precip-scale-ink)" fontSize="6">{max}</text>
+  // Approved option 1: snow mound, green measuring stick and blue snowflake.
+  // Symbolic illustration; the label below reports today's snowfall, not ground depth.
+  return <svg viewBox="0 0 90 120" aria-hidden="true" className="today-precip__icon today-precip__icon--snow">
+   <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor="#ffffff"/><stop offset="1" stopColor="#c5eafb"/></linearGradient></defs>
+   <rect x="61" y="10" width="19" height="96" rx="3" fill="#a6d98a" stroke="#075237" strokeWidth="4"/>
+   {[0,1,2,3,4].map(n=><path key={n} d={`M62 ${25+n*17}h${n%2?8:12}`} stroke="#075237" strokeWidth="4" strokeLinecap="round"/>)}
+   <g stroke="#087fc5" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
+    <path d="M30 12v38M14 21l32 20M14 41l32-20"/>
+    <path d="m24 17 6 6 6-6m-12 27 6-6 6 6M15 28l8-2-1-8m16 26-1-8 8-2M14 35l8 2 1 8m14-26 1 8 8 2"/>
+   </g>
+   <path d="M7 104q0-12 13-14 1-19 17-22 16-4 24 14 17-3 21 13 8 2 6 12H10q-5 0-3-3Z" fill={`url(#${id})`} stroke="#075237" strokeWidth="4" strokeLinejoin="round"/>
+   <path d="M14 101q12-12 23-4 12-10 25-1 8-5 18 5" fill="none" stroke="#b4e4fa" strokeWidth="5" strokeLinecap="round"/>
   </svg>;
  }
  // Compact garden gauge with the plastic mounting stake on the left.
