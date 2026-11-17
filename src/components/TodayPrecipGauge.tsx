@@ -55,17 +55,29 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
  </svg>;
 }
 
+// One-off main-screen preview, 17 November 2026, 13:15–14:15 Stockholm.
+// Presentation only; never write simulated amounts to the weather batch/cache.
+const MAIN_PREVIEW_START_MS = Date.parse('2026-11-17T13:15:00+01:00');
+const MAIN_PREVIEW_END_MS = Date.parse('2026-11-17T14:15:00+01:00');
+function mainScreenPrecipPreview(nowMs:number,search:string):TodayPrecip|null {
+ if(new URLSearchParams(search).has('tv') || nowMs<MAIN_PREVIEW_START_MS || nowMs>=MAIN_PREVIEW_END_MS)return null;
+ return {date:'2026-11-17',rainMm:3,snowCm:0,throughMs:Math.floor(nowMs/3600000)*3600000,receivedAtMs:nowMs,kind:'model',source:'Tillfälligt 3 mm-test på huvudskärmen'};
+}
+
 export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:number}) {
  const [clock,setClock]=useState(()=>Date.now());
  useEffect(()=>{
   const update=()=>setClock(Date.now());
   const tick=setInterval(update,15000);
-  const remaining=DEMO_END_MS-Date.now();
+  const nextDeadline=[MAIN_PREVIEW_START_MS,MAIN_PREVIEW_END_MS,DEMO_END_MS].filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
+  const remaining=nextDeadline-Date.now();
   const deadline=remaining>0&&remaining<2147483647?setTimeout(update,remaining+10):undefined;
   window.addEventListener('focus',update);document.addEventListener('visibilitychange',update);
   return ()=>{clearInterval(tick);if(deadline!==undefined)clearTimeout(deadline);window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update);};
  },[]);
- const demo=saturdayPrecipDemo(clock,typeof window==='undefined'?'':window.location.search);
+ const search=typeof window==='undefined'?'':window.location.search;
+ const mainPreview=mainScreenPrecipPreview(clock,search);
+ const demo=mainPreview??saturdayPrecipDemo(clock,search);
  const shown=demo??data;
  const ref=useRef<HTMLDivElement>(null);
  const [fitScale,setFitScale]=useState<number|null>(1);
@@ -75,7 +87,7 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  const updatedAt=shown&&fresh?localStamp(shown.receivedAtMs).slice(11):null;
  const through=shown&&fresh?localStamp(shown.throughMs).slice(11):null;
  const title=demo
-  ? 'TEST – påhittat exempel för placering lördag 24 oktober 2026.'
+  ? (mainPreview?'TEST – 3 mm på huvudskärmen till kl. 14:15 den 17 november 2026. Därefter ordinarie väderlogik.':'TEST – påhittat exempel för placering lördag 24 oktober 2026.')
   : fresh && shown
   ? `Beräknad nederbörd från Open-Meteo sedan midnatt till kl ${through}, uppdaterad kl ${updatedAt}. Inte en lokal uppmätt mängd.`
   : 'Nederbördsuppgift saknas eller har blivit inaktuell. Inget nollvärde antas.';
