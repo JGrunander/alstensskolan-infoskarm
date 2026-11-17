@@ -2,13 +2,13 @@
    One local font size controls the whole group; weather geometry stays fixed.
    The collision fitter can shrink it without moving the NU badge or forecast. */
 .today-precip{
-  position:absolute;top:.06em;left:0;width:4.3em;
+  position:absolute;top:.06em;left:0;width:7.2em;
   display:flex;align-items:flex-start;justify-content:center;
   pointer-events:auto;color:#103d74;line-height:1.05;
   z-index:1;font-size:1.4em;
 }
 .today-precip__item{
-  display:flex;flex-direction:column;align-items:center;gap:.06em;
+  display:flex;flex-direction:row;align-items:center;gap:.22em;
   min-width:0;width:100%;
 }
 .today-precip__icon{
@@ -16,13 +16,13 @@
 }
 .today-precip__icon--snow{width:2.85em;height:3.8em}
 .today-precip__amount{
-  display:flex;flex-direction:column;align-items:center;gap:.04em;
-  font-size:1em;font-weight:800;text-align:center;line-height:1.05;
+  display:flex;flex-direction:column;align-items:flex-start;gap:.04em;
+  font-size:1em;font-weight:800;text-align:left;line-height:1.05;
 }
 .today-precip__value{
   font-size:1.08em;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.today-precip__kind{font-size:.78em;white-space:nowrap}
+.today-precip__kind{font-size:1em;white-space:nowrap}
 .today-precip--mixed{width:7.7em;gap:.2em}
 .today-precip--mixed .today-precip__item{width:calc(50% - .1em)}
 .today-precip--mixed .today-precip__icon{width:2.25em;height:3em}

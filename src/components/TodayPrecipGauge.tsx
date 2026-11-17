@@ -59,13 +59,15 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
  </svg>;
 }
 
-// One-off main-screen preview, 17 November 2026, 13:15–14:15 Stockholm.
+// One-off main-screen preview, 17 November 2026, 13:43–13:58 Stockholm: rain 5 minutes, then snow 10 minutes.
 // Presentation only; never write simulated amounts to the weather batch/cache.
-const MAIN_PREVIEW_START_MS = Date.parse('2026-11-17T13:15:00+01:00');
-const MAIN_PREVIEW_END_MS = Date.parse('2026-11-17T14:15:00+01:00');
+const MAIN_PREVIEW_START_MS = Date.parse('2026-11-17T13:43:00+01:00');
+const MAIN_PREVIEW_SNOW_MS = Date.parse('2026-11-17T13:48:00+01:00');
+const MAIN_PREVIEW_END_MS = Date.parse('2026-11-17T13:58:00+01:00');
 function mainScreenPrecipPreview(nowMs:number,search:string):TodayPrecip|null {
  if(['1','2','3'].includes(new URLSearchParams(search).get('tv') ?? '') || nowMs<MAIN_PREVIEW_START_MS || nowMs>=MAIN_PREVIEW_END_MS)return null;
- return {date:'2026-11-17',rainMm:3,snowCm:0,throughMs:Math.floor(nowMs/3600000)*3600000,receivedAtMs:nowMs,kind:'model',source:'Tillfälligt 3 mm-test på huvudskärmen'};
+ const snow=nowMs>=MAIN_PREVIEW_SNOW_MS;
+ return {date:'2026-11-17',rainMm:snow?0:3,snowCm:snow?2:0,throughMs:Math.floor(nowMs/3600000)*3600000,receivedAtMs:nowMs,kind:'model',source:'Tillfällig regn- och snövisning på huvudskärmen'};
 }
 
 export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:number}) {
@@ -73,12 +75,12 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  useEffect(()=>{
   const update=()=>setClock(Date.now());
   const tick=setInterval(update,15000);
-  const nextDeadline=[MAIN_PREVIEW_START_MS,MAIN_PREVIEW_END_MS,DEMO_END_MS].filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
+  const nextDeadline=[MAIN_PREVIEW_START_MS,MAIN_PREVIEW_SNOW_MS,MAIN_PREVIEW_END_MS,DEMO_END_MS].filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
   const remaining=nextDeadline-Date.now();
   const deadline=remaining>0&&remaining<2147483647?setTimeout(update,remaining+10):undefined;
   window.addEventListener('focus',update);document.addEventListener('visibilitychange',update);
   return ()=>{clearInterval(tick);if(deadline!==undefined)clearTimeout(deadline);window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update);};
- },[]);
+ },[clock>=MAIN_PREVIEW_START_MS,clock>=MAIN_PREVIEW_SNOW_MS,clock>=MAIN_PREVIEW_END_MS]);
  const search=typeof window==='undefined'?'':window.location.search;
  const mainPreview=mainScreenPrecipPreview(clock,search);
  const demo=mainPreview??saturdayPrecipDemo(clock,search);
@@ -91,7 +93,7 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  const updatedAt=shown&&fresh?localStamp(shown.receivedAtMs).slice(11):null;
  const through=shown&&fresh?localStamp(shown.throughMs).slice(11):null;
  const title=demo
-  ? (mainPreview?'TEST – 3 mm på huvudskärmen till kl. 14:15 den 17 november 2026. Därefter ordinarie väderlogik.':'TEST – påhittat exempel för placering lördag 24 oktober 2026.')
+  ? (mainPreview?'Förhandsvisning: regn 13:43–13:48, snö 13:48–13:58 den 17 november 2026. Därefter ordinarie väderlogik.':'TEST – påhittat exempel för placering lördag 24 oktober 2026.')
   : fresh && shown
   ? `Beräknad nederbörd från Open-Meteo sedan midnatt till kl ${through}, uppdaterad kl ${updatedAt}. Inte en lokal uppmätt mängd.`
   : 'Nederbördsuppgift saknas eller har blivit inaktuell. Inget nollvärde antas.';
@@ -121,7 +123,6 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  // Under the threshold (or with stale data), the corner stays clear.
  if(items.length===0)return null;
  return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={`${items.map(item=>item.label).join(', ')}. ${title}`}>
-   {demo&&<span className="today-precip__test">TEST</span>}
    {items.map(item=><div className="today-precip__item" key={item.kind}>
     <PrecipGaugeIcon kind={item.kind} value={item.value}/>
     <span className="today-precip__amount">
