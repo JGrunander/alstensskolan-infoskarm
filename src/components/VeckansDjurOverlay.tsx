@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import DigitalClock from "@/components/DigitalClock";
-import kanin from "@/assets/veckans-djur-insekt/veckans-djur-kanin.svg.asset.json";
+import ekorre from "@/assets/veckans-djur-insekt/veckans-djur-ekorre.svg.asset.json";
 import fritidsMandag from "@/assets/fritids-mandag.webp";
 import fritidsTisdag from "@/assets/fritids-tisdag.webp";
 import fritidsOnsdag from "@/assets/fritids-onsdag.webp";
@@ -40,7 +40,7 @@ const getDayImage = (now: Date) => {
   const day = now.getDay();
   const beforeSwitch = now.getHours() < 6;
 
-  if (isVeckansDjurActive(now)) return { image: kanin, alt: "Dagens djur/insekt – Kanin" };
+  if (isVeckansDjurActive(now)) return { image: ekorre, alt: "Veckans djur/insekt – Ekorre" };
   if (day === 0 || day === 6) return DAY_IMAGES[1];
   if (day === 1 && beforeSwitch) return DAY_IMAGES[5];
   if (beforeSwitch) return DAY_IMAGES[(day - 1) as 1 | 2 | 3 | 4];
@@ -86,7 +86,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
         <DigitalClock
           size="large"
           // Fritidsschema: förankrad uppe till vänster.
-          // Kanin: uppe till höger i den mörkgröna toppremsan, utan att täcka fakta.
+          // Ekorre: uppe till höger i bildens fria klockyta, utan att täcka fakta.
           className={isFritidsSchema ? "top-4 left-4" : "top-2 right-4"}
           // DigitalClock använder inline transform; skala därför via style,
           // INTE med Tailwind-klassen scale-*, som annars skulle skrivas över.
