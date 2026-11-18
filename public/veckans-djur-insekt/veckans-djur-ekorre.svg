@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#73d6ff"/><stop offset="1" stop-color="#d5f7a5"/></linearGradient>
+ <linearGradient id="fur" x2="1" y2="1"><stop stop-color="#ffad35"/><stop offset="1" stop-color="#dc591b"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#a45a27"/><stop offset="1" stop-color="#6f3618"/></linearGradient>
+ <filter id="shadow"><feDropShadow dx="0" dy="9" stdDeviation="10" flood-opacity=".2"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<g opacity=".75"><ellipse cx="340" cy="770" rx="520" ry="310" fill="#94c85d"/><ellipse cx="1640" cy="870" rx="600" ry="340" fill="#69b84f"/><path d="M0 860Q440 650 880 850T1920 790V1080H0" fill="#4f9e4e"/></g>
+<g fill="#358344" opacity=".83"><path d="M1410 590l100-220 100 220h-57l80 120h-255l70-120z"/><path d="M1670 650l105-250 105 250h-60l70 125h-245l68-125z"/><path d="M40 620l130-340 130 340h-75l90 150H0l90-150z"/></g>
+<path d="M0 0h260Q120 260 45 590L0 680Z" fill="url(#wood)"/>
+<path d="M15 290Q150 60 390 0" fill="none" stroke="#754119" stroke-width="65"/>
+<g fill="#4ea843"><circle cx="20" cy="0" r="135"/><circle cx="190" cy="-5" r="130"/><circle cx="340" cy="0" r="85"/><circle cx="80" cy="170" r="100"/><circle cx="270" cy="105" r="90"/></g>
+<g filter="url(#shadow)"><rect x="395" y="24" width="850" height="220" rx="92" fill="url(#wood)" stroke="#562e12" stroke-width="12"/><path d="M430 78H1200M440 194H1190" stroke="#d28d4f" stroke-width="8" opacity=".45"/>
+<text x="820" y="111" fill="white" text-anchor="middle" font-family="Arial, sans-serif" font-size="85" font-weight="900" stroke="#5b2815" stroke-width="8" paint-order="stroke">VECKANS</text>
+<text x="820" y="203" fill="white" text-anchor="middle" font-family="Arial, sans-serif" font-size="85" font-weight="900" stroke="#5b2815" stroke-width="8" paint-order="stroke">DJUR/INSEKT</text></g>
+<!-- Klockan ritas av webbappen, med sin befintliga överlagring uppe till höger; ingen text eller grafik i denna säkerhetsyta -->
+<g transform="translate(0,45)" filter="url(#shadow)">
+<path d="M130 780C-80 580 10 225 250 250C420 267 410 470 294 585C230 650 143 584 182 500C228 400 337 446 320 520C276 470 243 505 270 530C337 570 470 422 430 306C580 405 560 665 420 780Z" fill="url(#fur)" stroke="#a94816" stroke-width="18"/>
+<ellipse cx="475" cy="760" rx="240" ry="225" fill="url(#fur)" stroke="#af4b17" stroke-width="16"/>
+<ellipse cx="490" cy="790" rx="150" ry="145" fill="#ffe6ab"/>
+<path d="M338 418L338 215Q410 255 443 340M530 350L580 205Q638 275 630 401" fill="#eb7622" stroke="#a84615" stroke-width="15" stroke-linejoin="round"/>
+<path d="M365 363L370 274 427 339M563 326L582 266 605 365" fill="#ffd0ac"/>
+<ellipse cx="500" cy="445" rx="207" ry="174" fill="url(#fur)" stroke="#af4b17" stroke-width="13"/>
+<ellipse cx="425" cy="457" rx="53" ry="68" fill="white"/><ellipse cx="578" cy="451" rx="53" ry="68" fill="white"/>
+<ellipse cx="441" cy="464" rx="31" ry="46" fill="#29201b"/><ellipse cx="584" cy="458" rx="31" ry="46" fill="#29201b"/>
+<circle cx="453" cy="445" r="12" fill="white"/><circle cx="595" cy="437" r="12" fill="white"/>
+<ellipse cx="504" cy="540" rx="123" ry="79" fill="#fff0c7"/>
+<ellipse cx="504" cy="512" rx="32" ry="19" fill="#7d291c"/><path d="M504 530v22m0 0q-50 65-90 0m90 0q50 65 93 0" stroke="#71301e" stroke-width="9" fill="none" stroke-linecap="round"/>
+<circle cx="376" cy="534" r="22" fill="#f47f67" opacity=".6"/><circle cx="635" cy="530" r="22" fill="#f47f67" opacity=".6"/>
+<path d="M430 575q-30 55-80 60m240-60q40 50 80 50" stroke="#a94e22" stroke-width="9" fill="none"/>
+<path d="M395 790q35-105 99-100t58 105" stroke="#c65320" stroke-width="63" stroke-linecap="round" fill="none"/>
+<g transform="translate(504 753)"><ellipse cx="0" cy="27" rx="50" ry="72" fill="#a85e25" stroke="#6d3d1b" stroke-width="8"/><path d="M0-36v-25" stroke="#68441b" stroke-width="11" stroke-linecap="round"/><path d="M-51-8q35-58 100 0" fill="#8a5625" stroke="#5b361b" stroke-width="8"/><path d="M-45-9q46 15 90 0" stroke="#68401f" stroke-width="5" fill="none"/></g>
+<path d="M392 716q35 25 65 55m111-49q-20 35-42 53" stroke="#f59f35" stroke-width="44" stroke-linecap="round"/>
+<path d="M310 916q95-55 170-3m65 0q78-55 140 4" stroke="#a84a18" stroke-width="65" stroke-linecap="round"/>
+</g>
+<path d="M0 980Q520 898 1050 993T1920 978V1080H0Z" fill="#6c9c3c"/>
+<g filter="url(#shadow)">
+<rect x="790" y="259" width="770" height="158" rx="79" fill="#ffe568" stroke="white" stroke-width="10"/>
+<text x="1175" y="374" font-family="Arial,sans-serif" font-size="132" font-weight="900" text-anchor="middle" fill="#ad2815" stroke="white" stroke-width="7" paint-order="stroke">Ekorre</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#3a271b" filter="url(#shadow)">
+<rect x="790" y="443" width="1062" height="115" rx="56" fill="#fffcef"/><text x="845" y="515" font-size="65">🌲</text><text x="960" y="515">Bor i skogar och parker.</text>
+<rect x="790" y="578" width="1062" height="115" rx="56" fill="#fffcef"/><text x="845" y="651" font-size="65">🌰</text><text x="960" y="651">Äter frön, nötter och kottar.</text>
+<rect x="790" y="713" width="1062" height="115" rx="56" fill="#fffcef"/><text x="845" y="786" font-size="65">🐿️</text><text x="960" y="786">Klättrar och hoppar snabbt!</text>
+<rect x="790" y="848" width="1062" height="115" rx="56" fill="#fffcef"/><text x="845" y="921" font-size="65">❄️</text><text x="960" y="921">Gömmer mat inför vintern.</text>
+</g>
+</svg>
