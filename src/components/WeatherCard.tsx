@@ -3,6 +3,7 @@ import { TodayPrecipGauge } from "./TodayPrecipGauge";
 import type { TodayPrecip } from "./todayPrecip.mjs";
 import { usePrecipForecast } from "./usePrecipForecast";
 import { alignRiskWithCurrentSnow } from './precipRisk.mjs';
+import { blendCurrentSources } from './weatherSourceBlend.mjs';
 import { tomorrowIconUrl } from './weather-summary/precipIcons.mjs';
 import { summaryIconUrl } from "./weather-summary/summaryIcons.mjs";
 import "./weather-summary/summaryIcons.css";
@@ -244,6 +245,20 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
       today:{...parsed.today, description:getWeatherDescription(parsed.today.weatherCode)},
       tomorrow:{...parsed.tomorrow, description:getWeatherDescription(parsed.tomorrow.weatherCode)}};
   } finally { clearTimeout(timer); }
+};
+
+// Optional secure, same-origin Cloudflare Pages endpoint. It returns 503 until
+// TWC_API_KEY has been provisioned in Cloudflare; no key enters browser code.
+const fetchFromTWC = async (): Promise<any> => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch('/api/weather/twc', {signal: controller.signal, cache:'no-store'});
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data?.source === 'The Weather Company' ? data : null;
+  } catch { return null; }
+  finally { clearTimeout(timer); }
 };
 
 const isThunder = (code: number) => [95, 96, 99, MIXED_THUNDER, SNOW_THUNDER].includes(code);
@@ -528,8 +543,19 @@ const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
       if (disposed || busy) return;
       busy = true;
       let result: WeatherData | null = null;
-      try { result = await fetchFromOpenMeteo(); }
-      catch { try { result = await fetchFromSmhi(); } catch { /* keep original cache timestamp */ } }
+      // Compare independent providers even when Open-Meteo succeeds. A fresh,
+      // explicit TWC/SMHI snow observation can correct the NU type. Temperatures
+      // are retained by source for diagnostics; main temperature is not guessed.
+      const [open, smhi, twc] = await Promise.allSettled([
+        fetchFromOpenMeteo(), fetchFromSmhi(), fetchFromTWC(),
+      ]);
+      const main = open.status === 'fulfilled' ? open.value : smhi.status === 'fulfilled' ? smhi.value : null;
+      if (main) {
+        const smhiData = smhi.status === 'fulfilled' ? smhi.value : null;
+        const twcData = twc.status === 'fulfilled' ? twc.value : null;
+        result = blendCurrentSources(main, smhiData, twcData, Date.now());
+        if (result) result.today.description = getWeatherDescription(result.today.weatherCode);
+      }
       busy = false;
       if (disposed) return;
       if (result) { setWeather(result); saveWeatherCache(result); setExtras(result.extras ?? null); }
