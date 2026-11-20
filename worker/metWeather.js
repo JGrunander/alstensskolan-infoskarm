@@ -25,7 +25,7 @@ export function parseMetWeather(location,nowcast,now=Date.now()) {
   // Do not infer that the symbol is a measured ground observation.
   const matches=rows.map(row=>({...row,ms:Date.parse(row?.time)}))
     .filter(row=>fresh(row.ms,now,75*60_000,15*60_000)&&row?.data?.next_1_hours?.summary?.symbol_code)
-    .sort((a,b)=>Math.abs(a.ms-now)-Math.abs(b.ms-now));
+    .sort((a,b)=>(a.ms<=now?0:1)-(b.ms<=now?0:1) || (a.ms<=now?b.ms-a.ms:a.ms-b.ms));
   const current=matches[0];
   if(!current)throw Error('MET Norway current forecast missing or stale');
   const temp=current?.data?.instant?.details?.air_temperature;
@@ -84,9 +84,9 @@ async function getMet(url,ttlSeconds,cache) {
     }});
     if(!response.ok)throw Error('MET upstream unavailable');
     const result=await response.json();
-    if(cache)await cache.put(key,new Response(JSON.stringify(result),{
+    if(cache)try {await cache.put(key,new Response(JSON.stringify(result),{
       headers:{'Content-Type':'application/json','Cache-Control':`public, max-age=${ttlSeconds}`}
-    }));
+    }));} catch { /* Cache failure must not hide a valid forecast. */ }
     return result;
   }finally{clearTimeout(timeout);}
 }
