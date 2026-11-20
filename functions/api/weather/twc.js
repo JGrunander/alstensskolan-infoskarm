@@ -1,5 +1,5 @@
-// Cloudflare Pages Function, server-side only. Add TWC_API_KEY as a
-// Cloudflare secret, never as a VITE_ variable or in GitHub.
+// Server-only TWC handler imported by the school's Cloudflare Worker.
+// Configure TWC_API_KEY as a Cloudflare secret, never in browser code or GitHub.
 const LAT='59.32578', LON='17.957518';
 const snowCodes={13:71,14:85,16:73,41:85,42:75,43:75,46:85};
 const mixedCodes=new Set([5,6,7]);
