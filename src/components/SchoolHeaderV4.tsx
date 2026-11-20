@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import AnalogClock from "@/components/AnalogClock";
 import ShieldLogo from "@/components/ShieldLogo";
 import WeekendGreeting from "@/components/WeekendGreeting";
@@ -91,18 +91,22 @@ function HeaderSnow({ snowingNow }: { snowingNow: boolean }) {
   if (schoolDate !== SNOW_OVERRIDE_DATE && !snowingNow) return null;
   return (
     <div className="school-header-v4__snow" aria-hidden="true">
-      {Array.from({ length: 36 }, (_, index) => {
-        const duration = 8 + (index * 7 % 13) * 0.55;
-        const size = index % 7 === 0 ? 9 : 2 + (index % 4);
+      {Array.from({ length: 72 }, (_, index) => {
+        const depth = (index * 47 % 73) / 72;
+        const size = 2 + depth * 6;
+        const duration = 20 - depth * 11;
+        const phase = (index * 29 % 73) / 73;
+        const drift = (index * 17 % 61) - 25;
         return (
           <span key={index} style={{
-            left: `${index * 37 % 101}%`,
+            left: `${(index + 0.5) * 100 / 72}%`,
             width: size,
             height: size,
-            opacity: index % 7 === 0 ? 0.65 : 0.85,
+            opacity: 0.42 + depth * 0.36,
+            "--snow-drift": `${drift}px`,
             animationDuration: `${duration}s`,
-            animationDelay: `-${duration * (index * 31 % 97) / 97}s`,
-          }} />
+            animationDelay: `-${duration * phase}s`,
+          } as CSSProperties} />
         );
       })}
     </div>

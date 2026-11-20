@@ -18,12 +18,16 @@
   position: absolute;
   top: -12px;
   border-radius: 50%;
-  background: #f8fcff;
-  box-shadow: 0 0 3px #e1f1ff;
+  background: radial-gradient(circle at 38% 33%, #fff 10%, #f0f7ff 55%, #c5dfff 77%, transparent 100%);
+  box-shadow: 0 0 2px #e1f1ff80;
   animation: school-header-snowfall linear infinite;
 }
 @keyframes school-header-snowfall {
-  to { transform: translate3d(48px, calc(100cqh + 24px), 0); }
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(calc(var(--snow-drift) * 0.25 + 5px), calc(25cqh + 6px), 0); }
+  50% { transform: translate3d(calc(var(--snow-drift) * 0.5), calc(50cqh + 12px), 0); }
+  75% { transform: translate3d(calc(var(--snow-drift) * 0.75 - 5px), calc(75cqh + 18px), 0); }
+  100% { transform: translate3d(var(--snow-drift), calc(100cqh + 24px), 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .school-header-v4__snow span { animation-play-state: paused; }
