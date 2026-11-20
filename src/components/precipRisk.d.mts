@@ -11,3 +11,5 @@ export declare function supplementRiskTypes(data:any,json:unknown,nowMs:number,l
 export declare function temperatureKind(value:unknown):string;
 
 export declare function describeOngoingPrecip(risk:RiskView,code:number):RiskView;
+
+export declare function alignRiskWithCurrentSnow(risk:RiskView,currentCode:number):RiskView;
