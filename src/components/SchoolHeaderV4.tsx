@@ -6,6 +6,7 @@ import schoolImage from "@/assets/alstens-school-entrance.png";
 import schoolMap from "@/assets/school-map-expedition.png";
 import stockholmVapen from "@/assets/stockholm-vapen-black.png";
 import "./SchoolHeaderV4.css";
+import { schoolDateKey } from "@/lib/schoolTime";
 import { type TvId } from "@/lib/tvId";
 
 // Approved positions in the original map’s 1024 × 1536 coordinate system.
@@ -71,12 +72,50 @@ function clockLeft(now: Date): string {
   return "calc(52% + 6mm)";
 }
 
-export default function SchoolHeaderV4() {
+const SNOW_OVERRIDE_DATE = "2026-11-20";
+const SNOW_OVERRIDE_END = Date.parse("2026-11-21T00:00:00+01:00");
+
+function HeaderSnow({ snowingNow }: { snowingNow: boolean }) {
+  const [schoolDate, setSchoolDate] = useState(() => schoolDateKey());
+  useEffect(() => {
+    if (schoolDate !== SNOW_OVERRIDE_DATE) return;
+    const update = () => setSchoolDate(schoolDateKey());
+    const timer = window.setTimeout(update, Math.max(0, SNOW_OVERRIDE_END - Date.now()));
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [schoolDate]);
+
+  if (schoolDate !== SNOW_OVERRIDE_DATE && !snowingNow) return null;
+  return (
+    <div className="school-header-v4__snow" aria-hidden="true">
+      {Array.from({ length: 36 }, (_, index) => {
+        const duration = 8 + (index * 7 % 13) * 0.55;
+        const size = index % 7 === 0 ? 9 : 2 + (index % 4);
+        return (
+          <span key={index} style={{
+            left: `${index * 37 % 101}%`,
+            width: size,
+            height: size,
+            opacity: index % 7 === 0 ? 0.65 : 0.85,
+            animationDuration: `${duration}s`,
+            animationDelay: `-${duration * (index * 31 % 97) / 97}s`,
+          }} />
+        );
+      })}
+    </div>
+  );
+}
+
+export default function SchoolHeaderV4({ snowingNow = false }: { snowingNow?: boolean }) {
   const raiseMapC = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tv") === "3";
   return (
     <header className="relative overflow-hidden shadow-lg" aria-label="Ålstensskolan">
       <img src={schoolImage} alt="Ålstensskolan - skolbyggnad med klocka"
         className="w-full h-56 md:h-64 2xl:h-72 object-cover object-[center_60%]" />
+      <HeaderSnow snowingNow={snowingNow} />
       <HeaderClock />
       <svg viewBox="0 0 1024 1536" role="img" aria-label="Karta över Ålstensskolan. Expedition, markplan."
         className="absolute top-0 right-0 bottom-0 w-auto max-w-[60%] h-full rounded-2xl shadow-xl overflow-hidden">

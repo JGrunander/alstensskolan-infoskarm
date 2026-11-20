@@ -6,3 +6,25 @@
 .school-header-v4__greeting-slot .alsten-weekend { width: 100%; }
 .school-header-v4__greeting-slot .alsten-weekend--ready .alsten-weekend__fallback { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .school-header-v4__greeting-slot .alsten-weekend__banner { transition: none; } }
+
+.school-header-v4__snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.school-header-v4__snow span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #f8fcff;
+  box-shadow: 0 0 3px #e1f1ff;
+  animation: school-header-snowfall linear infinite;
+}
+@keyframes school-header-snowfall {
+  to { transform: translate3d(48px, calc(100cqh + 24px), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-header-v4__snow span { animation-play-state: paused; }
+}

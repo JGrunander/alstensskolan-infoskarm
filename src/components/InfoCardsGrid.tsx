@@ -186,7 +186,7 @@ const getAptDayLabel = (aptDate: Date): string => {
   return "I TORSDAGS";
 };
 
-const InfoCardsGrid = () => {
+const InfoCardsGrid = ({ onSnowingNowChange }: { onSnowingNowChange?: (snowing: boolean) => void }) => {
   const [stockholmDayKey, setStockholmDayKey] = useState(() => stockholmDateKey(new Date()));
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -348,7 +348,7 @@ const InfoCardsGrid = () => {
 
   return (
     <div className={`info-cards-grid grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
-      <WeatherCard compact={showSpecialCard} large={isThreeCardLayout} />
+      <WeatherCard onSnowingNowChange={onSnowingNowChange} compact={showSpecialCard} large={isThreeCardLayout} />
       <DateDisplay compact={showSpecialCard} large={isThreeCardLayout} />
       {showSpecialCard && (
         <div className="info-special-slot">

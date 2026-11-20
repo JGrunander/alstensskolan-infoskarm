@@ -467,7 +467,13 @@ const HumidityIcon = ({ value }: { value?: number }) => {
   </svg>;
 };
 
-const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; large?: boolean }) => {
+const SNOW_WEATHER_CODES = new Set([71, 73, 75, 77, 85, 86, MIXED, MIXED_THUNDER, SNOW_THUNDER]);
+
+const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
+  compact?: boolean;
+  large?: boolean;
+  onSnowingNowChange?: (snowing: boolean) => void;
+}) => {
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
   const [extras, setExtras] = useState<Extras | null>(() => loadWeatherCache()?.extras ?? null);
@@ -542,6 +548,10 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
   // Keep the approved probability-based risk text; radar remains source detail only.
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
+  const currentWeather = weather && isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source) ? weather : null;
+  const snowingNow = !loading && currentWeather !== null && SNOW_WEATHER_CODES.has(currentWeather.today.weatherCode);
+  useEffect(() => { onSnowingNowChange?.(snowingNow); }, [onSnowingNowChange, snowingNow]);
+
   if (loading) {
     return (
       <Card className="p-4 2xl:p-6 bg-card/80 backdrop-blur-sm border-border/50 shadow-lg flex items-center justify-center">
@@ -550,7 +560,7 @@ const WeatherCard = ({ compact = false, large = false }: { compact?: boolean; la
     );
   }
 
-  if (!weather || !isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source)) {
+  if (!weather || !currentWeather) {
     return <Card data-weather-card style={{fontSize: baseSize}} className="h-full bg-card/90 border-border/50 shadow-lg flex items-center justify-center p-4" aria-live="polite">
       <div className="w-full h-full flex flex-col min-h-0"><div className="flex-1 flex items-center justify-center text-muted-foreground font-bold text-center">Väderprognos tillfälligt otillgänglig</div><div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] basis-[36%] shrink-0"><PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} /><Tile title="Vind"><WindDisplay wind={null} fromDegrees={null} iconSrc={weatherIconUrl("36_vindbyar")} /></Tile><Tile title="Luftfuktighet"><span className="text-muted-foreground">–</span></Tile></div></div>
     </Card>;

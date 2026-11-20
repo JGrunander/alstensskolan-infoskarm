@@ -85,6 +85,7 @@ const getRastLiveRotation = (current: DisplayMode, tvId: TvId): { next: DisplayM
 type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag' | 'rastaktiviteter-live';
 
 const Index = () => {
+  const [snowingNow, setSnowingNow] = useState(false);
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
@@ -350,8 +351,8 @@ const Index = () => {
 
       
       <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
-        <SchoolHeaderV4 />
-        <InfoCardsGrid />
+        <SchoolHeaderV4 snowingNow={snowingNow} />
+        <InfoCardsGrid onSnowingNowChange={setSnowingNow} />
         <div className="flex-1 flex flex-col [&>div]:flex-1">
           <MealSchedule />
         </div>
