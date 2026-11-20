@@ -11,7 +11,16 @@ interface OpenSceneOverlayProps {
 // Rendered on all TV screens; visibility is controlled by the dashboard
 // rotation timer in Index.tsx.
 const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
-  const ready = useImageReady(oppenScenAsset.url);
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Stockholm",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  const posterUrl = today === "2026-11-20"
+    ? "/images/open-scene-2026-11-20.webp"
+    : oppenScenAsset.url;
+  const ready = useImageReady(posterUrl);
   return (
     <div
       className="fixed inset-0 z-[70] pointer-events-none bg-black flex items-center justify-center transition-opacity ease-in-out"
@@ -22,7 +31,7 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
     >
       <div className="relative w-full max-h-screen aspect-video">
         <img
-          src={oppenScenAsset.url}
+          src={posterUrl}
           alt="Skolan har öppen scen"
           className="absolute inset-0 w-full h-full object-cover"
         />
