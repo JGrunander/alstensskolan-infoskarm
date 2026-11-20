@@ -29,6 +29,3 @@
   75% { transform: translate3d(calc(var(--snow-drift) * 0.75 - 5px), calc(75cqh + 18px), 0); }
   100% { transform: translate3d(var(--snow-drift), calc(100cqh + 24px), 0); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .school-header-v4__snow span { animation-play-state: paused; }
-}
