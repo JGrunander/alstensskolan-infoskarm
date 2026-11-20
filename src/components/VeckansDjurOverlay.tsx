@@ -86,7 +86,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
         <DigitalClock
           size="large"
           // Fritidsschema: förankrad uppe till vänster.
-          // Ekorre: uppe till höger i bildens fria klockyta, utan att täcka fakta.
+          // Veckans djur/insekt: förankrad uppe till höger på alla djurbilder.
           className={isFritidsSchema ? "top-4 left-4" : "top-2 right-4"}
           // DigitalClock använder inline transform; skala därför via style,
           // INTE med Tailwind-klassen scale-*, som annars skulle skrivas över.
@@ -94,7 +94,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
             transform: "scale(1.02)",
             transformOrigin: "top left",
           } : {
-            transform: "scale(0.84)",
+            transform: "scale(1.05)",
             transformOrigin: "top right",
           }}
         />
