@@ -61,9 +61,12 @@
 }
 /* Scale the rendered artwork around its centre without moving the heading,
    divider or card. The week artwork is 20 % larger than its previous 0.8 scale. */
-.alsten-date__year img,
+.alsten-date__year img {
+  transform: scale(1.08);
+  transform-origin: center center;
+}
 .alsten-date__year .alsten-date__year-fallback {
-  transform: scale(0.8);
+  transform: scale(0.9);
   transform-origin: center center;
 }
 .alsten-date__week > * {
@@ -78,10 +81,4 @@
   .alsten-date__bottom { column-gap: 4px; padding-top: 2px; }
   .alsten-date__heading { font-size: clamp(20px, 10cqw, 46px); }
   .alsten-date__divider { height: 67%; }
-}
-
-/* Slightly enlarge only the approved year artwork, without a lighting overlay. */
-.alsten-date__year img,
-.alsten-date__year .alsten-date__year-fallback {
-  transform: scale(0.9);
 }
