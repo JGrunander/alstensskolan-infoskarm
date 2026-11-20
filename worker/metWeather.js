@@ -17,7 +17,7 @@ const weatherKind=s=>{
   if(code.includes('rain')||code.includes('drizzle'))return 'rain';
   return 'none';
 };
-const snowCode=s=>s?.includes('showers')?85:s?.includes('heavy')?75:73;
+const snowCode=s=>s?.includes('showers')?(s.includes('heavy')?86:85):s?.includes('heavy')?75:s?.includes('light')?71:73;
 export function parseMetWeather(location,nowcast,now=Date.now()) {
   const rows=location?.properties?.timeseries;
   if(!Array.isArray(rows)||!rows.length)throw Error('MET Norway forecast missing');
