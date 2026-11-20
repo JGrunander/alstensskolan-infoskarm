@@ -38,6 +38,8 @@ interface WeatherData {
   tomorrow: DayWeather;
   updatedAtMs?: number;
   source?: string;
+  currentTypeSource?: string;
+  temperatureComparison?: { values: Array<{source:string;temperatureC:number;validAtMs:number}>; spreadC:number|null };
   forecastTime?: string;
   forecastAtMs?: number;
   extras?: Extras;
@@ -604,7 +606,7 @@ const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}
-      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Nu avser aktuell modellprognos; Imorgon avser kl 08–17 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. Dagens ikon följer huvudkällans väderkod. Radar och risk visas separat. Ingen lokal markobservation.`}>
+      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Nu avser aktuell modellprognos; Imorgon avser kl 08–17 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. NU-symbolen följer färsk explicit nederbördstyp från The Weather Company i första hand, därefter SMHI vid snö, annars huvudkällan. Radar och risk visas separat. Ingen lokal markobservation. Temperaturjämförelse: ${weather.temperatureComparison?.values?.map(v => `${v.source} ${v.temperatureC}°C`).join(', ') || 'saknas'}. Skillnad: ${weather.temperatureComparison?.spreadC == null ? 'saknas' : `${weather.temperatureComparison.spreadC}°C`}. NU-typkälla: ${weather.currentTypeSource || weather.source || 'okänd'}.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
           <DayColumn large={large && !compact} label="Nu" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />
