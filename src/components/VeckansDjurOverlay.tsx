@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import DigitalClock from "@/components/DigitalClock";
-import ekorre from "@/assets/veckans-djur-insekt/veckans-djur-ekorre.svg.asset.json";
+import ekorre from "@/assets/veckans-djur-insekt/veckans-djur-ekorre-20261120.webp.asset.json";
 import fritidsMandag from "@/assets/fritids-mandag.webp";
 import fritidsTisdag from "@/assets/fritids-tisdag.webp";
 import fritidsOnsdag from "@/assets/fritids-onsdag.webp";
