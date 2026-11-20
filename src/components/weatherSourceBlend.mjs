@@ -43,7 +43,7 @@ export function blendCurrentSources(primary,smhi,twc,now=Date.now()) {
   return {
     ...primary,
     today:{...primary.today,weatherCode:code},
-    source:selectedTypeSource ? `${primary.source} (NU kontrollerat mot ${selectedTypeSource})` : primary.source,
+    currentTypeSource:selectedTypeSource || primary.source,
     temperatureComparison:compareCurrentTemperatures(primary,smhi,twc,now),
   };
 }
