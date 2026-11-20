@@ -108,3 +108,16 @@ export function describeOngoingPrecip(risk, code) {
   return {...risk,kind,percent:null,level:'ongoing',text,
     detail:`Aktuell modellprognos anger ${label.toLowerCase()}. Fortsättningen bedöms från nederbördsmängder i prognostimmarna som överlappar kommande 60 minuter; ingen exakt sluttid eller lokal mätning. ${risk.detail}`};
 }
+
+// Keep the 60-minute precipitation type consistent with a fresh current snow
+// classification. The probability and level still come from the hourly risk
+// forecast; this does not assert that snow persists for the whole hour.
+export function alignRiskWithCurrentSnow(risk, currentCode) {
+  if (![71,73,75,77,85,86].includes(currentCode)
+      || !risk || risk.level==='unknown' || risk.kind==='unknown'
+      || risk.level==='ongoing' || risk.level==='radar'
+      || !['rain','mixed','snow','generic'].includes(risk.kind)) return risk;
+  const text = risk.text.replace(/(för )(?:regn\/snö|regn|nederbörd|snö)$/i, '$1snö');
+  return {...risk, kind:'snow', text,
+    detail:`Nederbördstypen har samordnats med den färska NU-prognosen som anger snö. Sannolikheten avser fortfarande all nederbörd de närmaste 60 minuterna och garanterar inte snö under hela perioden. ${risk.detail}`};
+}
