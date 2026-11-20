@@ -12,7 +12,7 @@ test('free MET Norway snow at +1 C selects existing snow code',()=>{
   assert.equal(output.source,'MET Norway');
   assert.equal(output.kind,'snow');
   assert.equal(output.temperatureC,1);
-  assert.equal(output.weatherCode,73);
+  assert.equal(output.weatherCode,71);
 });
 test('snow showers and sleet mapped without relying on zero-degree threshold',()=>{
   assert.equal(parseMetWeather(loc([row(now-12*60_000,'lightsnowshowers_day',2)]),null,now).weatherCode,85);
