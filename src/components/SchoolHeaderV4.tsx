@@ -93,8 +93,8 @@ function HeaderSnow({ snowingNow }: { snowingNow: boolean }) {
     <div className="school-header-v4__snow" aria-hidden="true">
       {Array.from({ length: 72 }, (_, index) => {
         const depth = (index * 47 % 73) / 72;
-        const size = 2 + depth * 6;
-        const duration = 20 - depth * 11;
+        const size = 4 + depth * 10;
+        const duration = 11 - depth * 6;
         const phase = (index * 29 % 73) / 73;
         const drift = (index * 17 % 61) - 25;
         return (
@@ -102,7 +102,7 @@ function HeaderSnow({ snowingNow }: { snowingNow: boolean }) {
             left: `${(index + 0.5) * 100 / 72}%`,
             width: size,
             height: size,
-            opacity: 0.42 + depth * 0.36,
+            opacity: 0.72 + depth * 0.26,
             "--snow-drift": `${drift}px`,
             animationDuration: `${duration}s`,
             animationDelay: `-${duration * phase}s`,
