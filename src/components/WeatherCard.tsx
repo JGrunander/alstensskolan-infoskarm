@@ -2,6 +2,7 @@ import { smhiForecastUrl, parseSmhiSnow } from './smhiSnow.mjs';
 import { TodayPrecipGauge } from "./TodayPrecipGauge";
 import type { TodayPrecip } from "./todayPrecip.mjs";
 import { usePrecipForecast } from "./usePrecipForecast";
+import { alignRiskWithCurrentSnow } from './precipRisk.mjs';
 import { tomorrowIconUrl } from './weather-summary/precipIcons.mjs';
 import { summaryIconUrl } from "./weather-summary/summaryIcons.mjs";
 import "./weather-summary/summaryIcons.css";
@@ -550,6 +551,7 @@ const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
 
   const currentWeather = weather && isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source) ? weather : null;
   const snowingNow = !loading && currentWeather !== null && SNOW_WEATHER_CODES.has(currentWeather.today.weatherCode);
+  const alignedForecast = currentWeather ? alignRiskWithCurrentSnow(forecast, currentWeather.today.weatherCode) : forecast;
   useEffect(() => { onSnowingNowChange?.(snowingNow); }, [onSnowingNowChange, snowingNow]);
 
   if (loading) {
@@ -599,7 +601,7 @@ const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[29%]">
-          <PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} />
+          <PrecipRiskTile large={large && !compact} forecast={alignedForecast} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>
