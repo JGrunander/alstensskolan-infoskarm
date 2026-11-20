@@ -26,11 +26,9 @@ export default function WeekendGreeting() {
   const scene = getWeekendScene(now);
   const easter = isEasterDay();
   if (!easter && !scene.visible) return null;
-  // One-week artwork override in Stockholm time; existing visibility rules still apply.
-  const localDate = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit",
-  }).format(now);
-  if (!easter && localDate >= "2026-11-09" && localDate < "2026-11-16") {
+  // Keep the approved redesigned weekend artwork as the default until new weekly artwork is installed.
+  // Preserve the established Friday–Sunday visibility schedule and Easter artwork.
+  if (!easter) {
     const artworkId = "trevlig-helg-2026-v46";
     return (
       <div className={`alsten-weekend ${loaded.has(artworkId) ? "alsten-weekend--ready" : ""}`} role="img" aria-label="Trevlig helg!">
