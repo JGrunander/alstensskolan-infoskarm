@@ -249,16 +249,15 @@ const fetchFromSmhi = async (): Promise<WeatherData> => {
   } finally { clearTimeout(timer); }
 };
 
-// Optional secure, same-origin Cloudflare Pages endpoint. It returns 503 until
-// TWC_API_KEY has been provisioned in Cloudflare; no key enters browser code.
-const fetchFromTWC = async (): Promise<any> => {
+// Keyless same-origin Cloudflare Worker endpoint for the free MET Norway source.
+const fetchFromMet = async (): Promise<any> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    const response = await fetch('/api/weather/twc', {signal: controller.signal, cache:'no-store'});
+    const response = await fetch('/api/weather/met', {signal: controller.signal, cache:'no-store'});
     if (!response.ok) return null;
     const data = await response.json();
-    return data?.source === 'The Weather Company' ? data : null;
+    return data?.source === 'MET Norway' ? data : null;
   } catch { return null; }
   finally { clearTimeout(timer); }
 };
@@ -546,16 +545,16 @@ const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
       busy = true;
       let result: WeatherData | null = null;
       // Compare independent providers even when Open-Meteo succeeds. A fresh,
-      // explicit TWC/SMHI snow observation can correct the NU type. Temperatures
+      // explicit MET/SMHI snow classification can correct the NU type. Temperatures
       // are retained by source for diagnostics; main temperature is not guessed.
-      const [open, smhi, twc] = await Promise.allSettled([
-        fetchFromOpenMeteo(), fetchFromSmhi(), fetchFromTWC(),
+      const [open, smhi, met] = await Promise.allSettled([
+        fetchFromOpenMeteo(), fetchFromSmhi(), fetchFromMet(),
       ]);
       const main = open.status === 'fulfilled' ? open.value : smhi.status === 'fulfilled' ? smhi.value : null;
       if (main) {
         const smhiData = smhi.status === 'fulfilled' ? smhi.value : null;
-        const twcData = twc.status === 'fulfilled' ? twc.value : null;
-        result = blendCurrentSources(main, smhiData, twcData, Date.now());
+        const metData = met.status === 'fulfilled' ? met.value : null;
+        result = blendCurrentSources(main, smhiData, metData, Date.now());
         if (result) result.today.description = getWeatherDescription(result.today.weatherCode);
       }
       busy = false;
@@ -606,7 +605,7 @@ const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}
-      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Nu avser aktuell modellprognos; Imorgon avser kl 08–17 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. NU-symbolen följer färsk explicit nederbördstyp från The Weather Company i första hand, därefter SMHI vid snö, annars huvudkällan. Radar och risk visas separat. Ingen lokal markobservation. Temperaturjämförelse: ${weather.temperatureComparison?.values?.map(v => `${v.source} ${v.temperatureC}°C`).join(', ') || 'saknas'}. Skillnad: ${weather.temperatureComparison?.spreadC == null ? 'saknas' : `${weather.temperatureComparison.spreadC}°C`}. NU-typkälla: ${weather.currentTypeSource || weather.source || 'okänd'}.`}>
+      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Nu avser aktuell modellprognos; Imorgon avser kl 08–17 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. NU-symbolen följer färsk explicit nederbördstyp från MET Norway i första hand, därefter SMHI vid snö, annars huvudkällan. Radar och risk visas separat. Ingen lokal markobservation. Temperaturjämförelse: ${weather.temperatureComparison?.values?.map(v => `${v.source} ${v.temperatureC}°C`).join(', ') || 'saknas'}. Skillnad: ${weather.temperatureComparison?.spreadC == null ? 'saknas' : `${weather.temperatureComparison.spreadC}°C`}. NU-typkälla: ${weather.currentTypeSource || weather.source || 'okänd'}.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
           <DayColumn large={large && !compact} label="Nu" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />
