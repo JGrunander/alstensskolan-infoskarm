@@ -33,13 +33,27 @@ export function sumTodayPrecip(json, nowMs) {
   if(rows.has(end))return null;
   rows.set(end,i);
  }
- let rainMm=0,snowCm=0;
+ let rainMm=0,snowCm=0,rainHours=0,snowHours=0,mildHours=0;
+ let temperaturesComplete=through>midnight,coldSnow=false;
  for(let end=midnight+HOUR;end<=through;end+=HOUR){
   const i=rows.get(end);
   if(i===undefined||![h.rain?.[i],h.showers?.[i],h.snowfall?.[i]].every(valid))return null;
-  rainMm+=h.rain[i]+h.showers[i];snowCm+=h.snowfall[i];
+  const rain=h.rain[i]+h.showers[i],snow=h.snowfall[i];
+  const temperature=h.temperature_2m?.[i];
+  rainMm+=rain;snowCm+=snow;
+  if(rain>0&&snow===0)rainHours++;
+  if(snow>0&&rain===0)snowHours++;
+  if(!Number.isFinite(temperature))temperaturesComplete=false;
+  if(temperature>=0&&temperature<=2)mildHours++;
+  if(snow>0&&temperature<=-1)coldSnow=true;
  }
- return {date,rainMm,snowCm,throughMs:through,receivedAtMs:nowMs,kind:'model',source:'Open-Meteo'};
+ const dominantKind=rainHours===snowHours?null:rainHours>snowHours?'rain':'snow';
+ let confirmedKind=null;
+ if(temperaturesComplete){
+  if(dominantKind==='snow'&&coldSnow)confirmedKind='snow';
+  if(dominantKind==='rain'&&mildHours>(through-midnight)/HOUR/2)confirmedKind='rain';
+ }
+ return {date,rainMm,snowCm,dominantKind,confirmedKind,throughMs:through,receivedAtMs:nowMs,kind:'model',source:'Open-Meteo'};
 }
 // Two actual rectangles collide only if their horizontal AND vertical ranges overlap.
 // The previous check rejected a valid side-by-side gauge whenever its bottom
@@ -70,10 +84,11 @@ export const SNOW_THRESHOLD_CM = 0.5;
 export function gaugeItems(d){
  const rain={kind:'rain',value:d.rainMm,label:`Regnat ≈ ${amountText(d.rainMm,'mm')}`};
  const snow={kind:'snow',value:d.snowCm,label:`Snöat ≈ ${amountText(d.snowCm,'cm')}`};
- return [
+ const items=[
   ...(rain.value>=RAIN_THRESHOLD_MM?[rain]:[]),
   ...(snow.value>=SNOW_THRESHOLD_CM?[snow]:[]),
  ];
+ return items.length===2&&d.dominantKind?items.filter(item=>item.kind===d.dominantKind):items;
 }
 // Fixed 20-unit scale. Larger amounts use a 50, 100, ... scale with visible max.
 export function gaugeScale(n){return n<=20?20:Math.ceil(n/50)*50;}

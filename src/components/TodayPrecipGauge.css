@@ -20,12 +20,12 @@
   font-size:1em;font-weight:800;text-align:center;line-height:1.05;
 }
 .today-precip__value{
-  font-size:1.08em;white-space:nowrap;font-variant-numeric:tabular-nums;
+  font-size:1.2em;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.today-precip__kind{font-size:1em;white-space:nowrap}
+.today-precip__kind{font-size:1em;font-weight:900;white-space:nowrap}
 .today-precip--general{width:6em}
 .today-precip--mixed{width:7.7em;gap:.2em;flex-wrap:wrap}
-.today-precip__day{position:absolute;top:.18em;left:0;font-size:.62em;font-weight:800}
+.today-precip__day{position:absolute;top:.18em;left:0;font-size:.78em;font-weight:900;color:#5b2168;text-decoration:underline;text-underline-offset:.15em}
 .today-precip:not(.today-precip--mixed) .today-precip__icon{margin-inline-start:1.25em}
 .today-precip--mixed .today-precip__day{top:1.8em}
 .today-precip--mixed .today-precip__item:first-of-type .today-precip__icon{margin-inline-start:1.25em}

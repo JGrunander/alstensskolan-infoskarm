@@ -1,4 +1,4 @@
-export type TodayPrecip={date:string;rainMm:number;snowCm:number;throughMs:number;receivedAtMs:number;kind:'model';source:string};
+export type TodayPrecip={date:string;rainMm:number;snowCm:number;throughMs:number;receivedAtMs:number;kind:'model';source:string;dominantKind?:'rain'|'snow'|null;confirmedKind?:'rain'|'snow'|null};
 export function localStamp(ms:number):string;
 export function normalizeUnixWeather(json:any):any;
 export function sumTodayPrecip(json:any,nowMs:number):TodayPrecip|null;

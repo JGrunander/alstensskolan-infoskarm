@@ -59,7 +59,7 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
  </svg>;
 }
 
-export function TodayPrecipGauge({data,nowMs,mixedNow=false}:{data?:TodayPrecip|null;nowMs:number;mixedNow?:boolean}) {
+export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:number}) {
  const [clock,setClock]=useState(()=>Date.now());
  useEffect(()=>{
   const update=()=>setClock(Date.now());
@@ -76,7 +76,7 @@ export function TodayPrecipGauge({data,nowMs,mixedNow=false}:{data?:TodayPrecip|
  const [fitScale,setFitScale]=useState<number|null>(1);
  const fresh=!!shown&&(!!demo||isTodayPrecipFresh(shown,Math.max(nowMs,clock)));
  const items=shown&&fresh?gaugeItems(shown):[];
- const generalLabel=!demo&&(mixedNow||items.length>1);
+ const generalLabel=!demo&&(items.length!==1||shown?.confirmedKind!==items[0]?.kind);
  const sharedLabel=generalLabel&&items.length>1;
  // Missing or stale model data must never silently look like dry weather.
  const updatedAt=shown&&fresh?localStamp(shown.receivedAtMs).slice(11):null;
@@ -113,11 +113,11 @@ export function TodayPrecipGauge({data,nowMs,mixedNow=false}:{data?:TodayPrecip|
  if(items.length===0)return null;
  return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':generalLabel?'today-precip--general':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={`Idag. ${items.map(item=>item.label).join(', ')}. ${title}`}>
    <span className="today-precip__day">IDAG</span>
-   {sharedLabel&&<span className="today-precip__heading">Nederbörd</span>}
+   {sharedLabel&&<span className="today-precip__heading">NEDERBÖRD</span>}
    {items.map(item=><div className="today-precip__item" key={item.kind}>
     <PrecipGaugeIcon kind={item.kind} value={item.value}/>
     <span className="today-precip__amount">
-     <span className="today-precip__kind">{generalLabel&&!sharedLabel?'Nederbörd':item.kind==='rain'?'Regn':'Snö'}</span>
+     <span className="today-precip__kind">{generalLabel&&!sharedLabel?'NEDERBÖRD':item.kind==='rain'?'REGN':'SNÖ'}</span>
      <span className="today-precip__value">≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span>
     </span>
    </div>)}

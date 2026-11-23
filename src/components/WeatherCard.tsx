@@ -377,7 +377,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
   const feels = useFitScale(feelsEm, feelsText, room);
   return (
     <div ref={colRef} className="weather-summary-v2 relative flex-1 min-w-0 flex flex-col items-center">
-      {label === "Nu" && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} mixedNow={day.weatherCode === MIXED || day.weatherCode === MIXED_THUNDER} />}
+      {label === "Nu" && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
       <span style={{ fontSize: day.period ? "1.94964em" : "2.43705em" }} className="shrink-0 rounded-full px-[0.8em] py-[0.15em] font-bold leading-tight whitespace-nowrap text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}{day.period && <span className="ml-[0.4em]">08:00-17:00</span>}</span>
       <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
