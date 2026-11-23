@@ -107,7 +107,7 @@ const Index = () => {
       if (!tvLayout.matches) return;
 
       const naturalHeight = row.getBoundingClientRect().height;
-      row.style.height = `${naturalHeight * 0.9}px`;
+      row.style.height = `${naturalHeight * 0.95}px`;
       row.setAttribute("data-compact-height", "");
     };
 
