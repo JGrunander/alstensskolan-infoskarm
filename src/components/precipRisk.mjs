@@ -108,21 +108,3 @@ export function describeOngoingPrecip(risk, code) {
   return {...risk,kind,percent:null,level:'ongoing',text,
     detail:`Aktuell modellprognos anger ${label.toLowerCase()}. Fortsättningen bedöms från nederbördsmängder i prognostimmarna som överlappar kommande 60 minuter; ingen exakt sluttid eller lokal mätning. ${risk.detail}`};
 }
-
-// Use fresh current snow evidence to refine the type alongside the hourly risk.
-export function alignRiskWithCurrentSnow(risk, currentCode) {
-  if (!risk || risk.level==='unknown' || risk.kind==='unknown'
-      || risk.level==='ongoing' || risk.level==='radar') return risk;
-
-  if ([1001,1002].includes(currentCode) && risk.kind==='rain') {
-    // The forecast indicates rain and the current weather also contains snow.
-    return {...risk, kind:'mixed', text:risk.text.replace(/för regn$/i, 'för regn/snö'),
-      detail:`Timprognosen anger regn och den färska NU-prognosen anger snöblandat regn. Sannolikheten avser all nederbörd de närmaste 60 minuterna. Typen kan ändras under perioden. ${risk.detail}`};
-  }
-
-  if (![71,73,75,77,85,86].includes(currentCode)
-      || !['rain','mixed','snow','generic'].includes(risk.kind)) return risk;
-  const text = risk.text.replace(/(för )(?:regn\/snö|regn|nederbörd|snö)$/i, '$1snö');
-  return {...risk, kind:'snow', text,
-    detail:`Nederbördstypen har samordnats med den färska NU-prognosen som anger snö. Sannolikheten avser fortfarande all nederbörd de närmaste 60 minuterna och garanterar inte snö under hela perioden. ${risk.detail}`};
-}
