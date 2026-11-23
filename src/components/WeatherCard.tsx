@@ -502,6 +502,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
   onPrecipitationNowChange?: (precipitation: HeaderPrecipitation) => void;
 }) => {
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
+  const [hasCurrentResponse, setHasCurrentResponse] = useState(false);
   const [loading, setLoading] = useState(!loadWeatherCache());
   const [extras, setExtras] = useState<Extras | null>(() => loadWeatherCache()?.extras ?? null);
 
@@ -569,6 +570,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
       }
       busy = false;
       if (disposed) return;
+      setHasCurrentResponse(Boolean(result));
       if (result) { setWeather(result); saveWeatherCache(result); setExtras(result.extras ?? null); }
       else { if (retryTimer) clearTimeout(retryTimer); retryTimer = setTimeout(fetchWeather, 60000); }
       setLoading(false);
@@ -586,7 +588,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
   // Keep the approved probability-based risk text; radar remains source detail only.
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
-  const currentWeather = weather && isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source) ? weather : null;
+  const currentWeather = hasCurrentResponse && weather && isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source) ? weather : null;
   const precipitationNow = headerPrecipitation(loading ? undefined : currentWeather?.today.weatherCode);
   const confirmedForecast = confirmRiskType(forecast, precipitationNow, radar.upcomingKinds);
   useEffect(() => { onPrecipitationNowChange?.(precipitationNow); }, [onPrecipitationNowChange, precipitationNow]);
