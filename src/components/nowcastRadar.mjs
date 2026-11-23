@@ -41,11 +41,14 @@ export function describeNowcast(json, fetchedAtMs, nowMs) {
   const currentWet=closest.rate>=0.1;
   const wet=next.filter(s=>s.rate>=0.1);
   const nearWet=wet.length>0;
+  const upcomingKinds = [...new Set(wet.filter(s => s.ms > nowMs && s.ms <= nowMs + ONE_HOUR - 15 * 60_000)
+    .map(s => classifyRadarSymbol(s.row?.data?.next_15_minutes?.summary?.symbol_code))
+    .filter(kind => kind !== 'generic'))];
   const kind = currentWet ? closest.kind : (wet[0]?.kind ?? 'generic');
   const label=pretty[kind] || pretty.generic;
   const text=currentWet? `${label} enligt radar` : nearWet ? `${label} kan komma` : 'Ingen nederbörd i radarprognosen';
   const detail='Radarstödd korttidsprognos från MET Norway, bygger bland annat på svensk väderradar. Visar INTE en lokal markobservation eller statistisk sannolikhet. Lätt duggregn kan missas.';
-  return {available:true,currentWet,nearWet,kind,text,detail,source:'MET Norway Nowcast',receivedAtMs:fetchedAtMs,rateMmH:closest.rate};
+  return {available:true,currentWet,nearWet,kind,upcomingKinds,text,detail,source:'MET Norway Nowcast',receivedAtMs:fetchedAtMs,rateMmH:closest.rate};
 }
 /** Merge TWO different evidence types; do not fabricate probabilities from radar rates. */
 export function reconcileRadarRisk(risk,radar){

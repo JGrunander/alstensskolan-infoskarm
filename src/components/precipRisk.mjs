@@ -108,3 +108,15 @@ export function describeOngoingPrecip(risk, code) {
   return {...risk,kind,percent:null,level:'ongoing',text,
     detail:`Aktuell modellprognos anger ${label.toLowerCase()}. Fortsättningen bedöms från nederbördsmängder i prognostimmarna som överlappar kommande 60 minuter; ingen exakt sluttid eller lokal mätning. ${risk.detail}`};
 }
+
+/** Keep the hourly probability when the sources disagree on precipitation type. */
+export function confirmRiskType(risk, currentKind, upcomingKinds = []) {
+  const types = ['rain', 'snow', 'mixed'];
+  if (!types.includes(currentKind) || !types.includes(risk.kind) || currentKind === risk.kind) return risk;
+  if (!risk.estimated && upcomingKinds.includes(risk.kind)) {
+    return {...risk, detail: `En färsk 15-minutersprognos från MET Norway stöder ${labels[risk.kind]} senare under timmen. ${risk.detail}`};
+  }
+  return {...risk, kind: 'generic',
+    text: risk.text.replace(/för (?:regn\/snö|regn|snö)$/i, 'för nederbörd'),
+    detail: `Nu och timprognosen anger olika nederbördstyper. Korttidsprognosen ger inget tydligt stöd för den avvikande typen. ${risk.detail}`};
+}

@@ -1,3 +1,4 @@
+import { confirmRiskType } from './precipRisk.mjs';
 import type { HeaderPrecipitation } from "./SchoolHeaderV4";
 import { smhiForecastUrl, parseSmhiSnow } from './smhiSnow.mjs';
 import { TodayPrecipGauge } from "./TodayPrecipGauge";
@@ -587,6 +588,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
 
   const currentWeather = weather && isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source) ? weather : null;
   const precipitationNow = headerPrecipitation(loading ? undefined : currentWeather?.today.weatherCode);
+  const confirmedForecast = confirmRiskType(forecast, precipitationNow, radar.upcomingKinds);
   useEffect(() => { onPrecipitationNowChange?.(precipitationNow); }, [onPrecipitationNowChange, precipitationNow]);
 
   if (loading) {
@@ -636,7 +638,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[29%]">
-          <PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} />
+          <PrecipRiskTile large={large && !compact} forecast={confirmedForecast} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>

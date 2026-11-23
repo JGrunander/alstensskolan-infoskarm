@@ -111,7 +111,8 @@ export function TodayPrecipGauge({data,nowMs,mixedNow=false}:{data?:TodayPrecip|
 
  // Under the threshold (or with stale data), the corner stays clear.
  if(items.length===0)return null;
- return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':generalLabel?'today-precip--general':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={`${items.map(item=>item.label).join(', ')}. ${title}`}>
+ return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':generalLabel?'today-precip--general':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={`Idag. ${items.map(item=>item.label).join(', ')}. ${title}`}>
+   <span className="today-precip__heading">Idag</span>
    {sharedLabel&&<span className="today-precip__heading">Nederbörd</span>}
    {items.map(item=><div className="today-precip__item" key={item.kind}>
     <PrecipGaugeIcon kind={item.kind} value={item.value}/>
