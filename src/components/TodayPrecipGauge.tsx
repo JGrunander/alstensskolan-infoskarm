@@ -7,7 +7,7 @@ import './TodayPrecipGauge.css';
 // A garden rain gauge: broad collecting funnel, transparent graduated cylinder,
 // support stake and a waterline driven by the *actual model-derived daily amount*.
 // SVG stays crisp on 1920×1080 TVs and never contains a hard-coded example value.
-export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) {
+export function PrecipGaugeIcon({kind,value,mixed=false}:{kind:'rain'|'snow';value:number;mixed?:boolean}) {
  const id=useId().replace(/:/g,'');
  const max=gaugeScale(value);
  const fraction=Math.min(1,Math.max(0,value/max));
@@ -56,10 +56,11 @@ export function PrecipGaugeIcon({kind,value}:{kind:'rain'|'snow';value:number}) 
   {[0,1,2,3,4].map(n=><path key={n} d={`M51 ${99-n*18}h10`} stroke="#075237" strokeWidth="2.6" strokeLinecap="round"/>)}
   <ellipse cx="53.5" cy="10" rx="24.5" ry="5.2" fill="#e3f5ff" stroke="#075237" strokeWidth="3.2"/>
   <path d="M35 9q18-5 37 0" fill="none" stroke="white" strokeWidth="2.2"/>
+  {mixed && <path d="M76 29v22m-10-16 20 10m-20 0 20-10" fill="none" stroke="#087fc5" strokeWidth="3" strokeLinecap="round"/>}
  </svg>;
 }
 
-export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:number}) {
+export function TodayPrecipGauge({data,nowMs,mixedNow=false}:{data?:TodayPrecip|null;nowMs:number;mixedNow?:boolean}) {
  const [clock,setClock]=useState(()=>Date.now());
  useEffect(()=>{
   const update=()=>setClock(Date.now());
@@ -76,6 +77,7 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  const [fitScale,setFitScale]=useState<number|null>(1);
  const fresh=!!shown&&(!!demo||isTodayPrecipFresh(shown,Math.max(nowMs,clock)));
  const items=shown&&fresh?gaugeItems(shown):[];
+ const mixed=!demo&&mixedNow;
  // Missing or stale model data must never silently look like dry weather.
  const updatedAt=shown&&fresh?localStamp(shown.receivedAtMs).slice(11):null;
  const through=shown&&fresh?localStamp(shown.throughMs).slice(11):null;
@@ -105,16 +107,22 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
   let stopped=false;
   document.fonts.ready.then(()=>{if(!stopped)measure();});
   return ()=>{stopped=true;ro.disconnect();};
- },[shown?.date,shown?.rainMm,shown?.snowCm,items.length,!!demo]);
+ },[shown?.date,shown?.rainMm,shown?.snowCm,items.length,!!demo,mixed]);
 
  // Under the threshold (or with stale data), the corner stays clear.
  if(items.length===0)return null;
- return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={`${items.map(item=>item.label).join(', ')}. ${title}`}>
+ return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={`${mixed?'Snöblandat regn nu. ':''}${items.map(item=>item.label).join(', ')}. ${title}`}>
    {items.map(item=><div className="today-precip__item" key={item.kind}>
-    <PrecipGaugeIcon kind={item.kind} value={item.value}/>
+    <PrecipGaugeIcon kind={item.kind} value={item.value} mixed={mixed}/>
     <span className="today-precip__amount">
-     <span className="today-precip__kind">{item.kind==='rain'?'Regn':'Snö'}</span>
-     <span className="today-precip__value">≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span>
+     {mixed ? (
+      <span className="today-precip__kind" style={{fontSize:'.78em'}}>Snöblandat<br/>regn</span>
+     ) : (
+      <span className="today-precip__kind">{item.kind==='rain'?'Regn':'Snö'}</span>
+     )}
+     <span className="today-precip__value" style={mixed?{fontSize:'.78em'}:undefined}>
+      {mixed&&(item.kind==='rain'?'Regn ':'Snö ')}≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}
+     </span>
     </span>
    </div>)}
   </div>;
