@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Pause, Play, SkipForward, MonitorCog } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
@@ -91,40 +91,6 @@ const Index = () => {
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
   const [isPaused, setIsPaused] = useState(readStoredPause());
   const isMain = isMainScreen();
-  const dashboardRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const row = dashboardRef.current?.querySelector<HTMLElement>(".info-cards-grid");
-    if (!row) return;
-
-    const tvLayout = window.matchMedia("(min-width: 1536px)");
-    const reset = () => {
-      row.removeAttribute("data-compact-height");
-      row.style.removeProperty("height");
-    };
-    const fit = () => {
-      reset();
-      if (!tvLayout.matches) return;
-
-      const naturalHeight = row.getBoundingClientRect().height;
-      row.style.height = `${naturalHeight * 0.95}px`;
-      row.setAttribute("data-compact-height", "");
-    };
-
-    fit();
-    window.addEventListener("resize", fit);
-    // Re-measure when the grid switches between three and four cards.
-    const observer = new MutationObserver(fit);
-    observer.observe(row, { attributes: true, attributeFilter: ["class"] });
-    document.fonts?.addEventListener("loadingdone", fit);
-
-    return () => {
-      window.removeEventListener("resize", fit);
-      observer.disconnect();
-      document.fonts?.removeEventListener("loadingdone", fit);
-      reset();
-    };
-  }, []);
 
   // Spara paus-läget i localStorage så huvudskärmen minns det efter omladdning
   // (sker endast på huvudskärmen – TV 1/2/3 påverkas inte).
@@ -385,15 +351,17 @@ const Index = () => {
 
       
       <style>{`
-        .info-cards-grid[data-compact-height] {
-          flex: none;
-          grid-template-rows: minmax(0, 1fr);
-        }
-        .info-cards-grid[data-compact-height] > * {
-          min-height: 0;
+        @media (min-width: 1536px) {
+          .info-cards-grid {
+            zoom: 0.95;
+          }
+          /* Let the weather card contribute to the row height in the three-card layout. */
+          .info-cards-grid:not(.info-cards-grid--four) > :first-child[data-weather-card] {
+            contain: none;
+          }
         }
       `}</style>
-      <div ref={dashboardRef} className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
+      <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <SchoolHeaderV4 precipitationNow={precipitationNow} />
         <InfoCardsGrid onPrecipitationNowChange={setPrecipitationNow} />
         <div className="flex-1 flex flex-col [&>div]:flex-1">
