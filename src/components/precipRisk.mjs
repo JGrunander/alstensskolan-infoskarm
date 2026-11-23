@@ -126,13 +126,9 @@ export function confirmRiskType(risk, currentKind, upcomingKinds = []) {
 export function describeTargetRisk(data, nowMs) {
   const target = nowMs + HOUR_MS;
   const slot = data?.slots?.find(s => s.startMs < target && target <= s.endMs);
-  const q = data?.quarters;
-  const i = q?.time?.findIndex(t => t * 1000 <= target && target < t * 1000 + 900000);
-  if (!slot || !Number.isInteger(q?.weather_code?.[i])) return missing();
-  const sample = {...slot, code:q.weather_code[i], temperature:q.temperature_2m?.[i],
-    rain:q.rain?.[i], showers:q.showers?.[i], snow:q.snowfall?.[i]};
+  if (!slot) return missing();
   // Classify one selected hour using the existing levels and type rules.
-  const view = describeRisk({...data, slots:[sample]}, nowMs, SCHOOL_LOCATION, slot.startMs);
+  const view = describeRisk({...data, slots:[slot]}, nowMs, SCHOOL_LOCATION, slot.startMs);
   if (view.kind === 'unknown') return view;
-  return {...view, detail:`Prognos en timme framåt. Open-Meteos nederbördsrisk för måltimens prognos är ${slot.probability} %. Nederbördstyp från måltidens kvartprognos med befintligt typstöd.`};
+  return {...view, detail:`Prognos en timme framåt. Open-Meteos nederbördsrisk för måltimens prognos är ${slot.probability} %. Nederbördstyp från måltidens timprognos med befintligt typstöd.`};
 }

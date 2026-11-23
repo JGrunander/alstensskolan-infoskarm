@@ -36,12 +36,8 @@ export function usePrecipForecast() {
       if (busy || stopped) return;
       busy = true;
       try {
-        const url = new URL(riskUrl());
-        url.searchParams.set('minutely_15', 'weather_code,rain,showers,snowfall,temperature_2m');
-        url.searchParams.set('forecast_minutely_15', '12');
-        const json = await get(url.toString());
+        const json = await get(riskUrl());
         let next: any = parseRisk(json, Date.now());
-        next.quarters = json.minutely_15;
         const view=describeTargetRisk(next,Date.now());
         if(view.kind==='unknown')return;
         // Show valid risk immediately; the SMHI type lookup runs separately.
