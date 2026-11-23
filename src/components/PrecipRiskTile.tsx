@@ -52,10 +52,13 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
     let disposed=false;document.fonts.ready.then(()=>{if(!disposed)measure();});
     return()=>{disposed=true;observer.disconnect();};
   },[forecast.text,forecast.kind,large]);
-  const parts = forecast.text.includes(' för ') ? forecast.text.split(/ (för .+)/).filter(Boolean) : forecast.text.split(' – ');
+  const displayText = forecast.kind === 'mixed'
+    ? forecast.text.replace(/regn\/snö/gi, match => match[0] === 'R' ? 'Snöblandat regn' : 'snöblandat regn')
+    : forecast.text;
+  const parts = displayText.includes(' för ') ? displayText.split(/ (för .+)/).filter(Boolean) : displayText.split(' – ');
   const sourceDetail = `${forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}. ${radar?.detail ?? 'Radar ej tillgänglig'}`;
   return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail} ${sourceDetail}`}
-    aria-label={`Nederbördsrisk närmaste timmen: ${forecast.text}. ${forecast.detail} ${sourceDetail}`}>
+    aria-label={`Nederbördsrisk närmaste timmen: ${displayText}. ${forecast.detail} ${sourceDetail}`}>
     <div className="precip-risk__title" style={{whiteSpace:large?'nowrap':'normal',fontSize:`calc(${TITLE_EM*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>NÄRMASTE 60MIN</div>
     <div ref={bodyRef} className="precip-risk__body">
       <img className="precip-risk__icon" src={riskIconUrl(forecast.kind)} alt=""/>
