@@ -8,16 +8,17 @@
   z-index:1;font-size:1.4em;
 }
 .today-precip__item{
-  display:flex;flex-direction:column;align-items:center;gap:.06em;
+  display:flex;flex-direction:column;align-items:flex-start;gap:.06em;
+  --gauge-icon-width:2.85em;
   min-width:0;
 }
 .today-precip__icon{
-  display:block;flex:none;width:2.85em;height:3.8em;overflow:visible;
+  display:block;flex:none;width:var(--gauge-icon-width);height:3.8em;overflow:visible;
 }
-.today-precip__icon--snow{width:2.85em;height:3.8em}
 .today-precip__amount{
   display:flex;flex-direction:column;align-items:center;gap:.04em;
-  font-size:1em;font-weight:800;text-align:center;line-height:1.05;
+  width:var(--gauge-icon-width);
+  font-weight:800;text-align:center;line-height:1.05;
 }
 .today-precip__value{
   font-size:1.2em;white-space:nowrap;font-variant-numeric:tabular-nums;
@@ -28,8 +29,10 @@
 .today-precip--mixed .today-precip__day,
 .today-precip--mixed .today-precip__item{grid-row:2}
 .today-precip__heading{grid-column:2 / -1;grid-row:1;text-align:center;font-size:.9em;font-weight:800}
-.today-precip--mixed .today-precip__icon{width:2.25em;height:3em}
-.today-precip--mixed .today-precip__amount{font-size:.85em}
+.today-precip--mixed .today-precip__item{--gauge-icon-width:2.25em;min-width:3.9em}
+.today-precip--mixed .today-precip__icon{height:3em}
+.today-precip--mixed .today-precip__kind{font-size:.85em}
+.today-precip--mixed .today-precip__value{font-size:1.02em}
 .today-precip__test{
   position:absolute;top:0;left:0;font-size:.62em;font-weight:800;
   color:#7a4800;background:#fff1c7;border-radius:.2em;padding:.05em .25em;
