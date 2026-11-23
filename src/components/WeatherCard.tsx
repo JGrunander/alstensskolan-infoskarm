@@ -583,13 +583,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
     return () => { disposed = true; clearInterval(interval); if (retryTimer) clearTimeout(retryTimer); document.removeEventListener('visibilitychange', visible); };
   }, []);
 
-  const hourAhead = usePrecipForecast();
-  const forecast = {
-    text: hourAhead ? getWeatherDescription(hourAhead.code) : 'Prognos saknas',
-    icon: hourAhead ? summaryIconUrl(hourAhead.code, hourAhead.night) : undefined,
-    percent: null, level: 'forecast', kind: 'generic', basis: '',
-    detail: 'Open-Meteos kvartprognos för tidpunkten en timme framåt.'
-  };
+  const forecast = usePrecipForecast();
   const radar = useRadarNowcast();
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
