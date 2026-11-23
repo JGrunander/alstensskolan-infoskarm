@@ -85,6 +85,17 @@ const getRastLiveRotation = (current: DisplayMode, tvId: TvId): { next: DisplayM
 type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag' | 'rastaktiviteter-live';
 
 const Index = () => {
+  const infoRowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = infoRowRef.current;
+    if (!row) return;
+    const observer = new ResizeObserver(([entry]) => {
+      row.style.setProperty("--released-height", `${entry.contentRect.height * 0.03}px`);
+    });
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, []);
+
   const [precipitationNow, setPrecipitationNow] = useState<HeaderPrecipitation>("none");
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
@@ -352,6 +363,11 @@ const Index = () => {
       
       <style>{`
         @media (min-width: 1536px) {
+          .info-row-height-trial {
+            transform: scaleY(0.97);
+            transform-origin: top;
+            margin-bottom: calc(0px - var(--released-height, 0px));
+          }
           .info-cards-grid {
             zoom: 0.95;
           }
@@ -368,7 +384,9 @@ const Index = () => {
         data-info-row-size-preview={new URLSearchParams(window.location.search).get("breddtest") === "1" ? "" : undefined}
         className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <SchoolHeaderV4 precipitationNow={precipitationNow} />
-        <InfoCardsGrid onPrecipitationNowChange={setPrecipitationNow} />
+        <div ref={infoRowRef} className="info-row-height-trial flow-root shrink-0 relative z-20">
+          <InfoCardsGrid onPrecipitationNowChange={setPrecipitationNow} />
+        </div>
         <div className="flex-1 flex flex-col [&>div]:flex-1">
           <MealSchedule />
         </div>
