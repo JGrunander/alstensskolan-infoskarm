@@ -3,7 +3,7 @@
    The collision fitter can shrink it without moving the NU badge or forecast. */
 .today-precip{
   position:absolute;top:.06em;left:0;width:max-content;
-  display:grid;grid-template-columns:auto auto;align-items:start;column-gap:.32em;
+  display:grid;grid-template-columns:auto auto;align-items:start;column-gap:.12em;
   pointer-events:auto;color:#103d74;line-height:1.05;
   z-index:1;font-size:1.4em;
 }
