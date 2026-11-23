@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useLayoutEffect, useState, useCallback, useRef } from "react";
 import { Pause, Play, SkipForward, MonitorCog } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
@@ -13,6 +13,8 @@ const isMainScreen = (): boolean => {
   const params = new URLSearchParams(window.location.search);
   return !params.has("tv");
 };
+
+const ROW_HEIGHT_TEST_MS = 10 * 60 * 1000;
 
 const PAUSE_STORAGE_KEY = "main-screen-paused";
 
@@ -91,6 +93,56 @@ const Index = () => {
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
   const [isPaused, setIsPaused] = useState(readStoredPause());
   const isMain = isMainScreen();
+  const dashboardRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const url = new URL(window.location.href);
+    if (!isMain || url.searchParams.get("hojdtest") !== "1") return;
+
+    const row = dashboardRef.current?.querySelector<HTMLElement>(".info-cards-grid");
+    if (!row) return;
+
+    const key = "main-screen-row-height-test-end";
+    let deadline = Date.now() + ROW_HEIGHT_TEST_MS;
+    try {
+      const savedDeadline = Number(sessionStorage.getItem(key));
+      if (savedDeadline > 0) deadline = savedDeadline;
+      sessionStorage.setItem(key, String(deadline));
+    } catch {
+      // The test can still run for this page load if storage is unavailable.
+    }
+
+    const reset = () => {
+      row.removeAttribute("data-row-height-test");
+      row.style.removeProperty("height");
+    };
+    const fit = () => {
+      reset();
+      if (Date.now() >= deadline || window.innerWidth < 1536) return;
+      row.style.height = `${row.getBoundingClientRect().height * 0.9}px`;
+      row.setAttribute("data-row-height-test", "");
+    };
+    const finish = () => {
+      reset();
+      window.removeEventListener("resize", fit);
+      url.searchParams.delete("hojdtest");
+      window.history.replaceState(window.history.state, "", url);
+      try {
+        sessionStorage.removeItem(key);
+      } catch {
+        // Storage is optional.
+      }
+    };
+
+    fit();
+    window.addEventListener("resize", fit);
+    const timer = window.setTimeout(finish, Math.max(0, deadline - Date.now()));
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", fit);
+      reset();
+    };
+  }, [isMain]);
 
   // Spara paus-läget i localStorage så huvudskärmen minns det efter omladdning
   // (sker endast på huvudskärmen – TV 1/2/3 påverkas inte).
@@ -350,7 +402,16 @@ const Index = () => {
       <RastaktiviteterOverlay visible={displayMode === 'rastaktiviteter-live'} />
 
       
-      <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
+      <style>{`
+        .info-cards-grid[data-row-height-test] {
+          flex: none;
+          grid-template-rows: minmax(0, 1fr);
+        }
+        .info-cards-grid[data-row-height-test] > * {
+          min-height: 0;
+        }
+      `}</style>
+      <div ref={dashboardRef} className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <SchoolHeaderV4 precipitationNow={precipitationNow} />
         <InfoCardsGrid onPrecipitationNowChange={setPrecipitationNow} />
         <div className="flex-1 flex flex-col [&>div]:flex-1">
