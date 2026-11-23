@@ -130,5 +130,8 @@ export function describeTargetRisk(data, nowMs) {
   // Classify one selected hour using the existing levels and type rules.
   const view = describeRisk({...data, slots:[slot]}, nowMs, SCHOOL_LOCATION, slot.startMs);
   if (view.kind === 'unknown') return view;
-  return {...view, detail:`Prognos en timme framåt. Open-Meteos nederbördsrisk för måltimens prognos är ${slot.probability} %. Nederbördstyp från måltidens timprognos med befintligt typstöd.`};
+  const text = num(slot.temperature) && slot.temperature >= 0
+    ? view.text.replace(/ för .+$/, ' för nederbörd')
+    : view.text;
+  return {...view, text, detail:`Prognos en timme framåt. Open-Meteos nederbördsrisk för måltimens prognos är ${slot.probability} %. Nederbördstyp från måltidens timprognos med befintligt typstöd.`};
 }
