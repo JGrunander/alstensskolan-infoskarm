@@ -14,8 +14,6 @@ const isMainScreen = (): boolean => {
   return !params.has("tv");
 };
 
-const ROW_HEIGHT_TEST_MS = 10 * 60 * 1000;
-
 const PAUSE_STORAGE_KEY = "main-screen-paused";
 
 const readStoredPause = (): boolean => {
@@ -96,53 +94,37 @@ const Index = () => {
   const dashboardRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const url = new URL(window.location.href);
-    if (!isMain || url.searchParams.get("hojdtest") !== "1") return;
-
     const row = dashboardRef.current?.querySelector<HTMLElement>(".info-cards-grid");
     if (!row) return;
 
-    const key = "main-screen-row-height-test-end";
-    let deadline = Date.now() + ROW_HEIGHT_TEST_MS;
-    try {
-      const savedDeadline = Number(sessionStorage.getItem(key));
-      if (savedDeadline > 0) deadline = savedDeadline;
-      sessionStorage.setItem(key, String(deadline));
-    } catch {
-      // The test can still run for this page load if storage is unavailable.
-    }
-
+    const tvLayout = window.matchMedia("(min-width: 1536px)");
     const reset = () => {
-      row.removeAttribute("data-row-height-test");
+      row.removeAttribute("data-compact-height");
       row.style.removeProperty("height");
     };
     const fit = () => {
       reset();
-      if (Date.now() >= deadline || window.innerWidth < 1536) return;
-      row.style.height = `${row.getBoundingClientRect().height * 0.9}px`;
-      row.setAttribute("data-row-height-test", "");
-    };
-    const finish = () => {
-      reset();
-      window.removeEventListener("resize", fit);
-      url.searchParams.delete("hojdtest");
-      window.history.replaceState(window.history.state, "", url);
-      try {
-        sessionStorage.removeItem(key);
-      } catch {
-        // Storage is optional.
-      }
+      if (!tvLayout.matches) return;
+
+      const naturalHeight = row.getBoundingClientRect().height;
+      row.style.height = `${naturalHeight * 0.9}px`;
+      row.setAttribute("data-compact-height", "");
     };
 
     fit();
     window.addEventListener("resize", fit);
-    const timer = window.setTimeout(finish, Math.max(0, deadline - Date.now()));
+    // Re-measure when the grid switches between three and four cards.
+    const observer = new MutationObserver(fit);
+    observer.observe(row, { attributes: true, attributeFilter: ["class"] });
+    document.fonts?.addEventListener("loadingdone", fit);
+
     return () => {
-      window.clearTimeout(timer);
       window.removeEventListener("resize", fit);
+      observer.disconnect();
+      document.fonts?.removeEventListener("loadingdone", fit);
       reset();
     };
-  }, [isMain]);
+  }, []);
 
   // Spara paus-läget i localStorage så huvudskärmen minns det efter omladdning
   // (sker endast på huvudskärmen – TV 1/2/3 påverkas inte).
@@ -403,11 +385,11 @@ const Index = () => {
 
       
       <style>{`
-        .info-cards-grid[data-row-height-test] {
+        .info-cards-grid[data-compact-height] {
           flex: none;
           grid-template-rows: minmax(0, 1fr);
         }
-        .info-cards-grid[data-row-height-test] > * {
+        .info-cards-grid[data-compact-height] > * {
           min-height: 0;
         }
       `}</style>
