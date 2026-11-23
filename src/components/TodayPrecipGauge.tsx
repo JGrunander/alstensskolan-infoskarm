@@ -71,11 +71,21 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
  },[]);
  const search=typeof window==='undefined'?'':window.location.search;
  const demo=saturdayPrecipDemo(clock,search);
- const shown=demo??data;
+ const [saved,setSaved]=useState<TodayPrecip|null>(() => {
+   try { return JSON.parse(localStorage.getItem('school_daily_accumulation') || 'null'); } catch { return null; }
+ });
+ useEffect(()=>{
+   if (!data || !isTodayPrecipFresh(data,Date.now())) return;
+   setSaved(data);
+   try {localStorage.setItem('school_daily_accumulation',JSON.stringify(data));} catch {}
+ },[data]);
+ const time=Math.max(nowMs,clock);
+ const previous=saved && Number.isFinite(saved.receivedAtMs) && saved.receivedAtMs<=time && saved.date===localStamp(time).slice(0,10) && isTodayPrecipFresh(saved,saved.receivedAtMs) ? saved : null;
+ const shown=demo??(data && isTodayPrecipFresh(data,time) ? data : previous);
  const ref=useRef<HTMLDivElement>(null);
  const [fitScale,setFitScale]=useState<number|null>(1);
  const fresh=!!shown&&(!!demo||isTodayPrecipFresh(shown,Math.max(nowMs,clock)));
- const items=shown&&fresh?gaugeItems(shown):[];
+ const items=shown?gaugeItems(shown):[];
  const generalLabel=!demo&&(items.length!==1||shown?.confirmedKind!==items[0]?.kind);
  const sharedLabel=generalLabel&&items.length>1;
  // Missing or stale model data must never silently look like dry weather.
@@ -85,7 +95,7 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
   ? 'TEST – påhittat exempel för placering lördag 24 oktober 2026.'
   : fresh && shown
   ? `Beräknad nederbörd från Open-Meteo sedan midnatt till kl ${through}, uppdaterad kl ${updatedAt}. Inte en lokal uppmätt mängd.${generalLabel && items.length===1 ? ` Beloppet visar den redovisade delmängden (${items[0].kind==='rain'?'regn i mm':'snö i cm'}).` : ''}`
-  : 'Nederbördsuppgift saknas eller har blivit inaktuell. Inget nollvärde antas.';
+  : shown ? `Senast beräknad mängd till kl ${localStamp(shown.throughMs).slice(11)}.` : 'Nederbördsuppgift saknas eller har blivit inaktuell. Inget nollvärde antas.';
 
  useLayoutEffect(()=>{
   const el=ref.current,col=el?.parentElement;
@@ -107,7 +117,7 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
   let stopped=false;
   document.fonts.ready.then(()=>{if(!stopped)measure();});
   return ()=>{stopped=true;ro.disconnect();};
- },[shown?.date,shown?.rainMm,shown?.snowCm,items.length,generalLabel,!!demo]);
+ },[shown?.date,shown?.rainMm,shown?.snowCm,items.length,generalLabel,fresh,!!demo]);
 
  // Under the threshold (or with stale data), the corner stays clear.
  if(items.length===0)return null;
@@ -119,6 +129,7 @@ export function TodayPrecipGauge({data,nowMs}:{data?:TodayPrecip|null;nowMs:numb
     <span className="today-precip__amount">
      <span className="today-precip__kind">{generalLabel&&!sharedLabel?'NEDERBÖRD':item.kind==='rain'?'REGN':'SNÖ'}</span>
      <span className="today-precip__value">≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span>
+     {!fresh&&shown&&<small>t.o.m. {localStamp(shown.throughMs).slice(11)}</small>}
     </span>
    </div>)}
   </div>;

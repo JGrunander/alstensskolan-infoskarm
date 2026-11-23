@@ -583,7 +583,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
     return () => { disposed = true; clearInterval(interval); if (retryTimer) clearTimeout(retryTimer); document.removeEventListener('visibilitychange', visible); };
   }, []);
 
-  const forecast = usePrecipForecast();
+  const {risk:forecast, daily} = usePrecipForecast();
   const radar = useRadarNowcast();
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
@@ -618,7 +618,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
       title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Nu avser aktuell modellprognos; Imorgon avser kl 08–17 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. NU-symbolen följer färsk explicit nederbördstyp från MET Norway i första hand, därefter SMHI vid snö, annars huvudkällan. Radar och risk visas separat. Ingen lokal markobservation. Temperaturjämförelse: ${weather.temperatureComparison?.values?.map(v => `${v.source} ${v.temperatureC}°C`).join(', ') || 'saknas'}. Skillnad: ${weather.temperatureComparison?.spreadC == null ? 'saknas' : `${weather.temperatureComparison.spreadC}°C`}. NU-typkälla: ${weather.currentTypeSource || weather.source || 'okänd'}. MET Norway-väderdata (när tillgängliga): CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Väderbeskrivningen är bearbetad av Ålstensskolans infoskärm.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
-          <DayColumn large={large && !compact} label="Nu" day={today} icon={todayIcon} precipitation={weather.precipitationToday} nowMs={nowMs} />
+          <DayColumn large={large && !compact} label="Nu" day={today} icon={todayIcon} precipitation={daily && (!weather.precipitationToday || daily.throughMs > weather.precipitationToday.throughMs || (daily.throughMs === weather.precipitationToday.throughMs && daily.receivedAtMs > weather.precipitationToday.receivedAtMs)) ? daily : weather.precipitationToday} nowMs={nowMs} />
           <div className="w-px bg-border shrink-0" />
           <DayColumn large={large && !compact} label="Imorgon" day={{...weather.tomorrow, description:weather.tomorrow.periodDescription ?? weather.tomorrow.description}} icon={tomorrowIcon} />
         </div>

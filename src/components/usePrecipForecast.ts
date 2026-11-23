@@ -1,3 +1,4 @@
+import { sumTodayPrecip } from './todayPrecip.mjs';
 import { useEffect, useState } from 'react';
 import { smhiForecastUrl } from './smhiSnow.mjs';
 import { describeTargetRisk, parseRisk, riskUrl, supplementRiskTypes, SCHOOL_LOCATION } from './precipRisk.mjs';
@@ -36,8 +37,17 @@ export function usePrecipForecast() {
       if (busy || stopped) return;
       busy = true;
       try {
-        const json = await get(riskUrl());
+        let json;
+        try {
+          json = await get('/api/weather/precipitation');
+          if (!json?.hourly) throw Error('Timdata saknas');
+        } catch {
+          const url = new URL(riskUrl());
+          url.searchParams.set('past_hours', '26');
+          json = await get(url.toString());
+        }
         let next: any = parseRisk(json, Date.now());
+        next.daily = sumTodayPrecip(json, next.receivedAtMs);
         const view=describeTargetRisk(next,Date.now());
         if(view.kind==='unknown')return;
         // Show valid risk immediately; the SMHI type lookup runs separately.
@@ -59,5 +69,5 @@ export function usePrecipForecast() {
     document.addEventListener('visibilitychange', onVisible);
     return () => { stopped = true; controller.abort(); clearInterval(refreshTimer); clearInterval(clockTimer); document.removeEventListener('visibilitychange', onVisible); };
   }, []);
-  return describeTargetRisk(forecast, clock);
+  return { risk: describeTargetRisk(forecast, clock), daily: forecast?.daily };
 }
