@@ -20,8 +20,18 @@ export function parseSmhiSnow(json, nowMs) {
   if (!Array.isArray(rows) || !rows.length) throw Error('SMHI saknar tidsserie');
   const valid = rows.filter(row=>Number.isFinite(Date.parse(row?.time)));
   const closest = target => valid.reduce((a,b)=>!a || Math.abs(Date.parse(b.time)-target)<Math.abs(Date.parse(a.time)-target)?b:a,null);
-  const current = closest(nowMs);
-  if (!current || Math.abs(Date.parse(current.time)-nowMs)>35*MINUTE) throw Error('SMHI saknar aktuell prognostimme');
+  // SNOW rows can mark the end of the current hour. Use the centre of
+  // that interval for freshness so the whole current hour is eligible.
+  const currentInterval = valid.find(row => {
+    const start = Date.parse(row.intervalParametersStartTime);
+    const end = Date.parse(row.time);
+    return start <= nowMs && nowMs < end && end - start <= 60*MINUTE;
+  });
+  const current = currentInterval ?? closest(nowMs);
+  const forecastAtMs = currentInterval
+    ? (Date.parse(currentInterval.intervalParametersStartTime) + Date.parse(currentInterval.time)) / 2
+    : Date.parse(current?.time);
+  if (!current || Math.abs(forecastAtMs-nowMs)>35*MINUTE) throw Error('SMHI saknar aktuell prognostimme');
   function day(row) {
     const d=row.data, t=d?.air_temperature, ws=d?.wind_speed, code=codes[d?.symbol_code];
     if (!number(t) || t < -80 || t > 60 || !number(ws) || ws < 0 || ws > 100 || !Number.isInteger(code)) throw Error('SMHI saknar giltiga vädervärden');
@@ -36,5 +46,5 @@ export function parseSmhiSnow(json, nowMs) {
   const c=current.data;
   const extras=number(c.wind_from_direction) && c.wind_from_direction>=0 && c.wind_from_direction<=360 && number(c.relative_humidity) && c.relative_humidity>=0 && c.relative_humidity<=100 ?
     {wind:Math.round(c.wind_speed),windRaw:c.wind_speed,windDir:c.wind_from_direction,humidity:Math.round(c.relative_humidity)} : undefined;
-  return {today:day(current),tomorrow,extras,source:'SMHI',location:SCHOOL_LOCATION,updatedAtMs:nowMs,forecastAtMs:Date.parse(current.time),forecastTime:current.time,generatedAtMs:created,precipitationToday:null};
+  return {today:day(current),tomorrow,extras,source:'SMHI',location:SCHOOL_LOCATION,updatedAtMs:nowMs,forecastAtMs,forecastTime:current.time,generatedAtMs:created,precipitationToday:null};
 }
