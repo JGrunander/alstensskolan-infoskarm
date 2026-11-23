@@ -1,4 +1,4 @@
-import { confirmRiskType } from './precipRisk.mjs';
+
 import type { HeaderPrecipitation } from "./SchoolHeaderV4";
 import { smhiForecastUrl, parseSmhiSnow } from './smhiSnow.mjs';
 import { TodayPrecipGauge } from "./TodayPrecipGauge";
@@ -583,14 +583,18 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
     return () => { disposed = true; clearInterval(interval); if (retryTimer) clearTimeout(retryTimer); document.removeEventListener('visibilitychange', visible); };
   }, []);
 
-  const forecast = usePrecipForecast();
+  const hourAhead = usePrecipForecast();
+  const forecast = {
+    text: hourAhead ? getWeatherDescription(hourAhead.code) : 'Prognos saknas',
+    icon: hourAhead ? summaryIconUrl(hourAhead.code, hourAhead.night) : undefined,
+    percent: null, level: 'forecast', kind: 'generic', basis: '',
+    detail: 'Open-Meteos kvartprognos för tidpunkten en timme framåt.'
+  };
   const radar = useRadarNowcast();
-  // Keep the approved probability-based risk text; radar remains source detail only.
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
   const currentWeather = hasCurrentResponse && weather && isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source) ? weather : null;
   const precipitationNow = headerPrecipitation(loading ? undefined : currentWeather?.today.weatherCode);
-  const confirmedForecast = confirmRiskType(forecast, precipitationNow, radar.upcomingKinds);
   useEffect(() => { onPrecipitationNowChange?.(precipitationNow); }, [onPrecipitationNowChange, precipitationNow]);
 
   if (loading) {
@@ -640,7 +644,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
         )}
 
         <div data-weather-extras className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.6em] shrink-0 min-h-0 basis-[29%]">
-          <PrecipRiskTile large={large && !compact} forecast={confirmedForecast} radar={radar} />
+          <PrecipRiskTile large={large && !compact} forecast={forecast} radar={radar} />
           <Tile title="Vind">
             <WindDisplay wind={extras?.wind} fromDegrees={extras?.windDir} rawSpeedMs={extras?.windRaw} iconSrc={weatherIconUrl("36_vindbyar")} />
           </Tile>

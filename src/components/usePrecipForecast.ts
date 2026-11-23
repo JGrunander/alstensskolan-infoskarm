@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { smhiForecastUrl } from './smhiSnow.mjs';
-import { describeRisk, parseRisk, riskUrl, supplementRiskTypes, SCHOOL_LOCATION } from './precipRisk.mjs';
+import { riskUrl } from './precipRisk.mjs';
 
-const CACHE_KEY = `precip_risk_v4_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const CACHE_KEY = 'weather_one_hour_quarters_v1_' + riskUrl();
 const TEN_MINUTES = 600000;
 
 export function usePrecipForecast() {
@@ -36,18 +35,14 @@ export function usePrecipForecast() {
       if (busy || stopped) return;
       busy = true;
       try {
-        const json = await get(riskUrl());
-        let next: any = parseRisk(json, Date.now());
-        const view=describeRisk(next,Date.now());
-        if(view.kind==='unknown')return;
-        // Show valid risk immediately; the SMHI type lookup runs separately.
-        publish(next);
-        if(typeof view.percent==='number' && view.percent>5 && !stopped) {
-          try {
-            const types=await get(smhiForecastUrl());
-            next=supplementRiskTypes(next,types,Date.now());
-            publish(next);
-          }catch{/* Keep the approved temperature fallback if explicit type support is unavailable. */}
+        const url = new URL(riskUrl());
+        url.searchParams.delete('hourly');
+        url.searchParams.set('minutely_15', 'weather_code,is_day');
+        url.searchParams.set('forecast_minutely_15', '12');
+        const json = await get(url.toString());
+        const rows = json.minutely_15;
+        if (Array.isArray(rows?.time) && Array.isArray(rows.weather_code)) {
+          publish({ receivedAtMs: Date.now(), rows });
         }
       } catch {/* Preserve the original receivedAtMs on failure. */}
       finally {busy=false;if(!stopped)setClock(Date.now());}
@@ -59,5 +54,10 @@ export function usePrecipForecast() {
     document.addEventListener('visibilitychange', onVisible);
     return () => { stopped = true; controller.abort(); clearInterval(refreshTimer); clearInterval(clockTimer); document.removeEventListener('visibilitychange', onVisible); };
   }, []);
-  return describeRisk(forecast, clock);
+  const target = clock + 3600000;
+  const rows = forecast?.rows;
+  const index = rows?.time?.findIndex((seconds: number) =>
+    seconds * 1000 <= target && target < seconds * 1000 + 900000);
+  if (clock - forecast?.receivedAtMs > 1200000 || !Number.isInteger(rows?.weather_code?.[index])) return null;
+  return {code: rows.weather_code[index] as number, night: rows.is_day?.[index] === 0};
 }

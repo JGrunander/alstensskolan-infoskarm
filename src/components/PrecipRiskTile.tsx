@@ -8,7 +8,7 @@ import { riskIconUrl } from './weather-summary/precipIcons.mjs';
 
 const TITLE_EM = 1.524310326; // Short heading enlarged by another 10%; fitting still protects tile bounds.
 
-export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;forecast: RiskView;radar?: RadarView}) {
+export function PrecipRiskTile({forecast,large=false}: {large?: boolean;forecast: RiskView & {icon?:string};radar?: RadarView}) {
   const iconKind = forecast.kind === 'generic' && ['medium', 'high'].includes(forecast.level)
     ? 'mixed'
     : forecast.kind;
@@ -59,12 +59,11 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
     ? forecast.text.replace(/regn\/snö/gi, match => match[0] === 'R' ? 'Snöblandat regn' : 'snöblandat regn')
     : forecast.text;
   const parts = displayText.includes(' för ') ? displayText.split(/ (för .+)/).filter(Boolean) : displayText.split(' – ');
-  const sourceDetail = `${forecast.level === 'radar' ? 'MET Norway • radarprognos' : 'Open-Meteo • prognos'}. ${radar?.detail ?? 'Radar ej tillgänglig'}`;
-  return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail} ${sourceDetail}`}
-    aria-label={`Nederbördsrisk närmaste timmen: ${displayText}. ${forecast.detail} ${sourceDetail}`}>
-    <div className="precip-risk__title" style={{whiteSpace:large?'nowrap':'normal',fontSize:`calc(${TITLE_EM*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>NÄRMASTE 60MIN</div>
+  return <div data-weather-tile data-precip-risk className="precip-risk" title={`${forecast.detail}`}
+    aria-label={`Vädret om en timme: ${displayText}. ${forecast.detail}`}>
+    <div className="precip-risk__title" style={{whiteSpace:large?'nowrap':'normal',fontSize:`calc(${TITLE_EM*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>OM 1 TIMME</div>
     <div ref={bodyRef} className="precip-risk__body">
-      <img className="precip-risk__icon" src={riskIconUrl(iconKind)} alt=""/>
+      <img className="precip-risk__icon" src={forecast.icon ?? riskIconUrl(iconKind)} alt=""/>
       <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`${scale*(large ? 2.35 : 1.85)}em`}}>
         <div className="precip-risk__status">{parts.map((part,index)=><span key={index} style={{display:"block",whiteSpace:"nowrap"}}>{part}</span>)}</div>
       </div>
