@@ -53,10 +53,10 @@ export function supplementRiskTypes(data,json,nowMs,location=SCHOOL_LOCATION) {
   const rows=json.timeSeries.map(row=>({start:Date.parse(row?.intervalParametersStartTime),end:Date.parse(row?.time),code:row?.data?.symbol_code})).filter(row=>num(row.start)&&num(row.end)&&row.end-row.start===HOUR_MS);
   let changed=false;
   const slots=data.slots.map(slot=>{
-    if(slot.probability<=0||kindFor(slot)!=='generic'||slot.endMs<=nowMs||slot.startMs>=nowMs+HOUR_MS)return slot;
+    if(slot.probability<=0||slot.endMs<=nowMs||slot.startMs>=nowMs+HOUR_MS)return slot;
     const row=rows.find(row=>row.start===slot.startMs&&row.end===slot.endMs);
     const kind=snowCodes.has(row?.code)?'snow':mixedCodes.has(row?.code)?'mixed':rainCodes.has(row?.code)?'rain':null;
-    if(!kind)return slot;
+    if(!kind||(kind!=='mixed'&&kindFor(slot)!=='generic'))return slot;
     changed=true;return {...slot,typeKind:kind};
   });
   return changed?{...data,slots,typeSupport:{source:'SMHI SNOW',createdAtMs:created,referenceAtMs:reference}}:data;
@@ -80,6 +80,7 @@ export function describeRisk(data,nowMs,location=SCHOOL_LOCATION){
   const support=data.typeSupport;
   const supportFresh=support?.source==='SMHI SNOW'&&[support.createdAtMs,support.referenceAtMs].every(t=>num(t)&&t<=nowMs+60000&&nowMs-t<=120*60000);
   const resolved=slots.filter(s=>s.probability>0).map(s=>{
+    if(supportFresh&&s.typeKind==='mixed')return {kind:'mixed',estimated:false,smhiMixed:true};
     const primary=kindFor(s);
     if(primary!=='generic')return {kind:primary,estimated:false};
     if(supportFresh&&['rain','snow','mixed'].includes(s.typeKind))return {kind:s.typeKind,estimated:false};
@@ -94,7 +95,7 @@ export function describeRisk(data,nowMs,location=SCHOOL_LOCATION){
   const text=`${prefix} för ${labels[kind] || 'nederbörd'}`;
   const amounts=slots.map(s=>s.precipitation);
   const outlook=amounts.every(amount)?amounts.every(n=>n>=0.1)?'wet':amounts.every(n=>n<0.1)?'dry':'mixed':'unknown';
-  return {outlook,percent: maximum>0&&maximum<1?'<1':Math.round(maximum),level,kind,text,estimated,basis:'',
+  return {outlook,percent: maximum>0&&maximum<1?'<1':Math.round(maximum),level,kind,text,estimated,smhiMixed:kind==='mixed'&&resolved.some(s=>s.smhiMixed),basis:'',
     detail:`Bedömning för närmaste timmen. Klassning från högsta sannolikheten i de hela prognostimmar som överlappar kommande 60 minuter. Det är INTE en uppmätt lokal nederbörd, en exakt sannolikhet för ett rullande 60-minutersintervall eller en observation. Modelltrösklar: 0–5 % liten, över 5 till under 30 % låg, 30 till under 60 % mellan, från 60 % hög. Vid 0–5 % visas nederbörd; över 5 % används prognosens typ i första hand; annars en temperaturbaserad reservbedömning för samma prognostimme (−1/+1 °C-gränser). Saknas giltig temperatur visas nederbörd. Prognosvärde: ${maximum} %. Sannolikheten avser all nederbörd, inte en separat sannolikhet för varje typ eller hagel. ${estimated?'Temperaturbaserad reservbedömning: över +1 °C regn, −1 till +1 °C regn/snö, under −1 °C snö. Detta är en uppskattning, inte vädertjänstens uttryckliga typangivelse.':''} ${supportFresh?'Kompletterande typstöd från SMHI SNOW för samma prognostimmar.':'Typ från Open-Meteos mängder/väderkoder när tillgänglig.'} Lokala skurar och lätt duggregn kan missas.`};
 }
 
@@ -111,6 +112,7 @@ export function describeOngoingPrecip(risk, code) {
 
 /** Keep the hourly probability when the sources disagree on precipitation type. */
 export function confirmRiskType(risk, currentKind, upcomingKinds = []) {
+  if (risk.kind === 'mixed' && risk.smhiMixed) return risk;
   const types = ['rain', 'snow', 'mixed'];
   if (!types.includes(currentKind) || !types.includes(risk.kind) || currentKind === risk.kind) return risk;
   if (!risk.estimated && upcomingKinds.includes(risk.kind)) {
