@@ -486,14 +486,9 @@ const HumidityIcon = ({ value }: { value?: number }) => {
 };
 
 const SNOW_WEATHER_CODES = new Set([71, 73, 75, 77, 85, 86, SNOW_THUNDER]);
-const RAIN_WEATHER_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]);
-
-function headerPrecipitation(code: number | undefined): HeaderPrecipitation {
-  if (code === undefined) return "none";
-  if (code === MIXED || code === MIXED_THUNDER) return "mixed";
-  if (SNOW_WEATHER_CODES.has(code)) return "snow";
-  if (RAIN_WEATHER_CODES.has(code)) return "rain";
-  return "none";
+function headerPrecipitation(today?: DayWeather): HeaderPrecipitation {
+  if (!today || !Number.isFinite(today.temperature) || today.temperature >= -1) return "none";
+  return SNOW_WEATHER_CODES.has(today.weatherCode) ? "snow" : "none";
 }
 
 const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange }: {
@@ -588,7 +583,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
   const currentWeather = hasCurrentResponse && weather && isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source) ? weather : null;
-  const precipitationNow = headerPrecipitation(loading ? undefined : currentWeather?.today.weatherCode);
+  const precipitationNow = headerPrecipitation(loading ? undefined : currentWeather?.today);
   useEffect(() => { onPrecipitationNowChange?.(precipitationNow); }, [onPrecipitationNowChange, precipitationNow]);
 
   if (loading) {
