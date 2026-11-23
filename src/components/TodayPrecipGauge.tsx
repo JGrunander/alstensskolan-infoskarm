@@ -76,14 +76,15 @@ export function TodayPrecipGauge({data,nowMs,mixedNow=false}:{data?:TodayPrecip|
  const [fitScale,setFitScale]=useState<number|null>(1);
  const fresh=!!shown&&(!!demo||isTodayPrecipFresh(shown,Math.max(nowMs,clock)));
  const items=shown&&fresh?gaugeItems(shown):[];
- const generalLabel=mixedNow&&!demo&&items.length===1;
+ const generalLabel=!demo&&(mixedNow||items.length>1);
+ const sharedLabel=generalLabel&&items.length>1;
  // Missing or stale model data must never silently look like dry weather.
  const updatedAt=shown&&fresh?localStamp(shown.receivedAtMs).slice(11):null;
  const through=shown&&fresh?localStamp(shown.throughMs).slice(11):null;
  const title=demo
   ? 'TEST – påhittat exempel för placering lördag 24 oktober 2026.'
   : fresh && shown
-  ? `Beräknad nederbörd från Open-Meteo sedan midnatt till kl ${through}, uppdaterad kl ${updatedAt}. Inte en lokal uppmätt mängd.${generalLabel ? ` Beloppet visar den redovisade delmängden (${items[0].kind==='rain'?'regn i mm':'snö i cm'}).` : ''}`
+  ? `Beräknad nederbörd från Open-Meteo sedan midnatt till kl ${through}, uppdaterad kl ${updatedAt}. Inte en lokal uppmätt mängd.${generalLabel && items.length===1 ? ` Beloppet visar den redovisade delmängden (${items[0].kind==='rain'?'regn i mm':'snö i cm'}).` : ''}`
   : 'Nederbördsuppgift saknas eller har blivit inaktuell. Inget nollvärde antas.';
 
  useLayoutEffect(()=>{
@@ -111,10 +112,11 @@ export function TodayPrecipGauge({data,nowMs,mixedNow=false}:{data?:TodayPrecip|
  // Under the threshold (or with stale data), the corner stays clear.
  if(items.length===0)return null;
  return <div ref={ref} className={`today-precip ${items.length>1?'today-precip--mixed':generalLabel?'today-precip--general':''}`} style={{transform:`scale(${fitScale??1})`,transformOrigin:'top left',visibility:fitScale===null?'hidden':'visible'}} title={title} aria-label={`${items.map(item=>item.label).join(', ')}. ${title}`}>
+   {sharedLabel&&<span className="today-precip__heading">Nederbörd</span>}
    {items.map(item=><div className="today-precip__item" key={item.kind}>
     <PrecipGaugeIcon kind={item.kind} value={item.value}/>
     <span className="today-precip__amount">
-     <span className="today-precip__kind">{generalLabel?'Nederbörd':item.kind==='rain'?'Regn':'Snö'}</span>
+     <span className="today-precip__kind">{generalLabel&&!sharedLabel?'Nederbörd':item.kind==='rain'?'Regn':'Snö'}</span>
      <span className="today-precip__value">≈ {amountText(item.value,item.kind==='rain'?'mm':'cm')}</span>
     </span>
    </div>)}

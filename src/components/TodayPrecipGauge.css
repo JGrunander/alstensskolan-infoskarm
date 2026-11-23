@@ -24,7 +24,8 @@
 }
 .today-precip__kind{font-size:1em;white-space:nowrap}
 .today-precip--general{width:6em}
-.today-precip--mixed{width:7.7em;gap:.2em}
+.today-precip--mixed{width:7.7em;gap:.2em;flex-wrap:wrap}
+.today-precip__heading{flex-basis:100%;text-align:center;font-size:.9em;font-weight:800}
 .today-precip--mixed .today-precip__item{width:calc(50% - .1em)}
 .today-precip--mixed .today-precip__icon{width:2.25em;height:3em}
 .today-precip--mixed .today-precip__amount{font-size:.85em}
