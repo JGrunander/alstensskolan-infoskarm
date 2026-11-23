@@ -2,14 +2,14 @@
    One local font size controls the whole group; weather geometry stays fixed.
    The collision fitter can shrink it without moving the NU badge or forecast. */
 .today-precip{
-  position:absolute;top:.06em;left:0;width:4.3em;
-  display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;
+  position:absolute;top:.06em;left:0;width:max-content;
+  display:grid;grid-template-columns:auto auto;align-items:start;column-gap:.32em;
   pointer-events:auto;color:#103d74;line-height:1.05;
   z-index:1;font-size:1.4em;
 }
 .today-precip__item{
   display:flex;flex-direction:column;align-items:center;gap:.06em;
-  min-width:0;width:100%;
+  min-width:0;
 }
 .today-precip__icon{
   display:block;flex:none;width:2.85em;height:3.8em;overflow:visible;
@@ -23,14 +23,10 @@
   font-size:1.2em;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 .today-precip__kind{font-size:1em;font-weight:900;white-space:nowrap}
-.today-precip--general{width:6em}
-.today-precip--mixed{width:7.7em;gap:.2em;flex-wrap:wrap}
-.today-precip__day{position:absolute;top:.18em;left:0;font-size:1.05em;font-weight:900;color:#5b2168;text-decoration:underline;text-underline-offset:.15em}
-.today-precip:not(.today-precip--mixed) .today-precip__icon{margin-inline-start:1.65em}
-.today-precip--mixed .today-precip__day{top:1.8em}
-.today-precip--mixed .today-precip__item:first-of-type .today-precip__icon{margin-inline-start:1.25em}
-.today-precip__heading{flex-basis:100%;text-align:center;font-size:.9em;font-weight:800}
-.today-precip--mixed .today-precip__item{width:calc(50% - .1em)}
+.today-precip--mixed{grid-template-columns:auto auto auto;row-gap:.2em}
+.today-precip__day{grid-column:1;grid-row:1;margin-top:.18em;font-size:1.05em;font-weight:900;color:#5b2168;text-decoration:underline;text-underline-offset:.15em}
+.today-precip--mixed .today-precip__day{grid-row:2}
+.today-precip__heading{grid-column:2 / -1;grid-row:1;text-align:center;font-size:.9em;font-weight:800}
 .today-precip--mixed .today-precip__icon{width:2.25em;height:3em}
 .today-precip--mixed .today-precip__amount{font-size:.85em}
 .today-precip__test{
