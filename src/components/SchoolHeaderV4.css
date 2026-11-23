@@ -40,8 +40,8 @@
   animation: school-header-rainfall linear infinite;
 }
 .school-header-v4__rain--mixed span {
-  width: 3px;
-  background: linear-gradient(to bottom, transparent, #9bd9ff 48%, #e5f6ff);
+  width: 4px;
+  background: linear-gradient(to bottom, transparent, #48b9ff 42%, #a7dfff);
   filter: drop-shadow(0 1px 1px #17394d);
 }
 @keyframes school-header-rainfall {
@@ -49,5 +49,14 @@
   to { transform: translate3d(-32px, calc(100cqh + 48px), 0) rotate(10deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .school-header-v4__rain { display: none; }
+  .school-header-v4__rain span,
+  .school-header-v4__snow span {
+    animation: none;
+    top: 20%;
+  }
+  .school-header-v4__rain span { transform: rotate(10deg); }
+  .school-header-v4__rain span:nth-child(3n + 2),
+  .school-header-v4__snow span:nth-child(3n + 3) { top: 50%; }
+  .school-header-v4__rain span:nth-child(3n + 3),
+  .school-header-v4__snow span:nth-child(3n + 2) { top: 75%; }
 }
