@@ -40,9 +40,9 @@ export function usePrecipForecast() {
         let next: any = parseRisk(json, Date.now());
         const view=describeRisk(next,Date.now());
         if(view.kind==='unknown')return;
-        // Show valid risk immediately; an optional type lookup never blocks it.
+        // Show valid risk immediately; the SMHI type lookup runs separately.
         publish(next);
-        if((view.kind==='generic'||view.estimated) && typeof view.percent==='number' && view.percent>5 && !stopped) {
+        if(typeof view.percent==='number' && view.percent>5 && !stopped) {
           try {
             const types=await get(smhiForecastUrl());
             next=supplementRiskTypes(next,types,Date.now());

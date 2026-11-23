@@ -9,6 +9,9 @@ import { riskIconUrl } from './weather-summary/precipIcons.mjs';
 const TITLE_EM = 1.524310326; // Short heading enlarged by another 10%; fitting still protects tile bounds.
 
 export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;forecast: RiskView;radar?: RadarView}) {
+  const iconKind = forecast.kind === 'generic' && ['medium', 'high'].includes(forecast.level)
+    ? 'mixed'
+    : forecast.kind;
   const bodyRef=useRef<HTMLDivElement>(null);
   const valuesRef=useRef<HTMLDivElement>(null);
   const [scale,setScale]=useState(1);
@@ -61,7 +64,7 @@ export function PrecipRiskTile({forecast,radar,large=false}: {large?: boolean;fo
     aria-label={`Nederbördsrisk närmaste timmen: ${displayText}. ${forecast.detail} ${sourceDetail}`}>
     <div className="precip-risk__title" style={{whiteSpace:large?'nowrap':'normal',fontSize:`calc(${TITLE_EM*titleScale}em * var(--precip-text-boost, ${large?1.1:1}))`}}>NÄRMASTE 60MIN</div>
     <div ref={bodyRef} className="precip-risk__body">
-      <img className="precip-risk__icon" src={riskIconUrl(forecast.kind)} alt=""/>
+      <img className="precip-risk__icon" src={riskIconUrl(iconKind)} alt=""/>
       <div ref={valuesRef} className="precip-risk__values" style={{fontSize:`${scale*(large ? 2.35 : 1.85)}em`}}>
         <div className="precip-risk__status">{parts.map((part,index)=><span key={index} style={{display:"block",whiteSpace:"nowrap"}}>{part}</span>)}</div>
       </div>
