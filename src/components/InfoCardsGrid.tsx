@@ -1,3 +1,4 @@
+import type { HeaderPrecipitation } from "./SchoolHeaderV4";
 import {schoolParts,schoolDateKey,schoolMondayKey,calendarDate,rotationIndex} from '@/lib/schoolTime';
 import { useState, useEffect, ReactNode } from "react";
 import DateDisplay from "@/components/DateDisplay";
@@ -186,7 +187,7 @@ const getAptDayLabel = (aptDate: Date): string => {
   return "I TORSDAGS";
 };
 
-const InfoCardsGrid = ({ onSnowingNowChange }: { onSnowingNowChange?: (snowing: boolean) => void }) => {
+const InfoCardsGrid = ({ onPrecipitationNowChange }: { onPrecipitationNowChange?: (precipitation: HeaderPrecipitation) => void }) => {
   const [stockholmDayKey, setStockholmDayKey] = useState(() => stockholmDateKey(new Date()));
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -348,7 +349,7 @@ const InfoCardsGrid = ({ onSnowingNowChange }: { onSnowingNowChange?: (snowing: 
 
   return (
     <div className={`info-cards-grid grid grid-cols-1 ${gridCols} gap-2 2xl:gap-2.5 relative z-20`}>
-      <WeatherCard onSnowingNowChange={onSnowingNowChange} compact={showSpecialCard} large={isThreeCardLayout} />
+      <WeatherCard onPrecipitationNowChange={onPrecipitationNowChange} compact={showSpecialCard} large={isThreeCardLayout} />
       <DateDisplay compact={showSpecialCard} large={isThreeCardLayout} />
       {showSpecialCard && (
         <div className="info-special-slot">

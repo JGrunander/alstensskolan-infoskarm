@@ -7,7 +7,8 @@
 .school-header-v4__greeting-slot .alsten-weekend--ready .alsten-weekend__fallback { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .school-header-v4__greeting-slot .alsten-weekend__banner { transition: none; } }
 
-.school-header-v4__snow {
+.school-header-v4__snow,
+.school-header-v4__rain {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -28,4 +29,20 @@
   50% { transform: translate3d(calc(var(--snow-drift) * 0.5), calc(50cqh + 12px), 0); }
   75% { transform: translate3d(calc(var(--snow-drift) * 0.75 - 5px), calc(75cqh + 18px), 0); }
   100% { transform: translate3d(var(--snow-drift), calc(100cqh + 24px), 0); }
+}
+
+.school-header-v4__rain span {
+  position: absolute;
+  top: -24px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, #d1eaff);
+  animation: school-header-rainfall linear infinite;
+}
+@keyframes school-header-rainfall {
+  from { transform: translate3d(0, 0, 0) rotate(10deg); }
+  to { transform: translate3d(-32px, calc(100cqh + 48px), 0) rotate(10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-header-v4__rain { display: none; }
 }

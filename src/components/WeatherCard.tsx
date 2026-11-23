@@ -1,3 +1,4 @@
+import type { HeaderPrecipitation } from "./SchoolHeaderV4";
 import { smhiForecastUrl, parseSmhiSnow } from './smhiSnow.mjs';
 import { TodayPrecipGauge } from "./TodayPrecipGauge";
 import type { TodayPrecip } from "./todayPrecip.mjs";
@@ -484,12 +485,21 @@ const HumidityIcon = ({ value }: { value?: number }) => {
   </svg>;
 };
 
-const SNOW_WEATHER_CODES = new Set([71, 73, 75, 77, 85, 86, MIXED, MIXED_THUNDER, SNOW_THUNDER]);
+const SNOW_WEATHER_CODES = new Set([71, 73, 75, 77, 85, 86, SNOW_THUNDER]);
+const RAIN_WEATHER_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]);
 
-const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
+function headerPrecipitation(code: number | undefined): HeaderPrecipitation {
+  if (code === undefined) return "none";
+  if (code === MIXED || code === MIXED_THUNDER) return "mixed";
+  if (SNOW_WEATHER_CODES.has(code)) return "snow";
+  if (RAIN_WEATHER_CODES.has(code)) return "rain";
+  return "none";
+}
+
+const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange }: {
   compact?: boolean;
   large?: boolean;
-  onSnowingNowChange?: (snowing: boolean) => void;
+  onPrecipitationNowChange?: (precipitation: HeaderPrecipitation) => void;
 }) => {
   const [weather, setWeather] = useState<WeatherData | null>(() => loadWeatherCache());
   const [loading, setLoading] = useState(!loadWeatherCache());
@@ -577,9 +587,9 @@ const WeatherCard = ({ compact = false, large = false, onSnowingNowChange }: {
   const baseSize = compact ? 'clamp(8px, 0.56vw, 16px)' : large ? 'clamp(9px, 0.74vw, 22px)' : 'clamp(9px, 0.68vw, 20px)';
 
   const currentWeather = weather && isWeatherFresh(weather.updatedAtMs, nowMs, weather.forecastAtMs, weather.source) ? weather : null;
-  const snowingNow = !loading && currentWeather !== null && SNOW_WEATHER_CODES.has(currentWeather.today.weatherCode);
+  const precipitationNow = headerPrecipitation(loading ? undefined : currentWeather?.today.weatherCode);
   const alignedForecast = currentWeather ? alignRiskWithCurrentSnow(forecast, currentWeather.today.weatherCode) : forecast;
-  useEffect(() => { onSnowingNowChange?.(snowingNow); }, [onSnowingNowChange, snowingNow]);
+  useEffect(() => { onPrecipitationNowChange?.(precipitationNow); }, [onPrecipitationNowChange, precipitationNow]);
 
   if (loading) {
     return (
