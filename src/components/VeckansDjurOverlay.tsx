@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import DigitalClock from "@/components/DigitalClock";
-import ekorre from "@/assets/veckans-djur-insekt/veckans-djur-ekorre-20261120.webp.asset.json";
+import gadda from "@/assets/veckans-djur-insekt/veckans-djur-gadda-20261127.webp.asset.json";
 import fritidsMandag from "@/assets/fritids-mandag.webp";
 import fritidsTisdag from "@/assets/fritids-tisdag.webp";
 import fritidsOnsdag from "@/assets/fritids-onsdag.webp";
@@ -40,7 +40,7 @@ const getDayImage = (now: Date) => {
   const day = now.getDay();
   const beforeSwitch = now.getHours() < 6;
 
-  if (isVeckansDjurActive(now)) return { image: ekorre, alt: "Veckans djur/insekt – Ekorre" };
+  if (isVeckansDjurActive(now)) return { image: gadda, alt: "Veckans djur/insekt – Gädda" };
   if (day === 0 || day === 6) return DAY_IMAGES[1];
   if (day === 1 && beforeSwitch) return DAY_IMAGES[5];
   if (beforeSwitch) return DAY_IMAGES[(day - 1) as 1 | 2 | 3 | 4];
