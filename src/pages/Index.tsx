@@ -355,13 +355,19 @@ const Index = () => {
           .info-cards-grid {
             zoom: 0.95;
           }
+          [data-date-width-preview] .info-cards-grid > :nth-child(2) {
+            width: 97%;
+            justify-self: center;
+          }
           /* Let the weather card contribute to the row height in the three-card layout. */
           .info-cards-grid:not(.info-cards-grid--four) > :first-child[data-weather-card] {
             contain: none;
           }
         }
       `}</style>
-      <div className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
+      <div
+        data-date-width-preview={new URLSearchParams(window.location.search).get("breddtest") === "1" ? "" : undefined}
+        className="w-full flex flex-col min-h-screen" style={{ paddingLeft: '0', paddingRight: '0', paddingBottom: '0' }}>
         <SchoolHeaderV4 precipitationNow={precipitationNow} />
         <InfoCardsGrid onPrecipitationNowChange={setPrecipitationNow} />
         <div className="flex-1 flex flex-col [&>div]:flex-1">
