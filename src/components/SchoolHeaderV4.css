@@ -39,6 +39,11 @@
   background: linear-gradient(to bottom, transparent, #d1eaff);
   animation: school-header-rainfall linear infinite;
 }
+.school-header-v4__rain--mixed span {
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, #9bd9ff 48%, #e5f6ff);
+  filter: drop-shadow(0 1px 1px #17394d);
+}
 @keyframes school-header-rainfall {
   from { transform: translate3d(0, 0, 0) rotate(10deg); }
   to { transform: translate3d(-32px, calc(100cqh + 48px), 0) rotate(10deg); }

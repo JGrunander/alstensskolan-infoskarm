@@ -98,9 +98,9 @@ function HeaderSnow({ count }: { count: number }) {
   );
 }
 
-function HeaderRain({ count }: { count: number }) {
+function HeaderRain({ count, mixed }: { count: number; mixed: boolean }) {
   return (
-    <div className="school-header-v4__rain" aria-hidden="true">
+    <div className={`school-header-v4__rain${mixed ? " school-header-v4__rain--mixed" : ""}`} aria-hidden="true">
       {Array.from({ length: count }, (_, index) => {
         const depth = (index * 37 % 101) / 100;
         const duration = 0.85 + depth * 0.75;
@@ -108,8 +108,8 @@ function HeaderRain({ count }: { count: number }) {
         return (
           <span key={index} style={{
             left: `${(index + 0.5) * 100 / count}%`,
-            height: 10 + depth * 12,
-            opacity: 0.42 + depth * 0.3,
+            height: mixed ? 20 + depth * 20 : 10 + depth * 12,
+            opacity: mixed ? 0.76 + depth * 0.24 : 0.42 + depth * 0.3,
             animationDuration: `${duration}s`,
             animationDelay: `-${duration * phase}s`,
           }} />
@@ -126,10 +126,10 @@ export default function SchoolHeaderV4({ precipitationNow = "none" }: { precipit
       <img src={schoolImage} alt="Ålstensskolan - skolbyggnad med klocka"
         className="w-full h-56 md:h-64 2xl:h-72 object-cover object-[center_60%]" />
       {(precipitationNow === "rain" || precipitationNow === "mixed") && (
-        <HeaderRain count={precipitationNow === "mixed" ? 34 : 72} />
+        <HeaderRain count={precipitationNow === "mixed" ? 60 : 72} mixed={precipitationNow === "mixed"} />
       )}
       {(precipitationNow === "snow" || precipitationNow === "mixed") && (
-        <HeaderSnow count={precipitationNow === "mixed" ? 48 : 72} />
+        <HeaderSnow count={precipitationNow === "mixed" ? 36 : 72} />
       )}
       <HeaderClock />
       <svg viewBox="0 0 1024 1536" role="img" aria-label="Karta över Ålstensskolan. Expedition, markplan."
