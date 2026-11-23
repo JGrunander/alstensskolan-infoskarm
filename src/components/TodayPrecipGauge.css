@@ -23,6 +23,7 @@
   font-size:1.08em;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 .today-precip__kind{font-size:1em;white-space:nowrap}
+.today-precip--general{width:6em}
 .today-precip--mixed{width:7.7em;gap:.2em}
 .today-precip--mixed .today-precip__item{width:calc(50% - .1em)}
 .today-precip--mixed .today-precip__icon{width:2.25em;height:3em}
