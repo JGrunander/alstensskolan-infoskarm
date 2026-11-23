@@ -53,7 +53,7 @@ export function supplementRiskTypes(data,json,nowMs,location=SCHOOL_LOCATION) {
   const rows=json.timeSeries.map(row=>({start:Date.parse(row?.intervalParametersStartTime),end:Date.parse(row?.time),code:row?.data?.symbol_code})).filter(row=>num(row.start)&&num(row.end)&&row.end-row.start===HOUR_MS);
   let changed=false;
   const slots=data.slots.map(slot=>{
-    if(slot.probability<=0||slot.endMs<=nowMs||slot.startMs>=nowMs+HOUR_MS)return slot;
+    if(slot.probability<=0||slot.endMs<=nowMs||slot.startMs>nowMs+2*HOUR_MS)return slot;
     const row=rows.find(row=>row.start===slot.startMs&&row.end===slot.endMs);
     const kind=snowCodes.has(row?.code)?'snow':mixedCodes.has(row?.code)?'mixed':rainCodes.has(row?.code)?'rain':null;
     if(!kind||(kind!=='mixed'&&kindFor(slot)!=='generic'))return slot;
@@ -63,14 +63,14 @@ export function supplementRiskTypes(data,json,nowMs,location=SCHOOL_LOCATION) {
 }
 
 const missing=(s='Prognos saknas')=>({percent:null,level:'unknown',kind:'unknown',text:s,basis:'',detail:s});
-export function describeRisk(data,nowMs,location=SCHOOL_LOCATION){
+export function describeRisk(data,nowMs,location=SCHOOL_LOCATION,windowStart=nowMs){
   if(!data||!num(nowMs))return missing();
   if(data.version!==4||data.source!=='open-meteo-hourly'||data.location?.latitude!==location.latitude||data.location?.longitude!==location.longitude)return missing();
   if(!num(data.receivedAtMs)||data.receivedAtMs>nowMs+60000||nowMs-data.receivedAtMs>MAX_AGE_MS)return missing('Prognos inaktuell');
   if(!Array.isArray(data.slots))return missing();
-  const until=nowMs+HOUR_MS;
-  const slots=data.slots.filter(s=>s&&s.endMs>nowMs&&s.startMs<until);
-  if(!slots.length||slots[0].startMs>nowMs||slots.at(-1).endMs<until)return missing();
+  const until=windowStart+HOUR_MS;
+  const slots=data.slots.filter(s=>s&&s.endMs>windowStart&&s.startMs<until);
+  if(!slots.length||slots[0].startMs>windowStart||slots.at(-1).endMs<until)return missing();
   for(let i=0;i<slots.length;i++){
     const s=slots[i];if(!num(s.startMs)||!num(s.endMs)||s.endMs-s.startMs!==HOUR_MS||!probability(s.probability)||(i&&s.startMs!==slots[i-1].endMs))return missing();
   }
@@ -121,4 +121,18 @@ export function confirmRiskType(risk, currentKind, upcomingKinds = []) {
   return {...risk, kind: 'generic',
     text: risk.text.replace(/för (?:regn\/snö|regn|snö)$/i, 'för nederbörd'),
     detail: `Nu och timprognosen anger olika nederbördstyper. Korttidsprognosen ger inget tydligt stöd för den avvikande typen. ${risk.detail}`};
+}
+
+export function describeTargetRisk(data, nowMs) {
+  const target = nowMs + HOUR_MS;
+  const slot = data?.slots?.find(s => s.startMs < target && target <= s.endMs);
+  const q = data?.quarters;
+  const i = q?.time?.findIndex(t => t * 1000 <= target && target < t * 1000 + 900000);
+  if (!slot || !Number.isInteger(q?.weather_code?.[i])) return missing();
+  const sample = {...slot, code:q.weather_code[i], temperature:q.temperature_2m?.[i],
+    rain:q.rain?.[i], showers:q.showers?.[i], snow:q.snowfall?.[i]};
+  // Classify one selected hour using the existing levels and type rules.
+  const view = describeRisk({...data, slots:[sample]}, nowMs, SCHOOL_LOCATION, slot.startMs);
+  if (view.kind === 'unknown') return view;
+  return {...view, detail:`Prognos en timme framåt. Open-Meteos nederbördsrisk för måltimens prognos är ${slot.probability} %. Nederbördstyp från måltidens kvartprognos med befintligt typstöd.`};
 }
