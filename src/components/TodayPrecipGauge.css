@@ -25,7 +25,8 @@
 .today-precip__kind{font-size:1em;font-weight:900;white-space:nowrap}
 .today-precip--mixed{grid-template-columns:auto auto auto;row-gap:.2em}
 .today-precip__day{grid-column:1;grid-row:1;margin-top:.18em;font-size:1.05em;font-weight:900;color:#5b2168;text-decoration:underline;text-underline-offset:.15em}
-.today-precip--mixed .today-precip__day{grid-row:2}
+.today-precip--mixed .today-precip__day,
+.today-precip--mixed .today-precip__item{grid-row:2}
 .today-precip__heading{grid-column:2 / -1;grid-row:1;text-align:center;font-size:.9em;font-weight:800}
 .today-precip--mixed .today-precip__icon{width:2.25em;height:3em}
 .today-precip--mixed .today-precip__amount{font-size:.85em}
