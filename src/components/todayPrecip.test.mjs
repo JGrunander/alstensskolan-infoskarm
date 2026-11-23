@@ -4,12 +4,12 @@ import {sumTodayPrecip,isTodayPrecipFresh,gaugeItems,normalizeUnixWeather,gaugeS
 import {parseWeatherResponse,weatherForecastUrl} from './weatherQuality.mjs';
 function fixture(start, count){
  const time=Array.from({length:count},(_,i)=>(Date.parse(start)+i*3600000)/1000);
- return {hourly:{time,rain:time.map(()=>1),showers:time.map(()=>.5),snowfall:time.map(()=>.2)},hourly_units:{time:'unixtime',rain:'mm',showers:'mm',snowfall:'cm'}};
+ return {hourly:{time,temperature_2m:time.map(()=>3),rain:time.map(()=>1),showers:time.map(()=>.5),snowfall:time.map(()=>.2)},hourly_units:{time:'unixtime',rain:'mm',showers:'mm',snowfall:'cm'}};
 }
 test('sum completed hours since Stockholm midnight, exclude previous day and future',()=>{
  const now=Date.parse('2026-10-23T10:30:00Z');
  const d=sumTodayPrecip(fixture('2026-10-22T20:00Z',30),now);
- assert.equal(d.rainMm,18);assert.ok(Math.abs(d.snowCm-2.4)<1e-9);
+ assert.equal(d.rainMm,18);assert.equal(d.snowCm,0);
  assert.equal(d.throughMs,Date.parse('2026-10-23T10:00Z'));
 });
 test('missing values or hours never become false zero',()=>{
@@ -114,4 +114,12 @@ test('gauge chooses a readable scale instead of vanishing on overlap',()=>{
  assert.equal(gaugeFitScale(origin,size,[chip],container),.6);
  assert.equal(gaugeFitScale(origin,size,[{left:10,right:140,top:0,bottom:60}],container),null);
  assert.equal(gaugeFitScale(origin,size,[],{right:39,bottom:100}),null);
+});
+
+test('only warm rain and cold snowfall count outside the inclusive pause',()=>{
+ const f=fixture('2026-11-22T23:00Z',6);
+ f.hourly.temperature_2m=[0,-1.1,-1,0,1,1.1];
+ const d=sumTodayPrecip(f,Date.parse('2026-11-23T04:15Z'));
+ assert.equal(d.rainMm,1.5);
+ assert.equal(d.snowCm,.2);
 });

@@ -33,26 +33,18 @@ export function sumTodayPrecip(json, nowMs) {
   if(rows.has(end))return null;
   rows.set(end,i);
  }
- let rainMm=0,snowCm=0,rainHours=0,snowHours=0,mildHours=0;
- let temperaturesComplete=through>midnight,coldSnow=false;
+ let rainMm=0,snowCm=0,rainHours=0,snowHours=0;
  for(let end=midnight+HOUR;end<=through;end+=HOUR){
   const i=rows.get(end);
   if(i===undefined||![h.rain?.[i],h.showers?.[i],h.snowfall?.[i]].every(valid))return null;
   const rain=h.rain[i]+h.showers[i],snow=h.snowfall[i];
   const temperature=h.temperature_2m?.[i];
-  rainMm+=rain;snowCm+=snow;
-  if(rain>0&&snow===0)rainHours++;
-  if(snow>0&&rain===0)snowHours++;
-  if(!Number.isFinite(temperature))temperaturesComplete=false;
-  if(temperature>=0&&temperature<=2)mildHours++;
-  if(snow>0&&temperature<=-1)coldSnow=true;
+  if(!Number.isFinite(temperature))return null;
+  if(temperature>1 && rain>0){rainMm+=rain;rainHours++;}
+  if(temperature< -1 && snow>0){snowCm+=snow;snowHours++;}
  }
  const dominantKind=rainHours===snowHours?null:rainHours>snowHours?'rain':'snow';
- let confirmedKind=null;
- if(temperaturesComplete){
-  if(dominantKind==='snow'&&coldSnow)confirmedKind='snow';
-  if(dominantKind==='rain'&&mildHours>(through-midnight)/HOUR/2)confirmedKind='rain';
- }
+ const confirmedKind=dominantKind;
  return {date,rainMm,snowCm,dominantKind,confirmedKind,throughMs:through,receivedAtMs:nowMs,kind:'model',source:'Open-Meteo'};
 }
 // Two actual rectangles collide only if their horizontal AND vertical ranges overlap.
