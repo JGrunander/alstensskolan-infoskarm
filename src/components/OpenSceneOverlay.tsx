@@ -19,7 +19,9 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
   }).format(new Date());
   const posterUrl = today === "2026-11-20"
     ? "/images/open-scene-2026-11-20.webp"
-    : oppenScenAsset.url;
+    : today === "2026-11-27"
+      ? "/images/open-scene-2026-11-27.webp"
+      : oppenScenAsset.url;
   const ready = useImageReady(posterUrl);
   return (
     <div
