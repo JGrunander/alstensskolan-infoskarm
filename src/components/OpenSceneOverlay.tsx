@@ -51,7 +51,7 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
             <p className="italic leading-none" style={{ fontSize: "9cqw" }}>God jul</p>
             <p style={{ fontSize: "2.7cqw" }}>önskar elevrådsstyrelsen</p>
           </div>
-          <DigitalClock size="large" className="bottom-[2%] right-[2.3%]" style={{ fontSize: "3.7cqw", lineHeight: 1.1 }} />
+          <DigitalClock size="large" className="bottom-[2%] right-[2.3%]" style={{ fontSize: "3.7cqw", lineHeight: 1.1, transform: "scale(1.25)", transformOrigin: "bottom right" }} />
         </div>
       ) : (
         <div className="relative w-full max-h-screen aspect-video">

@@ -94,7 +94,7 @@ const VeckansDjurOverlay = ({ visible }: VeckansDjurOverlayProps) => {
             transform: "scale(1.02)",
             transformOrigin: "top left",
           } : {
-            transform: "scale(1.05)",
+            transform: "scale(1.3125)",
             transformOrigin: "top right",
           }}
         />

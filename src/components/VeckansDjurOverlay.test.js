@@ -36,7 +36,7 @@ describe("TV3: Veckans djur/insekt – Gädda", () => {
   test("klockan ligger till höger för gäddan och vänster för schemat", () => {
     expect(source).toContain('isFritidsSchema ? "top-4 left-4" : "top-2 right-4"');
     expect(source).toContain('transformOrigin: "top right"');
-    expect(source).toContain('transform: "scale(1.05)"');
+    expect(source).toContain('transform: "scale(1.3125)"');
     expect(source).toContain("<DigitalClock");
   });
 });
