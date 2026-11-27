@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import oppenScenAsset from "@/assets/oppen-scen.png.asset.json";
 import DigitalClock from "@/components/DigitalClock";
 import { getTvId } from "@/lib/tvId";
@@ -11,17 +12,29 @@ interface OpenSceneOverlayProps {
 // Rendered on all TV screens; visibility is controlled by the dashboard
 // rotation timer in Index.tsx.
 const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const tvId = getTvId();
+  const showChristmas = (tvId === 1 || tvId === 2)
+    && now >= Date.parse("2026-11-27T14:00:00+01:00")
+    && now < Date.parse("2026-11-28T01:00:00+01:00");
+
   const today = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Stockholm",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(new Date());
-  const posterUrl = today === "2026-11-20"
-    ? "/images/open-scene-2026-11-20.webp"
-    : today === "2026-11-27"
-      ? "/images/open-scene-2026-11-27.webp"
-      : oppenScenAsset.url;
+  }).format(now);
+  const posterUrl = showChristmas
+    ? "/images/julhalsning-2026-11-27.webp"
+    : today === "2026-11-20"
+      ? "/images/open-scene-2026-11-20.webp"
+      : today === "2026-11-27"
+        ? "/images/open-scene-2026-11-27.webp"
+        : oppenScenAsset.url;
   const ready = useImageReady(posterUrl);
   return (
     <div
@@ -31,16 +44,27 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
         transitionDuration: "1200ms",
       }}
     >
-      <div className="relative w-full max-h-screen aspect-video">
-        <img
-          src={posterUrl}
-          alt="Skolan har öppen scen"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        {(getTvId() === 1 || getTvId() === 2) && (
-          <DigitalClock poster className="flex items-center justify-center" style={{ left: "63%", right: "2%", top: "89%", bottom: "1%", fontSize: "5.6vw", lineHeight: 1 }} />
-        )}
-      </div>
+      {showChristmas ? (
+        <div className="relative aspect-[4/3]" style={{ width: "min(100vw, 133.333vh)", containerType: "inline-size" }}>
+          <img src={posterUrl} alt="Sex elever står vid en julgran" className="absolute inset-0 h-full w-full" />
+          <div className="absolute left-[6.8%] top-[2%] font-bold text-[#510808]" style={{ fontFamily: "Georgia, serif" }}>
+            <p className="italic leading-none" style={{ fontSize: "9cqw" }}>God jul</p>
+            <p style={{ fontSize: "2.7cqw" }}>önskar elevrådsstyrelsen</p>
+          </div>
+          <DigitalClock size="large" className="bottom-[2%] right-[2.3%]" style={{ fontSize: "3.7cqw", lineHeight: 1.1 }} />
+        </div>
+      ) : (
+        <div className="relative w-full max-h-screen aspect-video">
+          <img
+            src={posterUrl}
+            alt="Skolan har öppen scen"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {(getTvId() === 1 || getTvId() === 2) && (
+            <DigitalClock poster className="flex items-center justify-center" style={{ left: "63%", right: "2%", top: "89%", bottom: "1%", fontSize: "5.6vw", lineHeight: 1 }} />
+          )}
+        </div>
+      )}
     </div>
   );
 };
