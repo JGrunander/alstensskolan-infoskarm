@@ -47,7 +47,7 @@ const OpenSceneOverlay = ({ visible, christmasGreeting }: OpenSceneOverlayProps)
       {christmasGreeting ? (
         <div className="relative aspect-video" style={{ width: "min(100vw, calc(100vh * 16 / 9))", containerType: "inline-size" }}>
           <img src={posterUrl} alt="God jul önskar elevrådsstyrelsen" className="absolute inset-0 h-full w-full" />
-          <DigitalClock size="large" className="bottom-[2%] right-[2.3%]" style={{ fontSize: "2.775cqw", lineHeight: 1.1 }} />
+          <DigitalClock size="large" className="bottom-[2%] right-[2.3%]" style={{ fontSize: "2.775cqw", lineHeight: 1.1, transform: "scale(1.3)", transformOrigin: "bottom right" }} />
         </div>
       ) : (
         <div className="relative w-full max-h-screen aspect-video">
