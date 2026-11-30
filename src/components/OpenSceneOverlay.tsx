@@ -29,7 +29,7 @@ const OpenSceneOverlay = ({ visible, christmasGreeting }: OpenSceneOverlayProps)
     day: "2-digit",
   }).format(now);
   const posterUrl = christmasGreeting
-    ? "/images/julhalsning-2026-11-27.webp"
+    ? "/images/julhalsning-2026-11-30-16x9.webp"
     : today === "2026-11-20"
       ? "/images/open-scene-2026-11-20.webp"
       : today === "2026-11-27"
@@ -45,13 +45,9 @@ const OpenSceneOverlay = ({ visible, christmasGreeting }: OpenSceneOverlayProps)
       }}
     >
       {christmasGreeting ? (
-        <div className="relative aspect-[4/3]" style={{ width: "min(100vw, 133.333vh)", containerType: "inline-size" }}>
-          <img src={posterUrl} alt="Sex elever står vid en julgran" className="absolute inset-0 h-full w-full" />
-          <div className="absolute left-[6.8%] top-[2%] font-bold text-[#510808]" style={{ fontFamily: "Georgia, serif" }}>
-            <p className="italic leading-none" style={{ fontSize: "9cqw" }}>God jul</p>
-            <p style={{ fontSize: "2.7cqw" }}>önskar elevrådsstyrelsen</p>
-          </div>
-          <DigitalClock size="large" className="bottom-[2%] right-[2.3%]" style={{ fontSize: "3.7cqw", lineHeight: 1.1 }} />
+        <div className="relative aspect-video" style={{ width: "min(100vw, calc(100vh * 16 / 9))", containerType: "inline-size" }}>
+          <img src={posterUrl} alt="God jul önskar elevrådsstyrelsen" className="absolute inset-0 h-full w-full" />
+          <DigitalClock size="large" className="bottom-[2%] right-[2.3%]" style={{ fontSize: "2.775cqw", lineHeight: 1.1 }} />
         </div>
       ) : (
         <div className="relative w-full max-h-screen aspect-video">
