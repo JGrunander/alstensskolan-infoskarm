@@ -50,7 +50,7 @@ export function summarizeSchoolDay(rows, date) {
           && wetPeriod.every(row => [61,63,65].includes(row.weatherCode));
         if (continuousRain) return 'Ihållande regn';
         if (wetPeriod.length < periodRows.length
-          || wetPeriod.some(row => [80,81,82].includes(row.weatherCode))) return 'Regn till och från';
+          || wetPeriod.some(row => [80,81,82].includes(row.weatherCode))) return 'Skurar';
         return 'Duggregn';
       }
       const weather = kinds.join(' och ');
