@@ -1,26 +1,26 @@
 import { useEffect, useState } from "react";
 import oppenScenAsset from "@/assets/oppen-scen.png.asset.json";
 import DigitalClock from "@/components/DigitalClock";
+import { isChristmasGreetingActive } from "@/lib/schoolSchedule";
 import { getTvId } from "@/lib/tvId";
 import { useImageReady } from "@/hooks/use-image-ready";
 
 interface OpenSceneOverlayProps {
   visible: boolean;
+  christmasGreeting: boolean;
 }
 
 // Fullscreen overlay for the "Öppen Scen" poster.
 // Rendered on all TV screens; visibility is controlled by the dashboard
 // rotation timer in Index.tsx.
-const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
+const OpenSceneOverlay = ({ visible, christmasGreeting }: OpenSceneOverlayProps) => {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
   const tvId = getTvId();
-  const showChristmas = (tvId === 1 || tvId === 2)
-    && now >= Date.parse("2026-11-27T14:00:00+01:00")
-    && now < Date.parse("2026-11-28T01:00:00+01:00");
+  const showChristmas = christmasGreeting && isChristmasGreetingActive(now, tvId);
 
   const today = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Stockholm",
@@ -28,7 +28,7 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
     month: "2-digit",
     day: "2-digit",
   }).format(now);
-  const posterUrl = showChristmas
+  const posterUrl = christmasGreeting
     ? "/images/julhalsning-2026-11-27.webp"
     : today === "2026-11-20"
       ? "/images/open-scene-2026-11-20.webp"
@@ -40,11 +40,11 @@ const OpenSceneOverlay = ({ visible }: OpenSceneOverlayProps) => {
     <div
       className="fixed inset-0 z-[70] pointer-events-none bg-black flex items-center justify-center transition-opacity ease-in-out"
       style={{
-        opacity: visible && ready ? 1 : 0,
+        opacity: visible && ready && (!christmasGreeting || showChristmas) ? 1 : 0,
         transitionDuration: "1200ms",
       }}
     >
-      {showChristmas ? (
+      {christmasGreeting ? (
         <div className="relative aspect-[4/3]" style={{ width: "min(100vw, 133.333vh)", containerType: "inline-size" }}>
           <img src={posterUrl} alt="Sex elever står vid en julgran" className="absolute inset-0 h-full w-full" />
           <div className="absolute left-[6.8%] top-[2%] font-bold text-[#510808]" style={{ fontFamily: "Georgia, serif" }}>

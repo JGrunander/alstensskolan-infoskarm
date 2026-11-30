@@ -1,8 +1,19 @@
 import {schoolParts} from './schoolTime';
 import type {TvId} from './tvId';
-export type ScheduleMode='slideshow'|'tuesday-slideshow'|'rastaktiviteter'|'fritidshemmens-dag'|'valkommen-tillbaka'|'paused'|'open-scene'|'djur-only'|'cykeldag'|'rastaktiviteter-live';
+export type ScheduleMode='slideshow'|'tuesday-slideshow'|'rastaktiviteter'|'fritidshemmens-dag'|'valkommen-tillbaka'|'paused'|'open-scene'|'djur-only'|'cykeldag'|'rastaktiviteter-live'|'christmas-greeting';
+const christmasGreetingWindows = [
+  [Date.parse('2026-11-27T14:00:00+01:00'), Date.parse('2026-11-28T01:00:00+01:00')],
+  [Date.parse('2026-11-30T00:00:00+01:00'), Date.parse('2026-12-03T00:00:00+01:00')],
+];
+
+export function isChristmasGreetingActive(time: number, tvId: TvId): boolean {
+  return (tvId === 1 || tvId === 2)
+    && christmasGreetingWindows.some(([start, end]) => time >= start && time < end);
+}
+
 export function getDisplayScheduleMode(now:Date,tvId:TvId):ScheduleMode {
   const time=now.getTime();
+  if (isChristmasGreetingActive(time, tvId)) return 'christmas-greeting';
   if(time>=Date.parse('2026-10-05T16:15:00+02:00')&&time<Date.parse('2026-10-07T10:00:00+02:00'))return 'rastaktiviteter-live';
   if(time>=Date.parse('2026-08-17T07:00:00+02:00')&&time<Date.parse('2026-08-17T23:00:00+02:00'))return 'valkommen-tillbaka';
   if(tvId!==3&&time>=Date.parse('2026-09-15T07:00:00+02:00')&&time<Date.parse('2026-09-15T23:00:00+02:00'))return 'cykeldag';

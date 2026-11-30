@@ -123,7 +123,7 @@ const Index = () => {
       return;
     }
 
-    if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
+    if (scheduleMode === 'open-scene' || scheduleMode === 'christmas-greeting' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
       const { next } = scheduleMode === 'djur-only'
         ? getDjurOnlyRotation(displayMode)
         : getOpenSceneRotation(displayMode, getTvId(), scheduleMode);
@@ -201,7 +201,7 @@ const Index = () => {
       return () => clearTimeout(timer);
     }
 
-    if (scheduleMode === 'open-scene' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
+    if (scheduleMode === 'open-scene' || scheduleMode === 'christmas-greeting' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
       const { next, duration } = scheduleMode === 'djur-only'
         ? getDjurOnlyRotation(displayMode)
         : getOpenSceneRotation(displayMode, getTvId(), scheduleMode);
@@ -356,7 +356,7 @@ const Index = () => {
       <ControlButtons />
       <SkolavslutningOverlay />
       <VeckansDjurOverlay visible={displayMode === 'djur'} />
-      <OpenSceneOverlay visible={displayMode === 'open-scene'} />
+      <OpenSceneOverlay visible={displayMode === 'open-scene'} christmasGreeting={scheduleMode === 'christmas-greeting'} />
       <CykeldagOverlay visible={displayMode === 'cykeldag'} />
       <RastaktiviteterOverlay visible={displayMode === 'rastaktiviteter-live'} />
 
