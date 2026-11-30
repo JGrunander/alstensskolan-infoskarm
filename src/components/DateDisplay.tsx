@@ -14,7 +14,7 @@ import blaklintAsset from "@/assets/vecka46-blaklint.png.asset.json";
 import ringblommaImage from "@/assets/vecka47-ringblomma.webp";
 
 const julrosUrl = '/vecka48-julros.webp';
-const amaryllisUrl = '/vecka49-amaryllis.webp';
+const amaryllisUrl = '/vecka49-amaryllis.webp?v=2';
 
 // Tidpunkterna är angivna i Stockholms sommartid (UTC+02:00).
 // Rödklöver behåller sin befintliga starttid.
