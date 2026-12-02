@@ -3,7 +3,7 @@ import type {TvId} from './tvId';
 export type ScheduleMode='slideshow'|'tuesday-slideshow'|'rastaktiviteter'|'fritidshemmens-dag'|'valkommen-tillbaka'|'paused'|'open-scene'|'djur-only'|'cykeldag'|'rastaktiviteter-live'|'christmas-greeting';
 const christmasGreetingWindows = [
   [Date.parse('2026-11-27T14:00:00+01:00'), Date.parse('2026-11-28T01:00:00+01:00')],
-  [Date.parse('2026-11-30T00:00:00+01:00'), Date.parse('2026-12-03T00:00:00+01:00')],
+  [Date.parse('2026-11-30T00:00:00+01:00'), Date.parse('2026-12-04T00:00:00+01:00')],
 ];
 
 export function isChristmasGreetingActive(time: number, tvId: TvId): boolean {
