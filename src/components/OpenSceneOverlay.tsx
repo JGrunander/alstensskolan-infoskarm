@@ -29,7 +29,7 @@ const OpenSceneOverlay = ({ visible, christmasGreeting }: OpenSceneOverlayProps)
     day: "2-digit",
   }).format(now);
   const posterUrl = christmasGreeting
-    ? "/images/julhalsning-2026-11-30-16x9.webp"
+    ? "/images/julhalsning-2026-12-02-16x9.webp"
     : today === "2026-11-20"
       ? "/images/open-scene-2026-11-20.webp"
       : today === "2026-11-27"
