@@ -20,6 +20,9 @@ export function getDisplayScheduleMode(now:Date,tvId:TvId):ScheduleMode {
   // Hoppa över enbart Öppen scen-passet fredag 30 oktober 2026,
   // inklusive dess ordinarie avslut kl. 01 på lördagen (svensk tid).
   if(tvId!==3&&time>=Date.parse('2026-10-30T07:00:00+01:00')&&time<Date.parse('2026-10-31T01:00:00+01:00'))return 'paused';
+  if ((tvId === 1 || tvId === 2)
+    && time >= Date.parse('2026-12-04T07:00:00+01:00')
+    && time < Date.parse('2026-12-04T08:00:00+01:00')) return 'paused';
   const {weekday,hour}=schoolParts(now);
   if((weekday===5&&hour>=7)||(weekday===6&&hour<1))return tvId===3?'djur-only':'open-scene';
   return tvId===3?'djur-only':'paused';
