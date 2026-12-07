@@ -43,7 +43,7 @@ const AUTO_MENU_START_DATE = "2026-08-17";
 
 // Tillfälliga matsedelsöverskrifter (tomt = automatisk matsedel används)
 const WEEK_OVERRIDES: Record<string, Override> = {
-  '2026-12-10': { meal_name: 'Kycklingfilé, klyftpotatis och bearnaisesås.', description: null },
+  '2026-12-10': { meal_name: 'Kycklingfilé, klyftpotatis och bearnaisesås', description: null },
 };
 
 // Byt plats på dagens och morgondagens maträtt (t.ex. onsdag <-> torsdag)
