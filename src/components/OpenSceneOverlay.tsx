@@ -34,7 +34,7 @@ const OpenSceneOverlay = ({ visible, christmasGreeting }: OpenSceneOverlayProps)
     ? "/images/julhalsning-2026-12-02-16x9.webp"
     : showEarlyYearsPoster
       ? "/images/open-scene-2026-11-20.webp"
-      : today === "2026-11-27"
+      : today === "2026-11-27" || ((tvId === 1 || tvId === 2) && (today === "2026-12-11" || today === "2026-12-12"))
         ? "/images/open-scene-2026-11-27.webp"
         : oppenScenAsset.url;
   const ready = useImageReady(posterUrl);
