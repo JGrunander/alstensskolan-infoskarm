@@ -15,6 +15,7 @@ import ringblommaImage from "@/assets/vecka47-ringblomma.webp";
 
 const julrosUrl = '/vecka48-julros.webp';
 const amaryllisUrl = '/vecka49-amaryllis.webp?v=2';
+const julkaktusUrl = '/vecka50-julkaktus.webp';
 
 // Tidpunkterna är angivna i Stockholms sommartid (UTC+02:00).
 // Rödklöver behåller sin befintliga starttid.
@@ -33,6 +34,8 @@ export const JULROS_START = RINGBLOMMA_END;
 export const JULROS_END = Date.parse('2026-11-30T00:00:00+01:00');
 export const AMARYLLIS_START = JULROS_END;
 export const AMARYLLIS_END = Date.parse('2026-12-07T00:00:00+01:00');
+export const JULKAKTUS_START = AMARYLLIS_END;
+export const JULKAKTUS_END = Date.parse('2026-12-14T00:00:00+01:00');
 const LJUNG_START = Date.parse('2026-10-04T23:59:00+02:00');
 
 // Optional pointer: no missing import or invented image while awaiting upload.
@@ -52,9 +55,13 @@ export const getScheduledFlower = (
   readyBlaklintUrl?: string | null,
   readyRingblommaUrl?: string | null,
   readyJulrosUrl?: string | null,
-  readyAmaryllisUrl?: string | null
+  readyAmaryllisUrl?: string | null,
+  readyJulkaktusUrl?: string | null
 ) => {
   const time = date.getTime();
+  if (time >= JULKAKTUS_START && time < JULKAKTUS_END) {
+    return readyJulkaktusUrl ? { src: readyJulkaktusUrl, alt: 'Vecka 50 – Julkaktus' } : null;
+  }
   if (time >= AMARYLLIS_START && time < AMARYLLIS_END) {
     return readyAmaryllisUrl ? { src: readyAmaryllisUrl, alt: 'Vecka 49 – Amaryllis' } : null;
   }
@@ -169,6 +176,7 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
   const [readyRollekaUrl, setReadyRollekaUrl] = useState<string | null>(null);
   const [readyBlaklintUrl, setReadyBlaklintUrl] = useState<string | null>(null);
 
+  const [readyJulkaktusUrl, setReadyJulkaktusUrl] = useState<string | null>(null);
   const [readyAmaryllisUrl, setReadyAmaryllisUrl] = useState<string | null>(null);
   const [readyJulrosUrl, setReadyJulrosUrl] = useState<string | null>(null);
   const [readyRingblommaUrl, setReadyRingblommaUrl] = useState<string | null>(null);
@@ -177,7 +185,7 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
     const update = () => setToday(new Date());
     const interval = setInterval(update, 60_000);
     // Uppdatera också exakt vid bildbytena, utan att invänta minutintervallet.
-    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START, ROLLEKA_START, KRYSANTEMUM_START, KRYSANTEMUM_END, BLAKLINT_END, JULROS_START, AMARYLLIS_START, AMARYLLIS_END]
+    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START, ROLLEKA_START, KRYSANTEMUM_START, KRYSANTEMUM_END, BLAKLINT_END, JULROS_START, AMARYLLIS_START, JULKAKTUS_START, JULKAKTUS_END]
       .map(cutoff => cutoff - Date.now())
       .filter(remaining => remaining > 0 && remaining <= 2_147_483_647)
       .map(remaining => setTimeout(update, remaining));
@@ -258,7 +266,15 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
     return () => { image.onload = null; image.onerror = null; };
   }, []);
 
-  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl, readyRollekaUrl, readyKrysantemumUrl, readyBlaklintUrl, readyRingblommaUrl, readyJulrosUrl, readyAmaryllisUrl);
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setReadyJulkaktusUrl(julkaktusUrl);
+    image.onerror = () => setReadyJulkaktusUrl(null);
+    image.src = julkaktusUrl;
+    return () => { image.onload = null; image.onerror = null; };
+  }, []);
+
+  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl, readyRollekaUrl, readyKrysantemumUrl, readyBlaklintUrl, readyRingblommaUrl, readyJulrosUrl, readyAmaryllisUrl, readyJulkaktusUrl);
 
   const formatDate = (date: Date) => {
     return date.toLocaleDateString("sv-SE", {
@@ -296,7 +312,9 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
           src={scheduledFlower.src}
           alt={scheduledFlower.alt}
           onError={() => {
-            if (scheduledFlower.alt === 'Vecka 49 – Amaryllis') {
+            if (scheduledFlower.alt === 'Vecka 50 – Julkaktus') {
+              setReadyJulkaktusUrl(null);
+            } else if (scheduledFlower.alt === 'Vecka 49 – Amaryllis') {
               setReadyAmaryllisUrl(null);
             } else if (scheduledFlower.alt === 'Vecka 48 – Julros') {
               setReadyJulrosUrl(null);
