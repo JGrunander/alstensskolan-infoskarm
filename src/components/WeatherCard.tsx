@@ -165,7 +165,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
 type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number };
 // Legacy: getNowcast above is kept for older tests only; "Väder 1h framåt" uses usePrecipForecast.
 
-const WEATHER_CACHE_KEY = `weather_v11_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const WEATHER_CACHE_KEY = `weather_v12_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 
 const saveWeatherCache = (data: WeatherData) => {
   try {
@@ -314,21 +314,6 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
   return { ref, scale };
 };
 
-function formatPeriodLines(description: string) {
-  const lines = description.split("\n");
-  const lastMorningWeather = lines[0].split(", sedan ").pop()?.replace(/^Förm: /, "").toLowerCase();
-  if (lastMorningWeather === "duggregn" && lines[1]) {
-    lines[1] = lines[1]
-      .replace(/^Efterm: Tidvis duggregn(?=,|$)/, "Efterm: Fortsätter tidvis")
-      .replace(/^Efterm: Duggregn(?=,|$)/, "Efterm: Fortsätter");
-  }
-  const transitions = lines.map(line => line.indexOf(", sedan "));
-  const longest = lines.reduce((best, line, index) =>
-    transitions[index] >= 0 && (best < 0 || line.length > lines[best].length) ? index : best, -1);
-  if (longest >= 0) lines[longest] = lines[longest].replace(", sedan ", "\nsedan ");
-  return lines.join("\n");
-}
-
 const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large = false }: { large?: boolean; label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
   // Use realistic, independent targets. Oversized nested em values previously
   // forced the height fitter to shrink the entire stack, including temperature.
@@ -380,7 +365,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
     const txt = textRef.current;
     return txt ? txt.clientWidth - 2 : 0;
   };
-  const description = day.periodDescription ? formatPeriodLines(day.periodDescription) : weatherDisplayText(day.description);
+  const description = day.periodDescription ?? weatherDisplayText(day.description);
   const range = (min: number, max: number) => min === max ? String(min) : `${min}–${max}`;
   const temperatureText = `${day.temperatureMin !== undefined && day.temperatureMax !== undefined ? range(day.temperatureMin, day.temperatureMax) : day.temperature}°C`;
   const tomorrowFeelsValue = day.feelsLikeMin !== undefined && day.feelsLikeMax !== undefined
