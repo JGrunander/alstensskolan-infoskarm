@@ -10,12 +10,12 @@ test('only 07 through 18 determine ranges, including both endpoints',()=>{
  assert.equal(d.temperatureMin,2);assert.equal(d.temperatureMax,13);
  assert.equal(d.feelsLikeMin,0);assert.equal(d.feelsLikeMax,11);
  assert.equal(d.period,'07–18');assert.equal(d.periodDate,date);
- assert.equal(d.weatherCode,63);assert.equal(d.periodDescription,'Förm: Uppehåll\nEfterm: Uppehåll');
+ assert.equal(d.weatherCode,63);assert.equal(d.periodDescription,'Uppehåll');
 });
 test('all dry hours preserve most common source symbol; equal ranges collapse in display',()=>{
  const r=rows().map(x=>({...x,temperature:4,feelsLike:2,weatherCode:2}));
  const d=summarizeSchoolDay(r,date);assert.equal(d.weatherCode,2);assert.equal(d.temperatureMin,d.temperatureMax);
- assert.equal(d.periodDescription,'Förm: Delvis molnigt\nEfterm: Delvis molnigt');
+ assert.equal(d.periodDescription,'Delvis molnigt');
 });
 test('missing, duplicate, null or invalid hour cannot be presented as full school-day forecast',()=>{
  for(const change of [r=>r.filter(x=>!x.time.endsWith('T18:00')),r=>[...r,r[8]],r=>r.map((x,i)=>i===8?{...x,temperature:null}:x),r=>r.map((x,i)=>i===9?{...x,weatherCode:999}:x)])
@@ -50,7 +50,7 @@ test('school day changes at noon in either direction',()=>{
 test('brief snow keeps its icon while dry hours dominate both half-days',()=>{
   const sample=rows().map((row,h)=>({...row,weatherCode:h===13?71:h===8||h===9?51:3}));
   const result=summarizeSchoolDay(sample,date);
-  assert.equal(result.periodDescription,'Förm: Uppehåll\nEfterm: Uppehåll');
+  assert.equal(result.periodDescription,'Uppehåll');
   assert.equal(result.weatherCode,71);
 });
 
@@ -78,17 +78,17 @@ test('brief rain and drizzle do not outweigh dry hours', () => {
     weatherCode: hour === 8 ? 51 : hour === 9 ? 61 : 3,
   }));
   assert.equal(summarizeSchoolDay(forecast, date).periodDescription,
-    'Förm: Uppehåll\nEfterm: Uppehåll');
+    'Uppehåll');
 });
 
 test('stable snow to drizzle around lunch uses two lines, early change is retained', () => {
   for (const hour of [9, 11, 12, 13]) {
     const forecast = rows().map((row, h) => ({...row, weatherCode: h <= hour ? 73 : 51}));
     const morning = hour === 9 ? 'Duggregn' : 'Snö';
-    assert.equal(summarizeSchoolDay(forecast,date).periodDescription, 'Förm: ' + morning + '\nEfterm: Duggregn');
+    assert.equal(summarizeSchoolDay(forecast,date).periodDescription, morning === 'Duggregn' ? 'Duggregn' : 'Förm: Snö\nEfterm: Duggregn');
   }
 });
 test('one rainy commute hour does not outweigh a sunny morning', () => {
   const forecast = rows().map((row,h) => ({...row, weatherCode: h === 8 ? 61 : 0}));
-  assert.match(summarizeSchoolDay(forecast,date).periodDescription, /^Förm: Soligt\n/);
+  assert.match(summarizeSchoolDay(forecast,date).periodDescription, /^Soligt$/);
 });
