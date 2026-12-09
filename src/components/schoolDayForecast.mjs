@@ -59,7 +59,7 @@ export function summarizeSchoolDay(rows, date) {
   };
   const morning = summarizePeriod(intervals.slice(0, 5));
   const afternoon = summarizePeriod(intervals.slice(5));
-  const periodDescription = 'Förm: ' + morning + '\nEfterm: ' + afternoon;
+  const periodDescription = morning === afternoon ? morning : 'Förm: ' + morning + '\nEfterm: ' + afternoon;
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
