@@ -379,7 +379,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
   return (
     <div ref={colRef} className="weather-summary-v2 relative flex-1 min-w-0 flex flex-col items-center">
       {label === "Nu" && Math.abs(day.temperature) > 1 && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
-      <span style={{ fontSize: day.period ? "1.94964em" : "2.43705em" }} className="shrink-0 rounded-full px-[0.8em] py-[0.15em] font-bold leading-tight whitespace-nowrap text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}{day.period && <span className="ml-[0.4em]">07:00–18:00 <small>{day.forecastSource}</small></span>}</span>
+      <span style={{ fontSize: day.period ? "1.94964em" : "2.43705em" }} className="shrink-0 rounded-full px-[0.8em] py-[0.15em] font-bold leading-tight whitespace-nowrap text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}{day.period && <span className="ml-[0.4em]">07:00–18:00</span>}</span>
       <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
