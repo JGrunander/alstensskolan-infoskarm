@@ -8,7 +8,7 @@ const drizzleCodes = new Set([51,53,55]);
 const showerCodes = new Set([80,81,82]);
 const periodLabel = code => drizzleCodes.has(code) ? 'Duggregn'
   : showerCodes.has(code) ? 'Regnskurar'
-  : [71,73,75].includes(code) ? 'Snöfall' : labels[code];
+  : [71,73,75].includes(code) ? 'Snö' : labels[code];
 const mode = rows => {
   const counts = new Map();
   for (const row of rows) counts.set(row.weatherCode, (counts.get(row.weatherCode) ?? 0) + 1);
@@ -48,23 +48,33 @@ export function summarizeSchoolDay(rows, date) {
   const ranked = [...groups.values()].sort((a,b) => priority(b)-priority(a) || b.length-a.length);
   const representative = mode(ranked[0] ?? intervals);
   const code = rainCodes.has(representative) ? 63 : representative;
+  const labelFor = ({weatherCode}) => wetRows.length && [2,3].includes(weatherCode) ? 'Uppehåll' : periodLabel(weatherCode);
   const summarizePeriod = periodRows => {
-    const ordered = periodRows.map(({weatherCode}) =>
-      wet(weatherCode) ? periodLabel(weatherCode) : wetRows.length ? 'Uppehåll' : labels[weatherCode]);
+    const ordered = periodRows.map(labelFor);
     const changes = ordered.filter((label, index) => !index || label !== ordered[index - 1]);
     if (changes.length === 1) return changes[0] === 'Regn' ? 'Ihållande regn' : changes[0];
+    const showers = changes.filter(label => ['Regnskurar','Snöbyar'].includes(label));
+    if (showers.length >= 2 && changes.every(label => label === showers[0] || label === 'Uppehåll')) {
+      return 'Tidvis ' + showers[0].toLowerCase();
+    }
     const later = [...new Set(changes.slice(1))];
     if (new Set(changes).size === changes.length) return changes[0] + ', sedan ' + later.map(label => label.toLowerCase()).join(', sedan ');
     return changes[0] + ', sedan växlande ' + later.map(label => label.toLowerCase()).join('/');
   };
-  const morningRows = intervals.slice(0,5);
-  const afternoonRows = intervals.slice(5);
-  const morning = summarizePeriod(morningRows);
-  const afternoon = summarizePeriod(afternoonRows);
-  // Redaktionellt beslutad text för just denna prognosdag.
-  const periodDescription = date === '2026-12-10'
-    ? 'Förm: Snö\nEfterm: Duggregn'
-    : 'Förm: ' + morning + '\nEfterm: ' + afternoon;
+  // Flytta sammanfattningens gräns en timme vid ett bestående omslag nära lunch.
+  let split = 5;
+  for (const boundary of [4, 6]) {
+    const before = labelFor(intervals[boundary - 1]);
+    const after = labelFor(intervals[boundary]);
+    if (before !== after && labelFor(intervals[boundary - 2]) === before &&
+        intervals.slice(boundary, boundary + 3).every(row => labelFor(row) === after)) {
+      split = boundary;
+      break;
+    }
+  }
+  const morning = summarizePeriod(intervals.slice(0, split));
+  const afternoon = summarizePeriod(intervals.slice(split));
+  const periodDescription = 'Förm: ' + morning + '\nEfterm: ' + afternoon;
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
