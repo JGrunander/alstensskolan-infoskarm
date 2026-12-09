@@ -45,7 +45,8 @@ export function blendCurrentSources(primary,smhi,met,now=Date.now()) {
     typeSource='SMHI';
   }
   // Both provider parsers require all twelve local hours for tomorrow.
-  const daySource = smhiFresh && smhi.tomorrow?.periodDate &&
+  const dayForecastFresh = smhi?.source === 'SMHI' && recent(smhi.generatedAtMs, now, 120 * 60_000);
+  const daySource = dayForecastFresh && smhi.tomorrow?.periodDate &&
     smhi.tomorrow.periodDate === primary.tomorrow?.periodDate ? smhi : primary;
   return {
     ...primary,
