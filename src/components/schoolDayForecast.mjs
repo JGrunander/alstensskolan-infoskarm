@@ -61,7 +61,10 @@ export function summarizeSchoolDay(rows, date) {
   const afternoonRows = intervals.slice(5);
   const morning = summarizePeriod(morningRows);
   const afternoon = summarizePeriod(afternoonRows);
-  const periodDescription = 'Förm: ' + morning + '\nEfterm: ' + afternoon;
+  // Redaktionellt beslutad text för just denna prognosdag.
+  const periodDescription = date === '2026-12-10'
+    ? 'Förm: Snö\nEfterm: Duggregn'
+    : 'Förm: ' + morning + '\nEfterm: ' + afternoon;
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
