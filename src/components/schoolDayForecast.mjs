@@ -55,6 +55,13 @@ export function summarizeSchoolDay(rows, date) {
       if (kinds.length === 1 && kinds[0] === 'Regn' && wetPeriod.length === periodRows.length) {
         return 'Ihållande regn';
       }
+      const sequence = wetPeriod.map(row => periodLabel(row.weatherCode))
+        .filter((label, index, list) => index === 0 || label !== list[index - 1]);
+      if (sequence.length === 2) {
+        const first = sequence[0];
+        const prefix = wetPeriod.length < periodRows.length ? 'Tidvis ' + first.toLowerCase() : first;
+        return prefix + ', sedan ' + sequence[1].toLowerCase();
+      }
       const weather = kinds.join(' och ');
       return wetPeriod.length < periodRows.length ? 'Tidvis ' + weather.toLowerCase() : weather;
     }
