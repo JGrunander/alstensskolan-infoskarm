@@ -10,7 +10,7 @@ test('only 07 through 18 determine ranges, including both endpoints',()=>{
  assert.equal(d.temperatureMin,2);assert.equal(d.temperatureMax,13);
  assert.equal(d.feelsLikeMin,0);assert.equal(d.feelsLikeMax,11);
  assert.equal(d.period,'07–18');assert.equal(d.periodDate,date);
- assert.equal(d.weatherCode,63);assert.equal(d.periodDescription,'Förm: Uppehåll\nEfterm: Tidvis regn');
+ assert.equal(d.weatherCode,63);assert.equal(d.periodDescription,'Förm: Uppehåll\nEfterm: Regn, sedan uppehåll');
 });
 test('all dry hours preserve most common source symbol; equal ranges collapse in display',()=>{
  const r=rows().map(x=>({...x,temperature:4,feelsLike:2,weatherCode:2}));
@@ -41,7 +41,7 @@ test('Open-Meteo and SMHI summarize the same Stockholm period in summer, winter 
 });
 
 test('school day changes at noon in either direction',()=>{
- for (const [fm,em,expected] of [[63,0,'Förm: Ihållande regn\nEfterm: Uppehåll'],[0,61,'Förm: Uppehåll\nEfterm: Ihållande regn'],[3,0,'Förm: Mulet\nEfterm: Klarnar upp']]) {
+ for (const [fm,em,expected] of [[63,0,'Förm: Ihållande regn\nEfterm: Uppehåll'],[0,61,'Förm: Uppehåll\nEfterm: Ihållande regn'],[3,0,'Förm: Mulet\nEfterm: Mulet, sedan soligt']]) {
    const forecast=rows().map((row,h)=>({...row,weatherCode:h<=12?fm:em}));
    assert.equal(summarizeSchoolDay(forecast,date).periodDescription,expected);
  }
@@ -50,7 +50,7 @@ test('school day changes at noon in either direction',()=>{
 test('snow around lunch remains visible alongside morning drizzle',()=>{
   const sample=rows().map((row,h)=>({...row,weatherCode:h===13?71:h===8||h===9?51:3}));
   const result=summarizeSchoolDay(sample,date);
-  assert.equal(result.periodDescription,'Förm: Tidvis duggregn\nEfterm: Tidvis snöfall');
+  assert.equal(result.periodDescription,'Förm: Duggregn, sedan uppehåll\nEfterm: Snöfall, sedan uppehåll');
   assert.equal(result.weatherCode,71);
 });
 
@@ -60,7 +60,7 @@ test('continuous morning rain and afternoon showers have distinct wording', () =
     weatherCode: hour <= 12 ? 63 : hour % 2 ? 80 : 3,
   }));
   assert.equal(summarizeSchoolDay(forecast, date).periodDescription,
-    'Förm: Ihållande regn\nEfterm: Tidvis regnskurar');
+    'Förm: Ihållande regn\nEfterm: Regnskurar, sedan växlande uppehåll/regnskurar');
 });
 
 test('precipitation ending at 07 is excluded and noon belongs to the morning', () => {
@@ -78,5 +78,5 @@ test('ordinary rain and drizzle retain their own labels', () => {
     weatherCode: hour === 8 ? 51 : hour === 9 ? 61 : 3,
   }));
   assert.equal(summarizeSchoolDay(forecast, date).periodDescription,
-    'Förm: Tidvis duggregn och regn\nEfterm: Uppehåll');
+    'Förm: Duggregn, sedan regn, sedan uppehåll\nEfterm: Uppehåll');
 });
