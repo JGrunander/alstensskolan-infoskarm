@@ -10,13 +10,13 @@ const mode = rows => {
   return [...counts].sort((a,b)=>b[1]-a[1])[0][0];
 };
 export function summarizeSchoolDay(rows, date) {
-  const hours = Array.from({length:10},(_,i)=>date+'T'+String(i+8).padStart(2,'0')+':00');
+  const hours = Array.from({length:12},(_,i)=>date+'T'+String(i+7).padStart(2,'0')+':00');
   const selected = hours.map(time => {
     const matches = rows.filter(row=>row.time?.slice(0,16)===time);
-    if (matches.length!==1) throw Error('Ofullständig prognos för imorgon 08–17');
+    if (matches.length!==1) throw Error('Ofullständig prognos för imorgon 07–18');
     const row=matches[0];
     if (![row.temperature,row.feelsLike].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=-100&&n<=80) || labels[row.weatherCode]===undefined)
-      throw Error('Ogiltig prognos för imorgon 08–17');
+      throw Error('Ogiltig prognos för imorgon 07–18');
     return row;
   });
   const wetRows = selected.filter(row => wet(row.weatherCode));
@@ -25,7 +25,7 @@ export function summarizeSchoolDay(rows, date) {
     if (!wet(row.weatherCode)) continue;
     const label = summaryLabel(row.weatherCode);
     if (!groups.has(label)) groups.set(label, []);
-    groups.get(label).push({...row, hour: index + 8});
+    groups.get(label).push({...row, hour: index + 7});
   }
   const priority = rows => {
     const code = rows[0].weatherCode;
@@ -37,7 +37,7 @@ export function summarizeSchoolDay(rows, date) {
   const ranked = [...groups.values()].sort((a,b) => priority(b)-priority(a) || b.length-a.length);
   const representative = mode(ranked[0] ?? selected);
   const code = rainCodes.has(representative) ? 63 : representative;
-  // Summarize each half from its own source hours: 08–11 and 12–17.
+  // Summarize each half from its own source hours: 07–11 and 12–18.
   const summarizePeriod = (periodRows, previousRows = []) => {
     const wetPeriod = periodRows.filter(row => wet(row.weatherCode));
     if (wetPeriod.length) {
@@ -66,8 +66,8 @@ export function summarizeSchoolDay(rows, date) {
       && (periodRows.some(cloudy) || previousRows.slice(-2).some(cloudy))) return 'Klarnar upp';
     return labels[mode(periodRows)];
   };
-  const morningRows = selected.slice(0,4);
-  const afternoonRows = selected.slice(4);
+  const morningRows = selected.slice(0,5);
+  const afternoonRows = selected.slice(5);
   const morning = summarizePeriod(morningRows);
   const afternoon = summarizePeriod(afternoonRows, morningRows);
   const periodDescription = morning === afternoon
@@ -78,6 +78,6 @@ export function summarizeSchoolDay(rows, date) {
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
     temperatureMin:Math.round(Math.min(...temps)),temperatureMax:Math.round(Math.max(...temps)),
     feelsLikeMin:Math.round(Math.min(...feels)),feelsLikeMax:Math.round(Math.max(...feels)),
-    period:'08–17',periodDate:date,
+    period:'07–18',periodDate:date,
     periodDescription};
 }

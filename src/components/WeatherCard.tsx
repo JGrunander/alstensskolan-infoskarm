@@ -164,7 +164,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
 type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number };
 // Legacy: getNowcast above is kept for older tests only; "Väder 1h framåt" uses usePrecipForecast.
 
-const WEATHER_CACHE_KEY = `weather_v8_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const WEATHER_CACHE_KEY = `weather_v9_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 
 const saveWeatherCache = (data: WeatherData) => {
   try {
@@ -378,7 +378,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
   return (
     <div ref={colRef} className="weather-summary-v2 relative flex-1 min-w-0 flex flex-col items-center">
       {label === "Nu" && Math.abs(day.temperature) > 1 && <TodayPrecipGauge data={precipitation} nowMs={nowMs ?? Date.now()} />}
-      <span style={{ fontSize: day.period ? "1.94964em" : "2.43705em" }} className="shrink-0 rounded-full px-[0.8em] py-[0.15em] font-bold leading-tight whitespace-nowrap text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}{day.period && <span className="ml-[0.4em]">08:00-17:00</span>}</span>
+      <span style={{ fontSize: day.period ? "1.94964em" : "2.43705em" }} className="shrink-0 rounded-full px-[0.8em] py-[0.15em] font-bold leading-tight whitespace-nowrap text-[hsl(var(--weather-ink))] bg-[hsl(var(--weather-chip))]">{label}{day.period && <span className="ml-[0.4em]">07:00–18:00</span>}</span>
       <div ref={rowRef} className="weather-summary-v2__row flex items-center justify-center w-full min-w-0 min-h-0 mt-[0.05em] flex-1 pb-[0.35em]">
         <img src={icon} alt="" onClick={onIconClick} className="weather-summary-v2__icon" />
         <div ref={textRef} data-weather-fit-area style={{ fontSize: `${heightScale}em` }} className="min-w-0 flex-1 flex flex-col items-center text-center">
@@ -610,7 +610,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
   // Everything scales from one font size: em-based layout keeps proportions in 3- and 4-card rows.
   return (
     <Card data-weather-card className="h-full bg-card/90 backdrop-blur-sm border-border/50 shadow-lg overflow-hidden" style={{ fontSize: baseSize }}
-      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Nu avser aktuell modellprognos; Imorgon avser kl 08–17 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. NU-symbolen följer färsk explicit nederbördstyp från MET Norway i första hand, därefter SMHI vid snö, annars huvudkällan. Radar och risk visas separat. Ingen lokal markobservation. Temperaturjämförelse: ${weather.temperatureComparison?.values?.map(v => `${v.source} ${v.temperatureC}°C`).join(', ') || 'saknas'}. Skillnad: ${weather.temperatureComparison?.spreadC == null ? 'saknas' : `${weather.temperatureComparison.spreadC}°C`}. NU-typkälla: ${weather.currentTypeSource || weather.source || 'okänd'}. MET Norway-väderdata (när tillgängliga): CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Väderbeskrivningen är bearbetad av Ålstensskolans infoskärm.`}>
+      title={`Modellprognos från ${weather.source || 'vädertjänsten'}, hämtad ${new Date(weather.updatedAtMs ?? nowMs).toLocaleTimeString('sv-SE', {timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'})}. Nu avser aktuell modellprognos; Imorgon avser kl 07–18 svensk tid: temperatur- och känns-som-spann samt en sammanfattande symbol. Nederbörd under delar av perioden anges som tidvis. NU-symbolen följer färsk explicit nederbördstyp från MET Norway i första hand, därefter SMHI vid snö, annars huvudkällan. Radar och risk visas separat. Ingen lokal markobservation. Temperaturjämförelse: ${weather.temperatureComparison?.values?.map(v => `${v.source} ${v.temperatureC}°C`).join(', ') || 'saknas'}. Skillnad: ${weather.temperatureComparison?.spreadC == null ? 'saknas' : `${weather.temperatureComparison.spreadC}°C`}. NU-typkälla: ${weather.currentTypeSource || weather.source || 'okänd'}. MET Norway-väderdata (när tillgängliga): CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Väderbeskrivningen är bearbetad av Ålstensskolans infoskärm.`}>
       <div className="h-full flex flex-col px-[1em] pt-[0.2em] pb-[0.2em]">
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
           <DayColumn large={large && !compact} label="Nu" day={today} icon={todayIcon} precipitation={daily && (!weather.precipitationToday || daily.throughMs > weather.precipitationToday.throughMs || (daily.throughMs === weather.precipitationToday.throughMs && daily.receivedAtMs > weather.precipitationToday.receivedAtMs)) ? daily : weather.precipitationToday} nowMs={nowMs} />

@@ -41,7 +41,7 @@ export function parseSmhiSnow(json, nowMs) {
     return {temperature:Math.round(t),feelsLike:Math.round(feels),weatherCode:code};
   }
   const date=tomorrowLocalDate(nowMs);
-  const schoolRows=valid.filter(row=>{const t=stockholmStamp(Date.parse(row.time));return t.slice(0,10)===date && t.slice(11,16)>='08:00' && t.slice(11,16)<='17:00';});
+  const schoolRows=valid.filter(row=>{const t=stockholmStamp(Date.parse(row.time));return t.slice(0,10)===date && t.slice(11,16)>='07:00' && t.slice(11,16)<='18:00';});
   const tomorrow=summarizeSchoolDay(schoolRows.map(row=>({time:stockholmStamp(Date.parse(row.time)),...day(row)})),date);
   const c=current.data;
   const extras=number(c.wind_from_direction) && c.wind_from_direction>=0 && c.wind_from_direction<=360 && number(c.relative_humidity) && c.relative_humidity>=0 && c.relative_humidity<=100 ?
