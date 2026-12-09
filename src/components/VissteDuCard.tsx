@@ -56,7 +56,7 @@ export function swedishWeekday(key: string): string {
  * School theme selection, Stockholm local dates. All dates use YYYY-MM-DD only.
  * A maximum of ONE weekday theme is selected in each ISO school week.
  * Exception: ONE earlier Mon-Thu theme + ONE chosen weekend theme on Friday.
- * Never rotate or combine themes. The priority field is curated for F-6 pupils.
+ * The priority field is curated for F-6 pupils.
  */
 function validDateKey(key: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
@@ -487,10 +487,35 @@ function useFitCard(eventKey: string) {
   return { boxRef, bodyRef };
 }
 
+const luciaCelebrationDate = "2026-12-11";
+const luciaCelebration = (events as VissteDuEvent[]).find(
+  event => event.title === "Lucia" && schoolDateForEvent(event) === luciaCelebrationDate,
+);
+const rotationIntervalMs = 25000;
+
+function useThemeRotation(active: boolean): boolean {
+  const showNobel = () => Math.floor(Date.now() / rotationIntervalMs) % 2 === 1;
+  const [nobelTurn, setNobelTurn] = useState(showNobel);
+  useEffect(() => {
+    if (!active) return;
+    const update = () => setNobelTurn(showNobel());
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
+  }, [active]);
+  return active && nobelTurn;
+}
+
 export default function VissteDuCard({ date, earlyClosingActive = false }: Props) {
   const dayKey = useStockholmDateKey(date);
   const now = date ?? new Date(`${dayKey}T12:00:00Z`);
-  const event = getVissteDuEvent(now, earlyClosingActive);
+  const dailyEvent = getVissteDuEvent(now, earlyClosingActive);
+  const isLuciaCelebration = dayKey === luciaCelebrationDate && dailyEvent?.title === "Lucia";
+  const alternateThemes = dailyEvent?.title === "Nobeldagen"
+    && (dayKey === "2026-12-09" || dayKey === "2026-12-10")
+    && Boolean(luciaCelebration);
+  const nobelTurn = useThemeRotation(alternateThemes);
+  const event = alternateThemes && !nobelTurn ? luciaCelebration : dailyEvent;
   const { boxRef, bodyRef } = useFitCard(event ? `${event.title}/${dayKey}` : dayKey);
   if (!event) return null;
 
@@ -505,9 +530,11 @@ export default function VissteDuCard({ date, earlyClosingActive = false }: Props
     <section ref={boxRef} className="visste-card" aria-label={`Visste du? ${event.title}`}>
       <header className="visste-top"><Lightbulb /><h3>Visste du?</h3></header>
       <div className="visste-main" ref={bodyRef}>
-        <div className="visste-theme">{eventHeading(event, now)}</div>
+        <div className="visste-theme">{event === luciaCelebration
+          ? isLuciaCelebration ? "Idag firar vi Lucia på Ålstensskolan!" : "På fredag firar vi Lucia på Ålstensskolan!"
+          : eventHeading(event, now)}</div>
         <div className="visste-story">
-          <p className="visste-fact">{event.fact}</p>
+          <p className="visste-fact">{event === luciaCelebration ? "Förr trodde man att lucianatten var årets längsta natt!" : event.fact}</p>
           <div className="visste-decor" role="img" aria-label={`Symbol för ${event.title}`}><ThemeIllustration event={event} /></div>
         </div>
       </div>
