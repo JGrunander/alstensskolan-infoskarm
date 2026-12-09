@@ -213,7 +213,7 @@
     "schoolMessage": null,
     "schoolPriority": 100,
     "illustrationIndex": 8,
-    "showSchoolBanner": true
+    "showSchoolBanner": false
   },
   {
     "displayDate": "2027-01-27",
