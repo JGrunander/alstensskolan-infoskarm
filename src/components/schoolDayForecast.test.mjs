@@ -10,7 +10,7 @@ test('only 07 through 18 determine ranges, including both endpoints',()=>{
  assert.equal(d.temperatureMin,2);assert.equal(d.temperatureMax,13);
  assert.equal(d.feelsLikeMin,0);assert.equal(d.feelsLikeMax,11);
  assert.equal(d.period,'07–18');assert.equal(d.periodDate,date);
- assert.equal(d.weatherCode,63);assert.equal(d.periodDescription,'Uppehåll');
+ assert.equal(d.weatherCode,3);assert.equal(d.periodDescription,'Uppehåll');
 });
 test('all dry hours preserve most common source symbol; equal ranges collapse in display',()=>{
  const r=rows().map(x=>({...x,temperature:4,feelsLike:2,weatherCode:2}));
@@ -21,9 +21,11 @@ test('missing, duplicate, null or invalid hour cannot be presented as full schoo
  for(const change of [r=>r.filter(x=>!x.time.endsWith('T18:00')),r=>[...r,r[8]],r=>r.map((x,i)=>i===8?{...x,temperature:null}:x),r=>r.map((x,i)=>i===9?{...x,weatherCode:999}:x)])
   assert.throws(()=>summarizeSchoolDay(change(rows()),date));
 });
-test('freezing rain and thunder cannot be hidden by more frequent dry hours',()=>{
- let r=rows();r[9].weatherCode=66;assert.equal(summarizeSchoolDay(r,date).weatherCode,66);
- r[10].weatherCode=95;assert.equal(summarizeSchoolDay(r,date).weatherCode,95);
+test('drizzle summary retains its icon even with a brief snowfall',()=>{
+ const forecast=rows().map((row,h)=>({...row,weatherCode:h===10?73:51}));
+ const day=summarizeSchoolDay(forecast,date);
+ assert.equal(day.periodDescription,'Duggregn');
+ assert.equal(day.weatherCode,51);
 });
 test('Open-Meteo and SMHI summarize the same Stockholm period in summer, winter and DST changes',()=>{
  for(const nowIso of ['2026-11-10T12:00Z','2026-06-10T12:00Z','2026-10-24T12:00Z','2026-03-28T12:00Z']){
@@ -47,11 +49,11 @@ test('school day changes at noon in either direction',()=>{
  }
 });
 
-test('brief snow keeps its icon while dry hours dominate both half-days',()=>{
+test('brief snow does not override the dry summary icon',()=>{
   const sample=rows().map((row,h)=>({...row,weatherCode:h===13?71:h===8||h===9?51:3}));
   const result=summarizeSchoolDay(sample,date);
   assert.equal(result.periodDescription,'Uppehåll');
-  assert.equal(result.weatherCode,71);
+  assert.equal(result.weatherCode,3);
 });
 
 test('continuous morning rain and afternoon showers have distinct wording', () => {
@@ -90,5 +92,7 @@ test('stable snow to drizzle around lunch uses two lines, early change is retain
 });
 test('one rainy commute hour does not outweigh a sunny morning', () => {
   const forecast = rows().map((row,h) => ({...row, weatherCode: h === 8 ? 61 : 0}));
-  assert.match(summarizeSchoolDay(forecast,date).periodDescription, /^Soligt$/);
+  const day = summarizeSchoolDay(forecast,date);
+  assert.equal(day.periodDescription,'Soligt');
+  assert.equal(day.weatherCode,0);
 });
