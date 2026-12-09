@@ -32,7 +32,6 @@ const tomorrowSymbol = code => {
   if ([51,53,55,56,57].includes(code)) return drizzle;
   if ([61,63,65,66,67].includes(code)) return rain;
   if ([80,81,82].includes(code)) return showers;
-  if ([71,73,75,77,85,86].includes(code)) return snowSymbol;
   if (code === 1001) return mixed;
   if (code === 1002) return lightning+mixed;
   if (code === 1003) return lightning+snowSymbol;
@@ -42,6 +41,7 @@ const tomorrowSymbol = code => {
   return null;
 };
 export function tomorrowIconUrl(code) {
+  if ([71,73,75,77,85,86].includes(code)) return riskIconUrl('snow');
   const symbol = tomorrowSymbol(code);
   if (!symbol) return summaryIconUrl(code, false);
   return 'data:image/svg+xml,' + encodeURIComponent(
