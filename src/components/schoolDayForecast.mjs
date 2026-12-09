@@ -4,6 +4,11 @@ const labels = {0:'Soligt',1:'Mestadels klart',2:'Delvis molnigt',3:'Mulet',45:'
 const rainCodes = new Set([51,53,55,61,63,65,80,81,82]);
 const summaryLabel = code => rainCodes.has(code) ? 'Regn' : labels[code];
 const wet = code => code >= 51;
+const drizzleCodes = new Set([51,53,55]);
+const showerCodes = new Set([80,81,82]);
+const periodLabel = code => drizzleCodes.has(code) ? 'Duggregn'
+  : showerCodes.has(code) ? 'Regnskurar'
+  : [71,73,75].includes(code) ? 'Snöfall' : labels[code];
 const mode = rows => {
   const counts = new Map();
   for (const row of rows) counts.set(row.weatherCode, (counts.get(row.weatherCode) ?? 0) + 1);
@@ -19,13 +24,19 @@ export function summarizeSchoolDay(rows, date) {
       throw Error('Ogiltig prognos för imorgon 07–18');
     return row;
   });
-  const wetRows = selected.filter(row => wet(row.weatherCode));
+  // Precipitation codes describe the hour ending at their timestamp.
+  // Cloud and fog codes describe conditions at the timestamp itself.
+  const intervals = selected.slice(0,-1).map((start,index) => {
+    const end = selected[index+1];
+    const code = end.precipitationCode ?? end.weatherCode;
+    return {weatherCode: wet(code) ? code : wet(start.weatherCode) ? 3 : start.weatherCode};
+  });
+  const wetRows = intervals.filter(row => wet(row.weatherCode));
   const groups = new Map();
-  for (const [index, row] of selected.entries()) {
-    if (!wet(row.weatherCode)) continue;
+  for (const row of wetRows) {
     const label = summaryLabel(row.weatherCode);
     if (!groups.has(label)) groups.set(label, []);
-    groups.get(label).push({...row, hour: index + 7});
+    groups.get(label).push(row);
   }
   const priority = rows => {
     const code = rows[0].weatherCode;
@@ -35,44 +46,30 @@ export function summarizeSchoolDay(rows, date) {
     return 1;
   };
   const ranked = [...groups.values()].sort((a,b) => priority(b)-priority(a) || b.length-a.length);
-  const representative = mode(ranked[0] ?? selected);
+  const representative = mode(ranked[0] ?? intervals);
   const code = rainCodes.has(representative) ? 63 : representative;
-  // Summarize each half from its own source hours: 07–11 and 12–18.
   const summarizePeriod = (periodRows, previousRows = []) => {
     const wetPeriod = periodRows.filter(row => wet(row.weatherCode));
     if (wetPeriod.length) {
-      const kinds = [...new Set(wetPeriod.map(row => summaryLabel(row.weatherCode)))];
-      // Preserve every precipitation type; dangerous weather goes first.
-      kinds.sort((a,b) => priority(wetPeriod.filter(row => summaryLabel(row.weatherCode) === b))
-        - priority(wetPeriod.filter(row => summaryLabel(row.weatherCode) === a)));
-      if (wetPeriod.every(row => rainCodes.has(row.weatherCode))) {
-        const continuousRain = wetPeriod.length === periodRows.length
-          && wetPeriod.every(row => [61,63,65].includes(row.weatherCode));
-        if (continuousRain) return 'Ihållande regn';
-        if (wetPeriod.length < periodRows.length
-          || wetPeriod.some(row => [80,81,82].includes(row.weatherCode))) return 'Skurar';
-        return 'Duggregn';
+      const kinds = [...new Set(wetPeriod.map(row => periodLabel(row.weatherCode)))];
+      if (kinds.length === 1 && kinds[0] === 'Regn' && wetPeriod.length === periodRows.length) {
+        return 'Ihållande regn';
       }
       const weather = kinds.join(' och ');
-      return wetPeriod.length < periodRows.length ? weather + ', annars uppehåll' : weather;
+      return wetPeriod.length < periodRows.length ? 'Tidvis ' + weather.toLowerCase() : weather;
     }
-    // Once precipitation ends, dryness takes precedence over cloud cover.
     if (wetRows.length) return 'Uppehåll';
     const cloudy = row => [2,3].includes(row.weatherCode);
     const clear = row => [0,1].includes(row.weatherCode);
-    // Require two final clear hours, plus cloudier weather earlier in this
-    // period or the preceding morning; a single clear sample is insufficient.
     if (periodRows.slice(-2).every(clear)
       && (periodRows.some(cloudy) || previousRows.slice(-2).some(cloudy))) return 'Klarnar upp';
     return labels[mode(periodRows)];
   };
-  const morningRows = selected.slice(0,5);
-  const afternoonRows = selected.slice(5);
+  const morningRows = intervals.slice(0,5);
+  const afternoonRows = intervals.slice(5);
   const morning = summarizePeriod(morningRows);
   const afternoon = summarizePeriod(afternoonRows, morningRows);
-  const periodDescription = morning === afternoon
-    ? (morning.includes('annars uppehåll') ? morning : morning + ' hela dagen')
-    : 'Förm: ' + morning + '\nEfterm: ' + afternoon;
+  const periodDescription = 'Förm: ' + morning + '\nEfterm: ' + afternoon;
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,

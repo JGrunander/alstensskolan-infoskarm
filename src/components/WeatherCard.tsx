@@ -8,7 +8,7 @@ import { blendCurrentSources } from './weatherSourceBlend.mjs';
 import { tomorrowIconUrl } from './weather-summary/precipIcons.mjs';
 import { summaryIconUrl } from "./weather-summary/summaryIcons.mjs";
 import "./weather-summary/summaryIcons.css";
-import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh } from './weatherQuality.mjs';
+import { SCHOOL_LOCATION, weatherForecastUrl, parseWeatherResponse, isWeatherFresh, tomorrowLocalDate } from './weatherQuality.mjs';
 import { useRadarNowcast } from './useRadarNowcast';
 import { PrecipRiskTile } from "./PrecipRiskTile";
 import { useEffect, useState, useRef } from "react";
@@ -164,7 +164,7 @@ export const getSunState = (daily: SunDaily, nowMs: number): { isNight: boolean;
 type Extras = { wind: number | null; windRaw?: number; windDir: number; humidity: number };
 // Legacy: getNowcast above is kept for older tests only; "Väder 1h framåt" uses usePrecipForecast.
 
-const WEATHER_CACHE_KEY = `weather_v9_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
+const WEATHER_CACHE_KEY = `weather_v10_schoolday_${SCHOOL_LOCATION.latitude}_${SCHOOL_LOCATION.longitude}`;
 
 const saveWeatherCache = (data: WeatherData) => {
   try {
@@ -603,6 +603,7 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
   const today: DayWeather = {...weather.today, description:getWeatherDescription(weather.today.weatherCode)};
   const sun = sunDaily ? getSunState(sunDaily, nowMs) : null;
   const todayIcon = summaryIconUrl(today.weatherCode, !!sun?.isNight);
+  const tomorrowIsCurrent = weather.tomorrow.periodDate === tomorrowLocalDate(nowMs);
   const tomorrowIcon = tomorrowIconUrl(weather.tomorrow.weatherCode);
   const sunUp = sun?.next === 'sunrise';
   const sunTime = sun?.time ?? null;
@@ -615,7 +616,11 @@ const WeatherCard = ({ compact = false, large = false, onPrecipitationNowChange 
         <div data-weather-forecast className="flex items-stretch gap-[1em] flex-1 min-h-0">
           <DayColumn large={large && !compact} label="Nu" day={today} icon={todayIcon} precipitation={daily && (!weather.precipitationToday || daily.throughMs > weather.precipitationToday.throughMs || (daily.throughMs === weather.precipitationToday.throughMs && daily.receivedAtMs > weather.precipitationToday.receivedAtMs)) ? daily : weather.precipitationToday} nowMs={nowMs} />
           <div className="w-px bg-border shrink-0" />
-          <DayColumn large={large && !compact} label="Imorgon" day={{...weather.tomorrow, description:weather.tomorrow.periodDescription ?? weather.tomorrow.description}} icon={tomorrowIcon} />
+          {tomorrowIsCurrent ? (
+            <DayColumn large={large && !compact} label="Imorgon" day={{...weather.tomorrow, description:weather.tomorrow.periodDescription ?? weather.tomorrow.description}} icon={tomorrowIcon} />
+          ) : (
+            <div className="flex-1 self-center text-center font-bold">Morgondagens prognos uppdateras</div>
+          )}
         </div>
 
         {sunTime && (

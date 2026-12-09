@@ -55,7 +55,18 @@ export function parseWeatherResponse(json, receivedAtMs) {
   const currCode=reconcileCurrentCode(c.weather_code);
   if (!hasNumber(c.temperature_2m) || !hasNumber(c.apparent_temperature) || currCode===null) throw Error('Ofullständigt nuväder');
   const today={temperature:Math.round(c.temperature_2m),feelsLike:Math.round(c.apparent_temperature),weatherCode:currCode};
-  const tomorrow=summarizeSchoolDay(h.time.map((time,i)=>({time,temperature:h.temperature_2m?.[i],feelsLike:h.apparent_temperature?.[i],weatherCode:h.weather_code?.[i]})),tomorrowLocalDate(receivedAtMs));
+  const tomorrow=summarizeSchoolDay(h.time.map((time,i)=>{
+    const weatherCode=h.weather_code?.[i];
+    const snow=h.snowfall?.[i]>0;
+    const showers=h.showers?.[i]>0;
+    const rain=h.rain?.[i]>0;
+    // Use amounts as support when the provider supplies no precipitation symbol.
+    const precipitationCode=weatherCode>=51 ? weatherCode
+      : snow && !(rain || showers) ? 71
+      : !snow && showers ? 80
+      : !snow && rain ? 61 : weatherCode;
+    return {time,temperature:h.temperature_2m?.[i],feelsLike:h.apparent_temperature?.[i],weatherCode,precipitationCode};
+  }),tomorrowLocalDate(receivedAtMs));
   const wind=hasNumber(c.wind_speed_10m)&&c.wind_speed_10m>=0?Math.round(c.wind_speed_10m):null;
   const extras=hasNumber(c.wind_direction_10m) && c.wind_direction_10m>=0 && c.wind_direction_10m<=360 && hasNumber(c.relative_humidity_2m) && c.relative_humidity_2m>=0 && c.relative_humidity_2m<=100 ?
     {wind,windRaw:wind===null?undefined:c.wind_speed_10m,windDir:c.wind_direction_10m,humidity:Math.round(c.relative_humidity_2m)} : undefined;
