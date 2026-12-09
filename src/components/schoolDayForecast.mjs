@@ -1,8 +1,6 @@
 // One complete school-day forecast, in Stockholm wall-clock time.
 // Temperature samples include both endpoints; no nighttime hours enter the range.
 const labels = {0:'Soligt',1:'Mestadels klart',2:'Delvis molnigt',3:'Mulet',45:'Dimma',48:'Frostdimma',51:'Duggregn',53:'Duggregn',55:'Duggregn',56:'Underkylt regn',57:'Underkylt regn',61:'Regn',63:'Regn',65:'Regn',66:'Underkylt regn',67:'Underkylt regn',71:'Lätt snö',73:'Snöfall',75:'Snöfall',77:'Snökorn',80:'Regnskurar',81:'Regnskurar',82:'Regnskurar',85:'Snöbyar',86:'Snöbyar',95:'Åska',96:'Åska med hagel',99:'Åska med hagel',1001:'Snöblandat regn'};
-const rainCodes = new Set([51,53,55,61,63,65,80,81,82]);
-const summaryLabel = code => rainCodes.has(code) ? 'Regn' : labels[code];
 const wet = code => code >= 51;
 const drizzleCodes = new Set([51,53,55]);
 const showerCodes = new Set([80,81,82]);
@@ -32,22 +30,6 @@ export function summarizeSchoolDay(rows, date) {
     return {weatherCode: wet(code) ? code : wet(start.weatherCode) ? 3 : start.weatherCode};
   });
   const wetRows = intervals.filter(row => wet(row.weatherCode));
-  const groups = new Map();
-  for (const row of wetRows) {
-    const label = summaryLabel(row.weatherCode);
-    if (!groups.has(label)) groups.set(label, []);
-    groups.get(label).push(row);
-  }
-  const priority = rows => {
-    const code = rows[0].weatherCode;
-    if ([95,96,99].includes(code)) return 4;
-    if ([56,57,66,67].includes(code)) return 3;
-    if ([71,73,75,77,85,86,1001].includes(code)) return 2;
-    return 1;
-  };
-  const ranked = [...groups.values()].sort((a,b) => priority(b)-priority(a) || b.length-a.length);
-  const representative = mode(ranked[0] ?? intervals);
-  const code = rainCodes.has(representative) ? 63 : representative;
   const labelFor = ({weatherCode}) => wetRows.length && [2,3].includes(weatherCode) ? 'Uppehåll' : periodLabel(weatherCode);
   const summarizePeriod = periodRows => {
     const counts = new Map();
@@ -63,6 +45,11 @@ export function summarizeSchoolDay(rows, date) {
   const sustainedEnd = labelFor(afternoonRows[4]) === labelFor(afternoonRows[5]);
   const afternoon = summarizePeriod(sustainedEnd ? afternoonRows.reverse() : afternoonRows);
   const periodDescription = morning === afternoon ? morning : 'Förm: ' + morning + '\nEfterm: ' + afternoon;
+  // Choose only among conditions named on the card. Show precipitation when
+  // just one half-day is wet; otherwise use the morning condition.
+  const iconLabel = !wet(intervals.find(row => labelFor(row) === morning).weatherCode)
+    && wet(intervals.find(row => labelFor(row) === afternoon).weatherCode) ? afternoon : morning;
+  const code = mode(intervals.filter(row => labelFor(row) === iconLabel));
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
   return {temperature:average(temps),feelsLike:average(feels),weatherCode:code,
