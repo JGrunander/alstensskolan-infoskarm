@@ -50,30 +50,15 @@ export function summarizeSchoolDay(rows, date) {
   const code = rainCodes.has(representative) ? 63 : representative;
   const labelFor = ({weatherCode}) => wetRows.length && [2,3].includes(weatherCode) ? 'Uppehåll' : periodLabel(weatherCode);
   const summarizePeriod = periodRows => {
-    const ordered = periodRows.map(labelFor);
-    const changes = ordered.filter((label, index) => !index || label !== ordered[index - 1]);
-    if (changes.length === 1) return changes[0] === 'Regn' ? 'Ihållande regn' : changes[0];
-    const showers = changes.filter(label => ['Regnskurar','Snöbyar'].includes(label));
-    if (showers.length >= 2 && changes.every(label => label === showers[0] || label === 'Uppehåll')) {
-      return 'Tidvis ' + showers[0].toLowerCase();
+    const counts = new Map();
+    for (const row of periodRows) {
+      const label = labelFor(row);
+      counts.set(label, (counts.get(label) ?? 0) + 1);
     }
-    const later = [...new Set(changes.slice(1))];
-    if (new Set(changes).size === changes.length) return changes[0] + ', sedan ' + later.map(label => label.toLowerCase()).join(', sedan ');
-    return changes[0] + ', sedan växlande ' + later.map(label => label.toLowerCase()).join('/');
+    return [...counts].sort((a, b) => b[1] - a[1])[0][0];
   };
-  // Flytta sammanfattningens gräns en timme vid ett bestående omslag nära lunch.
-  let split = 5;
-  for (const boundary of [4, 6]) {
-    const before = labelFor(intervals[boundary - 1]);
-    const after = labelFor(intervals[boundary]);
-    if (before !== after && labelFor(intervals[boundary - 2]) === before &&
-        intervals.slice(boundary, boundary + 3).every(row => labelFor(row) === after)) {
-      split = boundary;
-      break;
-    }
-  }
-  const morning = summarizePeriod(intervals.slice(0, split));
-  const afternoon = summarizePeriod(intervals.slice(split));
+  const morning = summarizePeriod(intervals.slice(0, 5));
+  const afternoon = summarizePeriod(intervals.slice(5));
   const periodDescription = 'Förm: ' + morning + '\nEfterm: ' + afternoon;
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
