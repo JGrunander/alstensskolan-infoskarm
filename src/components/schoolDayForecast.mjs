@@ -48,34 +48,19 @@ export function summarizeSchoolDay(rows, date) {
   const ranked = [...groups.values()].sort((a,b) => priority(b)-priority(a) || b.length-a.length);
   const representative = mode(ranked[0] ?? intervals);
   const code = rainCodes.has(representative) ? 63 : representative;
-  const summarizePeriod = (periodRows, previousRows = []) => {
-    const wetPeriod = periodRows.filter(row => wet(row.weatherCode));
-    if (wetPeriod.length) {
-      const kinds = [...new Set(wetPeriod.map(row => periodLabel(row.weatherCode)))];
-      if (kinds.length === 1 && kinds[0] === 'Regn' && wetPeriod.length === periodRows.length) {
-        return 'Ihållande regn';
-      }
-      const sequence = wetPeriod.map(row => periodLabel(row.weatherCode))
-        .filter((label, index, list) => index === 0 || label !== list[index - 1]);
-      if (sequence.length === 2) {
-        const first = sequence[0];
-        const prefix = wetPeriod.length < periodRows.length ? 'Tidvis ' + first.toLowerCase() : first;
-        return prefix + ', sedan ' + sequence[1].toLowerCase();
-      }
-      const weather = kinds.join(' och ');
-      return wetPeriod.length < periodRows.length ? 'Tidvis ' + weather.toLowerCase() : weather;
-    }
-    if (wetRows.length) return 'Uppehåll';
-    const cloudy = row => [2,3].includes(row.weatherCode);
-    const clear = row => [0,1].includes(row.weatherCode);
-    if (periodRows.slice(-2).every(clear)
-      && (periodRows.some(cloudy) || previousRows.slice(-2).some(cloudy))) return 'Klarnar upp';
-    return labels[mode(periodRows)];
+  const summarizePeriod = periodRows => {
+    const ordered = periodRows.map(({weatherCode}) =>
+      wet(weatherCode) ? periodLabel(weatherCode) : wetRows.length ? 'Uppehåll' : labels[weatherCode]);
+    const changes = ordered.filter((label, index) => !index || label !== ordered[index - 1]);
+    if (changes.length === 1) return changes[0] === 'Regn' ? 'Ihållande regn' : changes[0];
+    const later = [...new Set(changes.slice(1))];
+    if (new Set(changes).size === changes.length) return changes[0] + ', sedan ' + later.map(label => label.toLowerCase()).join(', sedan ');
+    return changes[0] + ', sedan växlande ' + later.map(label => label.toLowerCase()).join('/');
   };
   const morningRows = intervals.slice(0,5);
   const afternoonRows = intervals.slice(5);
   const morning = summarizePeriod(morningRows);
-  const afternoon = summarizePeriod(afternoonRows, morningRows);
+  const afternoon = summarizePeriod(afternoonRows);
   const periodDescription = 'Förm: ' + morning + '\nEfterm: ' + afternoon;
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
