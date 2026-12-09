@@ -59,7 +59,9 @@ export function summarizeSchoolDay(rows, date) {
   };
   const morning = summarizePeriod(intervals.slice(0, 5));
   // Vid lika många timmar speglar eftermiddagsraden vädret mot dagens slut.
-  const afternoon = summarizePeriod(intervals.slice(5).reverse());
+  const afternoonRows = intervals.slice(5);
+  const sustainedEnd = labelFor(afternoonRows[4]) === labelFor(afternoonRows[5]);
+  const afternoon = summarizePeriod(sustainedEnd ? afternoonRows.reverse() : afternoonRows);
   const periodDescription = morning === afternoon ? morning : 'Förm: ' + morning + '\nEfterm: ' + afternoon;
   const temps=selected.map(row=>row.temperature), feels=selected.map(row=>row.feelsLike);
   const average = values => Math.round(values.reduce((a,b)=>a+b,0)/values.length);
