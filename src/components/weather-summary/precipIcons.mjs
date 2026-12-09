@@ -29,6 +29,7 @@ const lightning = '<path d="M46 27L35 44h12l-4 13 20-23H51l6-7Z" fill="#ffc400"/
 const thunder = lightning+'<g stroke="'+blue+'" stroke-width="4.5" stroke-linecap="round"><path d="M69 39l-5 10M79 39l-5 10"/></g>';
 const sun = '<g fill="none" stroke="#ffc400" stroke-width="3" stroke-linecap="round"><path d="M50 8v4M50 42v4M29 27h4M67 27h4M35 12l4 4M61 38l4 4M65 12l-4 4M39 38l-4 4"/></g><circle cx="50" cy="27" r="12" fill="#ffc400"/>';
 const tomorrowSymbol = code => {
+  if ([71,73,75,77,85,86].includes(code)) return centered('<g transform="translate(-32 -32)">'+snow+'</g>',50,38,.68);
   if ([51,53,55,56,57].includes(code)) return drizzle;
   if ([61,63,65,66,67].includes(code)) return rain;
   if ([80,81,82].includes(code)) return showers;
@@ -41,7 +42,6 @@ const tomorrowSymbol = code => {
   return null;
 };
 export function tomorrowIconUrl(code) {
-  if ([71,73,75,77,85,86].includes(code)) return riskIconUrl('snow');
   const symbol = tomorrowSymbol(code);
   if (!symbol) return summaryIconUrl(code, false);
   return 'data:image/svg+xml,' + encodeURIComponent(
