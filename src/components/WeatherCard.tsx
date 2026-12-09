@@ -314,6 +314,15 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
   return { ref, scale };
 };
 
+function formatPeriodLines(description: string) {
+  const lines = description.split("\n");
+  const transitions = lines.map(line => line.indexOf(", sedan "));
+  const longest = lines.reduce((best, line, index) =>
+    transitions[index] >= 0 && (best < 0 || line.length > lines[best].length) ? index : best, -1);
+  if (longest >= 0) lines[longest] = lines[longest].replace(", sedan ", "\nsedan ");
+  return lines.join("\n");
+}
+
 const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large = false }: { large?: boolean; label: string; day: DayWeather; icon: string; onIconClick?: () => void; precipitation?: TodayPrecip | null; nowMs?: number }) => {
   // Use realistic, independent targets. Oversized nested em values previously
   // forced the height fitter to shrink the entire stack, including temperature.
@@ -365,7 +374,7 @@ const DayColumn = ({ label, day, icon, onIconClick, precipitation, nowMs, large 
     const txt = textRef.current;
     return txt ? txt.clientWidth - 2 : 0;
   };
-  const description = day.periodDescription ?? weatherDisplayText(day.description);
+  const description = day.periodDescription ? formatPeriodLines(day.periodDescription) : weatherDisplayText(day.description);
   const range = (min: number, max: number) => min === max ? String(min) : `${min}–${max}`;
   const temperatureText = `${day.temperatureMin !== undefined && day.temperatureMax !== undefined ? range(day.temperatureMin, day.temperatureMax) : day.temperature}°C`;
   const tomorrowFeelsValue = day.feelsLikeMin !== undefined && day.feelsLikeMax !== undefined
