@@ -31,3 +31,14 @@ test('free-source temperature comparison excludes invalid, old values',()=>{
   assert.equal(compareCurrentTemperatures(open,smhi,met,at).spreadC,1.4);
   assert.equal(compareCurrentTemperatures(open,null,{...met,temperatureC:null},at).spreadC,null);
 });
+
+test('tomorrow uses one provider for symbols, text and temperatures', () => {
+  const date = '2026-11-21';
+  const drizzle = {...open, tomorrow:{periodDate:date, weatherCode:51, temperature:2, periodDescription:'Duggregn'}};
+  const snow = {...smhi, tomorrow:{periodDate:date, weatherCode:73, temperature:0, periodDescription:'Snöfall'}};
+  const choose = source => blendCurrentSources(drizzle,source,null,at).tomorrow;
+  assert.deepEqual(choose(snow), {...snow.tomorrow,forecastSource:'SMHI'});
+  for (const unavailable of [null, {...snow,forecastAtMs:at-3600000}, {...snow,tomorrow:{periodDate:'2026-11-22'}}]) {
+    assert.deepEqual(choose(unavailable), {...drizzle.tomorrow,forecastSource:'Open-Meteo'});
+  }
+});
