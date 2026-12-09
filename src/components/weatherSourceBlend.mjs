@@ -44,8 +44,12 @@ export function blendCurrentSources(primary,smhi,met,now=Date.now()) {
     code=1001;
     typeSource='SMHI';
   }
+  // Both provider parsers require all twelve local hours for tomorrow.
+  const daySource = smhiFresh && smhi.tomorrow?.periodDate &&
+    smhi.tomorrow.periodDate === primary.tomorrow?.periodDate ? smhi : primary;
   return {
     ...primary,
+    tomorrow: daySource.tomorrow && {...daySource.tomorrow, forecastSource:daySource.source},
     today:{...primary.today,weatherCode:code},
     currentTypeSource:typeSource,
     temperatureComparison:compareCurrentTemperatures(primary,smhi,met,now),
