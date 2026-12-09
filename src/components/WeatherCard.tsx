@@ -316,6 +316,12 @@ const useFitScale = (intendedEm: number, text: string, room: () => number) => {
 
 function formatPeriodLines(description: string) {
   const lines = description.split("\n");
+  const lastMorningWeather = lines[0].split(", sedan ").pop()?.replace(/^Förm: /, "").toLowerCase();
+  if (lastMorningWeather === "duggregn" && lines[1]) {
+    lines[1] = lines[1]
+      .replace(/^Efterm: Tidvis duggregn(?=,|$)/, "Efterm: Fortsätter tidvis")
+      .replace(/^Efterm: Duggregn(?=,|$)/, "Efterm: Fortsätter");
+  }
   const transitions = lines.map(line => line.indexOf(", sedan "));
   const longest = lines.reduce((best, line, index) =>
     transitions[index] >= 0 && (best < 0 || line.length > lines[best].length) ? index : best, -1);
