@@ -1,6 +1,5 @@
-import {schoolParts} from './schoolTime';
 import type {TvId} from './tvId';
-export type ScheduleMode='slideshow'|'tuesday-slideshow'|'rastaktiviteter'|'fritidshemmens-dag'|'valkommen-tillbaka'|'paused'|'open-scene'|'djur-only'|'cykeldag'|'rastaktiviteter-live'|'christmas-greeting';
+export type ScheduleMode='lucia'|'lucia-djur'|'slideshow'|'tuesday-slideshow'|'rastaktiviteter'|'fritidshemmens-dag'|'valkommen-tillbaka'|'paused'|'open-scene'|'djur-only'|'cykeldag'|'rastaktiviteter-live'|'christmas-greeting';
 const christmasGreetingWindows = [
   [Date.parse('2026-11-27T14:00:00+01:00'), Date.parse('2026-11-28T01:00:00+01:00')],
   [Date.parse('2026-11-30T00:00:00+01:00'), Date.parse('2026-12-04T00:00:00+01:00')],
@@ -23,9 +22,8 @@ export function getDisplayScheduleMode(now:Date,tvId:TvId):ScheduleMode {
   if ((tvId === 1 || tvId === 2)
     && time >= Date.parse('2026-12-04T07:00:00+01:00')
     && time < Date.parse('2026-12-04T08:00:00+01:00')) return 'paused';
-  const {weekday,hour}=schoolParts(now);
   // Öppen scen är pausad tills den uttryckligen återaktiveras.
   // Luciafredagen: inget fritidsschema före djurrotationen kl. 13.
-  if(time>=Date.parse('2026-12-11T07:00:00+01:00')&&time<Date.parse('2026-12-11T13:00:00+01:00'))return 'paused';
+  if(time>=Date.parse('2026-12-11T07:00:00+01:00')&&time<Date.parse('2026-12-12T01:00:00+01:00'))return tvId===3 && time>=Date.parse('2026-12-11T13:00:00+01:00') ? 'lucia-djur' : 'lucia';
   return tvId===3?'djur-only':'paused';
 }
