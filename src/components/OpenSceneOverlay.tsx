@@ -30,7 +30,8 @@ const OpenSceneOverlay = ({ visible, christmasGreeting }: OpenSceneOverlayProps)
   }).format(now);
   const showEarlyYearsPoster = today === "2026-11-20"
     || ((tvId === 1 || tvId === 2) && (today === "2026-12-04" || today === "2026-12-05"));
-  const posterUrl = christmasGreeting
+  const lucia = now >= Date.parse("2026-12-11T07:00:00+01:00") && now < Date.parse("2026-12-12T01:00:00+01:00");
+  const posterUrl = lucia ? "/images/8b01db65-779a-4e37-9e44-d0deb8fff687.png" : christmasGreeting
     ? "/images/julhalsning-2026-12-02-16x9.webp"
     : showEarlyYearsPoster
       ? "/images/open-scene-2026-11-20.webp"
@@ -55,10 +56,10 @@ const OpenSceneOverlay = ({ visible, christmasGreeting }: OpenSceneOverlayProps)
         <div className="relative w-full max-h-screen aspect-video">
           <img
             src={posterUrl}
-            alt="Skolan har öppen scen"
+            alt={lucia ? "Lucia" : "Skolan har öppen scen"}
             className="absolute inset-0 w-full h-full object-cover"
           />
-          {(getTvId() === 1 || getTvId() === 2) && (
+          {lucia ? <DigitalClock size="large" className="top-2 right-4" style={{ transform: "scale(1.05)", transformOrigin: "top right" }} /> : (getTvId() === 1 || getTvId() === 2) && (
             <DigitalClock poster className="flex items-center justify-center" style={{ left: "63%", right: "2%", top: "89%", bottom: "1%", fontSize: "5.6vw", lineHeight: 1 }} />
           )}
         </div>
