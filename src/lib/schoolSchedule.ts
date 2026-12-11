@@ -24,6 +24,8 @@ export function getDisplayScheduleMode(now:Date,tvId:TvId):ScheduleMode {
     && time >= Date.parse('2026-12-04T07:00:00+01:00')
     && time < Date.parse('2026-12-04T08:00:00+01:00')) return 'paused';
   const {weekday,hour}=schoolParts(now);
-  if((weekday===5&&hour>=7)||(weekday===6&&hour<1))return tvId===3?'djur-only':'open-scene';
+  // Öppen scen är pausad tills den uttryckligen återaktiveras.
+  // Luciafredagen: inget fritidsschema före djurrotationen kl. 13.
+  if(time>=Date.parse('2026-12-11T07:00:00+01:00')&&time<Date.parse('2026-12-11T13:00:00+01:00'))return 'paused';
   return tvId===3?'djur-only':'paused';
 }
