@@ -303,10 +303,10 @@ const MealSchedule = () => {
                   key={meal.id}
                   className={`flex-1 min-w-0 ${fridayCompact ? 'px-2 2xl:px-3 py-[0.6875rem] 2xl:py-4 min-h-[4.6rem] 2xl:min-h-[6.0375rem]' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50 flex flex-col justify-center`}
                 >
-                  <span className="text-xs mb-0.5 font-semibold uppercase text-muted-foreground block">
+                  <span className={`${fridayCompact ? 'text-[0.975rem]' : 'text-xs'} mb-0.5 font-semibold uppercase text-muted-foreground block`}> 
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <p className={`${fridayCompact ? 'text-[1.08rem] 2xl:text-[1.18rem] leading-[1.4286] truncate' : 'text-sm truncate'} font-medium text-foreground`}>
+                  <p className={`${fridayCompact ? 'text-[1.404rem] 2xl:text-[1.534rem] leading-[1.25] line-clamp-2 break-words' : 'text-sm truncate'} font-medium text-foreground`}>
                     {meal.meal_name}
                   </p>
                 </div>
