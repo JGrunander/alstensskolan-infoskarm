@@ -82,6 +82,12 @@ const getRastLiveRotation = (current: DisplayMode, tvId: TvId): { next: DisplayM
 };
 
 
+const getLuciaDjurRotation = (current: DisplayMode): { next: DisplayMode; duration: number } => {
+  if (current === 'open-scene') return { next: 'djur', duration: 20000 };
+  if (current === 'djur') return { next: 'main', duration: 20000 };
+  return { next: 'open-scene', duration: 25000 };
+};
+
 type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag' | 'rastaktiviteter-live';
 
 const Index = () => {
@@ -123,10 +129,10 @@ const Index = () => {
       return;
     }
 
-    if (scheduleMode === 'open-scene' || scheduleMode === 'christmas-greeting' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
+    if (scheduleMode === 'lucia' || scheduleMode === 'lucia-djur' || scheduleMode === 'open-scene' || scheduleMode === 'christmas-greeting' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
       const { next } = scheduleMode === 'djur-only'
         ? getDjurOnlyRotation(displayMode)
-        : getOpenSceneRotation(displayMode, getTvId(), scheduleMode);
+        : scheduleMode === 'lucia-djur' ? getLuciaDjurRotation(displayMode) : getOpenSceneRotation(displayMode, getTvId(), scheduleMode);
       if (next === 'main') setIsTransitioningIn(true);
       setDisplayMode(next);
       if (next === 'main') setTimeout(() => setIsTransitioningIn(false), 1500);
@@ -201,10 +207,10 @@ const Index = () => {
       return () => clearTimeout(timer);
     }
 
-    if (scheduleMode === 'open-scene' || scheduleMode === 'christmas-greeting' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
+    if (scheduleMode === 'lucia' || scheduleMode === 'lucia-djur' || scheduleMode === 'open-scene' || scheduleMode === 'christmas-greeting' || scheduleMode === 'djur-only' || scheduleMode === 'cykeldag') {
       const { next, duration } = scheduleMode === 'djur-only'
         ? getDjurOnlyRotation(displayMode)
-        : getOpenSceneRotation(displayMode, getTvId(), scheduleMode);
+        : scheduleMode === 'lucia-djur' ? getLuciaDjurRotation(displayMode) : getOpenSceneRotation(displayMode, getTvId(), scheduleMode);
       const timer = setTimeout(() => {
         if (next === 'main') setIsTransitioningIn(true);
         setDisplayMode(next);
