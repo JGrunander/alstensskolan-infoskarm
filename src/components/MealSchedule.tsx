@@ -46,7 +46,7 @@ const MealSchedule = () => {
       now: () => new Date(),
       read: async current => {
         const result = await readMealFeed(current, lifecycle.signal);
-        return { ...result, meals: applyTemporaryMealOverrides(result.meals) };
+        return { ...result, meals: applyTemporaryMealOverrides(result.meals).filter(meal => meal.date >= current.startDate && meal.date <= current.endDate) };
       },
     });
     setLoading(!source.manualMenu);
