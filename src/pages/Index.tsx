@@ -380,9 +380,18 @@ const Index = () => {
           [data-info-row-size-preview] .info-cards-grid {
             zoom: 0.9215;
           }
-          /* Let the weather card contribute to the row height in the three-card layout. */
+          /* Keep the TV middle row independent of weather text and weekly artwork. */
+          .info-cards-grid {
+            grid-template-rows: minmax(0, 1fr);
+            height: 31vh;
+            min-height: 0;
+          }
+          .info-cards-grid > * {
+            min-height: 0 !important;
+            max-height: 100%;
+          }
           .info-cards-grid:not(.info-cards-grid--four) > :first-child[data-weather-card] {
-            contain: none;
+            contain: size;
           }
         }
       `}</style>
