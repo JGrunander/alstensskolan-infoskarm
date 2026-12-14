@@ -1,3 +1,4 @@
+import week51Image from "../../vecka-51-ny.png";
 import DateCardLayout from "./DateCardLayout";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useEffect, useId, useState } from "react";
@@ -303,6 +304,9 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
 
   const renderWeekContent = () => {
     const shadow = 'drop-shadow(0 2px 4px rgba(0,0,0,0.18))';
+    if (today.getTime() >= JULKAKTUS_END && today.getTime() < Date.parse("2026-12-21T00:00:00+01:00")) {
+      return <img src={week51Image} alt="Vecka 51" style={{ filter: shadow }} />;
+    }
     if (isBlaklockaActive(today)) {
       return <img src={blaklockaAsset.url} alt="Vecka 39 – Blåklocka" style={{ filter: shadow }} />;
     }
