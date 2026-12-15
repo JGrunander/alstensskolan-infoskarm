@@ -12,12 +12,15 @@ describe('God jul – 2026', () => {
     expect(mode('2026-12-15T12:59:59+01:00', 1, true)).toBe('christmas-break-preview');
     expect(mode('2026-12-15T13:00:00+01:00', 1, true)).toBe('paused');
   });
-  test('fredag 00:10 på alla TV-apparater och avslut lördag 01:00', () => {
+  test('alla TV-apparater växlar från fredag 00:10 till måndag 11 januari 00:00', () => {
     for (const tv of [1, 2, 3]) {
       expect(mode('2026-12-18T00:09:59+01:00', tv)).toBe('paused');
       expect(mode('2026-12-18T00:10:00+01:00', tv)).toBe('christmas-break');
-      expect(mode('2026-12-19T00:59:59+01:00', tv)).toBe('christmas-break');
-      expect(mode('2026-12-19T01:00:00+01:00', tv)).toBe('paused');
+      expect(mode('2026-12-19T01:00:00+01:00', tv)).toBe('christmas-break');
+      expect(mode('2026-12-25T13:00:00+01:00', tv)).toBe('christmas-break');
+      expect(mode('2027-01-08T10:00:00+01:00', tv)).toBe('christmas-break');
+      expect(mode('2027-01-10T23:59:59+01:00', tv)).toBe('christmas-break');
+      expect(mode('2027-01-11T00:00:00+01:00', tv)).toBe(tv === 3 ? 'djur-only' : 'paused');
     }
     expect(mode('2026-12-18T00:10:00+01:00', 1, true)).toBe('christmas-break');
   });
@@ -25,13 +28,15 @@ describe('God jul – 2026', () => {
     expect(getChristmasBreakRotation(false)).toEqual({next:'christmas-break',duration:25000});
     expect(getChristmasBreakRotation(true)).toEqual({next:'main',duration:20000});
   });
-  test('TV3 och Öppen scen har juluppehåll och återgår automatiskt', () => {
-    expect(mode('2027-01-08T10:00:00+01:00',1)).toBe('paused');
-    expect(mode('2027-01-08T10:00:00+01:00',3)).toBe('paused');
-    expect(mode('2027-01-11T23:59:59+01:00',3)).toBe('paused');
-    expect(mode('2027-01-12T00:00:00+01:00',3)).toBe('djur-only');
-    expect(mode('2027-01-15T06:59:59+01:00',1)).toBe('paused');
-    expect(mode('2027-01-15T07:00:00+01:00',1)).toBe('open-scene');
-    expect(mode('2027-01-16T01:00:00+01:00',2)).toBe('paused');
+  test('TV3 återupptar sin ordinarie rotation och TV1/TV2 visar bara infoskärmen', () => {
+    expect(mode('2027-01-11T06:00:00+01:00', 3)).toBe('djur-only');
+    expect(mode('2027-01-15T07:00:00+01:00', 1)).toBe('paused');
+    expect(mode('2027-01-15T14:00:00+01:00', 2)).toBe('paused');
+    expect(mode('2027-01-15T14:00:00+01:00', 3)).toBe('djur-only');
+  });
+  test('huvudvyn lämnar julrotationen vid midnatt och behåller sin egen fredagsvisning', () => {
+    expect(mode('2027-01-10T23:59:59+01:00', 1, true)).toBe('christmas-break');
+    expect(mode('2027-01-11T00:00:00+01:00', 1, true)).toBe('paused');
+    expect(mode('2027-01-15T07:00:00+01:00', 1, true)).toBe('open-scene');
   });
 });
