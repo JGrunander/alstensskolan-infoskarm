@@ -3,7 +3,7 @@ import { Pause, Play, SkipForward, MonitorCog } from "lucide-react";
 import InfoCardsGrid from "@/components/InfoCardsGrid";
 import MealSchedule from "@/components/MealSchedule";
 import { getTvId, type TvId } from "@/lib/tvId";
-import {getDisplayScheduleMode, type ScheduleMode} from "@/lib/schoolSchedule";
+import {getDisplayScheduleMode, getChristmasBreakRotation, type ScheduleMode} from "@/lib/schoolSchedule";
 
 // Endast huvudskärmen (utan ?tv=1/2/3) ska kunna pausas manuellt och
 // minnas det mellan sidladdningar. TV 1/2/3 fortsätter alltid sitt
@@ -41,6 +41,7 @@ import SchoolHeaderV4, { type HeaderPrecipitation } from "@/components/SchoolHea
 import SkolavslutningOverlay from "@/components/SkolavslutningOverlay";
 import VeckansDjurOverlay from "@/components/VeckansDjurOverlay";
 import OpenSceneOverlay from "@/components/OpenSceneOverlay";
+import ChristmasBreakOverlay from "@/components/ChristmasBreakOverlay";
 import CykeldagOverlay from "@/components/CykeldagOverlay";
 import RastaktiviteterOverlay from "@/components/RastaktiviteterOverlay";
 
@@ -53,7 +54,13 @@ const getPageZoom = (): string => {
   return '1';
 };
 
-const getScheduleMode = (): ScheduleMode => getDisplayScheduleMode(new Date(),getTvId());
+const getScheduleMode = (): ScheduleMode => {
+  // /oversikt använder ?tv=main för huvudskärmen utan att påverka dess pausinställning.
+  const tv = new URLSearchParams(window.location.search).get("tv");
+  return getDisplayScheduleMode(new Date(), getTvId(), tv === null || tv === "main");
+};
+const isChristmasBreak = (mode: ScheduleMode) =>
+  mode === 'christmas-break' || mode === 'christmas-break-preview';
 
 // Rotation for the "Öppen Scen" image (endast TV 1 & 2):
 // dashboard 25s → öppen-scen-bild 20s
@@ -88,7 +95,7 @@ const getLuciaDjurRotation = (current: DisplayMode): { next: DisplayMode; durati
   return { next: 'open-scene', duration: 25000 };
 };
 
-type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag' | 'rastaktiviteter-live';
+type DisplayMode = 'main' | 'slideshow' | 'tuesday-image' | 'rastaktiviteter' | 'fritidshemmens-dag' | 'valkommen-tillbaka' | 'djur' | 'open-scene' | 'cykeldag' | 'rastaktiviteter-live' | 'christmas-break';
 
 const Index = () => {
   const infoRowRef = useRef<HTMLDivElement>(null);
@@ -103,7 +110,7 @@ const Index = () => {
   }, []);
 
   const [precipitationNow, setPrecipitationNow] = useState<HeaderPrecipitation>("none");
-  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode());
+  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>(getScheduleMode);
   const [displayMode, setDisplayMode] = useState<DisplayMode>('main');
   const [isTransitioningIn, setIsTransitioningIn] = useState(false);
   const [isPaused, setIsPaused] = useState(readStoredPause());
@@ -121,6 +128,10 @@ const Index = () => {
   const showEditorOverviewButton = isEditorMode() && isMain;
   
   const goToNextView = useCallback(() => {
+    if (isChristmasBreak(scheduleMode)) {
+      setDisplayMode(getChristmasBreakRotation(displayMode === 'christmas-break').next);
+      return;
+    }
     if (scheduleMode === 'rastaktiviteter-live') {
       const { next } = getRastLiveRotation(displayMode, getTvId());
       if (next === 'main') setIsTransitioningIn(true);
@@ -195,7 +206,15 @@ const Index = () => {
 
   // Timer to switch between display modes
   useEffect(() => {
-    if (isPaused) return;
+    // Det beställda entimmestestet körs även om huvudskärmen tidigare pausats.
+    // Den sparade inställningen ändras inte och gäller igen efter testet.
+    if (isPaused && scheduleMode !== 'christmas-break-preview') return;
+
+    if (isChristmasBreak(scheduleMode)) {
+      const { next, duration } = getChristmasBreakRotation(displayMode === 'christmas-break');
+      const timer = setTimeout(() => setDisplayMode(next), duration);
+      return () => clearTimeout(timer);
+    }
 
     if (scheduleMode === 'rastaktiviteter-live') {
       const { next, duration } = getRastLiveRotation(displayMode, getTvId());
@@ -294,16 +313,17 @@ const Index = () => {
   useEffect(() => {
     const checkSchedule = () => {
       const newMode = getScheduleMode();
-      setScheduleMode(prev => {
-        // Stop an expired scheduled poster, but keep the user's manual pause choice.
-        if(prev!==newMode)setDisplayMode('main');
-        return newMode;
-      });
+      // Stop an expired scheduled poster, but keep the user's manual pause choice.
+      if (scheduleMode !== newMode) {
+        setDisplayMode('main');
+        setScheduleMode(newMode);
+      }
       setEaster(isEasterDay());
     };
-    const interval = setInterval(checkSchedule, 60000);
+    // Kontrollera gränsen 00:10 även om en kiosk redan är öppen.
+    const interval = setInterval(checkSchedule, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [scheduleMode]);
 
   // Update page zoom
   useEffect(() => {
@@ -316,7 +336,7 @@ const Index = () => {
   }, [pageZoom]);
 
   const ControlButtons = () => {
-    if(!isMain)return null; // TV1/2/3 always follow their own schedules.
+    if(!isMain || scheduleMode === "christmas-break-preview")return null; // TV1/2/3 always follow their own schedules.
     // På huvudskärmen blir paus-knappen tydligt synlig när vi är pausade,
     // så det är uppenbart att skärmen är "stoppad" och redo att ändras.
     // Skip-knappen är fortsatt diskret (visas vid hover).
@@ -363,6 +383,7 @@ const Index = () => {
       <SkolavslutningOverlay />
       <VeckansDjurOverlay visible={displayMode === 'djur'} />
       <OpenSceneOverlay visible={displayMode === 'open-scene'} christmasGreeting={scheduleMode === 'christmas-greeting'} />
+      <ChristmasBreakOverlay visible={isChristmasBreak(scheduleMode) && displayMode === 'christmas-break'} />
       <CykeldagOverlay visible={displayMode === 'cykeldag'} />
       <RastaktiviteterOverlay visible={displayMode === 'rastaktiviteter-live'} />
 

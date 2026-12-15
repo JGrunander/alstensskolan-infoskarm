@@ -1,0 +1,44 @@
+.christmas-break-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 71;
+  pointer-events: none;
+  overflow: hidden;
+}
+.christmas-break-snow,
+.christmas-break-picture {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 8% 85%);
+  transition: clip-path 950ms cubic-bezier(.35,.05,.25,1);
+}
+.christmas-break-snow {
+  background: #f3f9ff;
+  transition-delay: 130ms;
+}
+.christmas-break-picture {
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+.christmas-break-overlay[data-showing="true"] .christmas-break-snow,
+.christmas-break-overlay[data-showing="true"] .christmas-break-picture {
+  clip-path: circle(150% at 8% 85%);
+}
+.christmas-break-overlay[data-showing="true"] .christmas-break-snow { transition-delay: 0ms; }
+.christmas-break-overlay[data-showing="true"] .christmas-break-picture { transition-delay: 130ms; }
+.christmas-break-frame {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+.christmas-break-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-break-snow, .christmas-break-picture { transition: none !important; }
+}
