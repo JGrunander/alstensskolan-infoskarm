@@ -16,8 +16,8 @@ export function isChristmasGreetingActive(time: number, tvId: TvId): boolean {
 export const CHRISTMAS_BREAK_PREVIEW_START = Date.parse('2026-12-15T12:00:00+01:00');
 export const CHRISTMAS_BREAK_PREVIEW_END = CHRISTMAS_BREAK_PREVIEW_START + 60 * 60 * 1000;
 export const CHRISTMAS_BREAK_START = Date.parse('2026-12-18T00:10:00+01:00');
-export const CHRISTMAS_BREAK_END = Date.parse('2026-12-19T01:00:00+01:00');
-const HOLIDAY_PAUSE_END = Date.parse('2027-01-12T00:00:00+01:00');
+export const CHRISTMAS_BREAK_END = Date.parse('2027-01-11T00:00:00+01:00');
+const MAIN_OPEN_SCENE_PAUSE_END = Date.parse('2027-01-12T00:00:00+01:00');
 const TV3_PAUSE_START = Date.parse('2026-12-15T00:00:00+01:00');
 const OPEN_SCENE_PAUSE_START = Date.parse('2026-12-10T00:00:00+01:00');
 
@@ -28,7 +28,7 @@ export function getChristmasBreakMode(time: number, mainScreen: boolean): 'chris
 }
 
 export function isTv3HolidayPaused(time: number): boolean {
-  return time >= TV3_PAUSE_START && time < HOLIDAY_PAUSE_END;
+  return time >= TV3_PAUSE_START && time < CHRISTMAS_BREAK_END;
 }
 
 export function getChristmasBreakRotation(showingPoster: boolean) {
@@ -50,11 +50,12 @@ export function getDisplayScheduleMode(now:Date,tvId:TvId,mainScreen=false):Sche
   if ((tvId === 1 || tvId === 2)
     && time >= Date.parse('2026-12-04T07:00:00+01:00')
     && time < Date.parse('2026-12-04T08:00:00+01:00')) return 'paused';
-  // Öppen scen har juluppehåll och återgår automatiskt 12 januari.
   // Luciafredagen: inget fritidsschema före djurrotationen kl. 13.
   if(time>=Date.parse('2026-12-11T07:00:00+01:00')&&time<Date.parse('2026-12-12T01:00:00+01:00'))return tvId===3 && time>=Date.parse('2026-12-11T13:00:00+01:00') ? 'lucia-djur' : 'lucia';
   if (tvId===3) return 'djur-only';
-  if (time >= OPEN_SCENE_PAUSE_START && time < HOLIDAY_PAUSE_END) return 'paused';
+  // Efter lovet visar de fysiska TV1/TV2 den ordinarie infoskärmen hela tiden.
+  if (!mainScreen && time >= CHRISTMAS_BREAK_END) return 'paused';
+  if (time >= OPEN_SCENE_PAUSE_START && time < MAIN_OPEN_SCENE_PAUSE_END) return 'paused';
   const {weekday,hour}=schoolParts(now);
   if ((weekday===5&&hour>=7)||(weekday===6&&hour<1)) return 'open-scene';
   return 'paused';
