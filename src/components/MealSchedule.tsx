@@ -222,10 +222,10 @@ const MealSchedule = () => {
             <div className="flex gap-1.5">
               {pastMeals.map((meal) => (
                 <div key={meal.id} className="flex-1 py-1 px-2 rounded-md border bg-muted/20 border-border/50">
-                  <span className="text-[0.7475rem] 2xl:text-[0.8625rem] font-semibold uppercase text-muted-foreground block leading-tight">
+                  <span className="text-[0.82225rem] 2xl:text-[0.94875rem] font-semibold uppercase text-muted-foreground block leading-tight">
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <p className="text-[0.8625rem] 2xl:text-[1.00625rem] font-medium text-foreground line-clamp-2 leading-tight break-words">
+                  <p className="text-[0.94875rem] 2xl:text-[1.106875rem] font-medium text-foreground line-clamp-2 leading-tight break-words">
                     {meal.meal_name}
                   </p>
                 </div>
@@ -303,10 +303,10 @@ const MealSchedule = () => {
                   key={meal.id}
                   className={`flex-1 min-w-0 ${fridayCompact ? 'px-2 2xl:px-3 py-[0.6875rem] 2xl:py-4 min-h-[4.6rem] 2xl:min-h-[6.0375rem]' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50 flex flex-col justify-center`}
                 >
-                  <span className={`${fridayCompact ? 'text-[1.12125rem] leading-tight' : 'text-[0.8625rem] leading-tight'} mb-0.5 font-semibold uppercase text-muted-foreground block`}> 
+                  <span className={`${fridayCompact ? 'text-[1.233375rem] leading-tight' : 'text-[0.94875rem] leading-tight'} mb-0.5 font-semibold uppercase text-muted-foreground block`}> 
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <p className={`${fridayCompact ? 'text-[1.6146rem] 2xl:text-[1.7641rem]' : 'text-[1.00625rem]'} font-medium text-foreground leading-tight line-clamp-2 break-words`}>
+                  <p className={`${fridayCompact ? 'text-[1.77606rem] 2xl:text-[1.94051rem]' : 'text-[1.106875rem]'} font-medium text-foreground leading-tight line-clamp-2 break-words`}>
                     {meal.meal_name}
                   </p>
                 </div>
