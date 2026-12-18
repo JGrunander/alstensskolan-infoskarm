@@ -19,8 +19,8 @@ interface Meal {
 export const isFridayCompactMeals = (weekday: number, hasToday: boolean, pastCount: number, hasUpcoming: boolean) =>
   weekday === 5 && hasToday && pastCount === 4 && !hasUpcoming;
 
-const PastMealText = ({ text, className }: { text: string; className: string }) => (
-  <p className={`${className} line-clamp-3`}>{text}</p>
+const PastMealText = ({ text, className, threeLines = false }: { text: string; className: string; threeLines?: boolean }) => (
+  <p className={`${className} ${threeLines ? "line-clamp-3" : "line-clamp-2"}`}>{text}</p>
 );
 
 const MealSchedule = () => {
@@ -310,7 +310,7 @@ const MealSchedule = () => {
                   <span className={`${fridayCompact ? 'text-[1.233375rem] leading-tight' : 'text-[0.94875rem] leading-tight'} mb-0.5 font-semibold uppercase text-muted-foreground block`}> 
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <PastMealText className={`${fridayCompact ? 'text-[1.598454rem] 2xl:text-[1.746459rem]' : 'text-[1.106875rem]'} font-medium text-foreground leading-tight break-words`} text={meal.meal_name} />
+                  <PastMealText threeLines={calendarDate(todayDate).getUTCDay() === 5} className={`${fridayCompact ? 'text-[1.77606rem] 2xl:text-[1.94051rem]' : 'text-[1.106875rem]'} font-medium text-foreground leading-tight break-words`} text={meal.meal_name} />
                 </div>
               ))}
             </div>
