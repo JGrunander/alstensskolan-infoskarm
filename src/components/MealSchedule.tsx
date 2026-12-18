@@ -109,24 +109,25 @@ const MealSchedule = () => {
 
   // Organize meals: today, tomorrow, future days, past days
   const getOrganizedMeals = () => {
-    const todayMeal = meals.find(meal => isToday(meal.date));
-    const tomorrowMeal = meals.find(meal => isTomorrow(meal.date));
-    const yesterdayMeal = meals.find(meal => isYesterday(meal.date));
+    const todayMeal = (source.manualMenu ?? meals).find(meal => isToday(meal.date));
+    const tomorrowMeal = (source.manualMenu ?? meals).find(meal => isTomorrow(meal.date));
+    const yesterdayMeal = (source.manualMenu ?? meals).find(meal => isYesterday(meal.date));
     
     // Future meals (after tomorrow)
-    const futureMeals = meals
+    const futureMeals = (source.manualMenu ?? meals)
       .filter(meal => meal.date > todayDate && !isTomorrow(meal.date))
       .sort((a, b) => a.date.localeCompare(b.date));
     
     // All past meals (before today, including yesterday) - sorted by date descending (newest first)
-    const allPastMeals = meals
+    const allPastMeals = (source.manualMenu ?? meals)
       .filter(meal => meal.date < todayDate)
       .sort((a, b) => b.date.localeCompare(a.date));
     
     return { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals: allPastMeals };
   };
 
-  if (source.manualMenu) return <ScheduledMealMenu menu={source.manualMenu} today={todayDate} />;
+  const christmasMenu = source.manualMenu?.some(meal => meal.id.startsWith('jullov-')) ? source.manualMenu : null;
+  if (source.manualMenu && !christmasMenu) return <ScheduledMealMenu menu={source.manualMenu} today={todayDate} />;
 
   if (loading) {
     return (
@@ -178,7 +179,7 @@ const MealSchedule = () => {
         </>
       )}
 
-      {meals.length === 0 ? (
+      {(christmasMenu ?? meals).length === 0 ? (
         <div className="text-center py-6">
           <p className="text-lg font-semibold text-foreground mb-1">{emptyMessage.title}</p>
           <p className="text-muted-foreground text-sm">{emptyMessage.detail}</p>
@@ -211,9 +212,10 @@ const MealSchedule = () => {
                 <span className="text-base 2xl:text-lg font-semibold uppercase text-muted-foreground block">
                   {formatDate(meal.date)}
                 </span>
-                <h3 className="text-[1.3125rem] 2xl:text-[1.575rem] font-semibold text-foreground leading-snug line-clamp-1">
+                <h3 className="text-[1.3125rem] 2xl:text-[1.575rem] font-semibold text-foreground leading-snug line-clamp-2">
                   {meal.meal_name}
                 </h3>
+                {christmasMenu && meal.description && <p className="text-sm text-muted-foreground leading-snug">{meal.description}</p>}
               </div>
             ))}
           </div>
