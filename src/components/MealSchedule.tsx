@@ -23,7 +23,49 @@ const PastMealText = ({ text, className, threeLines = false }: { text: string; c
   <p className={`${className} ${threeLines ? "line-clamp-3" : "line-clamp-2"}`}>{text}</p>
 );
 
+const PREVIEW_END = Date.parse('2026-12-18T10:27:34+01:00');
+const previewActive = () => Date.now() < PREVIEW_END && Date.now() >= Date.parse('2026-12-18T09:27:34+01:00') && window.location.pathname === '/' && !new URLSearchParams(window.location.search).has('tv');
+const PREVIEW_MEALS: Meal[] = [
+  {
+    "id": "jullov-2026-12-21",
+    "date": "2026-12-21",
+    "weekday": "Måndag",
+    "meal_name": "Tomatsoppa med pasta med mjukt bröd",
+    "description": "Mellanmål: Pannkaka och frukt"
+  },
+  {
+    "id": "jullov-2026-12-22",
+    "date": "2026-12-22",
+    "weekday": "Tisdag",
+    "meal_name": "Grillad hamburgare (ute)",
+    "description": "Mellanmål: Mjukt bröd, ost och frukt"
+  },
+  {
+    "id": "jullov-2026-12-23",
+    "date": "2026-12-23",
+    "weekday": "Onsdag",
+    "meal_name": "Spagetti med köttfärssås / Spagetti med färssås",
+    "description": "Mellanmål: Våfflor med glass"
+  },
+  {
+    "id": "jullov-2026-12-24",
+    "date": "2026-12-24",
+    "weekday": "Torsdag",
+    "meal_name": "Jullov – fritids är stängt",
+    "description": null
+  },
+  {
+    "id": "jullov-2026-12-25",
+    "date": "2026-12-25",
+    "weekday": "Fredag",
+    "meal_name": "Jullov – fritids är stängt",
+    "description": null
+  }
+];
+
 const MealSchedule = () => {
+  const [preview, setPreview] = useState(previewActive);
+  useEffect(() => { const timer = setInterval(() => setPreview(previewActive()), 1000); return () => clearInterval(timer); }, []);
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
   const [todayDate, setTodayDate] = useState(() => getStockholmDate());
@@ -78,18 +120,19 @@ const MealSchedule = () => {
     return () => { active = false; lifecycle.abort(); loader.cancel(); clearInterval(interval); clearInterval(retryTimer); };
   }, [source.key]);
 
+  const menuDate = preview ? "2026-12-21" : todayDate;
   const isToday = (dateString: string) => {
-    return dateString === todayDate;
+    return dateString === menuDate;
   };
 
   const isTomorrow = (dateString: string) => {
-    const [y, m, d] = todayDate.split('-').map(Number);
+    const [y, m, d] = menuDate.split('-').map(Number);
     const tomorrow = new Date(Date.UTC(y, m - 1, d + 1));
     return dateString === tomorrow.toISOString().split("T")[0];
   };
 
   const isYesterday = (dateString: string) => {
-    const [y, m, d] = todayDate.split('-').map(Number);
+    const [y, m, d] = menuDate.split('-').map(Number);
     const yesterday = new Date(Date.UTC(y, m - 1, d - 1));
     return dateString === yesterday.toISOString().split("T")[0];
   };
@@ -107,24 +150,24 @@ const MealSchedule = () => {
 
   // Check if today is Monday (show full week view)
   const isMonday = () => {
-    const [y, m, d] = todayDate.split('-').map(Number);
+    const [y, m, d] = menuDate.split('-').map(Number);
     return new Date(y, m - 1, d).getDay() === 1;
   };
 
   // Organize meals: today, tomorrow, future days, past days
   const getOrganizedMeals = () => {
-    const todayMeal = (source.manualMenu ?? meals).find(meal => isToday(meal.date));
-    const tomorrowMeal = (source.manualMenu ?? meals).find(meal => isTomorrow(meal.date));
-    const yesterdayMeal = (source.manualMenu ?? meals).find(meal => isYesterday(meal.date));
+    const todayMeal = (preview ? PREVIEW_MEALS : source.manualMenu ?? meals).find(meal => isToday(meal.date));
+    const tomorrowMeal = (preview ? PREVIEW_MEALS : source.manualMenu ?? meals).find(meal => isTomorrow(meal.date));
+    const yesterdayMeal = (preview ? PREVIEW_MEALS : source.manualMenu ?? meals).find(meal => isYesterday(meal.date));
     
     // Future meals (after tomorrow)
-    const futureMeals = (source.manualMenu ?? meals)
-      .filter(meal => meal.date > todayDate && !isTomorrow(meal.date))
+    const futureMeals = (preview ? PREVIEW_MEALS : source.manualMenu ?? meals)
+      .filter(meal => meal.date > menuDate && !isTomorrow(meal.date))
       .sort((a, b) => a.date.localeCompare(b.date));
     
     // All past meals (before today, including yesterday) - sorted by date descending (newest first)
-    const allPastMeals = (source.manualMenu ?? meals)
-      .filter(meal => meal.date < todayDate)
+    const allPastMeals = (preview ? PREVIEW_MEALS : source.manualMenu ?? meals)
+      .filter(meal => meal.date < menuDate)
       .sort((a, b) => b.date.localeCompare(a.date));
     
     return { todayMeal, tomorrowMeal, yesterdayMeal, futureMeals, pastMeals: allPastMeals };
@@ -133,7 +176,7 @@ const MealSchedule = () => {
   const christmasMenu = source.manualMenu?.some(meal => meal.id.startsWith('jullov-')) ? source.manualMenu : null;
   if (source.manualMenu && !christmasMenu) return <ScheduledMealMenu menu={source.manualMenu} today={todayDate} />;
 
-  if (loading) {
+  if (loading && !preview) {
     return (
       <div className="p-6 bg-card border-t border-border">
         <p className="text-center text-muted-foreground">Laddar matsedel...</p>
@@ -153,7 +196,7 @@ const MealSchedule = () => {
           <UtensilsCrossed className={`w-8 h-8 2xl:w-[2.4rem] 2xl:h-[2.4rem] ${easter ? 'text-yellow-600' : 'text-foreground'}`} strokeWidth={2.5} />
         </div>
         <div>
-          <h2 className={`text-[1.84rem] 2xl:text-[2.32rem] font-extrabold tracking-tight leading-[1.3] whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>Veckans Matsedel</h2>
+          <h2 className={`text-[1.84rem] 2xl:text-[2.32rem] font-extrabold tracking-tight leading-[1.3] whitespace-nowrap ${easter ? 'text-yellow-700' : 'text-foreground'}`}>{preview ? "Nästa veckas matsedel" : "Veckans Matsedel"}</h2>
           <p className="text-foreground/90 text-[1.08rem] leading-[1.5rem] 2xl:text-[1.2rem] 2xl:leading-[1.5rem] font-medium" style={{ marginTop: '-2.4mm', marginLeft: '0.8mm' }}>Måndagar till Fredagar</p>
         </div>
         {source.week === 9 && (
@@ -183,7 +226,7 @@ const MealSchedule = () => {
         </>
       )}
 
-      {(christmasMenu ?? meals).length === 0 ? (
+      {(preview ? PREVIEW_MEALS : christmasMenu ?? meals).length === 0 ? (
         <div className="text-center py-6">
           <p className="text-lg font-semibold text-foreground mb-1">{emptyMessage.title}</p>
           <p className="text-muted-foreground text-sm">{emptyMessage.detail}</p>
@@ -198,7 +241,7 @@ const MealSchedule = () => {
                   {formatDate(todayMeal.date)}
                 </span>
                 <span className={`px-3 py-0.5 text-sm font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
-                  IDAG
+                  {preview ? "MÅNDAG" : "IDAG"}
                 </span>
               </div>
               <h3 className="text-[1.815rem] 2xl:text-[2.255rem] font-bold text-foreground leading-[1.3] pb-[0.12em] line-clamp-2">
@@ -219,7 +262,7 @@ const MealSchedule = () => {
                 <h3 className="text-[1.3125rem] 2xl:text-[1.575rem] font-semibold text-foreground leading-snug line-clamp-2">
                   {meal.meal_name}
                 </h3>
-                {christmasMenu && meal.description && <p className="text-sm text-muted-foreground leading-snug">{meal.description}</p>}
+                {(preview || christmasMenu) && meal.description && <p className="text-sm text-muted-foreground leading-snug">{meal.description}</p>}
               </div>
             ))}
           </div>
@@ -252,7 +295,7 @@ const MealSchedule = () => {
                   {formatDate(todayMeal.date)}
                 </span>
                 <span className={`${noUpcoming ? 'px-3 py-0.5 text-sm' : 'px-3 py-0.5 text-sm'} font-bold rounded-full ${easter ? 'bg-yellow-400 text-yellow-900' : 'bg-primary text-primary-foreground'}`}>
-                  IDAG
+                  {preview ? "MÅNDAG" : "IDAG"}
                 </span>
               </div>
               <h3 className={`${fridayCompact ? 'text-[2.072rem] 2xl:text-[2.576rem]' : 'text-[1.85rem] 2xl:text-[2.3rem] line-clamp-2'} font-bold text-foreground leading-[1.3] pb-[0.12em] break-words`}>
