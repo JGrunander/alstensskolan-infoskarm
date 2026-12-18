@@ -23,8 +23,8 @@ const PastMealText = ({ text, className, threeLines = false }: { text: string; c
   <p className={`${className} ${threeLines ? "line-clamp-3" : "line-clamp-2"}`}>{text}</p>
 );
 
-const PREVIEW_END = Date.parse('2026-12-18T10:27:34+01:00');
-const previewActive = () => Date.now() < PREVIEW_END && Date.now() >= Date.parse('2026-12-18T09:27:34+01:00') && window.location.pathname === '/' && !new URLSearchParams(window.location.search).has('tv');
+const PREVIEW_END = Date.parse('2026-12-18T11:24:00+01:00');
+const previewActive = () => Date.now() < PREVIEW_END && Date.now() >= Date.parse('2026-12-18T09:27:34+01:00') && !new URLSearchParams(window.location.search).has('tv');
 const PREVIEW_MEALS: Meal[] = [
   {
     "id": "jullov-2026-12-21",
