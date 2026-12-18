@@ -29,35 +29,30 @@ const PREVIEW_MEALS: Meal[] = [
   {
     "id": "jullov-2026-12-21",
     "date": "2026-12-21",
-    "weekday": "Måndag",
     "meal_name": "Tomatsoppa med pasta med mjukt bröd",
     "description": "Mellanmål: Pannkaka och frukt"
   },
   {
     "id": "jullov-2026-12-22",
     "date": "2026-12-22",
-    "weekday": "Tisdag",
     "meal_name": "Grillad hamburgare (ute)",
     "description": "Mellanmål: Mjukt bröd, ost och frukt"
   },
   {
     "id": "jullov-2026-12-23",
     "date": "2026-12-23",
-    "weekday": "Onsdag",
     "meal_name": "Spagetti med köttfärssås / Spagetti med färssås",
     "description": "Mellanmål: Våfflor med glass"
   },
   {
     "id": "jullov-2026-12-24",
     "date": "2026-12-24",
-    "weekday": "Torsdag",
     "meal_name": "Jullov – fritids är stängt",
     "description": null
   },
   {
     "id": "jullov-2026-12-25",
     "date": "2026-12-25",
-    "weekday": "Fredag",
     "meal_name": "Jullov – fritids är stängt",
     "description": null
   }
