@@ -269,7 +269,7 @@ const MealSchedule = () => {
                   <span className="text-[0.82225rem] 2xl:text-[0.94875rem] font-semibold uppercase text-muted-foreground block leading-tight">
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <PastMealText className="text-[0.759rem] 2xl:text-[0.8855rem] font-medium text-foreground leading-tight break-words" text={meal.meal_name} />
+                  <PastMealText className="text-[0.6831rem] 2xl:text-[0.79695rem] font-medium text-foreground leading-tight break-words" text={meal.meal_name} />
                 </div>
               ))}
             </div>
@@ -348,7 +348,7 @@ const MealSchedule = () => {
                   <span className={`${fridayCompact ? 'text-[1.233375rem] leading-tight' : 'text-[0.94875rem] leading-tight'} mb-0.5 font-semibold uppercase text-muted-foreground block`}> 
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <PastMealText threeLines={calendarDate(todayDate).getUTCDay() === 5} className={`${fridayCompact ? 'text-[1.420848rem] 2xl:text-[1.552408rem]' : 'text-[0.8855rem]'} font-medium text-foreground leading-tight break-words`} text={meal.meal_name} />
+                  <PastMealText threeLines={calendarDate(todayDate).getUTCDay() === 5} className={`${fridayCompact ? 'text-[1.2787632rem] 2xl:text-[1.3971672rem]' : 'text-[0.79695rem]'} font-medium text-foreground leading-tight break-words`} text={meal.meal_name} />
                 </div>
               ))}
             </div>
