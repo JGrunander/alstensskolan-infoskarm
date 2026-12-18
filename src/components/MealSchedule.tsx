@@ -1,4 +1,4 @@
-import { useEffect, useState, useLayoutEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 
 import { UtensilsCrossed, Snowflake } from "lucide-react";
 import { readMealFeed } from "@/lib/mealFeed";
@@ -19,36 +19,9 @@ interface Meal {
 export const isFridayCompactMeals = (weekday: number, hasToday: boolean, pastCount: number, hasUpcoming: boolean) =>
   weekday === 5 && hasToday && pastCount === 4 && !hasUpcoming;
 
-const PastMealText = ({ text, className }: { text: string; className: string }) => {
-  const ref = useRef<HTMLParagraphElement>(null);
-  useLayoutEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    let active = true;
-    const fit = () => {
-      if (!active) return;
-      node.style.fontSize = '';
-      const target = parseFloat(getComputedStyle(node).fontSize);
-      if (!node.clientWidth || !Number.isFinite(target)) return;
-      const fits = () => node.scrollHeight <= 2 * parseFloat(getComputedStyle(node).lineHeight) + 1;
-      if (fits()) return;
-      let low = Math.min(8, target), high = target;
-      for (let i = 0; i < 12; i++) {
-        const mid = (low + high) / 2;
-        node.style.fontSize = mid + 'px';
-        if (fits()) low = mid; else high = mid;
-      }
-      node.style.fontSize = low + 'px';
-    };
-    fit();
-    const observer = new ResizeObserver(fit);
-    if (node.parentElement) observer.observe(node.parentElement);
-    window.addEventListener('resize', fit);
-    void document.fonts?.ready.then(fit);
-    return () => { active = false; observer.disconnect(); window.removeEventListener('resize', fit); };
-  }, [text, className]);
-  return <p ref={ref} className={className}>{text}</p>;
-};
+const PastMealText = ({ text, className }: { text: string; className: string }) => (
+  <p className={`${className} line-clamp-3`}>{text}</p>
+);
 
 const MealSchedule = () => {
   const [meals, setMeals] = useState<Meal[]>([]);
@@ -332,12 +305,12 @@ const MealSchedule = () => {
               {pastMeals.map((meal) => (
                 <div
                   key={meal.id}
-                  className={`flex-1 min-w-0 ${fridayCompact ? 'px-2 2xl:px-3 py-[0.6875rem] 2xl:py-4 min-h-[4.6rem] 2xl:min-h-[6.0375rem]' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50 flex flex-col justify-center`}
+                  className={`flex-1 min-w-0 ${fridayCompact ? 'px-2 2xl:px-3 py-[0.6875rem] 2xl:py-4 min-h-[4.6rem] 2xl:min-h-[6.0375rem]' : 'p-2 2xl:p-3'} rounded-lg border bg-muted/20 border-border/50 flex flex-col justify-start`}
                 >
                   <span className={`${fridayCompact ? 'text-[1.233375rem] leading-tight' : 'text-[0.94875rem] leading-tight'} mb-0.5 font-semibold uppercase text-muted-foreground block`}> 
                     {formatDate(meal.date).split(' ')[0]}
                   </span>
-                  <PastMealText className={`${fridayCompact ? 'text-[1.77606rem] 2xl:text-[1.94051rem]' : 'text-[1.106875rem]'} font-medium text-foreground leading-tight break-words`} text={meal.meal_name} />
+                  <PastMealText className={`${fridayCompact ? 'text-[1.598454rem] 2xl:text-[1.746459rem]' : 'text-[1.106875rem]'} font-medium text-foreground leading-tight break-words`} text={meal.meal_name} />
                 </div>
               ))}
             </div>
