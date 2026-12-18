@@ -13,7 +13,7 @@ const ChristmasBreakOverlay = ({ visible }: { visible: boolean }) => {
       <div className="christmas-break-picture">
         <div className="christmas-break-frame">
           <img src={POSTER_URL} alt="God jul! Ha ett fint jullov!" />
-          <DigitalClock size="large" className="top-[2%] right-[2%]" style={{ fontSize: "2.9cqw", lineHeight: 1.1, transform: "scale(1.3)", transformOrigin: "top right" }} />
+          <DigitalClock size="large" className="top-[2%] right-[2%]" style={{ fontSize: "2.9cqw", lineHeight: 1.1, transform: "scale(1.625)", transformOrigin: "top right" }} />
         </div>
       </div>
     </div>
