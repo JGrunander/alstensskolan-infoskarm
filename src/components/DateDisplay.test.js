@@ -29,3 +29,17 @@ describe('Stockholm weekly image cutoff', () => {
     expect(getScheduledFlower(new Date(RODKLOVER_START + 60_000), null).src).toBe(ljungAsset.url);
   });
 });
+
+describe('Christmas week 52 artwork', () => {
+  const select = (date, ready = '/week52.webp') =>
+    getScheduledFlower(new Date(date), null, null, null, null, null, null, null, null, null, ready);
+  test('shows artwork only during ISO week 52 in Stockholm', () => {
+    expect(select('2026-12-20T23:59:59.999+01:00')).toBeNull();
+    expect(select('2026-12-21T00:00:00+01:00')).toEqual({ src: '/week52.webp', alt: 'Vecka 52 – Pepparkakshjärta' });
+    expect(select('2026-12-27T23:59:59.999+01:00').src).toBe('/week52.webp');
+    expect(select('2026-12-28T00:00:00+01:00')).toBeNull();
+  });
+  test('falls back to seasonal artwork if image is not ready', () => {
+    expect(select('2026-12-24T12:00:00+01:00', null)).toBeNull();
+  });
+});
