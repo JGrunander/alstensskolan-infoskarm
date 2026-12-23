@@ -1,5 +1,7 @@
 import week51Image from "../../vecka-51-ny.png";
 import week52Image from "@/assets/vecka-52-pepparkaka.webp";
+import week1Image from "@/assets/vecka-1-nyar.webp";
+import week2Image from "@/assets/vecka-2-vinter.webp";
 import DateCardLayout from "./DateCardLayout";
 import { getSeasonalWeekIcon } from "@/lib/seasonalWeekIcon";
 import { useEffect, useId, useState } from "react";
@@ -40,6 +42,10 @@ export const JULKAKTUS_START = AMARYLLIS_END;
 export const JULKAKTUS_END = Date.parse('2026-12-14T00:00:00+01:00');
 export const WEEK52_START = Date.parse('2026-12-21T00:00:00+01:00');
 export const WEEK52_END = Date.parse('2026-12-28T00:00:00+01:00');
+// Beställd visningsordning (avsiktligt inte ISO-veckonummer vid årsskiftet 2026/27).
+export const WEEK1_ART_START = WEEK52_END;
+export const WEEK2_ART_START = Date.parse('2027-01-04T00:00:00+01:00');
+export const WEEK2_ART_END = Date.parse('2027-01-11T00:00:00+01:00');
 const LJUNG_START = Date.parse('2026-10-04T23:59:00+02:00');
 
 // Optional pointer: no missing import or invented image while awaiting upload.
@@ -61,9 +67,17 @@ export const getScheduledFlower = (
   readyJulrosUrl?: string | null,
   readyAmaryllisUrl?: string | null,
   readyJulkaktusUrl?: string | null,
-  readyWeek52Url?: string | null
+  readyWeek52Url?: string | null,
+  readyWeek1Url?: string | null,
+  readyWeek2Url?: string | null
 ) => {
   const time = date.getTime();
+  if (time >= WEEK1_ART_START && time < WEEK2_ART_START) {
+    return readyWeek1Url ? { src: readyWeek1Url, alt: 'Vecka 1 – Nyår' } : null;
+  }
+  if (time >= WEEK2_ART_START && time < WEEK2_ART_END) {
+    return readyWeek2Url ? { src: readyWeek2Url, alt: 'Vecka 2 – Vinterlykta' } : null;
+  }
   if (time >= WEEK52_START && time < WEEK52_END) {
     return readyWeek52Url ? { src: readyWeek52Url, alt: 'Vecka 52 – Pepparkakshjärta' } : null;
   }
@@ -185,6 +199,8 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
   const [readyBlaklintUrl, setReadyBlaklintUrl] = useState<string | null>(null);
 
   const [readyWeek52Url, setReadyWeek52Url] = useState<string | null>(null);
+  const [readyWeek1Url, setReadyWeek1Url] = useState<string | null>(null);
+  const [readyWeek2Url, setReadyWeek2Url] = useState<string | null>(null);
   const [readyJulkaktusUrl, setReadyJulkaktusUrl] = useState<string | null>(null);
   const [readyAmaryllisUrl, setReadyAmaryllisUrl] = useState<string | null>(null);
   const [readyJulrosUrl, setReadyJulrosUrl] = useState<string | null>(null);
@@ -194,7 +210,7 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
     const update = () => setToday(new Date());
     const interval = setInterval(update, 60_000);
     // Uppdatera också exakt vid bildbytena, utan att invänta minutintervallet.
-    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START, ROLLEKA_START, KRYSANTEMUM_START, KRYSANTEMUM_END, BLAKLINT_END, JULROS_START, AMARYLLIS_START, JULKAKTUS_START, JULKAKTUS_END, WEEK52_START, WEEK52_END]
+    const cutoffTimers = [RODKLOVER_START, KARLEKSORT_START, ROLLEKA_START, KRYSANTEMUM_START, KRYSANTEMUM_END, BLAKLINT_END, JULROS_START, AMARYLLIS_START, JULKAKTUS_START, JULKAKTUS_END, WEEK52_START, WEEK52_END, WEEK2_ART_START, WEEK2_ART_END]
       .map(cutoff => cutoff - Date.now())
       .filter(remaining => remaining > 0 && remaining <= 2_147_483_647)
       .map(remaining => setTimeout(update, remaining));
@@ -291,7 +307,23 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
     return () => { image.onload = null; image.onerror = null; };
   }, []);
 
-  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl, readyRollekaUrl, readyKrysantemumUrl, readyBlaklintUrl, readyRingblommaUrl, readyJulrosUrl, readyAmaryllisUrl, readyJulkaktusUrl, readyWeek52Url);
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setReadyWeek1Url(week1Image);
+    image.onerror = () => setReadyWeek1Url(null);
+    image.src = week1Image;
+    return () => { image.onload = null; image.onerror = null; };
+  }, []);
+
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setReadyWeek2Url(week2Image);
+    image.onerror = () => setReadyWeek2Url(null);
+    image.src = week2Image;
+    return () => { image.onload = null; image.onerror = null; };
+  }, []);
+
+  const scheduledFlower = getScheduledFlower(today, readyRodkloverUrl, readyKarleksortUrl, readyRollekaUrl, readyKrysantemumUrl, readyBlaklintUrl, readyRingblommaUrl, readyJulrosUrl, readyAmaryllisUrl, readyJulkaktusUrl, readyWeek52Url, readyWeek1Url, readyWeek2Url);
 
   const formatDate = (date: Date) => {
     return date.toLocaleDateString("sv-SE", {
@@ -332,7 +364,11 @@ const DateDisplay = ({ compact = false, large = false }: DateDisplayProps) => {
           src={scheduledFlower.src}
           alt={scheduledFlower.alt}
           onError={() => {
-            if (scheduledFlower.alt === 'Vecka 52 – Pepparkakshjärta') {
+            if (scheduledFlower.alt === 'Vecka 1 – Nyår') {
+              setReadyWeek1Url(null);
+            } else if (scheduledFlower.alt === 'Vecka 2 – Vinterlykta') {
+              setReadyWeek2Url(null);
+            } else if (scheduledFlower.alt === 'Vecka 52 – Pepparkakshjärta') {
               setReadyWeek52Url(null);
             } else if (scheduledFlower.alt === 'Vecka 50 – Julkaktus') {
               setReadyJulkaktusUrl(null);

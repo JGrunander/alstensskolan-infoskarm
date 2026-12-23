@@ -43,3 +43,23 @@ describe('Christmas week 52 artwork', () => {
     expect(select('2026-12-24T12:00:00+01:00', null)).toBeNull();
   });
 });
+
+describe('Requested New Year and winter artwork schedule', () => {
+  const select = (date, week1 = '/week1.webp', week2 = '/week2.webp') =>
+    getScheduledFlower(new Date(date), null, null, null, null, null, null, null, null, null, '/week52.webp', week1, week2);
+  test('keeps week 52 through Sunday and switches at Stockholm midnight', () => {
+    expect(select('2026-12-27T23:59:59.999+01:00').src).toBe('/week52.webp');
+    expect(select('2026-12-28T00:00:00+01:00')).toEqual({ src: '/week1.webp', alt: 'Vecka 1 – Nyår' });
+    expect(select('2027-01-03T23:59:59.999+01:00').src).toBe('/week1.webp');
+  });
+  test('switches to winter artwork on January 4 and returns to seasonal fallback January 11', () => {
+    expect(select('2027-01-04T00:00:00+01:00')).toEqual({ src: '/week2.webp', alt: 'Vecka 2 – Vinterlykta' });
+    expect(select('2027-01-10T23:59:59.999+01:00').src).toBe('/week2.webp');
+    expect(select('2027-01-11T00:00:00+01:00')).toBeNull();
+    expect(select('2028-01-04T12:00:00+01:00')).toBeNull();
+  });
+  test('unavailable assets fall back independently without displaying the wrong week artwork', () => {
+    expect(select('2026-12-28T12:00:00+01:00', null)).toBeNull();
+    expect(select('2027-01-04T12:00:00+01:00', '/week1.webp', null)).toBeNull();
+  });
+});
