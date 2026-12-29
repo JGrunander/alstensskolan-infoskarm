@@ -93,14 +93,14 @@ const CHRISTMAS_MENU: readonly (MealOverrideItem & { weekday: string })[] = [
     "id": "jullov-2027-01-04",
     "date": "2027-01-04",
     "weekday": "Måndag",
-    "meal_name": "Tomatsoppa med pasta med mjukt bröd",
+    "meal_name": "Tomatsoppa med pasta och mjukt bröd",
     "description": "Mellanmål: Mjukt bröd, ost och frukt"
   },
   {
     "id": "jullov-2027-01-05",
     "date": "2027-01-05",
     "weekday": "Tisdag",
-    "meal_name": "Kycklinggryta med rotsaker, senapscréme och kokt potatis",
+    "meal_name": "Kycklinggryta med rotsaker, senapscrème och ris",
     "description": "Mellanmål: Risgrynsgröt"
   },
   {
@@ -121,7 +121,7 @@ const CHRISTMAS_MENU: readonly (MealOverrideItem & { weekday: string })[] = [
     "id": "jullov-2027-01-08",
     "date": "2027-01-08",
     "weekday": "Fredag",
-    "meal_name": "Kycklingfilé, rostad potatis med bea",
+    "meal_name": "Kycklingfilé med rostad potatis och bearnaisesås",
     "description": "Mellanmål: Mjukt bröd, ost och frukt"
   },
   {
